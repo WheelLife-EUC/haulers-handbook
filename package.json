@@ -1,0 +1,94 @@
+{
+  "name": "haulers-handbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prices, ship upgrades, blueprints and a hover panel for Star Citizen",
+  "main": "src/main.js",
+  "scripts": {
+    "postinstall": "install-electron",
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "check:content": "node test/live/content.cjs",
+    "check:hover": "electron test/live/hover.cjs",
+    "check:launch": "node test/electron/launch.cjs",
+    "check:page": "electron test/live/page.cjs",
+    "check:pages": "electron test/electron/pages.cjs",
+    "check:panel": "electron test/electron/panels.cjs",
+    "check:screens": "electron test/electron/screens.cjs",
+    "check:strip": "electron test/electron/strip.cjs",
+    "build": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "productName": "Hauler's Handbook",
+  "homepage": "https://github.com/WheelLife-EUC/haulers-handbook",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WheelLife-EUC/haulers-handbook.git"
+  },
+  "author": "WheelLife-EUC",
+  "build": {
+    "appId": "HaulersHandbook",
+    "files": [
+      "src/**/*",
+      "package.json",
+      "README.md",
+      "PRIVACY.md"
+    ],
+    "asarUnpack": [
+      "src/hover/reader.ps1"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "src/ui/icon.ico",
+      "executableName": "Haulers Handbook"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "license": "build/before-you-install.txt",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "${name}-setup-${version}.${ext}",
+      "packElevateHelper": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "WheelLife-EUC",
+        "repo": "haulers-handbook"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "extraFiles": [
+      {
+        "from": "src/game/LICENSE.txt",
+        "to": "Star Citizen SDK licence.txt"
+      },
+      {
+        "from": "src/game/NOTICE.txt",
+        "to": "Star Citizen SDK notice.txt"
+      },
+      {
+        "from": "PRIVACY.md",
+        "to": "Privacy.txt"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "7.8.6"
+    }
+  }
+}

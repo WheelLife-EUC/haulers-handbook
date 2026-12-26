@@ -1,0 +1,119 @@
+/* Two parts with a hard edge, as on the launcher's cards: the words on the left, on the right a picture of the kind of thing, which stands out above the card. What else counts is below. */
+@font-face { font-family: Sign; src: local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; } /* called this way, Windows gives every width of it. Its 600 is what the design calls 500 */
+.panel {
+  --quiet: #9fcde1; --blue: #21b0ff; --yes: #7fd6a0; --maybe: #e8a24a; --no: #fa8586;
+  --ground: rgb(2 30 42 / .96); --band: rgb(20 120 170 / .2); --field: rgb(0 100 150 / .4);
+  --rise: 12px; /* the picture stands out this far. The room for it belongs to the element, so the window is large enough for all of it */
+  --gap: 12px; --edge: 12px; /* in the lower part, between what belongs together and around it */
+  position: relative; isolation: isolate; width: 400px; padding: calc(var(--rise) + 1px) 1px 1px;
+  font: 400 13px/16px Sign, Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; color: #fff;
+}
+.panel::before { content: ""; position: absolute; z-index: -1; inset: var(--rise) 0 0; border: 1px solid #0d5174; border-radius: 8px 8px 18px; corner-shape: round round bevel; background: var(--ground); }
+.panel, .panel * { box-sizing: border-box; }
+.panel * { margin: 0; padding: 0; }
+.panel ul { list-style: none; }
+.panel b { font-weight: 400; color: var(--blue); }
+.panel :is(h1, p, dd) { text-wrap-style: balance; }
+.panel h1 { font-size: 20px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+.panel :is(.quiet, .near, .age, .unit, .told, .hint, dt) { color: var(--quiet); }
+.panel .yes { color: var(--yes); }
+.panel :is(.likely, .ask, .maybe) { color: var(--maybe); }
+.panel .no { color: var(--no); }
+.panel .narrow { font-stretch: 87.5%; }
+.panel .tight { font-stretch: 75%; }
+.panel svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.panel .icon { flex: none; width: 16px; height: 16px; stroke-width: 1.5; }
+
+/* The two parts */
+.panel .top { display: grid; grid-template-columns: minmax(0, 1fr) 120px; min-height: 112px; }
+.panel .words { padding: 12px 15px; }
+.panel .field { position: relative; border-top-right-radius: 7px; background: var(--field); }
+.panel .top:last-child .field { border-radius: 0 7px 17px 0; corner-shape: round round bevel; }
+.panel .picture { position: absolute; top: calc(-1 * var(--rise)); width: 100%; height: calc(100% + var(--rise)); max-height: 212px; fill: var(--blue); stroke: none; } /* no picture is higher than that */
+.panel .top:last-child .picture { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%); }
+.panel.illegal .picture { --blue: var(--no); }
+.panel .picture :nth-child(1) { fill: #013a55; }
+.panel .picture :nth-child(2) { fill: #01141e; opacity: .35; }
+.panel .picture :nth-child(3) { opacity: .04; }
+.panel .picture :nth-child(4) { opacity: .12; }
+.panel .picture :nth-child(5) { opacity: .2; }
+.panel .picture :nth-child(n + 6) { fill: none; stroke: var(--blue); stroke-width: 1.25; opacity: .75; }
+.panel .picture :nth-child(7) { stroke-width: 1; opacity: .4; }
+
+/* What it is worth, and where */
+.panel .head { display: flex; justify-content: space-between; white-space: nowrap; }
+.panel .head b { text-transform: uppercase; }
+.panel .say::first-letter { text-transform: uppercase; } /* the helper's own words, cut in two: "Wikelo", "wants 5 SCU" */
+.panel .whole { white-space: nowrap; }
+.panel .words :is(.head, .range), .panel .none { margin-top: 12px; }
+.panel .price { display: flex; align-items: baseline; gap: 0 8px; margin: 4px 0 0 -1px; font-size: 44px; line-height: 40px; font-weight: 600; white-space: nowrap; }
+.panel .price.tight { flex-wrap: wrap; font-stretch: 100%; }
+.panel .range { display: grid; grid-template-columns: 1fr auto; }
+.panel .range .price { grid-area: 2 / 1 / auto / -1; font-size: 28px; line-height: 32px; } /* two large numbers need the whole line, so their unit stands above them */
+.panel .range .price.tight { font-stretch: 75%; }
+.panel .range .unit { grid-area: 1 / 2; }
+.panel .unit { font-size: 13px; line-height: 16px; font-weight: 400; font-stretch: 100%; }
+.panel .tight .unit { padding-left: 1px; }
+.panel .place { display: flex; align-items: center; gap: 6px; font-size: 15px; line-height: 20px; white-space: nowrap; }
+.panel .place > * + * { align-self: baseline; }
+.panel .place > span { overflow: hidden; text-overflow: ellipsis; }
+.panel .place small { font-size: 13px; line-height: 16px; color: var(--quiet); }
+.panel .system { flex: none; width: 8px; height: 8px; margin: 0; background: var(--quiet); }
+.panel .system.stanton { background: #7db4e6; }
+.panel .system.pyro { background: #f09a56; }
+.panel .system.nyx { background: #b79bea; }
+.panel .words .place { margin-right: -4px; font-size: 17px; line-height: 24px; }
+.panel .near { padding-left: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.panel .none { font-size: 20px; line-height: 24px; }
+.panel .can { display: flex; gap: 8px; font-size: 15px; line-height: 20px; }
+.panel .can .icon { margin-top: 2px; }
+.panel :is(.none, .price, .range) + .can { margin-top: 4px; }
+.panel .miss { padding-left: 24px; white-space: normal; }
+
+/* The rest: where, how old, how much. All numbers end on one line. */
+.panel .rest { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; row-gap: var(--gap); padding: var(--edge) 15px; border-radius: 0 0 17px 7px; corner-shape: round round bevel; background: var(--band); }
+.panel .rest > *, .panel .rest section > * { grid-column: 1 / -1; }
+.panel .rest section, .panel .row { display: grid; grid-template-columns: subgrid; }
+.panel .row { align-items: baseline; }
+.panel .piece > .quiet { grid-column: 1 / 3; }
+.panel .sum { font-size: 15px; line-height: 20px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.panel .row > .age { padding-left: 8px; text-align: right; }
+.panel .row > .sum { grid-column: 3; padding-left: 12px; }
+.panel.dense { --gap: 8px; --edge: 9px; } /* a card with too much in it */
+.panel .here { margin: calc(-1 * var(--edge)) -15px 0; padding: 6px 15px; background: rgb(33 176 255 / .12); }
+.panel .here:only-child { margin-bottom: calc(-1 * var(--edge)); border-radius: inherit; corner-shape: inherit; } /* then it is the whole lower part */
+.panel .here .icon { margin: 0 -4px; color: var(--blue); }
+.panel dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.panel dl:not(.facts) + dl:not(.facts) { margin-top: calc(-1 * var(--gap)); } /* lines are one table */
+.panel dt { white-space: nowrap; }
+.panel dd { font-size: 15px; line-height: 20px; text-align: right; }
+.panel .facts { display: flex; justify-content: space-between; gap: 16px; white-space: nowrap; }
+.panel .facts.narrow { gap: 12px; }
+.panel .facts.pairs { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; }
+.panel .facts > div { display: block; }
+.panel .facts dd { text-align: left; }
+
+/* Words of the helper itself */
+.panel.small { width: 340px; }
+.panel.small .top { grid-template-columns: minmax(0, 1fr) 104px; }
+.panel:is(.small, .page) .top { min-height: 88px; }
+.panel:is(.small, .page) .words { align-content: center; }
+.panel.small :is(p, h1) + :is(h1, .count) { margin-top: 8px; }
+.panel.page dt { white-space: normal; }
+
+/* A list has the same two parts: the names, and what they bring. */
+.panel.list { --rise: 0px; padding: 13px 16px; }
+.panel.list::before { background: linear-gradient(to right, transparent 278px, var(--field) 0), var(--ground); }
+.panel.list > div, .panel li { display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: 24px; align-items: baseline; }
+.panel.list :is(div, li) > :nth-child(even) { text-align: right; }
+.panel li, .panel.list .count { margin-top: 8px; }
+.panel h2 { font-size: 15px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.panel.list :is(.place, .can) { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 16px; }
+.panel li > * { white-space: nowrap; }
+.panel li > :nth-child(even) { margin-left: -8px; } /* a long pay may come closer to the names */
+.panel.list .system { display: inline-block; margin-right: 6px; }
+.panel.list .place { color: var(--quiet); }
+.panel.list .place small::before { content: ", "; }
+.panel.list small { font-size: 13px; line-height: 16px; }
+
+.panel .wraps.wraps { white-space: normal; }

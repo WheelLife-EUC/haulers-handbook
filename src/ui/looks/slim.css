@@ -1,0 +1,103 @@
+/* One low band, made like the launcher's button, and rows that belong to it. The same columns run through all of it: a word under the sign, what it is about, the number.
+   Every text is cut to the height of its capitals, so distances are exact. */
+@font-face { font-family: Sign; src: local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; } /* called this way, Windows gives every width of it */
+.panel {
+  --gap: rgb(1 20 29 / .95); --row: rgb(2 31 44 / .95); --band: rgb(0 47 68 / .95); --tile: rgb(0 57 84 / .96);
+  --bright: #21b0ff; --quiet: #9fcde1; --yes: #7fd6a0; --maybe: #e8a24a; --no: #fa8586;
+  position: relative; box-sizing: border-box; width: 400px; overflow: clip; border-radius: 8px 8px 18px 8px; corner-shape: round round bevel round;
+  font: 400 15px/20px Sign, Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; color: #fff; overflow-wrap: anywhere;
+}
+.panel::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--bright); border-radius: inherit; corner-shape: inherit; }
+.panel :is(h1, p, dl, dd) { margin: 0; text-wrap: balance; }
+.panel :is(h1, b, i, small, dt, dd) { font: inherit; color: inherit; }
+.panel :is(small, dt, dd) { font-size: 13px; line-height: 16px; color: var(--quiet); }
+.panel small { display: block; }
+.panel b small { display: inline; }
+.panel :is(h1, p, b, small, dt, dd) { text-box: trim-both cap alphabetic; }
+.panel .narrow { font-stretch: 87.5%; }
+.panel svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.panel .yes { --is: var(--yes); }
+.panel .maybe { --is: var(--maybe); }
+.panel .no, .panel.illegal .tile { --is: var(--no); }
+.panel :is(span.yes, span.maybe, span.no, .can, .chip) { color: var(--is); }
+
+/* The band */
+.panel :is(header, section) { display: grid; grid-template-columns: 64px minmax(0, 1fr); }
+.panel header { background: linear-gradient(90deg, var(--tile) 64px, var(--band) 64px); }
+.panel .tile, .panel .text { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; box-sizing: content-box; min-height: 52px; padding: 16px; }
+.panel .tile { align-items: center; padding-inline: 0; color: var(--is, var(--bright)); }
+.panel .tile svg { width: 32px; height: 32px; }
+.panel :is(.tile b, .word) { font-size: 13px; font-weight: 600; line-height: 16px; text-align: center; white-space: nowrap; color: var(--is, var(--bright)); }
+.panel .line { display: flex; align-items: baseline; gap: 12px; }
+.panel .line > :first-child { flex: 1; min-width: 0; }
+.panel :is(.line > :not(:first-child), .sum) { flex: none; white-space: nowrap; }
+.panel :is(.more, .less) { width: 10px; height: 10px; stroke: var(--bright); stroke-width: 4.8; }
+.panel h1 { color: var(--quiet); }
+.panel .whole { white-space: nowrap; }
+.panel .main { display: flex; align-items: end; gap: 12px; }
+.panel .main > :first-child { flex: 1; min-width: 0; display: grid; row-gap: 8px; }
+.panel .main > .big { white-space: nowrap; }
+.panel .sum { position: relative; }
+.panel .sum small { position: absolute; right: 100%; bottom: 0; margin-right: 6px; }
+.panel .place { padding-left: 14px; font-weight: 500; text-indent: -14px; }
+.panel .main .place { font-size: 17px; }
+.panel .main .system { margin-bottom: 2px; }
+.panel .place svg { display: inline-block; width: 12px; height: 12px; margin: 0 5px -1px -1px; stroke: var(--bright); stroke-width: 3.5; }
+.panel .system { display: inline-block; width: 8px; height: 8px; margin: 0 6px 1px 0; background: var(--quiet); }
+.panel .system.stanton { background: #7db4e6; }
+.panel .system.pyro { background: #f09a56; }
+.panel .system.nyx { background: #b79bea; }
+.panel .far { font-size: 13px; color: var(--quiet); }
+.panel .big { display: block; margin-right: -1.5px; font-size: 44.5px; font-weight: 500; font-stretch: 87.5%; line-height: 1; letter-spacing: -.01em; }
+.panel :is(.big, .range).close { font-stretch: 75%; }
+.panel .chip { position: relative; top: -1.5px; margin-left: 8px; padding: 1px 6px; border-radius: 3px; background: rgb(1 20 29 / .5); font-size: 13px; white-space: nowrap; }
+.panel header.here { background: var(--tile); }
+
+/* Where there is no number, and where a job says its name, that is what counts */
+.panel .low h1, .panel.mission h1 { font-weight: 500; color: #fff; }
+.panel .low :is(.tile, .text) { min-height: 32px; }
+.panel .low .tile { justify-content: center; }
+.panel .low .text { justify-content: center; }
+.panel .low h1 { font-size: 17px; }
+.panel .low .text > p { color: var(--quiet); }
+.panel .can { display: flex; align-items: first baseline; gap: 6px; font-size: 13px; font-weight: 600; line-height: 16px; }
+.panel.mission .main > :first-child:not(:only-child) { align-self: start; padding-top: 3px; }
+.panel .can span { text-box: trim-both cap alphabetic; }
+.panel .can svg { flex: none; width: 12px; height: 12px; margin-bottom: -2.3px; stroke-width: 5; }
+.panel .range { display: flex; justify-content: end; align-items: baseline; gap: 6px; margin-block: 3px 4px; white-space: nowrap; }
+.panel .range b { font-size: 28px; font-weight: 500; line-height: 1; letter-spacing: -.01em; }
+
+/* The rows */
+.panel section { column-gap: 16px; align-items: baseline; padding: 14px 16px 14px 0; border-top: 2px solid var(--gap); background: var(--row) padding-box; }
+.panel section.here { background-color: var(--tile); }
+.panel section > div { grid-column: 2; display: grid; row-gap: 12px; }
+.panel .offer { display: grid; row-gap: 8px; }
+.panel.list header > * { padding-block: 10px; }
+.panel .found section { padding-block: 9px; }
+.panel .found .offer { row-gap: 6px; }
+.panel .found p { line-height: 18px; }
+.panel .found .line + .line:has(b) { margin-top: 2px; }
+.panel .found .range { margin: 0; }
+.panel .found section:last-child { padding-bottom: 12px; }
+.panel.tight .found section { padding-block: 7px; }
+.panel section .line b { font-size: 17px; font-weight: 500; }
+.panel section .line .usual, .panel .cost .line b { font-weight: 400; color: var(--quiet); }
+.panel section .place { font-weight: 400; }
+.panel dl { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 10px 20px; }
+.panel:is(.mission, .page) dl { grid-template-columns: 1fr; }
+.panel dl div { display: flex; justify-content: space-between; gap: 8px; }
+.panel dl .wide { grid-column: 1 / -1; }
+.panel dt { flex: none; }
+.panel dd { text-align: right; color: #fff; }
+.panel .told p { font-size: 13px; line-height: 16px; text-wrap: pretty; color: var(--quiet); }
+
+.panel .hint { align-items: center; }
+.panel .hint .more { justify-self: center; }
+.panel .hint p { font-size: 13px; color: var(--quiet); }
+.panel kbd { display: inline-block; margin-right: 6px; padding: 5px 7px; border-radius: 3px; background: var(--tile); font: inherit; text-box: trim-both cap alphabetic; color: #fff; }
+.panel:is(.note, .timer) { width: max-content; max-width: 400px; }
+.panel:is(.timer, .page) .tile { --is: var(--yes); }
+.panel.failed .tile { --is: var(--maybe); }
+
+@media (prefers-reduced-motion: no-preference) { .panel.opens section { animation: appear .15s ease-out; } }
+@keyframes appear { from { opacity: 0; } }

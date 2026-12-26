@@ -1,0 +1,59 @@
+/* The page: where its regions stand in each form of the window, and how far the parts in them stand apart. Owner: builder "frame".
+   A page gives its parts to regions (frame/page.mjs) and writes no css of its own. What is wrong here is changed here, for all pages at once. */
+.page { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: var(--page); margin: 0 auto; padding: 32px calc(var(--side) - var(--scroll)) 64px var(--side); outline: none; overflow-x: clip; }
+.page > .back + *, .page > .r-head + .columns { margin-top: 0; } .page > .tabs { margin-bottom: 32px; border-image: linear-gradient(90deg, var(--line) 45%, #0000 65%) 1; } .page > .tabs > .end .info:not(:hover), .page > .back .sign-button:not(:hover) { background: radial-gradient(circle, var(--plate) 16px, transparent 16.5px); } .page:has(> .tabs) { padding-top: 12px; } .page:has(> .back) { padding-top: 0; } @media (height >= 800px) { .page:has(> .back) { padding-top: 12px; } } .page > .back { margin-bottom: 4px; }
+.columns { flex: 1; display: grid; grid-template-columns: var(--left) minmax(0, 1fr); column-gap: var(--gap); } .columns.turned > .r-one { grid-area: 1 / 1; } .columns.turned > .r-two { grid-area: 1 / 2; }
+.r-one, .r-two, .r-left, .r-third, .r-right, .r-head, .r-foot { display: flex; flex-direction: column; min-width: 0; } .r-one > .r-left:last-child, .r-two > .r-cards.fills { flex: 1; }
+.r-cards { display: grid; gap: var(--between); min-width: 0; } .r-cards.fills { display: flex; flex-direction: column; }
+/* one text over both columns (Home): the large line, then what belongs to it */
+.r-head { margin-bottom: 32px; } .r-foot { margin-top: 48px; }
+
+/* distances in a column: what stands above the part, by what it is */
+:is(.r-left, .r-third, .r-right, .r-head, .r-foot) > * + * { margin-top: 24px; }
+:is(.r-left, .r-right) > :is(.besides + .besides, .amount + .toggle, .note + .note) { margin-top: 16px; } :is(.r-left, .r-right) > * + .main { margin-top: 32px; } .r-left > .main + :is(.amount, .chooser, .text-field) { margin-top: 56px; } .r-left > * + .compare { margin-top: 32px; }
+.r-left > * + .block, .r-left > .main + .ladder { margin-top: 64px; } .r-left > .main + .block:not(.foot) { margin-top: 40px; } .r-third { margin-top: 64px; } .r-third > * + .block { margin-top: 48px; }
+.r-left > .answer + .tabs { margin-top: 8px; } .r-left > .tabs + .list { margin-top: 0; } :is(.r-left, .r-right) > .main + :is(.buttons, .plain-button, .links, .link) { margin-top: 16px; } :is(.r-left, .r-right) > .plain-button { align-self: flex-start; } /* the second press is as wide as its words, whether it came by itself or in a row */
+:is(.r-left, .r-third) > :is(.at-foot, .foot) { margin-top: auto; padding-top: 24px; }
+/* the links under a list stand at the foot of the column, but never far from the list */
+.r-left:has(> .list + .foot)::before { content: ""; order: 1; flex: 1 1 0; max-height: 44px; } .r-left > .list + .foot { order: 2; margin-top: 0; }
+/* sticky: the left column stays in sight while the right one scrolls. Of a list and what is opened from it the shorter one does. --at and --room come from stays() in frame/page.mjs */
+.columns.sticky > .r-one, .columns.lists > * { position: sticky; top: var(--at, 72px); align-self: start; } .columns.lists > * { min-height: var(--room, 0); }
+.r-head > .load { margin-top: 24px; } .r-head > .load + .quiet { margin-top: 16px; }
+.r-right > .verdict { margin-top: 40px; } .r-right > .verdict + .main { margin-top: 48px; } .r-right > .verdict + .buttons { margin-top: 32px; } @media (height < 700px) { .r-right > .verdict { margin-top: 24px; } .r-right > .verdict + .main { margin-top: 32px; } }
+:is(.r-right, .r-right + .r-third) + .r-cards { margin-top: 48px; } :is(.r-right:has(> .map:last-child), .r-right:has(> .map:last-child) + .r-third) + .r-cards { margin-top: 32px; } @media (width < 1200px) { :is(.r-right, .r-right + .r-third) + .r-cards { margin-top: 32px; } } .r-foot > .buttons { column-gap: 28px; }
+:is(.r-right, .r-head, .r-foot) > .card + .card, .r-right:has(> .card:last-child) + .r-cards { margin-top: var(--between); } /* two cards stand as far apart as in the region for them */
+.r-right > .map:first-child { margin-top: -32px; } /* a map needs no air above it, it fades into the scene */
+/* a picture may be bright just under the tabs too: the same soft ground as under the line about the player */
+.page > .tabs > [role="tablist"] { position: relative; isolation: isolate; } .page > .tabs > [role="tablist"]::before { content: ""; position: absolute; z-index: -1; inset: -4px -28px 0; background: var(--ground); opacity: .68; mask: linear-gradient(90deg, #0000, #000 28px calc(100% - 28px), #0000), linear-gradient(#0000, #000 12px); mask-composite: intersect; }
+/* and under what stands beside or under a large line on the scene: it fades out behind the last word */
+.r-head > :is(.steps, .facts) { width: fit-content; max-width: 100%; } .r-head > .load.with-lines > .lines { flex: 0 1 auto; }
+:is(.r-head > :is(.steps, .facts), .r-head > .load > .lines, .r-right > .verdict, .r-left > :is(.chooser, .amount, .text-field) > .label) { position: relative; isolation: isolate; }
+:is(.r-head > :is(.steps, .facts), .r-head > .load > .lines, .r-right > .verdict, .r-left > :is(.chooser, .amount, .text-field) > .label)::before { content: ""; position: absolute; z-index: -1; inset: -8px -48px -8px -16px; background: var(--ground); opacity: .78; mask: linear-gradient(90deg, #0000, #000 16px calc(100% - 48px), #0000), linear-gradient(#0000, #000 12px calc(100% - 12px), #0000); mask-composite: intersect; }
+/* no line of a text is longer than about 75 letters */
+.page :is(p:not([class], .note > p), p:is(.quiet, .soft, .rest), .words-of, .texts li > span, .conditions li > span) { max-width: 62ch; }
+/* The flag "Guide me" hangs at the right down to 204 px of the window, to 228 while it is on (in a low window and in one column it lies flat beside the search). A row of tabs, the large line and what is only a row or two end before it (--beside); cards, a photo, a chart begin below it (--clear); of a block the title stands beside it (--titled). A map and a figure leave that corner free by themselves.
+   Below a row of tabs or a head over both columns nothing meets it. In the wide form it hangs over the third column, if there is one */
+@container not style(--form: narrow) { @media (height >= 700px) {
+  .r-head > .note { margin-right: 144px; } .page > .tabs { margin-right: 120px; } body:has(.guide.on) .page > .tabs { margin-bottom: 40px; } .page > .r-head > .answer:first-child { padding-right: 112px; }
+  .page:not(:has(> :is(.tabs, .r-head))) > .columns { --clear: 48px; --titled: 0px; --beside: 112px; } body:has(.guide.on) .page:not(:has(> :is(.tabs, .r-head))) > .columns { --clear: 64px; --titled: 16px; }
+  .r-two > :is(.r-cards:first-child, .r-right:has(> :is(.photo, .card, .tiles, .list, .table, .bars, .ranges, .rocks):first-child)) { margin-top: var(--clear, 0); } .r-two > .r-right:has(> .minutes:first-child) { margin-top: calc(var(--clear, 24px) - 24px); } .r-two > .r-right:has(> .block:first-child) { margin-top: var(--titled, 0); }
+  .r-two > .r-right > :is(.answer, .buttons, .pick, .facts, .note, .tabs, .texts, p):first-child { padding-right: var(--beside, 0); }
+} }
+/* low: in a window with room to spare the right column stands lower, so that the scene is seen over it */
+@container style(--form: tall) { .columns.low > .r-two::before { content: ""; flex: var(--low, 1 1 0); max-height: 320px; } } @container style(--form: wide) { .columns.low:not(.three) > .r-two::before { content: ""; flex: var(--low, 1 0 160px); max-height: 160px; } }
+/* steady: the columns begin where they do under the longest head, a page with a tab row or a way back counted out */
+@container style(--form: tall) { .r-head.steady { min-height: 216px; } } @container style(--form: wide) { .r-head.steady { min-height: 152px; } }
+
+@container style(--form: wide) {
+  .columns.three > .r-two > .r-right.r-right:first-child { margin-top: 0; } .columns.three > .r-two > .r-right > :first-child { --beside: 0; }
+  .page { padding-top: 32px; padding-bottom: 36px; } .page:has(> .r-head):not(:has(> :is(.tabs, .back))) { padding-top: 24px; } .r-head { margin-bottom: 28px; } .r-head > .load { margin-top: 16px; } .r-head > .load + .quiet { margin-top: 12px; }
+  .r-cards:not(.fills):has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; } .r-cards:not(.fills) > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } .r-right > .verdict { margin-top: 16px; } .r-right > .verdict + .main { margin-top: 20px; } :is(.r-right, .r-right + .r-third) + .r-cards { margin-top: 32px; } .r-right:has(> .map:last-child) + .r-third + .r-cards { margin-top: 48px; } .r-left > .main + .block:not(.foot) { margin-top: 32px; } .r-right > .answer.at-scene:first-child { margin-top: -8px; }
+  /* with a third region: answer, picture, list side by side, the cards under the last two */
+  .columns.three { flex: none; grid-template: "left right third" auto "left cards cards" 1fr / var(--left) minmax(0, 1fr) var(--left); } .columns.three > :is(.r-one, .r-two) { display: contents; } .columns.three .r-left { grid-area: left; } .columns.three .r-right { grid-area: right; } .columns.three .r-third { grid-area: third; margin-top: 48px; } .page > .r-head + .columns.three .r-third { margin-top: 0; } .columns.three .r-third:not(:has(> .card)) { position: relative; isolation: isolate; } .columns.three .r-third:not(:has(> .card))::before { content: ""; position: absolute; z-index: -2; inset: -72px calc(-1 * var(--side)) -96px -96px; background: var(--ground); opacity: .85; mask: linear-gradient(90deg, #0000, #000 96px), linear-gradient(#0000, #000 72px calc(100% - 96px), #0000); mask-composite: intersect; pointer-events: none; } /* there it lies on the bright side of the scene */ @media (width > 1480px) { .columns.three .r-third:not(:has(> .card))::before { mask-image: linear-gradient(90deg, #0000, #000 96px calc(100% - var(--side)), #0000), linear-gradient(#0000, #000 72px calc(100% - 96px), #0000); } } .columns.three .r-cards { grid-area: cards; align-self: start; } .columns.three .r-right > .map:first-child { margin-top: -24px; }
+}
+/* one column: first the answer, then its picture, then the rest. Of a list and what it opens only one is there at a time */
+@container style(--form: narrow) {
+  .page { padding-bottom: 40px; } .page > .tabs .count { display: none; } .page:has(> .columns.docked) { padding-bottom: 0; } .columns.docked > .r-one > .r-left { position: sticky; bottom: 0; z-index: 2; order: 9; margin: 0 calc(-1 * var(--side)); padding: 10px var(--side); background: var(--bar); border-top: 1px solid var(--line); } .columns { display: flex; flex-direction: column; gap: 32px; } .columns > :is(.r-one, .r-two), .columns.sticky > .r-one { display: contents; } .r-left { order: 1; } .r-one > .r-left:last-child { flex: none; } .r-right { order: 2; } .r-third { order: 3; margin: 0; } .r-cards { order: 4; } .columns .r-cards, .r-right > .map:first-child { margin-top: 0; }
+  .columns.lists.closed > .r-two, .columns.lists.opened > .r-one { display: none; } .r-left > .main + .block:not(.foot) { margin-top: 32px; }
+  .r-left > :is(.compare, .amount, .chooser, .text-field, .gauge, .small-tabs), .r-left > .block > :is(.gauge, .amount) { max-width: 560px; }
+}

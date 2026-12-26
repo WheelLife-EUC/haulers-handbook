@@ -1,0 +1,44 @@
+/* Painted containers: door green, chalk print, and strap yellow kept for money alone. */
+:root {
+  --hold: #1a2a25;
+  --deck: #21362f;
+  --rib: #30493f;
+  --door: #2c6552;
+  --door-deep: #22503f;
+  --chalk: #eff1e7;
+  --dust: #abbdb2;
+  --strap: #f5c445;
+  --oxide: #f08a66;
+  --moss: #93d3a6;
+  --stanton: #7db4e6;
+  --pyro: #f09a56;
+  --nyx: #b79bea;
+  --sign: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  --letter: "Sitka Text", Sitka, Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { font: 400 15px/1.4 var(--sign); color: var(--chalk); background: var(--hold); font-variant-numeric: tabular-nums; }
+body { margin: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+small { font-size: .78em; font-weight: 400; color: var(--dust); }
+
+.system { display: inline-block; width: .62em; height: .62em; margin-right: .45em; background: var(--dust); }
+.system.stanton { background: var(--stanton); }
+.system.pyro { background: var(--pyro); }
+.system.nyx { background: var(--nyx); }
+.age.old { color: var(--oxide); }
+
+.priceline { padding: 0 7px; }
+.priceline .track { position: relative; height: 20px; }
+.priceline .track::before { content: ""; position: absolute; inset: 9px -7px auto; height: 2px; background: var(--rib); }
+.priceline .dot { position: absolute; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--chalk); transform: translate(-50%, -50%); }
+.priceline .dot.some { width: 11px; height: 11px; }
+.priceline .dot.many { width: 14px; height: 14px; }
+.priceline .dot.top { background: var(--strap); }
+.priceline .dot.old { background: var(--hold); box-shadow: inset 0 0 0 2px var(--dust); }
+.priceline .dot.old.top { box-shadow: inset 0 0 0 2px var(--strap); }
+.priceline .usual { position: absolute; top: 1px; width: 2px; height: 18px; background: var(--dust); transform: translateX(-50%); }
+.priceline .ends { position: relative; display: flex; justify-content: space-between; font-size: .8rem; color: var(--dust); }
+.priceline .usually { position: absolute; left: clamp(44px, var(--at), calc(100% - 44px)); transform: translateX(-50%); white-space: nowrap; }
+.priceline .named { color: var(--strap); font-weight: 600; }

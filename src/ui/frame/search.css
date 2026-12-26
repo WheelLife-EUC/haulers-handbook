@@ -1,0 +1,33 @@
+/* The one search field, what drops from it, and the picture of an answer (also on All results). Owner: builder "search" */
+.search { height: 48px; } .search ::placeholder { color: var(--soft); } .search input::-webkit-search-cancel-button { display: none; } .search .cap, .looks { font-size: 14px; line-height: 20px; white-space: nowrap; }
+.esc { position: relative; display: none; } .esc::after { content: ""; position: absolute; inset: -6px -12px; } .esc:hover kbd { background: var(--hover); }
+/* At rest the box lies in its place in the row. Open it is the topmost thing of the window: the field over the line Me, the finds below it, and a flat dark tone over the page that takes every press */
+.search > [popover] { display: block; position: static; width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.search > :popover-open { position: fixed; inset: var(--y) auto auto var(--x); width: min(760px, 100vw - 2 * var(--x)); } .search > :popover-open::before { content: ""; position: fixed; z-index: -1; inset: var(--top) 0 0; background: var(--under); }
+.search > :popover-open > .field { background: var(--ground); } .search > :popover-open .cap { display: none; } .search > :popover-open .esc { display: block; }
+@container style(--form: narrow) { .search > :popover-open { width: calc(100vw - 2 * var(--x)); } }
+.search:has(> :popover-open) ~ .me { opacity: 0; pointer-events: none; } /* half a word of it would stick out behind the field. Not hidden: the Tab that leaves the field has to find it */
+
+.finds { --floor: var(--box); container: finds / inline-size; overflow: hidden auto; border: 1px solid var(--edge); border-radius: var(--corner); corner-shape: var(--shape); background: var(--box); } .search .finds { margin-top: 8px; max-height: calc(100vh - var(--y) - 72px); scroll-padding: 8px 0 60px; border-color: var(--ring); }
+/* the answer: its card without an edge of its own, a line at its left while Enter would press its button */
+.sure { position: relative; } .sure:has(> .card [aria-selected="true"])::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3px; background: var(--mark); }
+.sure .sheet { grid-template-columns: minmax(0, 1fr) 280px; } .finds .sheet { border: 0; border-radius: 0; background: none; } .sure .words { padding: 24px 24px 24px 28px; } .sure .who { flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; } .sure .who > .end { margin: 0; } .sure .big { margin-top: 16px; } .sure .words > :is(:is(h1, h2) + p:not(.big), p:has(kbd)) { margin-top: 8px; } .sure .quiet + .pick { margin-top: 8px; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .sure .words > .ways { margin-top: 24px; }
+.first-way { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; min-height: 56px; padding: 6px 24px; border: 2px solid var(--blue); border-radius: var(--corner); corner-shape: var(--shape); background: var(--under); font-size: 18px; font-weight: 600; transition: background-color var(--quick); } .first-way:is(:hover, [aria-selected="true"]) { background: var(--hover); }
+.first-way.as-quiet { min-width: 0; min-height: 40px; padding: 7px 16px; border: 1px solid var(--ring); border-radius: 4px; corner-shape: round; font-size: 16px; font-weight: 500; }
+.as-lost { padding: 24px 28px; } .as-lost > .ways { margin-top: 24px; column-gap: 20px; } .as-lost .first-way { min-width: 152px; }
+.likeness { display: grid; place-content: center; } .likeness .drawing { width: 232px; height: 152px; } @container card (width < 640px) { .sure .sheet { grid-template-columns: minmax(0, 1fr) 200px; } .likeness .drawing { width: 160px; } }
+@container style(--form: narrow) { .finds .sure .sheet { grid-template-columns: 1fr; } .finds .sure .side { display: none; } }
+
+/* the things on All results: number and age in the middle of their row, the ages ending at the right edge */
+@container not style(--form: narrow) { .found-things .rows.as-two > .row > .go:has(.text small) { b { grid-column: 2; } .end { grid-row: 1 / span 2; align-self: center; } } .found-things .age { min-width: 112px; text-align: right; } }
+
+/* the finds: names of the groups at the left, every row 44 px, sums and ages under each other */
+.batch { display: grid; grid-template-columns: 136px minmax(0, 1fr); padding: 6px 12px 6px 28px; border-top: 1px solid var(--thin); } .batch:first-child { border-top: 0; } .batch > :first-child { padding: 12px 0; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--quiet); }
+.batch > div { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.hit { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; column-gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 4px; } .hit:hover { background: var(--deep); } .hit[aria-selected="true"] { background: var(--tile); } .hit[aria-selected="true"]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; border-radius: 4px 0 0 4px; background: var(--mark); }
+.what { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; min-width: 0; } .what:has(> .icon) { position: relative; padding-left: 30px; } .what > .icon { position: absolute; left: 0; top: 3px; } .what > .tag { align-self: center; } .what b { text-wrap: balance; } .hit small { color: var(--quiet); } .hit .sum { text-align: right; white-space: nowrap; } .hit .old { min-width: 48px; text-align: right; } .brings { grid-column: 2 / -1; justify-self: end; display: flex; gap: 6px; font-size: 14px; line-height: 20px; }
+.hit.as-more { grid-template-columns: auto 1fr; column-gap: 12px; justify-content: start; color: var(--link); font-weight: 500; } .hit.as-more:hover { color: var(--ink); }
+.hit.as-all { position: sticky; bottom: 0; z-index: 1; grid-template-columns: minmax(0, 1fr) auto; width: 100%; min-height: 52px; padding: 8px 28px; border-top: 1px solid var(--line); border-radius: 0; background: var(--box); } .hit.as-all:hover { background: var(--deep); } .hit.as-all[aria-selected="true"] { background: var(--tile); } .hit.as-all .brings { grid-column: 2; }
+.tell { padding: 6px 28px; border-top: 1px solid var(--thin); } .tell:first-child { border-top: 0; }
+@container finds (width < 560px) { .batch { grid-template-columns: 1fr; padding-left: 12px; } .batch > :first-child { padding: 8px 16px 0; } }

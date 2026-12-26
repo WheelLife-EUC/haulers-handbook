@@ -1,0 +1,79 @@
+/* Like the launcher: one hue in a few steps, white for what counts, one bright blue for signs, lines and the edge of the main button.
+   Every color, size and corner of the window stands here. The parts take them from here and invent none. */
+:root {
+  /* grounds, from the back to the front */
+  --ground: #021e2a; --bar: #002d40; --deep: #052836; --box: #07303f; --box2: #0d3a4d; --tile: #013a55; --hover: #1e5067;
+  /* the same ground laid over a picture: under a field, a main button, a plate with a name */
+  --over: #021e2acc; --under: #021e2ab3; --plate: #021e2ae6;
+  /* the ground one stands on: a card, its side and a small window set it, what must hide something under it (the head of a table, a drawing) takes it */
+  --floor: var(--ground);
+  /* lines: the edge of a card, a line across, a thin one between rows, one that must be seen (fields, rings), the line of time and of steps */
+  --edge: #003b53; --line: #004968; --thin: #003f58; --ring: #2f7fa3; --track: #2a6078;
+  /* letters: what counts, what one reads, what stands back, what leads on */
+  --ink: #fff; --soft: #d5ebf4; --quiet: #9fcde1; --link: #7fd1ff;
+  /* signs and marks. A color never says anything alone: a sign or a word stands beside it */
+  --blue: #21b0ff; --mark: #4cbcfe; --yes: #7fd6a0; --maybe: #e8a24a; --no: #fa8586; --stanton: #7db4e6; --pyro: #f09a56; --nyx: #b79bea;
+  /* bars: the rest of a gauge, a bar, the third one, and white (--ink) for the best */
+  --rest: #14495e; --fill: #4b8aa6; --third: #2a6078;
+  /* the page: 64 px at both sides, 296 for the answer or the list, 64 between, the words of a card 280 */
+  --side: 64px; --left: 296px; --gap: 64px; --between: 32px; --words: 280px; --page: 1480px; --top: 56px; --scroll: 12px;
+  /* corners: 8 px, one of them cut by 20 */
+  --round: 8px; --cut: 20px; --corner: 8px 8px 20px 8px; --shape: round round bevel round;
+  --type: Bahnschrift, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  /* motion only answers a press */
+  --quick: 130ms ease-out;
+  /* the form of the window. Parts ask for it with @container style(--form: wide), scripts with form() of parts/base.mjs, and nobody else measures the window.
+     tall: cards one under the other. wide: a low and wide window, cards side by side and a third column. narrow: one column. */
+  --form: tall;
+}
+@media (width < 1200px) { :root { --words: 240px; } }
+@media (width >= 1360px) and (height < 1100px) { :root { --form: wide; --words: 264px; } }
+@media (width < 1000px) { :root { --form: narrow; --side: 32px; --gap: 32px; --between: 24px; --words: 264px; } }
+@media (height < 700px) { :root { --top: 52px; } }
+@media (prefers-reduced-motion: reduce) { :root { --quick: 0s; } }
+
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; background: var(--ground); }
+body { height: 100%; overflow: hidden; color: var(--ink); font: 400 16px/24px var(--type); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; padding: 0; }
+button, input, textarea, select { font: inherit; font-variant-numeric: inherit; color: inherit; letter-spacing: inherit; }
+button { padding: 0; border: 0; background: none; text-align: inherit; } button.go { width: stretch; } /* else a button is only as wide as its words */
+a { color: inherit; text-decoration: none; }
+a, button, summary, [role="switch"], [role="tab"], [role="slider"] { cursor: pointer; }
+h1, h2, h3, h4, b, strong { font-weight: 600; }
+h1, h2, h3, h4 { font-size: inherit; line-height: inherit; }
+em, i { font-style: normal; }
+small { font-size: 14px; line-height: 20px; }
+table { border-collapse: collapse; }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[tabindex="-1"]:focus-visible { outline: none; }
+::selection { background: var(--hover); color: var(--ink); }
+::-webkit-scrollbar { width: var(--scroll); height: var(--scroll); } ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 6px; background: var(--hover) padding-box; } ::-webkit-scrollbar-thumb:hover { background-color: var(--ring); } ::-webkit-scrollbar-thumb:active { background-color: var(--mark); } ::-webkit-scrollbar-corner { background: transparent; }
+
+/* The sizes of letters. There are no others: 14 the least, 16 to read, 17 for long texts. A part gives them by class, or writes the same numbers. */
+.t56 { font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -.01em; }
+.t40 { font-size: 40px; line-height: 44px; font-weight: 600; }
+.t32 { font-size: 32px; line-height: 36px; font-weight: 600; }
+.t28 { font-size: 28px; line-height: 32px; font-weight: 600; }
+.t22 { font-size: 22px; line-height: 28px; font-weight: 600; }
+.t20 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.t18 { font-size: 18px; line-height: 24px; font-weight: 600; }
+.t17 { font-size: 17px; line-height: 26px; }
+.t16 { font-size: 16px; line-height: 24px; }
+.t14 { font-size: 14px; line-height: 20px; }
+.say { font-size: 22px; line-height: 32px; font-weight: 400; } /* the line under a large one */
+
+/* Tones. The sign beside the words carries the color, the words stay light. */
+.soft { color: var(--soft); } .quiet { color: var(--quiet); }
+.good { --tone: var(--yes); } .care { --tone: var(--maybe); } .bad { --tone: var(--no); } .ask { --tone: var(--quiet); }
+.icon { flex: none; fill: none; stroke: var(--tone, var(--blue)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Heard, not seen */
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* only: 'wide' and not: 'wide' of any part. Two forms with a space between them are both meant. */
+@container style(--form: tall) { [data-not~="tall"], [data-only]:not([data-only~="tall"]) { display: none !important; } }
+@container style(--form: wide) { [data-not~="wide"], [data-only]:not([data-only~="wide"]) { display: none !important; } }
+@container style(--form: narrow) { [data-not~="narrow"], [data-only]:not([data-only~="narrow"]) { display: none !important; } }

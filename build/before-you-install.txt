@@ -1,0 +1,23 @@
+BEFORE YOU INSTALL
+
+What it does
+A free companion window for players of Star Citizen: prices, trade runs, jobs, ships, blueprints, mining, places and a guide for new players. A small panel over the game shows what the thing you point at is worth.
+
+What it can't do
+Prices are reported by players and can be old or wrong. Flight times and the pay of most jobs are worked out. The panel needs the game in English and in borderless window mode. It never presses a key, moves the mouse or plays for you, and it never touches the game's memory or files.
+
+What it does with your data
+- It reads the picture on your screen where you point, while the game is in front, to find names. The picture stays on this PC and is not kept.
+- If you connect it to the game's own data service, it reads your money, CrimeStat, place, ship, tracked job and state. That stays on this PC.
+- Your notes, settings and the locked passphrase of that service lie in your Windows user folder. No other person gets them, and there is no account and no counting of users.
+- It asks the price, shop, wiki and game file sites for their lists, and GitHub for new versions of itself. As with every web page, those sites see your internet address.
+- New versions load by themselves and are put in when you close the program.
+
+To delete everything, uninstall it and delete its folder in %APPDATA%.
+
+Is the panel allowed?
+We know of no official word from the makers of the game on tools that look at the screen. Using it is your own choice.
+
+Questions, problems and privacy: the "Issues" page of the project on GitHub. Leave out your passphrase and private things, because everybody can read it.
+
+This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. It is free. Parts of it are adapted from the Star Citizen SDK, copyright Cloud Imperium Games; its licence and notices are installed with the program.

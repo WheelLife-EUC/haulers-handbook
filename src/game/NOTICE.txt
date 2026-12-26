@@ -1,0 +1,20 @@
+Star Citizen SDK
+Copyright Cloud Imperium Games
+
+This product includes software developed by Cloud Imperium Games.
+
+Parts of this program were adapted from the Star Citizen SDK, version sc-5.0.4 (https://github.com/cig-oss/starcitizen-sdk). They are used under the Star Citizen Developer Terms and Licence, which stands in LICENSE.txt beside this file.
+
+What was taken, and where it is:
+- src/game/wire.js: the numbers of the fields, from types.proto and api.proto, and the largest size of a message.
+- src/game/link.js: the path of the call, from api.proto, and the waiting times of the official client.
+- src/game/vault.js: what a passphrase may consist of.
+- test/game.cjs, a stand-in for the game that is only used in tests: the path of the call and the numbers of the fields.
+- test/link.test.js and test/electron/launch.cjs, which are tests: the path of the call.
+
+What was changed:
+- Only the fields that the helper needs were taken over. The stand-in has two more, because the game sends them too.
+- They were rewritten as tables and functions in JavaScript, with names of our own.
+- The calls that act on the game were left out.
+
+This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.

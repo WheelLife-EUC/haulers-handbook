@@ -1,0 +1,4 @@
+/* The gallery only: the frames around the samples. Nothing here may be needed by a part. */
+.gallery { display: grid; gap: 40px; padding: 32px 64px 64px; } .gallery > h1 { font-size: 28px; line-height: 32px; } .sample-of { display: grid; gap: 12px; } .sample-of > h2 { font-size: 14px; line-height: 20px; font-weight: 400; color: var(--quiet); } .sample-of > div { position: relative; } .sample-of > div:has(> :nth-child(2)) { display: grid; gap: 16px; }
+.gallery .w296 { width: 296px; } .gallery .w376 { width: 376px; } .gallery .w450 { width: 450px; } .gallery .w546 { width: 546px; } .gallery .w792 { width: 792px; max-width: 100%; }
+.blank *, .blank *::placeholder { color: transparent !important; } .blank text { fill: transparent !important; }

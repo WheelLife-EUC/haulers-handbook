@@ -1,0 +1,140 @@
+/* The panel over the game: dark petrol blue in four steps, white for what counts, one bright blue for lines and short headings.
+   Every text is cut to the height of its capitals, so a distance of 12 is 12 to the letters themselves. */
+@font-face { font-family: Panel; src: local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; } /* by its own name Windows gives no weight between 400 and 600 */
+.card {
+  --ground: linear-gradient(rgb(3 50 70 / .95), rgb(2 30 42 / .95) 112px);
+  --step: rgb(40 160 220 / .13);
+  --lit: rgb(0 145 225 / .26);
+  --tile: #013f5d;
+  --edge: #0e6d99;
+  --quiet: #9fcde1;
+  --blue: #21b0ff;
+  --yes: #7fd6a0;
+  --maybe: #e8a24a;
+  --no: #fa8586;
+  width: 384px; padding-bottom: 8px; overflow: clip;
+  border: 1px solid var(--edge); border-radius: 8px 8px 20px 8px; corner-shape: round round bevel round;
+  background: var(--ground); color: #fff; font: 400 15px/20px Panel, Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; font-variant-numeric: normal; overflow-wrap: anywhere;
+}
+.card, .card * { box-sizing: border-box; }
+.card * { margin: 0; padding: 0; }
+.card :is(h1, h2 span, p, b, small, li, dt, dd, .row > span) { text-box: trim-both cap alphabetic; }
+.card ul { list-style: none; }
+.card b { font-weight: 500; }
+.card small { font-size: 13px; line-height: 16px; font-weight: 400; color: var(--quiet); }
+.card .warn { color: var(--maybe); }
+.card .bad { color: var(--no); }
+.card h2 { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; line-height: 16px; font-weight: 400; color: var(--blue); }
+.card h2 span { text-transform: uppercase; }
+.card .narrow { font-stretch: 87.5%; }
+.card .tight { font-stretch: 75%; }
+.icon { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* What it is: the name starts and the kind ends exactly where the tile does */
+.card header { display: flex; justify-content: space-between; gap: 12px; padding: 20px 20px 0; }
+.card header:only-child { padding-bottom: 12px; }
+.card:has(> header:only-child) { width: fit-content; max-width: 384px; }
+.card header > div { min-width: 0; min-height: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.card header > div > :only-child { margin-block: auto; }
+.card h1 { font-size: 17px; line-height: 22px; font-weight: 500; text-wrap: balance; }
+.card .whole { white-space: nowrap; }
+.kind { font-size: 13px; line-height: 18px; color: var(--quiet); text-wrap: balance; }
+.chip { margin-left: 8px; padding: 4px 6px; border-radius: 3px; background: rgb(96 16 28 / .6); font-size: 13px; text-box: trim-both cap alphabetic; }
+.chip:first-child { margin-left: 0; }
+.chip.warn { background: rgb(86 50 0 / .6); }
+.tile { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 4px; background: var(--tile); color: var(--blue); }
+.card.illegal .tile { color: var(--no); }
+.card.not .tile { color: var(--maybe); }
+
+/* The one strong line: how much, and where */
+.strong { padding: 20px 20px 14px; }
+.pay { display: flex; gap: 8px; margin: 11px 0 14px -1px; }
+.pay b { font-size: 44px; line-height: 44px; }
+.pay > small { align-self: flex-end; }
+.pay span { display: flex; flex-direction: column; justify-content: space-between; }
+.pay span small:last-child { margin-top: auto; }
+.pay.range b { font-size: 28px; }
+.pay.none { margin: 0; }
+.pay.none b { font-size: 17px; line-height: 22px; font-weight: 400; }
+.pay:last-child { margin-bottom: 0; }
+.at { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 9px 8px; align-items: baseline; }
+.at > :is(p, small) { grid-column: 2 / -1; }
+.at > p:has(+ b), .at > small:has(+ small) { grid-column: 2; }
+.at > :is(b, small + small) { grid-column: 3; justify-self: end; }
+.strong .at > p { font-size: 17px; }
+.at small { text-wrap: balance; }
+.system { width: 8px; height: 8px; align-self: center; background: var(--quiet); }
+.system.stanton { background: #7db4e6; }
+.system.pyro { background: #f09a56; }
+.system.nyx { background: #b79bea; }
+
+/* Value boxes: one step lighter than the ground, no frames */
+.box, .here { margin: 0 8px 8px; padding: 12px; border-radius: 4px; background: var(--step); }
+.box > * + * { margin-top: 11px; }
+.box p { text-wrap: pretty; }
+.box > small { display: block; }
+.card > :last-child:is(.box, .here, .is-here) { margin-bottom: 0; border-bottom-right-radius: 15px; corner-shape: round round bevel round; }
+.card header + .box { margin-top: 20px; }
+/* The only bright one is where the player stands */
+.here { display: flex; align-items: baseline; gap: 8px; background: var(--lit); }
+.here .icon { flex: none; width: 16px; height: 16px; margin: -4px; align-self: center; color: var(--blue); }
+.here h2 { flex: 1; white-space: nowrap; }
+.here h2, .is-here h2 { color: #fff; }
+.strong.is-here { margin: 20px 8px 8px; padding: 12px; border-radius: 4px; background: var(--lit); }
+.places { display: grid; gap: 10px; }
+.places li { display: flex; gap: 8px; align-items: baseline; }
+.places p { flex: 1; }
+.places p span { margin-left: 8px; color: var(--quiet); white-space: nowrap; }
+.places .age + b, .here b { min-width: 48px; text-align: right; }
+/* What it costs has no box, and its number is quiet */
+.cost { padding: 4px 20px 14px; }
+.cost > * + * { margin-top: 11px; }
+.cost .at b { font-weight: 400; color: var(--quiet); }
+.row { display: flex; justify-content: space-between; align-items: baseline; }
+.row > span { color: var(--quiet); }
+.box.row > * { margin: 0; }
+
+.card dl { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 10px 24px; }
+.card dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.card dl > .wide { grid-column: 1 / -1; }
+.card dt { color: var(--quiet); overflow-wrap: normal; }
+.card dd { text-align: right; text-wrap: balance; }
+.unsure h2 { color: var(--maybe); }
+
+/* Everything known that is on the screen */
+.rows { display: grid; gap: 14px; }
+.rows li { display: grid; gap: 9px; }
+.rows div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.rows div > :nth-child(2) { flex: none; }
+.rows .system { display: inline-block; margin-right: 8px; }
+.rows .costs { font-weight: 400; color: var(--quiet); }
+.rows .chip { margin-left: 8px; }
+.also { display: grid; gap: 12px; }
+.also .kind { margin-top: 8px; }
+
+/* Can the player take the job? */
+.can { display: grid; grid-template-columns: 20px 1fr; gap: 8px; align-items: center; }
+.can, .may { color: var(--maybe); }
+:is(.can, .may).yes { color: var(--yes); }
+:is(.can, .may).no { color: var(--no); }
+.card .can > * { margin: 0; }
+.card .can .icon { width: 20px; height: 20px; margin: -5px 0; }
+.can small { grid-column: 2; }
+
+.notes { display: grid; gap: 12px; padding: 4px 20px 12px; }
+.notes li { font-size: 13px; line-height: 18px; color: var(--quiet); text-wrap: pretty; }
+.notes .warn { color: var(--maybe); }
+
+/* The key that shows more, below everything else */
+.hint { display: flex; align-items: center; gap: 4px; padding: 4px 20px; white-space: nowrap; }
+.hint kbd { padding: 4px 6px; border-radius: 3px; background: var(--tile); color: var(--quiet); font: inherit; font-size: 13px; text-box: trim-both cap alphabetic; }
+.hint small { margin-left: 4px; }
+
+/* Too much for 400 px: everything moves a little closer, before anything is left out */
+.dense header, .dense .strong { padding-top: 14px; }
+.dense .strong, .dense .cost { padding-bottom: 12px; }
+.dense .pay:not(:last-child) { margin-bottom: 12px; }
+.dense :is(.box, .here) { margin-bottom: 6px; padding-block: 10px; }
+.dense .rows { gap: 11px; }
+.dense .notes { gap: 10px; padding-bottom: 8px; }
+.dense .notes li { line-height: 16px; }

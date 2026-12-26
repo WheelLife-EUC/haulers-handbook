@@ -1,0 +1,3 @@
+/* What all looks share: nothing around the card, so the game shows through. How a card looks stands in looks. */
+html { background: none; overflow: hidden; }
+body { width: 400px; margin: 0; } /* the window is as large as the last card, and the next one must not be squeezed into that */
