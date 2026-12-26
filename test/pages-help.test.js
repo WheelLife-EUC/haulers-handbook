@@ -40,8 +40,8 @@ test('what the game could say is only what the program hears', { skip }, async (
 });
 test('help works while the guide is off', { skip }, async () => {
   const page = await open('help', { guided: false }); assert.match(page.big, /^Say what happened, in your own words/); assert.equal(page.main, 'Type it'); assert.equal(mains(page), 1); sane(page.text);
-  await page.press('Type it'); assert.equal(page.searched, ''); const hits = await page.find('door'); assert.equal(hits.length, 15); assert.ok(hits.every((r) => r.name && r.line && r.address[0] === 'help'));
-  const doors = await open('help?q=door', { guided: false }); assert.equal(doors.big, '15 answers for "door"'); assert.equal(doors.rows('hits').length, 5); assert.match(doors.text, /Show 10 more/); await doors.press('Show 10 more'); assert.equal(doors.rows('hits').length, 15);
+  await page.press('Type it'); assert.equal(page.searched, ''); const hits = await page.find('door'); assert.equal(hits.length, 16); assert.ok(hits.every((r) => r.name && r.line && r.address[0] === 'help'));
+  const doors = await open('help?q=door', { guided: false }); assert.equal(doors.big, '16 answers for "door"'); assert.equal(doors.rows('hits').length, 5); assert.match(doors.text, /Show 11 more/); await doors.press('Show 11 more'); assert.equal(doors.rows('hits').length, 16);
 });
 test('nothing found offers the eight most common troubles', { skip }, async () => {
   const page = await open('help?q=flux compensator'); assert.match(page.big, /^Nothing fits "flux compensator"/); assert.equal(page.main, 'Type something else'); const { common } = await page.api.coachHelp({}); assert.equal(common.length, 8);
@@ -77,9 +77,9 @@ test('a word that is explained somewhere leads to its place in the list', { skip
 });
 test('an answer that is gone, and a search in the list', { skip }, async () => {
   const gone = await open('help?tab=list&part=trouble&id=nobody-knows'); assert.match(gone.text, /This answer is no longer in the guide\. Here are the others\./); assert.equal(gone.big, 'What is wrong with you?');
-  const found = await open('help?tab=list&q=door'); assert.equal(found.big, '15 answers for "door"'); assert.equal((await found.module.find('door', found.view)).length, 15); const best = found.data.shown.id;
+  const found = await open('help?tab=list&q=door'); assert.equal(found.big, '16 answers for "door"'); assert.equal((await found.module.find('door', found.view)).length, 16); const best = found.data.shown.id;
   await found.press('Doors, ladders or screens'); assert.equal(found.went.id, 'ship-doors-wont-open'); const none = await open('help?tab=list&q=flux compensator'); assert.match(none.big, /^Nothing fits "flux compensator"/);
-  const typed = await open('help?tab=list&part=word&id=scu&q=door'); assert.equal(typed.big, '15 answers for "door"'); assert.equal(typed.data.shown.id, best); const stays = await open('help?tab=list&part=trouble&id=ship-doors-wont-open&q=door'); assert.match(stays.big, /^Doors, ladders or screens/);
+  const typed = await open('help?tab=list&part=word&id=scu&q=door'); assert.equal(typed.big, '16 answers for "door"'); assert.equal(typed.data.shown.id, best); const stays = await open('help?tab=list&part=trouble&id=ship-doors-wont-open&q=door'); assert.match(stays.big, /^Doors, ladders or screens/);
 });
 
 // --- One answer ---
@@ -87,7 +87,7 @@ test('the pages export only what the frame asks of them', { skip }, async () => 
   const known = new Set(['title', 'lists', 'load', 'draw', 'find', 'live', 'every', 'old']); const { VIEWS } = await ui('frame/doors.mjs'); const mine = [...new Set(VIEWS.map((v) => v.page))].filter((p) => p.startsWith('help')); assert.equal(mine.length, 8); for (const p of mine) assert.deepEqual(Object.keys(await ui(`pages/${p}.mjs`)).filter((k) => !known.has(k)), [], p);
 });
 test('every answer fits on one page', { skip }, async () => {
-  const page = await open('help?tab=answer&id=hurt-or-bleeding', playing); const draw = await drawer(page); const { rows } = await page.api.coachHelp({}); assert.equal(rows.length, 287);
+  const page = await open('help?tab=answer&id=hurt-or-bleeding', playing); const draw = await drawer(page); const { rows } = await page.api.coachHelp({}); assert.equal(rows.length, 288);
   for (const { id } of rows) { const { el, text } = await draw({ tab: 'answer', id }); sane(text, id); const { steps, short } = await page.api.coachAnswer(id); const listed = steps[0] === short ? steps.slice(1) : steps; const shown = listed.filter((t) => t.split(/(?<=\?) /).every((piece) => text.toLowerCase().includes(piece.toLowerCase()))).length; assert.ok(shown >= Math.min(5, listed.length), `${id} shows ${shown} of ${listed.length} steps`); assert.equal(el.querySelectorAll('h1').length, 1, id); }
 });
 test('the first step is the large line, without a number before its key, and is not said twice', { skip }, async () => {

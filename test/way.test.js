@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { counterOf, several, thingWords } = require('../src/data/travel');
+const { wayInside } = require('../src/data/inside');
 const howto = require('../src/data/coach/howto.json');
 const { createService } = require('../src/service');
 const { market, price, gear, AT, idOf, TERMINALS, NOW, DAY } = require('./market.cjs');
@@ -11,6 +12,8 @@ const { mission } = require('./world.cjs');
 const [S, P] = ['Stanton', 'Pyro'];
 const kinds = (w) => w.steps.map((s) => s.kind);
 const texts = (w, kind) => w.lines.filter((l) => l.kind === kind).map((l) => l.text);
+/** From the hangar to a counter, as the steps of a way begin with it. */
+const walk = (place, counter) => [...wayInside({ place, counter }).how, 'Press F2, then 1, for the map of the place. It can guide you there.'];
 const step = (w, kind, n = 0) => w.steps.filter((s) => s.kind === kind)[n];
 /** Metal is cargo that four places buy, and Gun is gear that two shops buy. */
 const trade = (more = {}) => market({
@@ -31,7 +34,7 @@ test('a way says one thing to do after the other, each with its keys and the hel
   assert.deepEqual([route.title, route.how, route.help, route.keys, route.doneBy], ['Plan the route', ['Press F2, click ARC-L1 and press R.'], 'use-the-map', [{ action: 'Map', keys: 'F2' }, { action: 'Plan a route', keys: 'R' }], null]);
   assert.deepEqual([fly.title, fly.how, fly.help, fly.flight, fly.doneBy, fly.sign], ['Fly there', ['Hold B until NAV shows.', 'Point at the marker, hold left mouse.'], 'quantum-travel', { seconds: 60, minutes: 1, jumps: 0, here: false }, 'place', null]);
   assert.deepEqual([land.title, land.how, land.help, land.doneBy, land.sign], ['Land and store your ship', ['Press Left Alt + N near the station, follow the marker, hold N.', 'Then use a Fleet Manager terminal.'], 'land', 'landed', null]);
-  assert.deepEqual([sell.title, sell.how, sell.help, sell.doneBy, sell.sign, sell.way], ['Sell in the station', ['In the terminal, choose your ship as the source.'], 'sell-cargo', null, null, 'Admin office: 12 SCU Metal']);
+  assert.deepEqual([sell.title, sell.how, sell.help, sell.doneBy, sell.sign, sell.way], ['Sell in the station', [...walk(AT.arc, 'Admin office'), 'In the terminal, choose your ship as the source.'], 'sell-cargo', null, null, 'Admin office: 12 SCU Metal']);
 });
 
 test('the receipt names the counter, the amount, the price and the sum of each thing', () => {
@@ -47,7 +50,7 @@ test('the receipt names the counter, the amount, the price and the sum of each t
 test('gear needs no stored ship, and it is sold from where it lies', () => {
   const w = trade();
   const got = w.api.way({ stops: [{ place: AT.arc, system: S, sell: { [idIn(w, 'Gun')]: 2 } }], from: w.here });
-  assert.deepEqual([step(got, 'land').title, step(got, 'land').how, step(got, 'sell').how, step(got, 'sell').help], ['Land and store your ship', ['Press Left Alt + N near the station, follow the marker, hold N.'], ['In the terminal, choose where the gear is.'], 'sell-found-gear']);
+  assert.deepEqual([step(got, 'land').title, step(got, 'land').how, step(got, 'sell').how, step(got, 'sell').help], ['Land and store your ship', ['Press Left Alt + N near the station, follow the marker, hold N.'], [...walk(AT.arc, 'Admin office'), 'In the terminal, choose where the gear is.'], 'sell-found-gear']);
 });
 
 test('no more is sold than the place has room for, and what stays says why', () => {
@@ -96,7 +99,7 @@ test('whoever is there already gets no route and no flight, only the counter', (
   const w = trade();
   const got = w.api.way({ stops: [{ place: AT.tdd, system: S, sell: { [idIn(w, 'Gun')]: 2 } }], from: w.here });
   assert.deepEqual([kinds(got), got.seconds, got.jumps, got.title], [['sell'], 0, 0, 'Go to TDD and sell for 60 aUEC']);
-  assert.deepEqual([got.steps[0].title, got.steps[0].how], ['Sell in the city', ['Press 1 for the map of the place, it can guide you there.', 'In the terminal, choose where the gear is.']]);
+  assert.deepEqual([got.steps[0].title, got.steps[0].how], ['Sell in the city', [...walk(AT.tdd, 'TDD'), 'In the terminal, choose where the gear is.']]);
   assert.equal(got.stops[0].here, true);
   const at = (key, sell) => w.api.way({ stops: [{ place: AT[key], system: S, sell: { [idIn(w, sell)]: 2 } }], from: { place: AT[key], system: S } }).title;
   assert.deepEqual([at('arc', 'Metal'), at('samson', 'Metal'), at('samson', 'Gun')], ['Go to the Admin office and sell for 200 aUEC', 'Go to the trade kiosk and sell for 160 aUEC', 'Nobody here buys it'], 'an outpost has no name for its counter');
@@ -318,7 +321,7 @@ test('a run: buy, load, fly on, sell', () => {
   assert.deepEqual([kinds(got), got.seconds], [['route', 'fly', 'land', 'buy', 'load', 'route', 'fly', 'land', 'sell'], 60 + 180]);
   assert.deepEqual([got.stops.map((x) => x.title), got.sum], [['Fly to ARC-L1 and buy 20 SCU of Food for 200 aUEC', 'Fly on to HUR-L1 and sell for 600 aUEC'], 600]);
   const [buy, load] = [step(got, 'buy'), step(got, 'load')];
-  assert.deepEqual([buy.how, buy.help, buy.way], [['Press F at the trade kiosk and open Buy.', 'Under Choose Destination, pick your ship.'], 'buy-and-load-cargo', 'Admin office: 20 SCU Food']);
+  assert.deepEqual([buy.how, buy.help, buy.way], [[...walk(AT.arc, 'Admin office'), 'Press F at the trade kiosk and open Buy.', 'Under Choose Destination, pick your ship.'], 'buy-and-load-cargo', 'Admin office: 20 SCU Food']);
   assert.deepEqual([load.title, load.how, load.help, load.loading], ['The station loads it', ['It takes ~2 min and costs ~630 aUEC.'], 'buy-and-load-cargo', { seconds: 141, fee: 630 }]);
   const same = w.api.way({ stops: [{ place: AT.arc, system: S, buy: { id: food, count: 20 } }, { place: AT.hur, system: S, sell: { id: food, count: 20 } }], from: w.here, amounts: { [food]: 20 }, run });
   assert.deepEqual(same.steps, got.steps, 'whoever hands the stops over gets the same');
@@ -626,7 +629,7 @@ test('every step is plain data, and its keys and its help stand in the answers o
       assert.ok(s.help === null || answers.has(s.help), `no answer ${s.help}`);
       for (const k of s.keys) assert.ok(known.has(`${k.action}|${k.keys}`), `${s.title}: no key ${k.action} ${k.keys}`);
       assert.ok([null, 'jump', 'landed', 'place'].includes(s.doneBy) && s.how.every((t) => typeof t === 'string' && t) && s.title, s.title);
-      assert.deepEqual(Object.keys(s).sort(), [...['doneBy', 'flight', 'help', 'how', 'keys', 'kind', 'lines', 'sign', 'stop', 'title', 'way'], ...['copy', 'loading', 'refine', 'to'].filter((k) => k in s)].sort(), s.title);
+      assert.deepEqual(Object.keys(s).sort(), [...['doneBy', 'flight', 'help', 'how', 'keys', 'kind', 'lines', 'sign', 'stop', 'title', 'way'], ...['copy', 'loading', 'photo', 'plan', 'refine', 'to'].filter((k) => k in s)].sort(), s.title);
     }
   }
 });

@@ -88,6 +88,7 @@ const SHAPES = {
     friends: list(shape({ id, title: text, how: list(text, 1), related, ...base }), 1),
     know: list(shape({ id, title: text, text, related, ...base }), 1),
   }),
+  inside: shape({ ways: list(shape({ id, places: list(name, 1), counter: maybe(name), how: list(text, 1), ...base }, { inside: name }), 1), plans: (v, at, say) => { for (const [place, map] of Object.entries(v ?? {})) { name(place, at, say); id(map, `${at}.${place}`, say); } } }),
 };
 const complaints = (file, data) => { const bad = []; SHAPES[file](data, file, (at, what) => bad.push(`${at} ${what}`)); return bad; };
 /** Every entry with an id, wherever it stands in the file. */

@@ -1,6 +1,6 @@
 // How do I get there, and is it worth it? The flight as the large line, what the own load brings there, then the same cards as on Here.
 import { a, age, and, answer, button, card, flight, h, howOld, link, main, num, short, start, trip, way } from '../parts/index.mjs';
-import { about, buying, guided, inFull, leftThere, noted, noWay, ONLY_MAP, read, rest, sameAs, sceneOf, sells, signs, wasAt, wholeList, youHere, yours } from './shared-places.mjs';
+import { about, buying, desks, guided, inFull, leftThere, noted, noWay, ONLY_MAP, read, rest, sameAs, sceneOf, sells, signs, wasAt, wholeList, youHere, yours } from './shared-places.mjs';
 
 export const title = (d) => (d.place ? `How do I get to ${d.place.short}?` : 'That place is gone');
 export const lists = ['places', 'cargo'];
@@ -50,11 +50,11 @@ const gone = (view) => ({ scene: 'space', head: [() => answer({ words: 'That pla
 export function draw(view, d) {
   if (d.gone) return gone(view); const thing = { id: `place ${d.place.id}`, kind: 'place', name: d.place.name };
   if (d.whole) return { thing, ...wholeList(view, d) };
-  const it = first(view, d); const { sell, buy } = view.params; const way = () => going(view, d); const has = () => signs(view, d, null, { flat: view.form === 'wide' }); const sale = () => sells(view, d, { said: !!d.fly }); const worth = () => buying(view, d);
+  const it = first(view, d); const { sell, buy } = view.params; const way = () => going(view, d); const has = () => signs(view, d, null, { flat: view.form === 'wide' }); const sale = () => sells(view, d, { said: !!d.fly }); const worth = () => buying(view, d); const kiosk = () => desks(view, d);
   return {
     scene: sceneOf(d.place), low: true, thing,
     head: [() => answer(it.say)],
     left: [() => main(it.press), () => d.load && !d.here && button({ sign: 'coin', words: 'Sell my load', go: ['sell', { tab: 'have', stop: d.place.id }] }), () => about(view, d, { named: !d.fly && !d.was, told: !!it.full }), () => d.fly && !d.fly.own && !view.me.ship && link({ words: 'Pick your ship', sign: 'ship', go: (e) => view.ask('ship', e?.currentTarget) }), () => d.left.length > 0 && leftThere(view, d), () => rest(view, d)],
-    cards: sell ? [sale, way, has, worth] : buy ? [worth, way, has, sale] : [way, has, sale, worth], // from a price the page starts at that part
+    cards: sell ? [sale, way, kiosk, has, worth] : buy ? [worth, way, kiosk, has, sale] : [way, kiosk, has, sale, worth], // from a price the page starts at that part
   };
 }

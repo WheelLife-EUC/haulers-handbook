@@ -230,18 +230,19 @@ const DEALS = {
   rent: { ship: ['rent-ship', ['Press F at a rental screen and choose the ship.', 'Choose how many days you want it, then confirm and pay.', 'Call the ship at a Fleet Manager terminal.']] },
 };
 /**
- * At the counter: `does` is sell, buy or rent, and `lines` the receipt, [{ name, amount, cargo, ship, counter, inside, … }]. `here`: they stand in the place already, so its own map leads on.
+ * At the counter: `does` is sell, buy or rent, and `lines` the receipt, [{ name, amount, cargo, ship, counter, inside, … }]. `walk` is the way there on foot (inside.js), and in a station or a city the map of the game leads on.
  * `why` is there when nothing of it can be sold (reasonOf in stops.js, `least` is its smallest box). Without lines and without that nothing is known yet.
  */
-function dealStep(does, lines, { kind = null, here = false, why = null, least = null }) {
+function dealStep(does, lines, { kind = null, here = false, walk = null, photo = null, plan = null, why = null, least = null }) {
   const [help, how] = !lines.length && !why ? [null, []] : DEALS[does][lines.some((l) => l.cargo) ? 'cargo' : lines.some((l) => l.ship) ? 'ship' : 'gear'] ?? Object.values(DEALS[does])[0];
   const keys = answers.find((a) => a.id === help)?.keys ?? [];
   const gone = ELSE[does] && why ? ELSE[does] : why === 'boxes' && least ? `They only take boxes of ${say(least)} SCU or larger.` : GONE[why];
   const [building, other] = [...new Set(lines.map((l) => l.inside))];
+  const led = lines.length > 0 && (here || kind === 'Station' || kind === 'City');
   const where = [...Map.groupBy(lines, (l) => l.counter)].map(([counter, l]) => `${counter ? `${counter}: ` : ''}${l.map(thingWords).join(', ')}`).join('. ');
   return step(does, `${{ sell: 'Sell', buy: 'Buy', rent: 'Rent' }[does]} ${IN[kind]?.[0] ?? 'there'}`, [
-    building && !other && `It is in ${building}.`, here && `Press ${INSIDE.keys} for the map of the place, it can guide you there.`, ...(gone ? [gone] : how),
-  ], help, [...(here ? [INSIDE] : []), ...keys.filter((k) => /^Use /.test(k.action))], { way: where || null, lines });
+    ...(walk?.how ?? [building && !other && `It is in ${building}.`]), led && `Press ${MAP.keys}, then ${INSIDE.keys}, for the map of the place. It can guide you there.`, ...(gone ? [gone] : how),
+  ], help, [...(led ? [MAP, INSIDE] : []), ...keys.filter((k) => /^Use /.test(k.action))], { way: where || null, lines, photo, plan });
 }
 /** Bought cargo on board: by itself where the station does that (`loading`), else by hand. */
 function loadStep({ kind = null, boxes = null, loading = null }) {

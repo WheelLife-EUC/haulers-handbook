@@ -4,6 +4,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { ENDS, NEARLY, above, autoLoad, howMany, asOne, loadFor, waysOf, better, topWay, thinkTwice } = require('../data/trade');
 const stops = require('../data/stops');
+const { wayInside, photoOf, planOf } = require('../data/inside');
 const { counterOf, goSteps, landStep, beStep, rockStep, dealStep, loadStep, fetchStep, refineStep, jobSteps, headline, headlineOf, unsold, thingOf, oreWords, say, about, thingWords } = require('../data/travel');
 const { wayWords } = require('../data/steps');
 const { LISTS, stood, pricesOf, average, movedSince, againSince, whatCame, createHistory } = require('../data/history');
@@ -41,6 +42,7 @@ module.exports = (ctx) => {
     return (made = {
       of: ctx.m, cargo: catalog.list.filter((e) => e.kind === 'commodity'), pads: new Map(),
       loads: new Set((raw.uexTerminals ?? []).filter((t) => t.is_auto_load).map((t) => t.id)), // where players saw the automatic loading
+      photos: new Map((raw.uexTerminals ?? []).map((t) => [t.id, photoOf(t)])),
       ores: new Map(ctx.m.ores.filter((x) => x.rawId).map((x) => [x.rawId, x])), twins: new Map(pairs.flatMap(([a, b]) => [[a, b], [b, a]])), // raw ore and what is made of it
       banned: new Set((ctx.api.law?.() ?? []).flatMap((r) => (r.goods ?? []).map((g) => norm(g.name)))),
     });
@@ -598,8 +600,10 @@ module.exports = (ctx) => {
 
     const line = (does, e, amount, x) => ({
       kind: does, id: e.id, name: e.name, cargo: isCargo(e), ship: e.kind === 'ship', illegal: !!e.illegal, amount, ...counterOf(x), shop: x.shop,
-      price: x.price, sum: Math.round(amount * x.price), updatedAt: x.updatedAt, days: daysOf(x.updatedAt), old: !!x.old,
+      price: x.price, sum: Math.round(amount * x.price), updatedAt: x.updatedAt, days: daysOf(x.updatedAt), old: !!x.old, photo: data().photos.get(x.terminalId) ?? null,
     });
+    /** Where one walks at this place. With more than one counter the map of the game has to do, or the step would be a book. */
+    const onFoot = (list) => { const [one, more] = [...new Map(list.map((l) => [`${l.counter} ${l.inside}`, l])).values()]; return one && !more ? { walk: wayInside({ ...one, place: to.place }), photo: one.photo, plan: planOf(to.place) } : { plan: planOf(to.place) }; };
     const sold = (sale?.sold ?? []).flatMap((x) => x.at.map(({ amount, offer }) => line('sell', entryOf(x.id), amount, offer)));
     const left = [...(sale?.left ?? [])];
     /** The best shop of this place for something to buy or to rent. */
@@ -645,7 +649,7 @@ module.exports = (ctx) => {
     return {
       steps: [
         ...(isHere ? [] : goSteps(legsTo(to, area ? ctx.shop.short(to.place) : short, here, shipId).map((l, i, { length }) => (own && i === length - 1 ? { ...l, area: area.name } : l)))), ...(lands ? [landStep(kind, { stored: cargo, open: !!by })] : []),
-        ...deals.flatMap((does) => [dealStep(does, lines[does], { kind, here: isHere, why: lines[does].length || waiting() ? null : left[0]?.why ?? 'no', least: left[0]?.least }), ...(does === 'buy' ? loads : [])]),
+        ...deals.flatMap((does) => [dealStep(does, lines[does], { kind, here: isHere, ...onFoot(lines[does]), why: lines[does].length || waiting() ? null : left[0]?.why ?? 'no', least: left[0]?.least }), ...(does === 'buy' ? loads : [])]),
         ...(ore ? [refineStep(ore)] : []), ...jobs, ...(by ? [rockStep(by)] : busy || jobs.length || lands ? [] : [beStep(!isHere && !!p)]),
       ],
       stop: {

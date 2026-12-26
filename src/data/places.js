@@ -1,6 +1,7 @@
 'use strict';
 const { norm, called, glue, closeTo, decodeHtml } = require('./text');
 const { keyOf, counterOf, createMap } = require('./travel');
+const { wayInside, photoOf, planOf } = require('./inside');
 const { short } = require('./worth');
 const { question } = require('./search');
 const { taskOf } = require('./first');
@@ -59,7 +60,7 @@ function buildPlaces(raw) {
         id: `${field}:${r.id}`, name: called(r.name), kind, type: r.subtype && r.subtype !== r.type ? r.subtype : r.type || kind, system: r.star_system_name || '',
         around: on.map((x) => written.get(norm(x)) ?? x).join(', ') || (keyOf(lies) === keyOf(r.name) ? '' : lies), // what flies free is its own orbit
         services: SERVICES.filter(([, , flag]) => r[flag]).map(([key]) => key), pads: r.pad_types || null, armistice: !!r.is_armistice, monitored: !!r.is_monitored, marker: !!r.has_quantum_marker,
-        faction: RULERS[ruler] ?? (ruler || null), fuel: null, shops: [], wiki: r.wiki || null, hay: '',
+        faction: RULERS[ruler] ?? (ruler || null), fuel: null, shops: [], desks: [], plan: planOf(called(r.name)), wiki: r.wiki || null, hay: '',
       };
       p.hay = norm([p.name, r.name, r.nickname, r.code, lies, p.system, kind, r.type, r.subtype, ruler, p.faction !== ruler && p.faction].filter(Boolean).join(' '));
       const key = [p.name, lies, p.system].join('|'); // as data/catalog.js does it for the offers
@@ -79,6 +80,7 @@ function buildPlaces(raw) {
     if (!p) continue;
     placeOf.set(t.id, p);
     if (t.is_nqa && !p.services.includes('stolen')) p.services.push('stolen');
+    if (t.type === 'commodity' && t.is_available_live !== 0) { const at = counterOf({ shop: t.name, place: p.name }); p.desks.push({ counter: at.counter, inside: at.inside, how: wayInside({ ...at, place: p.name })?.how ?? null, photo: photoOf(t) }); }
     const shop = t.displayname || t.name;
     if (['item', 'vehicle_buy', 'vehicle_rent'].includes(t.type) && shop && !p.shops.includes(shop)) p.shops.push(shop);
   }
@@ -108,7 +110,7 @@ function mapOnly(map, places) {
     if (spots.has(id)) { spots.get(id).times += 1; continue; }
     spots.set(id, {
       id, name: p.name, kind: ONLY_MAP, type: ONLY_MAP, system: p.system, around, times: 1, hidden: !!p.hidden, services: [], pads: null, armistice: false, monitored: false, marker: true, faction: null,
-      fuel: null, shops: [], wiki: null, hay: norm([p.name, around, p.system, BUNKER.test(p.name) && 'bunker'].filter(Boolean).join(' ')),
+      fuel: null, shops: [], desks: [], plan: null, wiki: null, hay: norm([p.name, around, p.system, BUNKER.test(p.name) && 'bunker'].filter(Boolean).join(' ')),
     });
   }
   return [...spots.values()].sort((a, b) => a.system.localeCompare(b.system) || a.name.localeCompare(b.name, 'en', { numeric: true }) || a.around.localeCompare(b.around));

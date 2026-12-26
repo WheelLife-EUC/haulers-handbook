@@ -1,5 +1,5 @@
 // What the pages of Places say in the same way: which place is meant, what it is, what it has, what sells there and what is worth buying. A place that is here and one that is far away have the same build, so a player learns it once.
-import { a, age, amount, and, answer, bars, block, buttons, card, chooser, countedFrom, facts, few, fields, fold, h, howOld, link, links, main, note, now, num, numberField, oldest, onlyIn, plural, room, rows, sceneFor, services, short, signed, small, start, stock, table, tabs, tag, UNKNOWN, way, where } from '../parts/index.mjs';
+import { a, age, amount, and, answer, bars, block, buttons, card, chooser, countedFrom, facts, few, fields, fold, h, howOld, link, links, main, note, now, num, numberField, oldest, onlyIn, plural, room, rows, sceneFor, services, short, signed, small, start, steps, stock, table, tabs, tag, UNKNOWN, way, where, withKeys } from '../parts/index.mjs';
 
 const flat = (text) => String(text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
@@ -66,7 +66,7 @@ export async function read(view, p) {
   const good = cargoSell.filter((r) => r.own || (r.usual && !r.old && r.what !== 'Cargo, temporary' && r.room !== UNKNOWN.full));
   const only = p.guided && (whole === 'buy' || firsts(cargoBuy) !== firsts((await view.call('place', p.id)).cargoBuy.filter(legal).map(buys))) ? p.guided : null; // Guide me is named where another row would stand here without it
   return {
-    here, whole, counter, place: { id: p.id, name: p.name, short: p.short, kind: p.kind, type: p.type, system: p.system, around: p.around, services: p.services, pads: p.pads, marker: p.marker, faction: p.faction, fuel: p.fuel, wiki: p.wiki, safe: p.safe, watched: p.watched, tight: p.tight, hidden: p.hidden, times: p.times, hot: p.hot, goals: p.goals, step: p.step },
+    here, whole, counter, place: { id: p.id, name: p.name, short: p.short, kind: p.kind, type: p.type, system: p.system, around: p.around, services: p.services, pads: p.pads, marker: p.marker, faction: p.faction, desks: p.desks ?? [], plan: p.plan ?? null, fuel: p.fuel, wiki: p.wiki, safe: p.safe, watched: p.watched, tight: p.tight, hidden: p.hidden, times: p.times, hot: p.hot, goals: p.goals, step: p.step },
     lies: lies(p), kind: kindOf(p),
     count: { cargoSell: cargoSell.length, gearSell: gearSell.length, cargoBuy: cargoBuy.length, gearBuy: p.gearBuy.length, banned: p.cargoSell.length + p.cargoBuy.length - cargoSell.length - cargoBuy.length },
     sell: whole === 'sell' ? { cargo: cargoSell, gear: gearSell } : { cargo: good.slice(0, 3), gear: gearSell.slice(0, 3) },
@@ -172,6 +172,18 @@ export function leftThere(view, d, { named = false } = {}) {
   const here = d.here ? 'here' : 'there'; const [one] = d.left; const write = { words: one ? 'Add more' : `Write down what I leave ${here}`, go: writeDown(view, d) };
   if (!one || named) return link({ ...write, sign: 'plus', key: 'write down' });
   return block({ title: d.left.length === 1 ? `You left ${much(one)} ${here}` : `You left ${plural(d.left.length, 'thing')} ${here}`, parts: [d.left.length > 1 && rows({ key: 'left', look: 'one', first: 4, rows: d.left.map((s) => ({ id: s.id, name: much(s), button: { words: 'Taken', go: take(view, [s]) } })) }), buttons([d.left.length === 1 && { ...taken(view, d), kind: 'small' }, { ...write, kind: 'small' }].filter(Boolean))] });
+}
+
+/** Where the trade kiosks stand, and how one walks there. What nobody described has the photo, or nothing at all: at an outpost with a single kiosk there is not much to say. */
+export function desks(view, d) {
+  const all = d.place.desks.filter((x) => x.how || x.photo); if (!all.length) return null; const { plan } = d.place; const led = /^(City|Station)$/.test(d.place.kind); const alone = led && all.length === 1 && !!all[0].how; const MAP = 'Lost? Press F2, then 1, for the map.'; const nameOf = (x) => [x.counter, x.inside].filter(Boolean).join(', ');
+  const photo = (x) => x.photo && link({ words: 'See a photo', sign: 'picture', key: `photo ${nameOf(x)}`, ear: `See a photo of ${nameOf(x) || 'the trade kiosk'}`, go: () => view.call('openLink', x.photo) });
+  const about = (x) => [x.how && steps({ about: `The way to ${nameOf(x)}`, key: `walk ${nameOf(x)}`, names: ['F2', '1'], rows: [...x.how, alone && MAP].filter(Boolean).map((title) => ({ title })) }), photo(x)];
+  return card({ title: 'Where the trade kiosk is', key: 'desks', parts: [
+    led && !alone && h('p.quiet', { key: 'map of it' }, withKeys(MAP, { names: ['F2', '1'] })),
+    ...(all.length === 1 ? about(all[0]) : all.slice(0, 4).map((x) => fold({ words: nameOf(x) || 'Trade kiosk', look: 'head', set: 'desks', key: `desk ${nameOf(x)}` }, () => about(x).filter(Boolean)))),
+    plan && link({ words: 'See the floor plan', sign: 'map', key: 'plan', go: () => view.call('openLink', plan) }),
+  ].filter(Boolean) });
 }
 
 /** What one looks up once: fuel prices, who runs it, the goals that lead there, the wiki. */

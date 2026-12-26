@@ -18,6 +18,8 @@ const VIDEOS = new Set([
 ]);
 const SOME = {
   'github.com': (u) => PROJECTS.test(u.pathname) || (!!OWN && `${u.origin}${u.pathname}/`.startsWith(`${OWN}/`)),
+  // The floor plans that belong to citizen-starter-guide.com, and nothing else of theirs there.
+  'quattrobaje3na-png.github.io': (u) => u.pathname === '/Star-Citizen-Location-Finder/interiors/index.html',
   'youtube.com': (u) => u.pathname === '/watch' && VIDEOS.has(u.searchParams.get('v')),
 };
 

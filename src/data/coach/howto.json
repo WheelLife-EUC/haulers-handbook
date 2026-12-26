@@ -2813,6 +2813,77 @@
       "sure": "high"
     },
     {
+      "id": "find-trade-kiosk",
+      "ask": "Where is the trade kiosk?",
+      "also": [
+        "admin",
+        "admin office",
+        "administration",
+        "find admin",
+        "where is admin",
+        "commodity terminal",
+        "commodity kiosk",
+        "tdd",
+        "trade and development division",
+        "galleria"
+      ],
+      "kind": "cargo",
+      "short": "On a station it is in the Admin office, in the first big hall of the deck with the shops.",
+      "steps": [
+        "Take the elevator out of the hangar.",
+        "On most stations, take the station's own elevators to the Galleria, the deck with the shops.",
+        "Look for an orange wall with ADMIN on it. The kiosks stand beside the door and inside.",
+        "On a run-down station in Pyro, walk through the security gate instead. Admin opens off the big hall behind it.",
+        "In a city, look for the Trade and Development Division, or an admin office.",
+        "Lost? Press F2, then 1, for the map of the place. It can guide you."
+      ],
+      "keys": [
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Map of the place I am in",
+          "keys": "1"
+        },
+        {
+          "action": "Use the kiosk",
+          "keys": "F"
+        }
+      ],
+      "note": "The page of a station or city in the helper tells the way there, with a floor plan where there is one.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "sell-cargo",
+        "buy-and-load-cargo",
+        "use-the-map"
+      ],
+      "sources": [
+        {
+          "title": "Citizen Starter Guide: Location Finder, interior maps",
+          "url": "https://citizen-starter-guide.com/star-citizen-location-finder/",
+          "date": "2026-12-20",
+          "patch": "5.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Rest Stop",
+          "url": "https://starcitizen.tools/Rest_Stop",
+          "date": "2025-08-09",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Admin Office",
+          "url": "https://starcitizen.tools/Admin_Office",
+          "date": "2026-09-26",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
       "id": "sell-cargo",
       "ask": "How do I sell cargo?",
       "also": [

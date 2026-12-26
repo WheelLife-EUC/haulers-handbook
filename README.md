@@ -173,6 +173,8 @@ Few jobs list what they pay. For most of the others the helper works it out from
 
 **Flight times** are worked out too. The newest game files say where places are and how fast each quantum drive flies. How a drive speeds up and brakes is what players measured in the game. The helper counts with the drive your ship comes with, not with one you put in yourself. If you haven't picked a ship, it takes the drive that most cargo ships have. Only the quantum travel is counted: take-off, lining up, landing, loading and the tunnel between two systems come on top. Where a place isn't on the game's map, no time is shown.
 
+**The way to a trade kiosk** is described in the helper's own words. The [interior maps](https://citizen-starter-guide.com/star-citizen-location-finder/) of Citizen Starter Guide show where the offices are, and **See the floor plan** opens the one of the place in your browser. Not every station was looked at one by one: where the helper says that the corner differs or that it is usually so, the floor plan or the map in the game knows better. The photos of the kiosks are by players on UEX. The helper only links to all of these.
+
 **Gear** has its numbers from the newest game files as well. Damage is counted before armor, and only up to the distance that the page names. An empty field means that the number isn't known or that the sources disagree. The page can't tell you how hard a gun kicks, how wide it spreads or how long it takes to reload, and it has no knives, grenades or tools. The places where you can find a thing as loot are not complete.
 
 ## When something looks wrong
@@ -197,6 +199,7 @@ Uninstall it in Windows under **Settings**, **Apps**. Your notes stay, in case y
 - the [Star Citizen Wiki API](https://api.star-citizen.wiki) for ships, ship parts, blueprints and missions
 - the Star Citizen Wiki, [starcitizen.tools](https://starcitizen.tools), for the guides. Its texts are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [voidput/sc-gamedata-dumps](https://github.com/voidput/sc-gamedata-dumps) for data from the newest patch, and [Azharran/sc-unpacked-data](https://github.com/Azharran/sc-unpacked-data) for texts from the game. Both are unofficial and free for non-commercial use.
+- [Citizen Starter Guide](https://citizen-starter-guide.com) for the interior maps, which the helper links to
 - the [RSI status page](https://status.robertsspaceindustries.com) for whether the servers are up
 
 The connection to the game follows the Star Citizen SDK, copyright Cloud Imperium Games. Its terms and what was taken from it are in [src/game/LICENSE.txt](src/game/LICENSE.txt) and [src/game/NOTICE.txt](src/game/NOTICE.txt).

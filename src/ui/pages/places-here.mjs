@@ -1,6 +1,6 @@
 // What can I do here? The step of the tracked job first, then what the load brings, what was left here, and what the place is for.
 import { and, answer, card, howOld, link, main, now, num, OPEN_JOB, services, span, tiles, start, way } from '../parts/index.mjs';
-import { about, blind, buying, forWhat, guided, leftThere, much, pick, read, rest, sameAs, sceneOf, sells, SIGNS, signs, taken, wholeList, yours } from './shared-places.mjs';
+import { about, blind, buying, desks, forWhat, guided, leftThere, much, pick, read, rest, sameAs, sceneOf, sells, SIGNS, signs, taken, wholeList, yours } from './shared-places.mjs';
 
 export const title = (d) => (d.place ? `What can I do in ${d.place.name}?` : 'What can I do here?');
 export const lists = ['places', 'cargo'];
@@ -61,12 +61,12 @@ export function draw(view, d) {
   if (d.whole) return wholeList(view, d);
   const it = first(view, d); const { told } = d; const wide = view.form === 'wide'; const has = () => signs(view, d, d.by, { flat: wide }); const trade = [() => sells(view, d, { said: it.is === 'load' }), () => buying(view, d)];
   const press = [() => main(it.press), () => about(view, d, { more: told && now() - told.seen > HALF && { sign: 'clock', words: `${told.by === 'you' ? 'You picked it' : 'You were here'} ${howOld(told.seen, 'ago')}` } })];
-  const change = [() => told && link({ words: 'Change the place', sign: 'pin', go: (e) => view.ask('place', e?.currentTarget) }), () => leftThere(view, d, { named: it.is === 'left' })]; const more = () => rest(view, d);
+  const change = [() => told && link({ words: 'Change the place', sign: 'pin', go: (e) => view.ask('place', e?.currentTarget) }), () => leftThere(view, d, { named: it.is === 'left' })]; const more = () => rest(view, d); const kiosk = () => desks(view, d);
   return {
     scene: sceneOf(d.place), low: true, about: { about: 'What stands here', lines: ['Prices are what players reported, for 1 SCU.', 'The nearest places are counted by flight time from here.'] },
     head: [() => answer(it.say)],
-    ...(view.form === 'narrow' ? { left: press, right: [has], third: change, cards: trade, foot: [more] } // what is here comes first where only the first of it is in view
-      : wide ? { left: [...press, ...change, more], right: [has], cards: trade } // the signs run over both cards
-        : { left: [...press, ...change, more], cards: [has, ...trade] }),
+    ...(view.form === 'narrow' ? { left: press, right: [has], third: change, cards: [kiosk, ...trade], foot: [more] } // what is here comes first where only the first of it is in view
+      : wide ? { left: [...press, ...change, more], right: [has], cards: [kiosk, ...trade] } // the signs run over both cards
+        : { left: [...press, ...change, more], cards: [has, kiosk, ...trade] }),
   };
 }

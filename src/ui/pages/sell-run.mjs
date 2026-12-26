@@ -56,8 +56,8 @@ export function draw(shownTo, d) {
 
   // --- The steps ---
   const large = Math.max(...(run.boxes ?? []).filter((n) => n <= run.scu)); const sizes = large > 0 && (run.boxCount === 1 ? `${num(large)} SCU` : `${large * run.boxCount === run.scu ? '' : 'up to '}${num(large)} SCU each`);
-  /** What to do at a step, with the counter in front where the reports name one. */
-  const told = (s, names) => capped([SAID[s.kind] && s.lines?.[0]?.counter && `At the counter ${s.lines[0].counter}.`, ...s.how].filter(Boolean).join(' '), { names });
+  /** What to do at a step, with the counter in front where the reports name one. The way through a station is long, so there each thing to do has its own line. */
+  const told = (s, names) => { const all = [SAID[s.kind] && s.lines?.[0]?.counter && `At the counter ${s.lines[0].counter}.`, ...s.how].filter(Boolean); return (all.length > 4 ? all : [all.join(' ')]).map((t) => capped(t, { names })); };
   const loading = run.loading && `~${plural(Math.max(1, Math.round(run.loading.seconds / 60)), 'min', 'min')}, for ~${num(run.loading.fee)} aUEC`; // of the end that has it
   const WHAT = {
     fly: (s) => ({ title: `Fly to ${short(s.stop ? run.to : run.from)}`, line: between(s.stop ? run.flight : run.way) }),
@@ -67,10 +67,10 @@ export function draw(shownTo, d) {
   };
   const row = (x) => {
     const lit = x.steps.find((s) => s.n === d.lit); const done = x.steps.every((s) => s.done); const { lines = [], ...what } = (WHAT[x.kind] ?? (() => ({ title: x.steps[0].title })))(x); const names = x.steps.flatMap((s) => s.keys ?? []); const now = mine && lit;
-    return { ...what, state: done ? 'done' : lit ? 'now' : 'next', lines: done ? [] : [...lines, now && x.steps.length > 1 && lit.title !== what.title && `${lit.title}.`, now && told(lit, names)].filter(Boolean), note: now && shownTo.me.live && TICKS[lit.doneBy],
+    return { ...what, state: done ? 'done' : lit ? 'now' : 'next', lines: done ? [] : [...lines, now && x.steps.length > 1 && lit.title !== what.title && `${lit.title}.`, ...(now ? told(lit, names) : [])].filter(Boolean), note: now && shownTo.me.live && TICKS[lit.doneBy],
       more: !now && !done && x.steps.flatMap((s) => [x.steps.length > 1 && s.title !== what.title ? [`${s.title}. `, told(s, names)].flat() : told(s, names)]),
       tick: { words: false, on: done, onturn: (yes) => tick(yes ? x.steps.at(-1) : x.steps[0], yes) },
-      button: now ? [{ words: SAID[lit.kind]?.[0] ?? 'Done', sign: 'check', key: 'done', go: () => tick(lit) }, lit.kind === 'buy' && link({ words: 'They have none', sign: 'close', go: none }), d.help && link({ words: d.help.title, sign: 'question', go: ['help', { tab: 'answer', id: d.help.id }] })].filter(Boolean) : null };
+      button: now ? [{ words: SAID[lit.kind]?.[0] ?? 'Done', sign: 'check', key: 'done', go: () => tick(lit) }, lit.kind === 'buy' && link({ words: 'They have none', sign: 'close', go: none }), lit.plan ? link({ words: 'See the floor plan', sign: 'map', key: 'plan', go: () => view.call('openLink', lit.plan) }) : lit.photo && link({ words: 'See a photo of the kiosk', sign: 'picture', key: 'photo', go: () => view.call('openLink', lit.photo) }), d.help && link({ words: d.help.title, sign: 'question', go: ['help', { tab: 'answer', id: d.help.id }] })].filter(Boolean) : null };
   };
   const later = back ? { title: `Way back: ${num(back.scu)} SCU of ${back.name}`, line: `+${num(back.profit)}`, sign: 'undo', state: 'next', go: toRun(back), button: { kind: 'sign', sign: 'arrow', ear: 'Show the way back', key: 'way back', go: toRun(back) } } : { title: 'No load for the way back is known', sign: 'undo', state: 'next', line: got.onward && `From ${short(run.to)}, the best run is ${got.onward.name} to ${short(got.onward.to)}, +${num(got.onward.profit)}`, go: got.onward && toRun(got.onward) };
   const list = () => steps({ about: 'How the run goes', rows: [...five.map(row), later] });
