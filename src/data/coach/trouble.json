@@ -1,0 +1,3313 @@
+{
+  "troubles": [
+    {
+      "id": "hurt-or-bleeding",
+      "say": "I'm hurt or bleeding",
+      "also": [
+        "bleeding",
+        "screen is red",
+        "red screen",
+        "low health",
+        "losing health",
+        "bleeding out",
+        "health bar goes down",
+        "MedPen"
+      ],
+      "kind": "me",
+      "now": [
+        "Hold 4 and pick the MedPen on the wheel.",
+        "Hold the left mouse button to inject yourself.",
+        "Buy one or two new pens at a pharmacy or spaceport shop before you go out again."
+      ],
+      "still": [
+        "No MedPen on the wheel? Press I and look through what you carry.",
+        "A friend can heal you: MedPen in the hand, then the right mouse button. It doesn't work where weapons are locked.",
+        "Health won't fill up? You have an injury, and a medical bed cures it."
+      ],
+      "why": "A MedPen stops bleeding and gives health back, but it doesn't cure injuries.",
+      "avoid": "Don't use many pens in a row: too much medicine in your blood knocks you out.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "MedPen"
+        }
+      },
+      "related": [
+        "heal-myself",
+        "injury-wont-heal",
+        "medpen"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "injury-wont-heal",
+      "say": "My injury won't go away",
+      "also": [
+        "limping",
+        "can't run",
+        "can't aim",
+        "health stays low",
+        "broken leg",
+        "blurry sight",
+        "hospital",
+        "medical bed"
+      ],
+      "kind": "me",
+      "now": [
+        "Go to a hospital in a big city, or to a clinic at a station.",
+        "Use the check-in screen in the lobby to get a room.",
+        "Follow the signs to your room and lie down on the bed.",
+        "On the bed's screen choose Medical Care, then Treatment, and press Perform Treatment."
+      ],
+      "still": [
+        "Far from a hospital? An OpioPen eases an arm or leg injury for a while.",
+        "A severe injury needs the best kind of bed, called tier 1. City hospitals can treat it.",
+        "Using the bed in a ship? A small one (tier 3) only cures minor injuries.",
+        "On Nyx I? You can get treatment there too. Players found beds in the Guild Halls (December 2026)."
+      ],
+      "why": "Medicine only hides an injury; a medical bed cures it, and a bad injury needs a better bed.",
+      "avoid": null,
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "OpioPen"
+        }
+      },
+      "related": [
+        "heal-myself",
+        "medical-bed",
+        "hurt-or-bleeding"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Player thread: Nyx 1, avoid players",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/nyx-1-avoid-players-use-less-populated-and-not-nam",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "unconscious",
+      "say": "I'm knocked out and can't get up",
+      "also": [
+        "unconscious",
+        "incapacitated",
+        "downed",
+        "lying on the ground",
+        "time until death",
+        "rescue beacon",
+        "need a medic",
+        "I'm down",
+        "knocked out"
+      ],
+      "kind": "me",
+      "now": [
+        "Hold M to call other players for help. The screen shows the reward you offer.",
+        "Press Enter and ask in chat, or tell your party.",
+        "Wait for help while the timer runs.",
+        "Nobody comes? Hold Backspace to give up. The screen shows where you wake up."
+      ],
+      "still": [
+        "It says \"Time Until Rescue\"? The local rescue service is on its way, so just wait.",
+        "A friend is near? They can get you up: MedPen in the hand, then the right mouse button on you.",
+        "The call doesn't work? You may have too little money for the reward.",
+        "French keyboard (AZERTY)? The key for the call is the comma, not M."
+      ],
+      "why": "You took too much damage, and when the timer ends you die and wake up in a medical bed.",
+      "avoid": "Don't give up while you are wanted by the law: you can wake up in prison.",
+      "go": null,
+      "related": [
+        "woke-up-in-clinic",
+        "wake-friend",
+        "service-beacon"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Emergency Rescue Beacon Keybind Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412097447063-Emergency-Rescue-Beacon-Keybind-Issues",
+          "date": "2026-04-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "woke-up-in-clinic",
+      "say": "I woke up in a hospital bed",
+      "also": [
+        "I died",
+        "respawned",
+        "woke up in a clinic",
+        "my gear is gone",
+        "naked",
+        "where am I",
+        "regenerated"
+      ],
+      "kind": "me",
+      "now": [
+        "Press Y to get up.",
+        "Press I and check what you wear. It should still be on you.",
+        "Go to a ship terminal and retrieve or claim your ship.",
+        "Want your backpack things back? Fly to the marker of your old body."
+      ],
+      "still": [
+        "Too far from everything? Choose a new wake-up place: on a medical bed's screen, open Regeneration and press Transfer Imprint.",
+        "The screen said your things went into local storage? Look in a storage kiosk.",
+        "On Nyx I you can't set a wake-up place. Use People's Service Station Delta.",
+        "Woke up in prison? Your CrimeStat, the wanted level, sent you there."
+      ],
+      "why": "After you die you wake up at your home hospital, or at the place you last chose.",
+      "avoid": null,
+      "go": null,
+      "related": [
+        "lost-things-after-dying",
+        "choose-wake-up-place",
+        "call-ship",
+        "lost-on-death"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "lost-things-after-dying",
+      "say": "My things are gone after I died",
+      "also": [
+        "dead",
+        "I am dead",
+        "gun gone",
+        "things gone",
+        "lost my backpack",
+        "lost my loot",
+        "my old body",
+        "corpse marker",
+        "inventory empty",
+        "weapon gone",
+        "get my stuff back",
+        "get my things back",
+        "after dying",
+        "where is my body",
+        "find my body"
+      ],
+      "kind": "me",
+      "now": [
+        "Press I. What you wore should still be on you.",
+        "Follow the marker of your old body. Backpack and pocket things are there.",
+        "Take your things before someone else does.",
+        "Look in a storage kiosk too. What you stored there is safe."
+      ],
+      "still": [
+        "The things are gone from the body? Then they are lost, and support doesn't replace them.",
+        "On Nyx I the body and its marker can vanish before you arrive (player reports, December 2026).",
+        "Ship parts bought on the website? Claim them on the freight elevator's screen in your own hangar."
+      ],
+      "why": "You keep what you wear, but the things in your backpack and pockets stay on the old body.",
+      "avoid": "Don't carry things you can't bear to lose; leave them in storage.",
+      "go": null,
+      "related": [
+        "lost-on-death",
+        "woke-up-in-clinic",
+        "mistake-best-gear-in-backpack"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Pledge Items Lost on Death",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: In-Game Pledge Item Recovery",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/41746979742359-In-Game-Pledge-Item-Recovery",
+          "date": "2026-07-20",
+          "patch": null
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hungry-or-thirsty",
+      "say": "I'm hungry or thirsty",
+      "also": [
+        "food",
+        "drink",
+        "water",
+        "starving",
+        "hydration",
+        "nutrition",
+        "can't eat",
+        "vending machine",
+        "hunger",
+        "thirst",
+        "how do I eat",
+        "how do I drink"
+      ],
+      "kind": "me",
+      "now": [
+        "Buy food and a drink at a vending machine, bar or shop.",
+        "Press Right Alt and H to take your helmet off.",
+        "Press I and take the food or drink into your hand.",
+        "Hold the left mouse button until it is used up.",
+        "Press Right Alt and H again to put the helmet back on."
+      ],
+      "still": [
+        "Already losing health? Eat and drink before anything else."
+      ],
+      "why": "When food or water runs too low you lose health and then pass out.",
+      "avoid": "Don't take your helmet off where there is no air to breathe.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "Vestal Water"
+        }
+      },
+      "related": [
+        "buy-in-shop",
+        "use-inventory"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "too-hot-or-cold",
+      "say": "I'm too hot or too cold",
+      "also": [
+        "freezing",
+        "burning up",
+        "hypothermia",
+        "hyperthermia",
+        "heat",
+        "cold",
+        "temperature",
+        "storm"
+      ],
+      "kind": "me",
+      "now": [
+        "Get inside a building or your ship.",
+        "Press I and read the temperature rating of your clothes and armor.",
+        "Wear gear that fits the place before you go out again."
+      ],
+      "still": [
+        "Very cold place? The Novikov suit is made for it, down to -225 °C.",
+        "Very hot place? The Pembroke suit is made for it, up to 225 °C.",
+        "A storm makes it colder, so wait inside until it is over."
+      ],
+      "why": "Your gear protects you only within a certain temperature range, and outside it you lose health.",
+      "avoid": null,
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "Novikov"
+        }
+      },
+      "related": [
+        "use-inventory",
+        "buy-in-shop"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "no-oxygen",
+      "say": "I'm running out of oxygen",
+      "also": [
+        "can't breathe",
+        "suffocating",
+        "no air",
+        "oxygen low",
+        "OxyPen",
+        "spacewalk"
+      ],
+      "kind": "me",
+      "now": [
+        "Go back into your ship or a building with air.",
+        "Too far? Press I and take an OxyPen into your hand.",
+        "Hold the left mouse button to use it."
+      ],
+      "still": [
+        "The OxyPen won't work? You need an undersuit, the thin suit under armor.",
+        "No OxyPen with you? Shops sell them, so buy one for the next trip."
+      ],
+      "why": "Your suit holds only a little air, and it fills up again in places with life support.",
+      "avoid": "Don't go through an outer airlock without a helmet and an undersuit.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "OxyPen"
+        }
+      },
+      "related": [
+        "oxypen",
+        "undersuit",
+        "float-in-space"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "cant-see-through-helmet",
+      "say": "I can't see through my helmet",
+      "also": [
+        "dirty visor",
+        "ice on my helmet",
+        "snow on the glass",
+        "too dark",
+        "flashlight",
+        "blurry sight",
+        "wipe the helmet",
+        "night"
+      ],
+      "kind": "me",
+      "now": [
+        "Press Left Alt and X to wipe the glass of your helmet.",
+        "Too dark on foot? Press T to switch your flashlight on."
+      ],
+      "still": [
+        "Too dark in your ship? Press L to switch the headlights on.",
+        "Blurry after a hit to the head? You may have an injury, and a medical bed cures it.",
+        "Blurry after several pens? You took too much medicine. Wait until it wears off."
+      ],
+      "why": "Dirt, ice or water can cover the glass, and nights are very dark.",
+      "avoid": null,
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "injury-wont-heal"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "stuck-in-wall",
+      "say": "I'm stuck in a wall or in the ground",
+      "also": [
+        "stuck",
+        "stuck in a wall",
+        "fell through the floor",
+        "under the map",
+        "trapped",
+        "glitched",
+        "repositioning player"
+      ],
+      "kind": "me",
+      "now": [
+        "Press Escape, choose Exit to Menu and enter the game again.",
+        "Still stuck on foot? Hold Backspace to die. You wake up in a hospital, without your backpack things."
+      ],
+      "still": [
+        "Floating and can't stop? Pull yourself with a tractor beam to a place with gravity, or get into a cockpit.",
+        "Stuck after storing a ship at Area 18? Backspace won't work there, so use Exit to Menu.",
+        "Last step: Character Repair, in your account settings on the RSI website. Then stay logged out for at least an hour.",
+        "The repair can't be undone. You start at your wake-up place with your gear in the inventory. Money, ranks and ships stay."
+      ],
+      "why": "The game put your body inside something solid.",
+      "avoid": "Don't hold Backspace in a pilot seat, which blows up the ship, or while you are wanted, which can mean prison.",
+      "go": null,
+      "related": [
+        "stuck-in-elevator-or-train",
+        "broken-character",
+        "lost-on-death"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "stuck-in-elevator-or-train",
+      "say": "I'm stuck in an elevator or on a train",
+      "also": [
+        "elevator does not come",
+        "elevator is stuck",
+        "elevator doesn't move",
+        "lift",
+        "tram",
+        "shuttle",
+        "elevator buttons don't work",
+        "wrong train",
+        "doors stay shut"
+      ],
+      "kind": "me",
+      "now": [
+        "Step close to the panel, hold F and click the floor again.",
+        "Doors open? Get out and take the next elevator.",
+        "Doors shut? Press Escape, choose Exit to Menu and enter the game again."
+      ],
+      "still": [
+        "Still stuck? Hold Backspace to die. You wake up in a hospital, without your backpack things.",
+        "On the wrong train? Get off at the next stop and ride back."
+      ],
+      "why": "Now and then a single elevator hangs, while the one next to it works.",
+      "avoid": "Don't stand near the doors on the train to Teasa Spaceport in Lorville: they can throw you out.",
+      "go": null,
+      "related": [
+        "mistake-stand-at-the-tram-doors",
+        "stuck-in-wall",
+        "ship-doors-wont-open"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Common elevator and ship retrieve work-arounds",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/51473/thread/common-elevator-ship-retrieve-work-arounds",
+          "date": "2025-10-31",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "attacked-by-players",
+      "say": "Other players attack me",
+      "also": [
+        "pirates",
+        "griefer",
+        "robbed",
+        "ambush",
+        "someone shoots at me",
+        "PvP",
+        "harassed",
+        "bullied"
+      ],
+      "kind": "me",
+      "now": [
+        "In your ship? Hold Left Shift and fly straight away from them.",
+        "Hold B for NAV mode, the mode for fast travel. Your shields and weapons go off.",
+        "Point at any jump marker and hold the left mouse button to jump away.",
+        "On foot? Run to a city or station area where weapons are locked.",
+        "Can't get away? Give them what they want. You can claim your ship again."
+      ],
+      "still": [
+        "Giving in doesn't always help: some shoot anyway (player reports, December 2026).",
+        "Want peace? Stay in Stanton, the star system with police. Pyro and Nyx I have none.",
+        "Someone keeps insulting you? Right-click the name in Comms (F11) and block the player. You can still meet in the game.",
+        "Someone follows you around to spoil your game? Record it and report it to RSI Support."
+      ],
+      "why": "Outside protected areas every player may shoot, and some live from robbing others.",
+      "avoid": "Don't join a stranger's party or let strangers into your ship or hangar.",
+      "go": null,
+      "related": [
+        "where-players-attack",
+        "report-bug-or-player",
+        "block-a-player"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum enforcement",
+          "url": "https://starcitizen.tools/Quantum_enforcement",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "Official help: In-Game Block Tool",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36924856909079-In-Game-Block-Tool",
+          "date": "2025-12-18",
+          "patch": null
+        },
+        {
+          "title": "Official help: Reporting Player Misconduct",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008048994-Reporting-Player-Misconduct",
+          "date": "2025-12-18",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: A player who attacks others explains",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/i-am-one-of-the-griefers-murder-hobos-that-keeps-i",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "weapon-wont-fire",
+      "say": "My weapon won't come out or won't shoot",
+      "also": [
+        "can't draw my gun",
+        "weapons locked",
+        "armistice zone",
+        "combat prohibited",
+        "ship guns don't fire",
+        "can't shoot",
+        "no ammo",
+        "reload"
+      ],
+      "kind": "me",
+      "now": [
+        "Look for the note \"Armistice Zone\". Weapons are locked there, and that is normal.",
+        "On foot outside such a zone, press 1, 2 or 3 to draw a weapon.",
+        "No shot comes out? Press R to load new ammunition.",
+        "In your ship, hold B to go back to SCM, the mode for flying and fighting.",
+        "Ship guns still silent? Click the middle mouse button until guns are chosen."
+      ],
+      "still": [
+        "Nothing left to load? Buy magazines for that weapon in a weapon shop."
+      ],
+      "why": "Cities and stations lock weapons, and a ship in NAV mode, the travel mode, switches its guns off.",
+      "avoid": "Don't fire near stations: it can get you fined.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "reload-weapon",
+        "armistice-zone",
+        "fight-on-foot",
+        "nav-scm"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-gone",
+      "say": "My ship is gone",
+      "also": [
+        "ship disappeared",
+        "ship missing",
+        "where is my ship",
+        "ship not in the list",
+        "unknown",
+        "can't find my ship",
+        "remove from storage"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Find your ship in the list of a ship terminal, near the hangar elevators.",
+        "Stored, Unknown or Removed From Storage? Press Retrieve.",
+        "In another place? Press Deliver, wait, then press Retrieve.",
+        "Destroyed? Press Claim, then Claim Default Loadout. That one is free.",
+        "Impounded? Press Pay Fine, then Retrieve."
+      ],
+      "still": [
+        "Captured? Only a claim brings the ship back, and its cargo is lost (player reports, December 2026).",
+        "\"Failed to Retrieve Vehicle\"? Get a ride to another place and use a terminal there.",
+        "Not listed in your own hangar? It may be too big. Use a terminal in the spaceport.",
+        "Listed more than once? Take the entry with the highest number.",
+        "Rented it? The rental also runs while you are offline. If time is left, restarting your router helped some players.",
+        "Bought it on the website? If it isn't finished yet, you get a loaner ship instead."
+      ],
+      "why": "The terminal lists your ships and shows where each one is and what happened to it.",
+      "avoid": "Don't claim a ship that is only stored: the old one stops working, with all parts on it.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "ship-stored-elsewhere",
+        "ship-destroyed",
+        "ship-impounded",
+        "call-ship"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Why can't I spawn my ship?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042578794-Why-can-t-I-spawn-my-ship",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Bricked Items and Ships",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships",
+          "date": "2026-11-19",
+          "patch": null
+        },
+        {
+          "title": "Official help: Renting Ships & Equipment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Where is the ship that I pledged for?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042417814-Where-is-the-ship-that-I-pledged-for",
+          "date": "2026-04-07",
+          "patch": null
+        },
+        {
+          "title": "Player thread: Ship shows as captured",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/avenger-titan-permanently-showing-as-captured-two-",
+          "date": "2026-12-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-destroyed",
+      "say": "My ship was destroyed",
+      "also": [
+        "ship blew up",
+        "I crashed",
+        "ship exploded",
+        "claim",
+        "insurance",
+        "get my ship back"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Go to a ship terminal and pick the destroyed ship.",
+        "Press Claim, then Claim Default Loadout. It is free.",
+        "Wait for the timer. Expensive ships take longer.",
+        "Press Retrieve and go to the hangar it names."
+      ],
+      "still": [
+        "Changed parts and saved them at the terminal before? Claim Insured Loadout brings them back, but costs money.",
+        "In a hurry? Pay the extra fee to shorten the wait.",
+        "The claim fails? Press Escape, choose Exit to Menu, pick another region and try again.",
+        "The wait looks far too long? Let Windows set your clock by itself."
+      ],
+      "why": "Every ship has basic insurance, so you get it back with the parts it came with.",
+      "avoid": "Never put all your money into one load: cargo isn't insured.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "claim-ship",
+        "how-insurance-works",
+        "mistake-claim-a-loaded-ship"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.10.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-08-26",
+          "patch": "4.10.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 patch notes (copy)",
+          "url": "https://api.star-citizen.wiki/comm-links/21168",
+          "date": "2026-05-14",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Official help: Check Your System Clock",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041208893-Check-Your-System-Clock",
+          "date": "2025-11-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo Missing After Crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-04-14",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-stored-elsewhere",
+      "say": "My ship is in another place",
+      "also": [
+        "ship at another station",
+        "deliver my ship",
+        "ship far away",
+        "bring my ship here",
+        "wrong city"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Go to a ship terminal where you are and pick the ship.",
+        "Press Deliver or Request Delivery.",
+        "Wait for the timer, or pay the extra fee to shorten it.",
+        "Press Retrieve and go to the hangar it names."
+      ],
+      "still": [
+        "No Deliver button? It happens at Levski and Checkmate. Restart the game or go elsewhere.",
+        "Don't want to wait? Press Enter and ask in chat for a ride."
+      ],
+      "why": "A ship stays where you last stored it and doesn't follow you.",
+      "avoid": null,
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "call-ship",
+        "ship-gone"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.10.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-08-26",
+          "patch": "4.10.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Why can't I spawn my ship?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042578794-Why-can-t-I-spawn-my-ship",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-impounded",
+      "say": "My ship was impounded",
+      "also": [
+        "towed away",
+        "ship confiscated",
+        "parking",
+        "no-fly zone",
+        "pay the fine",
+        "ship taken away"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Go to a ship terminal and pick the ship marked Impounded.",
+        "Press Pay Fine.",
+        "No such button? Pay at a Fines and Citations terminal.",
+        "A waiting time is shown? Wait until it is over.",
+        "Press Retrieve and go to the hangar it names."
+      ],
+      "still": [
+        "It says Captured? Then only a claim helps, and the cargo is lost (player reports, December 2026).",
+        "No other ship to get there? Press Enter and ask in chat for a ride."
+      ],
+      "why": "It blocked a landing spot, stood there too long or flew where ships aren't allowed.",
+      "avoid": "Don't leave your ship on an open pad, and turn away when the screen says \"Restricted Area, Alter Flight Path\".",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "pay-fine",
+        "impounded",
+        "got-a-fine"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Ship shows as captured",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/avenger-titan-permanently-showing-as-captured-two-",
+          "date": "2026-12-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-wont-start",
+      "say": "My ship won't start or take off",
+      "also": [
+        "engine won't start",
+        "too heavy",
+        "no power",
+        "ship doesn't move",
+        "can't take off",
+        "ship drifts",
+        "keeps flying by itself",
+        "steering",
+        "braking"
+      ],
+      "kind": "my ship",
+      "now": [
+        "In the pilot seat, press Right Alt and R to get ready to fly.",
+        "It has power but won't move? Press I to switch the thrusters on.",
+        "Hold Space to lift off.",
+        "It says \"too heavy\"? Press U to switch all power off, then U again."
+      ],
+      "still": [
+        "Very slow? Hold Left Alt and roll the mouse wheel up to raise the speed limit.",
+        "Press F8 to reset how the power is shared.",
+        "Slides around? Press C. Keeps flying by itself? Press Left Alt and C.",
+        "Slow climb at Orison? That is a known fault and a fix is being tested (23 December 2026), so keep climbing."
+      ],
+      "why": "Power and thrusters have their own switches, and one of them may be off.",
+      "avoid": null,
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "take-off",
+        "hangar-doors-wont-open",
+        "ship-damaged",
+        "out-of-fuel"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-doors-wont-open",
+      "say": "Doors, ladders or screens don't react",
+      "also": [
+        "door won't open",
+        "ship door won't open",
+        "can't get into my ship",
+        "terminal doesn't work",
+        "F does nothing",
+        "ramp stuck",
+        "ladder"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Hold R to put your weapon away.",
+        "Step close, hold F and click the part that lights up."
+      ],
+      "still": [
+        "The ship's doors stay dead? Claim the ship at a terminal to get a working one.",
+        "Nothing reacts anywhere? Press Escape, choose Exit to Menu, change your character's looks and enter again."
+      ],
+      "why": "You can't use most things with a weapon in your hands, and now and then a ship's doors break.",
+      "avoid": "Don't claim a loaded ship unless nothing else helps: its cargo doesn't come back.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "mistake-gun-in-hand",
+        "hangar-doors-wont-open",
+        "broken-character",
+        "get-up-and-walk"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Official help: In-Game Character Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360012619613-In-Game-Character-Issues",
+          "date": "2026-05-20",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "hangar-doors-wont-open",
+      "say": "The hangar doors won't open",
+      "also": [
+        "can't leave the hangar",
+        "take-off permission",
+        "roof closed",
+        "control tower doesn't answer",
+        "hangar not in the elevator",
+        "hangar queue"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Sit in the pilot seat and press Left Alt and N to ask for take-off.",
+        "No answer? Press F11, pick the spaceport at the top of the Friends list and ask there.",
+        "Wait until the doors are fully open. Look up, they may be in the roof."
+      ],
+      "still": [
+        "Store the ship at a ship terminal and retrieve it again.",
+        "At Area 18, don't store it from inside the hangar: that can freeze you in place.",
+        "Your hangar isn't in the elevator's list? Scroll down, wait a moment or take the next elevator.",
+        "Stuck in a hangar queue? It can hang until another player joins. A fix is being tested (22 December 2026)."
+      ],
+      "why": "The spaceport opens the doors only after you ask.",
+      "avoid": "Don't take off while the doors are still moving.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "take-off",
+        "ship-wont-start",
+        "no-landing-clearance"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "no-landing-clearance",
+      "say": "I don't get permission to land",
+      "also": [
+        "landing denied",
+        "can't land",
+        "no landing pad",
+        "control tower doesn't answer",
+        "no hangar for me",
+        "landing request"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Fly closer, to about 5 to 7 kilometers.",
+        "Press Left Alt and N to ask for a landing spot.",
+        "No answer? Press F11, pick the place at the top of the Friends list and ask there.",
+        "Told to wait? Stay near until a marker shows your spot."
+      ],
+      "still": [
+        "Refused because of a CrimeStat, your wanted level? Pay your fines first.",
+        "Can't pay them anywhere? One guide (July 2026) says Grim HEX near Yela still lets you in.",
+        "Ship too big for this place? Pick a larger station.",
+        "A small outpost may have no tower. Just land on a free pad."
+      ],
+      "why": "Busy places give out landing spots one by one, and only to pilots who ask from nearby.",
+      "avoid": "Don't enter a no-fly zone while you wait: your ship can be taken away.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "land",
+        "mistake-land-without-asking",
+        "wanted-by-law"
+      ],
+      "sources": [
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "AtlasReeve: Law and CrimeStat",
+          "url": "https://atlasreeve.com/guides/law-crimestat/",
+          "date": "2026-07-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ship-damaged",
+      "say": "My ship is damaged",
+      "also": [
+        "repair",
+        "ship broken",
+        "no repair option",
+        "wing gone",
+        "ship disabled",
+        "restock",
+        "rearm"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Land on a pad or in a hangar at a station or city.",
+        "Stay in the pilot seat until the hangar doors are closed.",
+        "Press F1 and open the Landing app, also called Landing Services or Vehicle Maintenance Services.",
+        "Choose Repair and confirm."
+      ],
+      "still": [
+        "No repair offered? Wait a few minutes, then close and open the mobiGlas (F1) again.",
+        "On Nyx I nobody repairs ships on the ground. Fly to People's Service Station Delta.",
+        "Repair at Delta hangs on \"processing\"? Players report that fault (22 December 2026), so try another station.",
+        "The ship is dead but didn't explode? You still have time to get out or repair it.",
+        "Can't fly it any more? Claim it at a ship terminal."
+      ],
+      "why": "Only landed ships get service, and it can take minutes until the station notices you.",
+      "avoid": null,
+      "go": null,
+      "related": [
+        "refuel-repair-restock",
+        "ship-wont-start"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Vehicle Maintenance Services",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "MaverickSabre Industries: How to Refuel in Star Citizen",
+          "url": "https://mavericksabreindustries.com/guides/refuelling/",
+          "date": "2026-11-14",
+          "patch": "4.10.3"
+        },
+        {
+          "title": "SC Quick Guides: arriving at Nyx I",
+          "url": "https://scquickguides.com/guides/nyx/arrival/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "out-of-fuel",
+      "say": "I'm out of fuel",
+      "also": [
+        "no fuel",
+        "stranded",
+        "stuck in space",
+        "refuel",
+        "hydrogen",
+        "quantum fuel",
+        "tank empty"
+      ],
+      "kind": "my ship",
+      "now": [
+        "Press F1, open Contracts and choose the Beacons tab.",
+        "Pick Refueling Service and your fuel, then press Broadcast Beacon.",
+        "Stay where you are until the tanker arrives.",
+        "Look at the tanker, press T, then Right Alt and N. Your ship docks by itself.",
+        "Press F1, open the Landing app, choose the fuel and confirm.",
+        "Press Right Alt and N to undock."
+      ],
+      "still": [
+        "Request denied, or nobody comes? Press Enter and ask in chat.",
+        "The way to the tanker is blocked? Move to an open space if you still can.",
+        "Landed at a station? Order fuel in the Landing app from the pilot seat. You need no tanker.",
+        "Fuel only low? Fly slowly: ships with fuel intakes collect normal fuel over time."
+      ],
+      "why": "Ships need two fuels: hydrogen for flying and quantum fuel for long jumps.",
+      "avoid": "Don't fly far while you are wanted: a wanted pilot gets no refuel help.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Refueling"
+        }
+      },
+      "related": [
+        "refuel-repair-restock",
+        "hydrogen-fuel",
+        "quantum-fuel",
+        "service-beacon"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 patch notes (copy)",
+          "url": "https://api.star-citizen.wiki/comm-links/21168",
+          "date": "2026-05-14",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Vehicle Maintenance Services",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Citizen Starter Guide: Star Citizen Refueling Contracts",
+          "url": "https://citizen-starter-guide.com/star-citizen-refueling-contract-finder/",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "MaverickSabre Industries: How to Refuel in Star Citizen",
+          "url": "https://mavericksabreindustries.com/guides/refuelling/",
+          "date": "2026-11-14",
+          "patch": "4.10.3"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantum-wont-start",
+      "say": "My quantum drive won't start",
+      "also": [
+        "can't jump",
+        "quantum travel doesn't work",
+        "fast travel",
+        "NAV mode",
+        "calibrating",
+        "obstructed",
+        "no route"
+      ],
+      "kind": "travel",
+      "now": [
+        "Climb until the altitude on your screen disappears. Then you are in space.",
+        "In the pilot seat, press F2, click your goal and choose Route to this Location.",
+        "Hold B to switch to NAV mode, the mode for fast travel.",
+        "Point the nose at the marker and hold still for 5 to 15 seconds.",
+        "Hold the left mouse button until the jump starts."
+      ],
+      "still": [
+        "In NAV mode but nothing charges? Click the middle mouse button until quantum is chosen.",
+        "\"Obstructed\"? Something is in the way. Fly around it or jump to another stop first.",
+        "Going to an orbital marker (OM-1 to OM-6)? Most don't work in 5.0, so pick another goal.",
+        "Close to a station? Fly farther away from it.",
+        "Check the fuel. The route on the map shows how much quantum fuel you need."
+      ],
+      "why": "The drive needs open space, NAV mode, a route and fuel, and waits when one is missing.",
+      "avoid": "Don't jump before you look at the route on the map: some lead through the star.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "quantum-travel",
+        "quantum-interrupted",
+        "out-of-fuel",
+        "calibrate"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "How to Quantum Travel in Star Citizen",
+          "url": "https://starcitizenhelp.com/game-guides/how-to-quantum-travel",
+          "date": "2026-10-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "jump-point-wont-open",
+      "say": "The jump point to another star system won't open",
+      "also": [
+        "jump gate",
+        "wormhole",
+        "travel to Pyro",
+        "travel to Nyx",
+        "another star system",
+        "jump module",
+        "jump drive",
+        "stuck in Stanton"
+      ],
+      "kind": "travel",
+      "now": [
+        "Follow the marked path to its last ring and stop there, nose toward the jump point.",
+        "Click the left mouse button to ask the jump point to open.",
+        "Nothing happens? Hold F and open Power Management on a ship screen. The radar must have power.",
+        "Still nothing? Press F1, open the Vehicles app and check that the ship has a jump module.",
+        "No jump module? Buy one in your ship's size and fit it there."
+      ],
+      "still": [
+        "Changed your quantum drive? The jump module can drop out then, so fit it again.",
+        "Another ship opens the jump point? Follow it in. That worked for players with this fault (December 2026)."
+      ],
+      "why": "Your ship needs a jump module and a working radar, and both can go missing or switch off through a fault.",
+      "avoid": "Don't leave without full tanks: nobody on the ground of Nyx I sells fuel.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "Jump module"
+        }
+      },
+      "related": [
+        "fly-to-another-system",
+        "quantum-wont-start",
+        "change-ship-parts",
+        "jump-point"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Jump to another system fails",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/problem-with-the-jump-from-one-system-to-another",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Jump gates in 5.0",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/jump-gates-5-0",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: arriving at Nyx I",
+          "url": "https://scquickguides.com/guides/nyx/arrival/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "quantum-interrupted",
+      "say": "My jump was cut off",
+      "also": [
+        "pulled out of quantum travel",
+        "interdiction",
+        "interdicted",
+        "snare",
+        "jump stopped",
+        "dropped out of the jump"
+      ],
+      "kind": "travel",
+      "now": [
+        "Hold Tab, then let go, to see ships near you.",
+        "Ships close by? Hold Left Shift and fly straight away from them.",
+        "Hold B for NAV mode, which is faster. Your shields and weapons go off.",
+        "Jump to any place as soon as the drive charges again.",
+        "Nobody there? Point at your marker and start the jump again."
+      ],
+      "still": [
+        "The drive won't charge? Get farther away; a ship nearby may be blocking it.",
+        "Check your ship for damage. A broken quantum drive needs a repair.",
+        "Can't get away? Give them what they want. You can claim your ship again.",
+        "Next time, jump a few seconds toward another place first. Snares wait on the straight route (players, December 2026)."
+      ],
+      "why": "Pirates use a snare, a device that pulls passing ships out of a jump.",
+      "avoid": "Don't fight a group alone.",
+      "go": null,
+      "related": [
+        "quantum-wont-start",
+        "attacked-by-players",
+        "qed",
+        "quantum-travel"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum enforcement",
+          "url": "https://starcitizen.tools/Quantum_enforcement",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "How to Quantum Travel in Star Citizen",
+          "url": "https://starcitizenhelp.com/game-guides/how-to-quantum-travel",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Interdiction and quantum",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/interdiction-and-quantum",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "lost-in-city",
+      "say": "I'm lost in the city",
+      "also": [
+        "where is the spaceport",
+        "can't find the way",
+        "map of the city",
+        "Area 18",
+        "Lorville",
+        "New Babbage",
+        "Orison",
+        "train station",
+        "microTech",
+        "lost"
+      ],
+      "kind": "travel",
+      "now": [
+        "Press F2, then 1, to see a map of the place around you.",
+        "Follow signs that say Spaceport to the train or shuttle.",
+        "Ride one stop and get off.",
+        "Follow the signs to the hangars. The ship terminals stand near the elevators."
+      ],
+      "still": [
+        "Area 18: cross ArcCorp Plaza to AC CityFlight and ride to Riker Memorial Spaceport.",
+        "Lorville: go to Metro Center and take the Spaceport Line to Teasa Spaceport.",
+        "New Babbage: go to MT Metroloop, ride one stop and take an elevator up.",
+        "Orison: take the shuttle to Providence Platform, then the elevator to August Dunlow Spaceport.",
+        "Log off at your home place: next time you start right in your own hangar."
+      ],
+      "why": "Each of these cities has one spaceport, and a train or shuttle takes you there.",
+      "avoid": "Don't stand near the doors on the train to Teasa Spaceport in Lorville: they can throw you out.",
+      "go": {
+        "screen": "places",
+        "params": {
+          "q": "spaceport"
+        }
+      },
+      "related": [
+        "find-way-in-city",
+        "use-the-map",
+        "mistake-stand-at-the-tram-doors"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Now Leaving: Area18",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360047674554-Now-Leaving-Area18",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Now Leaving: Lorville",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403313-Now-Leaving-Lorville",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Now Leaving: New Babbage",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403193-Now-Leaving-New-Babbage",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Now Leaving: Orison",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/32579562665239-Now-Leaving-Orison",
+          "date": "2025-06-18",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Waking up in the hangar at login",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/do-people-still-wake-up-in-their-private-room-in-a",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "wanted-by-law",
+      "say": "I'm wanted by the law",
+      "also": [
+        "wanted",
+        "CrimeStat",
+        "crime stat",
+        "police",
+        "criminal",
+        "security attacks me",
+        "turrets shoot at me",
+        "bounty on me"
+      ],
+      "kind": "law",
+      "now": [
+        "Go to a Fines and Citations terminal in a station or city, often near the Admin office.",
+        "Read every charge and press Pay All Fines.",
+        "Check your screen: the CrimeStat, your wanted level, should be gone."
+      ],
+      "still": [
+        "A charge can't be paid? Press Surrender there and serve your time in prison.",
+        "Stations refuse you or shoot? One guide (July 2026) says you can pay at Grim HEX near Yela.",
+        "Turrets shoot although you have no CrimeStat? Let Windows set your clock by itself."
+      ],
+      "why": "You broke a law in a watched area, and the CrimeStat shows how much you are wanted.",
+      "avoid": "Don't die to get rid of it: you can wake up in prison.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "clear-name",
+        "pay-fine",
+        "crimestat",
+        "what-is-a-crime"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Official help: Check Your System Clock",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041208893-Check-Your-System-Clock",
+          "date": "2025-11-24",
+          "patch": null
+        },
+        {
+          "title": "AtlasReeve: Law and CrimeStat",
+          "url": "https://atlasreeve.com/guides/law-crimestat/",
+          "date": "2026-07-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "guards-shoot-at-me",
+      "say": "Guards or turrets shoot at me",
+      "also": [
+        "turret",
+        "security",
+        "trespassing",
+        "private property",
+        "restricted area",
+        "bunker",
+        "outpost shoots at me",
+        "hostile base"
+      ],
+      "kind": "law",
+      "now": [
+        "Leave the area at once, the way you came.",
+        "Read the warning on your screen. \"Private Property, Please Leave\" means you may not be there.",
+        "Check your screen for a CrimeStat, your wanted level. If you have one, pay your fines.",
+        "Job done in an underground facility? Leave within about 15 minutes, before the guards turn on you."
+      ],
+      "still": [
+        "Enemy bases on Nyx I have turrets. Land a good way off and walk (player report, 20 December 2026).",
+        "Turrets at Delta or a Guild Hall turn on you for no reason? Players report that fault (22 December 2026).",
+        "No CrimeStat, but turrets still shoot? Let Windows set your clock by itself."
+      ],
+      "why": "Guards protect private places and hunt wanted people, and enemy bases shoot at every stranger.",
+      "avoid": "Don't shoot back at guards: hurting them makes you wanted.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "wanted-by-law",
+        "mistake-stay-in-the-bunker",
+        "mistake-shoot-the-guards"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Official help: Check Your System Clock",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041208893-Check-Your-System-Clock",
+          "date": "2025-11-24",
+          "patch": null
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Turrets shoot at ground vehicles",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/so-turrets-shoot-at-ground-vehicles-now-huh",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: First mission in 5.0",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/ship-destroyed-by-another-player-on-my-first-missi",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "got-a-fine",
+      "say": "I got a fine",
+      "also": [
+        "fined",
+        "citation",
+        "parking ticket",
+        "pay a fine",
+        "small crime",
+        "misdemeanor"
+      ],
+      "kind": "law",
+      "now": [
+        "Go to a Fines and Citations terminal in a station or city, often near the Admin office.",
+        "Press Pay All Fines.",
+        "Check that it says \"You Have No Outstanding Fines\"."
+      ],
+      "still": [
+        "What was it for? Press F1 and open Journal to read your criminal record."
+      ],
+      "why": "Small offenses cost money, for example parking too long on a landing pad.",
+      "avoid": "Don't put it off: the fine rises while you wait, and unpaid fines can get you arrested.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "pay-fine",
+        "what-is-a-crime",
+        "ship-impounded"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "in-prison",
+      "say": "I'm in prison",
+      "also": [
+        "Klescher",
+        "jail",
+        "arrested",
+        "sentence",
+        "how do I get out",
+        "merits"
+      ],
+      "kind": "law",
+      "now": [
+        "Open the Your Sentence tab on an information terminal to see your remaining time.",
+        "Easiest way: log off and stay offline until all of that time is over.",
+        "Want out sooner? Press Enroll on the Work Release screen and take your multi-tool to the tunnels.",
+        "Mine there and put the minerals into a deposit hopper. That shortens your time.",
+        "Time over? Follow the signs to Inmate Processing, finish at the screen and take the elevator out."
+      ],
+      "still": [
+        "Can't leave your cell? Only inmates who press Enroll may go out.",
+        "Multi-tool gone? The commissary, the prison's vending machine, sells new ones.",
+        "Working in the tunnels? There is no air down there, so refill at the oxygen dispensers.",
+        "A repair job for an oxygen dispenser may show up in your mobiGlas (F1). It pays whoever finishes first.",
+        "Guards shoot you at the exit? A few players report it (December 2026), and no sure fix is known."
+      ],
+      "why": "You pay for serious crimes with time, and the time also runs while you are offline.",
+      "avoid": "Don't die or log in too early, which can restart your time, and don't fight, which makes it longer.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "clear-name",
+        "klescher",
+        "mine-by-hand",
+        "what-is-a-crime"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Player thread: Prison sentence starts again",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/prison-infinite-sentence",
+          "date": "2026-12-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "shop-wont-buy",
+      "say": "The shop won't buy my goods",
+      "also": [
+        "can't sell",
+        "no demand",
+        "max inventory",
+        "cargo not listed",
+        "ship not listed",
+        "sell ore"
+      ],
+      "kind": "money and shops",
+      "now": [
+        "Read the note next to your goods. It names the reason.",
+        "\"Max Inventory\" or \"No Demand\"? Sell in another place or come back later.",
+        "Your ship isn't listed? Land with permission first, then try again.",
+        "Raw ore? Go to a refinery. It refines the ore for you, or buys it as it is for less."
+      ],
+      "still": [
+        "It says your ship needs to be stowed? Store it at a ship terminal, then sell.",
+        "Marked Cannot Sell, Prohibited, illegal or stolen? This shop won't take it.",
+        "Selling armor or weapons? Use the Sell tab at a shop screen. Not every shop takes them.",
+        "Huge cargo ship like the Hull C? Call Cargo Services and go to a cargo deck."
+      ],
+      "why": "Each shop takes only some goods, can be full, and only sees ships that landed properly.",
+      "avoid": null,
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "related": [
+        "sell-cargo",
+        "refine-ore",
+        "sell-found-gear"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Commodities",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "things-in-another-place",
+      "say": "I can't find what I bought or stored",
+      "also": [
+        "where are my items",
+        "purchase missing",
+        "storage",
+        "local inventory",
+        "armor not there",
+        "my stuff is in another city",
+        "items gone after an update"
+      ],
+      "kind": "money and shops",
+      "now": [
+        "Press I. Small things may already be on you.",
+        "Open a storage kiosk in the place where you bought or stored it.",
+        "Not there? Press F1 and open Assets to see where your things are.",
+        "Fly there and take them out. Places don't share storage."
+      ],
+      "still": [
+        "Assets keeps loading? That is a known fault. Check the last places you visited.",
+        "Held it in your hand when you left the game? Look near the bed in your home.",
+        "Swapped armor while looting with a full inventory? What didn't fit is gone, a known fault.",
+        "Bought a ship part? Fit it in the Vehicles app of your mobiGlas (F1).",
+        "Gone after the update to 5.0? Look in the storage of your old home too.",
+        "Still missing after the update? Many players report that. Add your case on the official Issue Council page."
+      ],
+      "why": "Every city and station has its own storage, and what you buy goes into the one there.",
+      "avoid": "Don't leave things lying in a hangar away from home: they are lost once you leave.",
+      "go": null,
+      "related": [
+        "store-and-move-things",
+        "local-storage",
+        "lost-things-after-dying",
+        "use-inventory"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Shopping in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Equipping Your Character",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: What did you all lose after the patch",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/what-did-you-all-lose-after-the-patch",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Missing account items",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/missing-account-items",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "money-missing",
+      "say": "My money is missing",
+      "also": [
+        "aUEC gone",
+        "wrong balance",
+        "lost credits",
+        "UEC on the website",
+        "wallet",
+        "refund",
+        "money after an update"
+      ],
+      "kind": "money and shops",
+      "now": [
+        "Press F1 and open Wallet to see your real amount.",
+        "Don't go by the number on the website. It doesn't follow the game.",
+        "Think back: cargo, fines, fuel and faster claims all cost money."
+      ],
+      "still": [
+        "Money from your game package isn't added before the game is finished.",
+        "An update can reset all money. The last full reset was on 14 May 2026; 5.0 had none.",
+        "Lost it through a crash or a fault? Support can't give it back."
+      ],
+      "why": "Money in the game, called aUEC, is test money and can change with an update.",
+      "avoid": "Don't put all your money into one load of cargo.",
+      "go": null,
+      "related": [
+        "wallet",
+        "uec",
+        "no-refunds-for-bugs",
+        "after-a-wipe"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Currencies of Star Citizen (UEC/aUEC/REC/Store Credit)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+          "date": "2026-08-06",
+          "patch": null
+        },
+        {
+          "title": "Official help: Where is my Game Package UEC?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041626714-Where-is-my-Game-Package-UEC",
+          "date": "2026-02-17",
+          "patch": null
+        },
+        {
+          "title": "Official help: Can I recover aUEC lost due to a crash or bug?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042279414-Can-I-recover-aUEC-lost-due-to-a-crash-or-bug",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 patch notes (copy)",
+          "url": "https://api.star-citizen.wiki/comm-links/21168",
+          "date": "2026-05-14",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-8-live-release-notes",
+          "date": "2026-05-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "job-wont-finish",
+      "say": "My job doesn't finish",
+      "also": [
+        "mission stuck",
+        "contract bugged",
+        "can't deliver",
+        "freight elevator refuses cargo",
+        "objective doesn't update",
+        "job not completed",
+        "deliver a package"
+      ],
+      "kind": "jobs",
+      "now": [
+        "Press F1, open Contracts, then Accepted, and read the next step.",
+        "Cargo job? Put the crates on the named freight elevator and send it down.",
+        "The elevator refuses? Read the reason and take off what doesn't belong to the job.",
+        "It says \"contracted resources that can't be accepted\"? Keep one job to this place and give up the others."
+      ],
+      "still": [
+        "Giving up a job can cost you points with the company. You can also wait: a fix is being tested (22 December 2026).",
+        "Leave the crates of a job you gave up: they can count as stolen (player report, 22 December 2026).",
+        "The elevator's screen hangs? Step away from it, wait a little and use it again.",
+        "No cargo at the pick-up of a Red Wind Linehaul job on Nyx I? A fix is being tested (22 December 2026).",
+        "Nobody to fight in \"Evict Illegal Occupants\"? That job is broken in 5.0, so give it up.",
+        "Job history empty after a restart? Only the display is wrong. Finished jobs still count.",
+        "Last try: press Escape, choose Exit to Menu and enter again. It isn't known if the job stays."
+      ],
+      "why": "The job waits for one exact step, and a few jobs have faults in 5.0.",
+      "avoid": "Don't take two cargo jobs to the same place until the elevators are fixed.",
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": ""
+        }
+      },
+      "related": [
+        "use-freight-elevator",
+        "job-no-marker",
+        "drop-job",
+        "known-bugs-5-0"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Several hauling jobs at once",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/is-stacking-hauling-contracts-nerfed-or-broken-in-",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Do the cargo elevators work yet",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/are-the-cargo-elevators-working-properly-yet",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "job-no-marker",
+      "say": "My job shows no marker",
+      "also": [
+        "where do I go",
+        "no waypoint",
+        "can't see the objective",
+        "marker missing",
+        "track a job"
+      ],
+      "kind": "jobs",
+      "now": [
+        "Press F1, open Contracts, then Accepted.",
+        "Choose your job and track it.",
+        "Press F2 and find the job on the map. Press Track there if needed.",
+        "Sit in the pilot seat and set a route to it."
+      ],
+      "still": [
+        "Read the list of steps in the job again. It names the place.",
+        "A courier job's marker leads to nothing? Some players report that fault (20 December 2026), so take another job.",
+        "Last try: press Escape, choose Exit to Menu and enter again. It isn't known if the job stays."
+      ],
+      "why": "With several jobs at once, your screen follows the one you track.",
+      "avoid": "Don't give the job up too early: that can cost you points with the company.",
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": ""
+        }
+      },
+      "related": [
+        "take-job",
+        "use-the-map",
+        "job-wont-finish"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: Courier jobs broken",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/courier-missoins-now-broken-bruh",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "job-cant-accept",
+      "say": "I can't accept a job",
+      "also": [
+        "job locked",
+        "contract locked",
+        "required rank",
+        "no jobs",
+        "contract unavailable",
+        "rating too low",
+        "can't take this job",
+        "can't take a job"
+      ],
+      "kind": "jobs",
+      "now": [
+        "Read what the job asks for. It names the rank you need.",
+        "Do easier jobs for the same group to raise your rank.",
+        "Wanted by the law? Pay your fines first; some jobs are closed to you.",
+        "No jobs shown? Go to another place. Each place offers different ones."
+      ],
+      "still": [
+        "\"Contract limit reached\"? Finish a job or give one up first.",
+        "On Nyx I, look at the contract boards in the Guild Halls.",
+        "A board shows nothing? Use another board, then come back. It helped one player (20 December 2026)."
+      ],
+      "why": "Many jobs need a rank, and you earn it with smaller jobs for the same group.",
+      "avoid": null,
+      "go": {
+        "screen": "reputation",
+        "params": {}
+      },
+      "related": [
+        "raise-guild-rank",
+        "take-job",
+        "use-contract-boards",
+        "wanted-by-law"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Player thread: Mercenary jobs missing in Guild Halls",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/nyx-1-bug-merc-missions-not-populating-in-guild-ha",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "tutorial-stuck",
+      "say": "I'm stuck in the tutorial",
+      "also": [
+        "tutorial",
+        "take the tutorial",
+        "tutorial marker gone",
+        "tutorial ship gone",
+        "skipped the tutorial",
+        "your first steps",
+        "your first outing",
+        "your first flight"
+      ],
+      "kind": "jobs",
+      "now": [
+        "Press F1, open Contracts, then Accepted, and choose the tutorial. It shows your next task.",
+        "No marker on your screen? Track the tutorial in that list.",
+        "The borrowed ship is gone or wrecked? Press Claim at a Fleet Manager terminal, wait, then press Retrieve.",
+        "You died? That happens to everybody. In the tutorial you wake up in a room, not in a hospital."
+      ],
+      "still": [
+        "You pressed Skip by mistake? According to the game's files, Tutorial - Your First Steps is also in Contracts.",
+        "You left in the middle and error 30000 comes again and again? Look that error up here. Its last step is Character Repair, on the RSI website."
+      ],
+      "why": "The tutorial is a job in three parts, so your mobiGlas (F1) lists its tasks like those of any other job.",
+      "avoid": "Don't close the game in the middle, and don't give a part up: according to the game's files, you can't take it a second time.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:New Player Guide"
+        }
+      },
+      "related": [
+        "mistake-quit-the-tutorial",
+        "disconnected-30k"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "disconnected-30k",
+      "say": "I was thrown out of the game (error 30000)",
+      "also": [
+        "disconnected",
+        "30k",
+        "server crash",
+        "connection lost",
+        "kicked",
+        "error 30009",
+        "error 30018",
+        "error 30003",
+        "error 30028",
+        "server error"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Close the game and the launcher completely.",
+        "Open status.robertsspaceindustries.com to see if the servers have trouble.",
+        "Wait about 15 minutes, then start the game again.",
+        "Pick USA, EU, AUS or ASIA in the main menu instead of BEST."
+      ],
+      "still": [
+        "The screen says \"Server Error. Please wait...\"? Wait a few minutes before you close the game.",
+        "Error 30028? You were away too long. Just start again.",
+        "Happens often? Open the launcher's settings, then Games, and press Verify.",
+        "Switch your VPN off if you use one.",
+        "Last step: Character Repair, in your account settings on the RSI website. Then stay logged out for at least an hour.",
+        "The repair can't be undone. You start at your wake-up place with your gear in the inventory. Money, ranks and ships stay."
+      ],
+      "why": "The server crashed or your connection to it broke.",
+      "avoid": "Don't force the game to close during the tutorial: this error can then come back again and again.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Connection Troubleshooting"
+        }
+      },
+      "related": [
+        "login-error",
+        "game-crashes",
+        "30k",
+        "no-refunds-for-bugs"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Error Code 30000",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360053608633-Error-Code-30000",
+          "date": "2026-07-29",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 30009/30018",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360038342233-Error-Code-30009-30018",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 30003",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360002285233-Error-Code-30003",
+          "date": "2026-08-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 30028",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360052827894-Error-Code-30028",
+          "date": "2026-07-29",
+          "patch": null
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "login-error",
+      "say": "I get an error when I log in",
+      "also": [
+        "error 19000",
+        "error 19005",
+        "error 10004",
+        "error 403",
+        "error 41070",
+        "error 60015",
+        "error 60030",
+        "error 40015",
+        "error 65000",
+        "error 1032",
+        "authentication failed",
+        "can't log in",
+        "wrong password"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Open status.robertsspaceindustries.com. If the servers have trouble, you can only wait.",
+        "Wait 10 to 15 minutes and try again.",
+        "Close every launcher window, then open just one.",
+        "In Windows, open Settings, Time & language, and sync the clock.",
+        "Open the launcher's settings, then Games, and press Verify."
+      ],
+      "still": [
+        "Error 403? Switch your VPN off, or pick another VPN server.",
+        "Error 60015 or 40015? Pick a region yourself before you enter.",
+        "Error 41070? Join a friend's party and let the friend enter first.",
+        "Error 1032? Clear the name and password in the launcher and type them again.",
+        "Error 19005 or 10004 keeps coming back? Several players report it since 5.0 (23 December 2026). Often only waiting helps.",
+        "It says a game package is missing? You need one to play, except during a Free Fly event.",
+        "Last step: Character Repair, in your account settings on the RSI website. Then stay logged out for at least an hour.",
+        "The repair can't be undone. You start at your wake-up place with your gear in the inventory. Money, ranks and ships stay."
+      ],
+      "why": "After an update many players log in at once, and busy servers turn some away.",
+      "avoid": "Never tell anyone your password. RSI staff never ask for it.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Troubleshooting Launcher and Login Issues"
+        }
+      },
+      "related": [
+        "disconnected-30k",
+        "long-queue",
+        "frozen-loading"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Error Code 19000 / 19005",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36547864392471-Error-Code-19000-19005",
+          "date": "2026-07-31",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 41070",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/33938335789207-Error-Code-41070",
+          "date": "2026-09-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 60015",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041558213-Error-Code-60015",
+          "date": "2026-07-29",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 1032",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/41432483468951-Error-Code-1032",
+          "date": "2026-07-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Check Your System Clock",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041208893-Check-Your-System-Clock",
+          "date": "2025-11-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: RSI Launcher - \"Missing a Game Package\" Message",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/22382918063383-RSI-Launcher-Missing-a-Game-Package-Message",
+          "date": "2026-11-04",
+          "patch": null
+        },
+        {
+          "title": "Player thread: Error 19005 or 10004",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/cig-services-timed-out-19005-or-10004",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "frozen-loading",
+      "say": "The loading screen never ends",
+      "also": [
+        "infinite loading",
+        "stuck loading",
+        "frozen",
+        "loading forever",
+        "hangs at the start"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "First start or a new update? Give it time. The first load is slow.",
+        "Close the game and the launcher completely, then start again.",
+        "Close other programs you don't need.",
+        "Switch your VPN off, or on if it was off.",
+        "Restart your router."
+      ],
+      "still": [
+        "Logged off in a ship's bed? If a friend is still there, let them destroy that ship.",
+        "Last step: Character Repair, in your account settings on the RSI website. Then stay logged out for at least an hour.",
+        "The repair can't be undone. You start at your wake-up place with your gear in the inventory. Money, ranks and ships stay."
+      ],
+      "why": "It often happens after logging off in a ship's bed or while in a party.",
+      "avoid": "Don't log off in a ship's bed if this happens to you often.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Connection Troubleshooting"
+        }
+      },
+      "related": [
+        "login-error",
+        "game-crashes",
+        "low-frame-rate"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Infinite Loading Screen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360024706933-Infinite-Loading-Screen",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "long-queue",
+      "say": "The queue to get in is very long",
+      "also": [
+        "login queue",
+        "waiting in line",
+        "position in the queue",
+        "server queue",
+        "can't get in",
+        "servers full"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Stay in the queue. The screen shows your place and the time left.",
+        "Open status.robertsspaceindustries.com to see if the servers have trouble.",
+        "Taking too long? Try again at a quieter time of day."
+      ],
+      "still": [
+        "\"Server change unavailable\"? Your old body is still in the game, so wait a while.",
+        "Don't install the game again. The queue isn't a fault of your PC."
+      ],
+      "why": "Many players want in at the same time, most of all right after an update.",
+      "avoid": "Don't close the game while you wait: it isn't known if you keep your place.",
+      "go": null,
+      "related": [
+        "login-error",
+        "frozen-loading"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Status page of the servers (official)",
+          "url": "https://status.robertsspaceindustries.com/",
+          "date": null,
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "low-frame-rate",
+      "say": "The game stutters or runs slowly",
+      "also": [
+        "low FPS",
+        "frame rate",
+        "lag",
+        "choppy",
+        "freezes",
+        "performance",
+        "graphics"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Press Escape, open Options, then Graphics, and lower the resolution.",
+        "Turn on upscaling there: DLSS for Nvidia cards, CIG-TSR for all others.",
+        "Lower the texture quality until the memory bar at the bottom right is below its limit.",
+        "Is Graphics Renderer set to Vulkan? Switch it to DirectX and restart the game.",
+        "Update the driver of your graphics card."
+      ],
+      "still": [
+        "Close programs that change or cover the picture, such as ReShade or Xbox Game Bar.",
+        "Slower the longer you play? Restart the game. Some players see it fill all their memory (December 2026).",
+        "Living in Orison? That city needs a stronger PC than the others."
+      ],
+      "why": "When the graphics card runs out of memory, the game slows down a lot.",
+      "avoid": "Don't open the map in a fight: it can slow the picture down.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Troubleshooting Game Performance"
+        }
+      },
+      "related": [
+        "game-crashes",
+        "frozen-loading",
+        "fps"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Optimizing Graphics Settings",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/37500283848983-Optimizing-Graphics-Settings",
+          "date": "2026-01-14",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Running and Installed Application Conflicts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/15319103527063-Running-and-Installed-Application-Conflicts",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "Official forum: Alpha 5.0 LIVE, Hotfix Central",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player thread: 5.0 fills the memory",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/star-citizen-5-0-55gb-of-private-memory-99-ram-uti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "game-crashes",
+      "say": "The game crashes or closes by itself",
+      "also": [
+        "crash to desktop",
+        "stopped running unexpectedly",
+        "game closes",
+        "black screen",
+        "out of memory",
+        "game won't start",
+        "vulkan-1.dll",
+        "freezes and closes"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Start the game again soon: your body waits in the game for a while.",
+        "Close all other programs first, above all ReShade and the Xbox Game Bar.",
+        "Install the newest driver for your graphics card, then restart the PC.",
+        "Open the launcher's settings, then Games, and press Verify."
+      ],
+      "still": [
+        "Old PC? The game needs at least 16 GB of memory and an SSD, a fast drive.",
+        "It fills all your memory? Some players report that in 5.0 (December 2026). Restart the game now and then.",
+        "Crashes with Vulkan? Set Graphics Renderer to DirectX in the graphics options.",
+        "Crash while you make your character? Set the display to Windowed in the options."
+      ],
+      "why": "An old driver, another program or a damaged file can stop the game, and some crashes are the game's own fault.",
+      "avoid": "Don't put all your money into one load of cargo: a crash can lose it, and support doesn't replace it.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Troubleshooting Game Performance"
+        }
+      },
+      "related": [
+        "low-frame-rate",
+        "disconnected-30k",
+        "no-refunds-for-bugs",
+        "report-bug-or-player"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Running and Installed Application Conflicts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/15319103527063-Running-and-Installed-Application-Conflicts",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "Official help: Keep Graphics Drivers Up-to-date",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042816254-Keep-Graphics-Drivers-Up-to-date",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Troubleshoot the RSI Launcher",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000161747-Troubleshoot-the-RSI-Launcher",
+          "date": "2026-08-19",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Minimum System Requirements",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042417374-Star-Citizen-Minimum-System-Requirements",
+          "date": "2026-09-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Cargo Missing After Crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-04-14",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Character Creation Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360047155574-Character-Creation-Issues",
+          "date": "2026-05-14",
+          "patch": null
+        },
+        {
+          "title": "Player thread: 5.0 fills the memory",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/star-citizen-5-0-55gb-of-private-memory-99-ram-uti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "broken-character",
+      "say": "My character is broken or can't use anything",
+      "also": [
+        "mobiGlas missing",
+        "mobiGlas won't open",
+        "invisible",
+        "head missing",
+        "arm stuck up",
+        "floating ball",
+        "box stuck in my hands",
+        "undersuit won't come off"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Press Escape and choose Exit to Menu.",
+        "Open character customization and change your looks a few times.",
+        "Enter the game again.",
+        "No change? Do the same once more."
+      ],
+      "still": [
+        "Customization is locked? Your old body is still in the game, so wait a while.",
+        "Undersuit won't come off? Try clothes on in a shop, exit to the menu while you do, then enter again.",
+        "Crash while you make your character? Set the display to Windowed in the options, then try again.",
+        "Last step: Character Repair, in your account settings on the RSI website. Then stay logged out for at least an hour.",
+        "The repair can't be undone. You start at your wake-up place with your gear in the inventory. Money, ranks and ships stay."
+      ],
+      "why": "A fault in the game has hit your character or its wrist computer, the mobiGlas.",
+      "avoid": "Don't pick something up while you hold another thing: it can get stuck to you.",
+      "go": null,
+      "related": [
+        "ship-doors-wont-open",
+        "stuck-in-wall",
+        "report-bug-or-player"
+      ],
+      "sources": [
+        {
+          "title": "Official help: In-Game Character Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360012619613-In-Game-Character-Issues",
+          "date": "2026-05-20",
+          "patch": null
+        },
+        {
+          "title": "Official help: mobiGlas Issues and Troubleshooting",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/15318528567831-mobiGlas-Issues-and-Troubleshooting",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Character Repair",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041509433-Character-Repair",
+          "date": "2026-08-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Character Creation Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360047155574-Character-Creation-Issues",
+          "date": "2026-05-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "friends-cant-join",
+      "say": "My friend can't join me",
+      "also": [
+        "party",
+        "invite doesn't work",
+        "play together",
+        "another server",
+        "server full",
+        "add a friend"
+      ],
+      "kind": "the game itself",
+      "now": [
+        "Both of you enter the game once, so that the Friends bar works.",
+        "Press Escape, choose Exit to Menu and add each other in the Friends bar.",
+        "In the game, press F11, pick your friend and send a party invite.",
+        "Your friend presses [ to accept.",
+        "New start? Let the party leader enter first; the others accept the message that follows."
+      ],
+      "still": [
+        "\"Server Full\"? Meet in the main menu and enter together as a party.",
+        "Your friend can't get into your hangar? Only party members can."
+      ],
+      "why": "A party brings you to the same server; alone you may land on different ones.",
+      "avoid": "Don't join parties of strangers: they may get into your hangar and ship.",
+      "go": null,
+      "related": [
+        "play-with-friends",
+        "same-server",
+        "visit-hangar"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Playing with Friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Beginner's Guide 2026: Your First Session",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    }
+  ]
+}

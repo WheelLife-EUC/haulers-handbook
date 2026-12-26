@@ -1,7 +1,7 @@
 node_modules/
-dist/
-data/
-screenshots/
+/dist/
+/data/
+/screenshots/
 *.zip
 *.log
 .env*

@@ -1,0 +1,4425 @@
+{
+  "answers": [
+    {
+      "id": "get-up-and-walk",
+      "ask": "How do I get up, walk and use things?",
+      "also": [
+        "get out of bed",
+        "get up",
+        "stand up",
+        "can't move",
+        "walk",
+        "move",
+        "run",
+        "crouch",
+        "sit down",
+        "open a door",
+        "use something",
+        "leave my seat",
+        "get out of my seat",
+        "first keys",
+        "keyboard",
+        "get out of my ship",
+        "exit my ship",
+        "get into my ship",
+        "enter my ship",
+        "use an elevator",
+        "call an elevator",
+        "pick something up"
+      ],
+      "kind": "moving around",
+      "short": "Press Y to get up, walk with W, A, S and D, and press F to use what you look at.",
+      "steps": [
+        "Press Y to get up from a bed or a chair.",
+        "Walk with W, A, S and D, and look around with the mouse.",
+        "Hold Left Shift to run, press Space to jump and C to crouch.",
+        "Look at a door, a seat or a screen and press F to use it.",
+        "Hold F to see everything you can do there, then click one.",
+        "Hold Y to leave the seat of a ship."
+      ],
+      "keys": [
+        {
+          "action": "Get up",
+          "keys": "Y"
+        },
+        {
+          "action": "Walk",
+          "keys": "W A S D"
+        },
+        {
+          "action": "Run",
+          "keys": "Left Shift"
+        },
+        {
+          "action": "Jump",
+          "keys": "Space"
+        },
+        {
+          "action": "Crouch",
+          "keys": "C"
+        },
+        {
+          "action": "Use what you look at",
+          "keys": "F"
+        },
+        {
+          "action": "See all choices",
+          "keys": "Hold F"
+        },
+        {
+          "action": "Leave the seat",
+          "keys": "Hold Y"
+        },
+        {
+          "action": "Light",
+          "keys": "T"
+        }
+      ],
+      "note": "The helper lists all the other keys too.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "change-keys",
+        "find-way-in-city",
+        "interaction-mode"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "open-mobiglas",
+      "ask": "How do I open the mobiGlas?",
+      "also": [
+        "wrist computer",
+        "phone",
+        "menu",
+        "apps",
+        "main menu in game"
+      ],
+      "kind": "moving around",
+      "short": "Press F1 to open your mobiGlas, the wrist computer you use for jobs, maps, friends, money and your ship.",
+      "steps": [
+        "Press F1 to open it.",
+        "Pick an app from the row at the bottom.",
+        "Open Contracts to find paid jobs.",
+        "Open Maps to choose where to go.",
+        "Open Comms to find friends and chat.",
+        "Open Assets to see where your things are. In 5.0 it may never finish loading.",
+        "Press F1 again to close it."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        },
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Friends and chat",
+          "keys": "F11"
+        }
+      ],
+      "note": "The Landing app, which refuels and repairs your ship, only works while you sit in the pilot seat of a landed ship.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "take-job",
+        "use-the-map",
+        "play-with-friends",
+        "things-in-another-place"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-the-map",
+      "ask": "How do I use the map?",
+      "also": [
+        "starmap",
+        "navigation",
+        "find a place",
+        "waypoint",
+        "route",
+        "marker",
+        "where am i",
+        "explore a moon",
+        "explore"
+      ],
+      "kind": "moving around",
+      "short": "Press F2, search for a place, click it and press R to plan a route.",
+      "steps": [
+        "Press F2 to open the map.",
+        "Type the name of a place in the search box.",
+        "Click the place in the list.",
+        "Press R, or click Route to this Location, to plan a route there.",
+        "Press 2 to go back to your own position.",
+        "Press C to clear the route when you are done."
+      ],
+      "keys": [
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Plan a route",
+          "keys": "R"
+        },
+        {
+          "action": "Clear the route",
+          "keys": "C"
+        },
+        {
+          "action": "Show where I am",
+          "keys": "2"
+        },
+        {
+          "action": "Map of the place I am in",
+          "keys": "1"
+        },
+        {
+          "action": "Zoom",
+          "keys": "Mouse wheel"
+        },
+        {
+          "action": "Turn the map",
+          "keys": "Hold left mouse"
+        },
+        {
+          "action": "Move the map",
+          "keys": "Hold right mouse"
+        }
+      ],
+      "note": "On foot in a city or station, press 1 for the map of that place, which can guide you to a spot inside it.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "quantum-travel",
+        "lost-in-city",
+        "job-no-marker"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: quantum travel",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "date": "2025-06-12",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "find-way-in-city",
+      "ask": "How do I get from my room to my ship?",
+      "also": [
+        "find my way in a city",
+        "lost",
+        "leave the city",
+        "spaceport",
+        "train",
+        "tram",
+        "shuttle",
+        "habs",
+        "lorville",
+        "area 18",
+        "new babbage",
+        "orison",
+        "exit",
+        "walk from my bed to the spaceport",
+        "walk to my ship",
+        "call the train",
+        "where is the train"
+      ],
+      "kind": "moving around",
+      "short": "Take the elevator down, follow the signs to the spaceport train or shuttle, and call your ship at a terminal there.",
+      "steps": [
+        "Press Y to get up. If you start in your hangar, go to step 7.",
+        "Leave your room and take the elevator down to the lobby.",
+        "Follow the signs to the spaceport train, or to the shuttle in Orison.",
+        "In Lorville, stand well away from the tram doors: a bug there can kill you.",
+        "Ride to the spaceport and get off.",
+        "Follow the signs to the hangars until you see a row of terminals.",
+        "Press F at a terminal and retrieve your ship.",
+        "Take the elevator to the hangar it shows you."
+      ],
+      "keys": [
+        {
+          "action": "Get up",
+          "keys": "Y"
+        },
+        {
+          "action": "Use something",
+          "keys": "F"
+        },
+        {
+          "action": "Map",
+          "keys": "F2"
+        }
+      ],
+      "note": "You pass Metro Center and Teasa Spaceport in Lorville, ArcCorp Plaza and Riker Memorial Spaceport in Area 18, the Metroloop in New Babbage, and Providence Platform and August Dunlow Spaceport in Orison.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "lost-in-city",
+        "call-ship",
+        "mistake-stand-at-the-tram-doors",
+        "take-off"
+      ],
+      "sources": [
+        {
+          "title": "Official help: leaving Lorville",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403313-Now-Leaving-Lorville",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: leaving Area 18",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360047674554-Now-Leaving-Area18",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: leaving New Babbage",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403193-Now-Leaving-New-Babbage",
+          "date": "2025-06-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: leaving Orison",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/32579562665239-Now-Leaving-Orison",
+          "date": "2025-06-18",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: first session",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantum-travel",
+      "ask": "How do I fly far away with the quantum drive?",
+      "also": [
+        "quantum travel",
+        "travel",
+        "quantum jump",
+        "long distance",
+        "fast travel",
+        "fly to another planet",
+        "nav mode",
+        "travel mode",
+        "qt",
+        "use quantum travel",
+        "fly to a moon",
+        "get to another planet"
+      ],
+      "kind": "moving around",
+      "short": "Pick a place on the map, switch your ship to NAV mode (its travel mode), point at the marker and hold left mouse.",
+      "steps": [
+        "Press F2, click your destination and press R to plan the route.",
+        "Fly up until you have left the planet and its air.",
+        "Hold B to switch to NAV mode.",
+        "If your display doesn't say QT (quantum travel), click the middle mouse button until it does.",
+        "Point your ship's nose at the marker.",
+        "Wait until your display shows that the drive is ready.",
+        "Hold left mouse until the jump starts.",
+        "When you arrive, hold B again to switch back."
+      ],
+      "keys": [
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Plan a route",
+          "keys": "R"
+        },
+        {
+          "action": "Switch travel mode on or off",
+          "keys": "Hold B"
+        },
+        {
+          "action": "Choose the quantum drive",
+          "keys": "Middle mouse"
+        },
+        {
+          "action": "Start the jump",
+          "keys": "Hold left mouse"
+        }
+      ],
+      "note": "NAV mode turns off your weapons and shields, and in 5.0 a route can wrongly lead through the star, so look at it before you jump.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "quantum-wont-start",
+        "quantum-interrupted",
+        "fly-to-another-system",
+        "nav-scm"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: quantum travel",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "date": "2025-06-12",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fly-to-another-system",
+      "ask": "How do I fly to another star system?",
+      "also": [
+        "jump point",
+        "jump gate",
+        "gateway",
+        "wormhole",
+        "tunnel",
+        "jump module",
+        "jump drive",
+        "leave stanton",
+        "go to pyro",
+        "go to nyx",
+        "nyx i",
+        "get to Pyro",
+        "get to Nyx"
+      ],
+      "kind": "moving around",
+      "short": "Travel to the gateway station named after the system, then fly through the jump point next to it, a tunnel between two systems.",
+      "steps": [
+        "Press F1 and check in the Vehicles app that your ship has a jump module.",
+        "Fill up both fuels, normal and quantum.",
+        "Press F2, search for the gateway, such as Nyx Gateway, and press R.",
+        "Travel there with the quantum drive and slow down near the jump point.",
+        "Stay in NAV mode with QT on your display and fly through the rings.",
+        "Hold still until your display says Activate Jump Point, then click left mouse.",
+        "Fly in and steer through the middle of the tunnel, around walls and pillars.",
+        "Fly clear of the exit, then check your fuel and plan the next route."
+      ],
+      "keys": [
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Plan a route",
+          "keys": "R"
+        },
+        {
+          "action": "Switch travel mode on",
+          "keys": "Hold B"
+        },
+        {
+          "action": "Choose the quantum drive",
+          "keys": "Middle mouse"
+        },
+        {
+          "action": "Open the jump point",
+          "keys": "Left mouse"
+        }
+      ],
+      "note": "If you leave NAV mode inside the tunnel, the jump fails. Most ships have a jump module, the part this trip needs, but the Aurora Mk I has none, except the LX: buy one first (size 1, called Explorer). In Pyro no police protects you.",
+      "go": {
+        "screen": "places",
+        "params": {
+          "q": "gateway"
+        }
+      },
+      "related": [
+        "jump-point-wont-open",
+        "mistake-start-in-pyro",
+        "refuel-repair-restock",
+        "jump-point"
+      ],
+      "sources": [
+        {
+          "title": "SC Quick Guides: jump points",
+          "url": "https://scquickguides.com/guides/jump-points/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Wiki: Aurora Mk I MR, list of parts",
+          "url": "https://starcitizen.tools/Aurora_Mk_I_MR",
+          "date": "2026-12-15",
+          "patch": null
+        },
+        {
+          "title": "Wiki: Pyro system",
+          "url": "https://starcitizen.tools/Pyro_system",
+          "date": "2026-09-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "float-in-space",
+      "ask": "How do I move outside my ship in space?",
+      "also": [
+        "eva",
+        "spacewalk",
+        "zero gravity",
+        "zero g",
+        "float",
+        "weightless",
+        "leave my ship in space",
+        "space suit",
+        "oxygen",
+        "oxypen"
+      ],
+      "kind": "moving around",
+      "short": "Put on an undersuit and a helmet, then float with W, A, S, D, Space and Left Ctrl.",
+      "steps": [
+        "Put on an undersuit, the thin suit under armor, and a helmet: there is no air outside.",
+        "Press X to stop your ship, then hold Y to leave your seat.",
+        "Go out through a door, a ramp or the airlock.",
+        "Move with W, A, S and D, and turn with the mouse.",
+        "Hold Space to go up and Left Ctrl to go down.",
+        "Hold X to stop before you reach something.",
+        "Go back in before your oxygen runs out."
+      ],
+      "keys": [
+        {
+          "action": "Move",
+          "keys": "W, A, S, D"
+        },
+        {
+          "action": "Up",
+          "keys": "Space"
+        },
+        {
+          "action": "Down",
+          "keys": "Left Ctrl"
+        },
+        {
+          "action": "Roll",
+          "keys": "Q or E"
+        },
+        {
+          "action": "Stop",
+          "keys": "Hold X"
+        },
+        {
+          "action": "Faster",
+          "keys": "Hold Left Shift"
+        },
+        {
+          "action": "Let go of a surface",
+          "keys": "Y"
+        }
+      ],
+      "note": "If your oxygen gets low, take an OxyPen into your hand and hold left mouse to use it. Shops sell them.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "OxyPen"
+        }
+      },
+      "related": [
+        "no-oxygen",
+        "eva",
+        "undersuit"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: first session",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "call-ship",
+      "ask": "How do I call my ship?",
+      "also": [
+        "spawn ship",
+        "get my ship",
+        "asop",
+        "retrieve",
+        "fleet manager",
+        "where is my ship",
+        "deliver ship",
+        "summon",
+        "change ships",
+        "switch ships",
+        "swap ships",
+        "use another ship"
+      ],
+      "kind": "my ship",
+      "short": "Use a Fleet Manager terminal, which players call ASOP, and press Retrieve.",
+      "steps": [
+        "Find a Fleet Manager terminal in a station, spaceport or hangar.",
+        "Press F to use it and find your ship in the list.",
+        "If the ship is somewhere else, choose Deliver and wait.",
+        "Press Retrieve.",
+        "Take the elevator to the hangar it shows you.",
+        "Follow the marker to your ship."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "If a terminal shows no Deliver button, as can happen at Levski and Checkmate, restart the game or try another place.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "ship-gone",
+        "ship-stored-elsewhere",
+        "store-ship"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: getting started",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "store-ship",
+      "ask": "How do I put my ship away?",
+      "also": [
+        "store ship",
+        "park",
+        "garage",
+        "save my ship",
+        "hangar",
+        "despawn"
+      ],
+      "kind": "my ship",
+      "short": "Land in a hangar, get out and press Store at a Fleet Manager terminal.",
+      "steps": [
+        "Land in the hangar you were given.",
+        "Hold Y to leave your seat.",
+        "Get out of the ship.",
+        "Press F at a Fleet Manager terminal.",
+        "Find your ship in the list and press Store.",
+        "Check that the list now shows it as stored."
+      ],
+      "keys": [
+        {
+          "action": "Leave your seat",
+          "keys": "Hold Y"
+        },
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "In Area 18, use a terminal outside the hangar: storing from inside can freeze you, a known bug. If it does, exit to the menu and come back.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "call-ship",
+        "log-out-safely"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "claim-ship",
+      "ask": "How do I get my ship back after it was destroyed?",
+      "also": [
+        "claim",
+        "insurance",
+        "ship blew up",
+        "lost ship",
+        "crashed",
+        "expedite",
+        "replacement"
+      ],
+      "kind": "my ship",
+      "short": "Claim it at a Fleet Manager terminal, free with standard parts or for a fee with the parts you saved.",
+      "steps": [
+        "Press F at a Fleet Manager terminal.",
+        "Find the lost ship and choose Claim.",
+        "Choose Claim Default Loadout for a free ship with standard parts, which takes longer.",
+        "Or choose Claim Insured Loadout and pay for your saved parts, which is quicker.",
+        "Pay the extra fee only if you want the ship even sooner.",
+        "Wait until the time is up, which takes longer for expensive ships.",
+        "Press Retrieve and take the elevator to the hangar it shows you."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "Don't claim a ship that is only parked somewhere else, because the old one stops working. Cargo, missiles and bombs don't come back.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "ship-destroyed",
+        "how-insurance-works",
+        "mistake-claim-a-loaded-ship",
+        "ship-gone"
+      ],
+      "sources": [
+        {
+          "title": "Official post on vehicle insurance",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/alpha-4-8-vehicle-insurance-and-item-bricking-upda",
+          "date": "2026-07-16",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "Patch notes for 4.10 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": "4.10.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: ship insurance",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "take-off",
+      "ask": "How do I take off?",
+      "also": [
+        "start my ship",
+        "fly",
+        "engines on",
+        "power on",
+        "flight ready",
+        "leave the hangar",
+        "launch",
+        "permission",
+        "climb away from the city"
+      ],
+      "kind": "my ship",
+      "short": "Switch the ship on with Right Alt + R, ask for take-off with Left Alt + N and rise with Space.",
+      "steps": [
+        "Press F at the pilot seat to sit down.",
+        "Press Right Alt + R to switch the ship on.",
+        "Press Left Alt + N to ask for take-off.",
+        "No answer? Press F11, open Friends and call the landing service at the top.",
+        "Wait until the hangar doors are fully open, above you or ahead.",
+        "Hold Space to rise.",
+        "Hold W to fly out slowly.",
+        "Press N to raise the landing gear once you are outside."
+      ],
+      "keys": [
+        {
+          "action": "Switch the ship on",
+          "keys": "Right Alt + R"
+        },
+        {
+          "action": "Ask for take-off",
+          "keys": "Left Alt + N"
+        },
+        {
+          "action": "Call the landing service",
+          "keys": "F11"
+        },
+        {
+          "action": "Up",
+          "keys": "Space"
+        },
+        {
+          "action": "Forward",
+          "keys": "W"
+        },
+        {
+          "action": "Landing gear",
+          "keys": "N"
+        }
+      ],
+      "note": "If you can't see the way out, press F4 for the outside view and hold Z to look around.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "hangar-doors-wont-open",
+        "ship-wont-start",
+        "quantum-travel",
+        "land"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: getting started",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "land",
+      "ask": "How do I land?",
+      "also": [
+        "landing",
+        "autoland",
+        "request landing",
+        "hangar",
+        "pad",
+        "atc",
+        "landing gear",
+        "touch down"
+      ],
+      "kind": "my ship",
+      "short": "Ask for a landing spot with Left Alt + N when you are close, fly there and hold N to land by itself.",
+      "steps": [
+        "Fly to within about 5 km of the spaceport or station.",
+        "Press Left Alt + N to ask for a landing spot.",
+        "Follow the marker to your hangar or pad.",
+        "Press N to put the landing gear down.",
+        "Slow down and stop above the landing spot.",
+        "Hold N and let the ship land by itself.",
+        "Or hold Left Ctrl to sink down slowly yourself."
+      ],
+      "keys": [
+        {
+          "action": "Ask for a landing spot",
+          "keys": "Left Alt + N"
+        },
+        {
+          "action": "Landing gear",
+          "keys": "N"
+        },
+        {
+          "action": "Land by itself",
+          "keys": "Hold N"
+        },
+        {
+          "action": "Down",
+          "keys": "Left Ctrl"
+        },
+        {
+          "action": "Stop",
+          "keys": "X"
+        }
+      ],
+      "note": "Small outposts have no landing service, so use any free pad there. Stay out of no-fly zones, or your ship may be taken away (impounded).",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "no-landing-clearance",
+        "mistake-land-without-asking",
+        "refuel-repair-restock",
+        "store-ship"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: landing and docking",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "dock",
+      "ask": "How do I dock at a station?",
+      "also": [
+        "docking",
+        "docking port",
+        "docking collar",
+        "airlock",
+        "big ship",
+        "large ship"
+      ],
+      "kind": "my ship",
+      "short": "Ask the station for a port, line your ship up until the guide turns green, then press Right Alt + N.",
+      "steps": [
+        "Fly to within about 5 km of the station.",
+        "Press Left Alt + N to ask for a place.",
+        "If you get a docking port, follow the marker to it.",
+        "Steer until the lines meet and the dots turn green.",
+        "Move closer until the square is as big as the circle.",
+        "Press Right Alt + N to dock, or the key that your screen names.",
+        "Stay in your seat until the ship is locked in place."
+      ],
+      "keys": [
+        {
+          "action": "Ask for a place",
+          "keys": "Left Alt + N"
+        },
+        {
+          "action": "Dock",
+          "keys": "Right Alt + N"
+        },
+        {
+          "action": "Docking camera",
+          "keys": "Hold 0"
+        }
+      ],
+      "note": "Only larger ships that can dock get a port, and all others are sent to a hangar or pad.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "land",
+        "refuel-repair-restock",
+        "no-landing-clearance"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: landing and docking",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "refuel-repair-restock",
+      "ask": "How do I refuel, repair and reload my ship?",
+      "also": [
+        "fuel",
+        "hydrogen",
+        "quantum fuel",
+        "fix ship",
+        "damage",
+        "ammo for ship",
+        "missiles",
+        "restock",
+        "landing services",
+        "maintenance",
+        "rearm",
+        "refuel"
+      ],
+      "kind": "my ship",
+      "short": "Land at a station or city, stay in the pilot seat and use the Landing app in your mobiGlas.",
+      "steps": [
+        "Land on a pad or in a hangar at a station or city.",
+        "Stay in the pilot seat until the hangar doors are closed.",
+        "Press F1 and open the Landing app, also called Landing Services.",
+        "No choices shown? Wait a few minutes, then close the mobiGlas and open it again.",
+        "Choose repair, restock or refuel.",
+        "Check the price and confirm.",
+        "Wait until it is done."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        }
+      ],
+      "note": "Nothing on the ground on Nyx I refuels or repairs ships, so use People's Service Station Delta for that.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "out-of-fuel",
+        "ship-damaged",
+        "land"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: refuel, repair and restock",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official questions and answers about 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "change-ship-parts",
+      "ask": "How do I change my ship's weapons and parts?",
+      "also": [
+        "upgrade ship",
+        "loadout",
+        "components",
+        "guns",
+        "shields",
+        "power plant",
+        "cooler",
+        "missiles",
+        "vehicle loadout manager",
+        "save loadout",
+        "insure loadout"
+      ],
+      "kind": "my ship",
+      "short": "Use the Vehicles app in your mobiGlas while your ship is stored where you are.",
+      "steps": [
+        "Buy a part that fits, or bring one you found.",
+        "Go to the place where your ship is stored.",
+        "Press F1 and open the Vehicles app.",
+        "Pick your ship, then the slot you want to change.",
+        "Choose the new part and save.",
+        "Call the ship at a Fleet Manager terminal.",
+        "Choose Insure Loadout there, so you can claim these parts later."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        },
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "Rented ships keep the parts they came with. In 5.0, naming a ship can delete parts you added, so take them off first.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "mistake-uninsured-parts",
+        "insure-loadout",
+        "part-size",
+        "part-grade"
+      ],
+      "sources": [
+        {
+          "title": "Official post on vehicle insurance",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/alpha-4-8-vehicle-insurance-and-item-bricking-upda",
+          "date": "2026-07-16",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "Patch notes for 4.8 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.8.0",
+          "date": "2026-12-06",
+          "patch": "4.8.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Wiki: ship renting",
+          "url": "https://starcitizen.tools/Ship_renting",
+          "date": "2026-09-24",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: ship insurance",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "scan",
+      "ask": "How do I scan something?",
+      "also": [
+        "scanner",
+        "ping",
+        "radar",
+        "find ore",
+        "find wrecks",
+        "identify ship",
+        "scanning mode",
+        "signal"
+      ],
+      "kind": "my ship",
+      "short": "Hold and release Tab to find things around you, then press V and hold left mouse to scan one.",
+      "steps": [
+        "Hold Tab, then let go to send out a ping.",
+        "Look for new markers around you.",
+        "Press V to switch to scanning mode.",
+        "Point the circle on your display at the target.",
+        "Hold left mouse until the bar is full.",
+        "If the scan stays weak, fly closer or turn the mouse wheel.",
+        "Press V again to stop scanning."
+      ],
+      "keys": [
+        {
+          "action": "Ping",
+          "keys": "Hold and release Tab"
+        },
+        {
+          "action": "Scanning mode",
+          "keys": "V"
+        },
+        {
+          "action": "Scan",
+          "keys": "Hold left mouse"
+        },
+        {
+          "action": "Wider or narrower scan",
+          "keys": "Mouse wheel"
+        }
+      ],
+      "note": "A ping also gives away your own position to others.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "ping",
+        "mine-with-ship",
+        "scrape-hull"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: mining basics",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007611573-Mining-Basics",
+          "date": "2026-06-08",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-inventory",
+      "ask": "How do I use my inventory and put on armor?",
+      "also": [
+        "backpack",
+        "bag",
+        "equip",
+        "armor",
+        "helmet",
+        "take off my helmet",
+        "clothes",
+        "undersuit",
+        "loot",
+        "drop item",
+        "wear",
+        "gear",
+        "change clothes",
+        "change armor",
+        "pick things up"
+      ],
+      "kind": "my character",
+      "short": "Press I, then drag things between your character and the storage next to you.",
+      "steps": [
+        "Press I to open your inventory.",
+        "Find your own things on the left and nearby storage on the right.",
+        "Drag an undersuit onto your character first, because armor needs one.",
+        "Drag armor, a helmet and weapons onto your character.",
+        "Drag smaller things into your armor or backpack to carry them.",
+        "Right-click a thing to see more choices.",
+        "Drag a thing onto the hand icon to drop it."
+      ],
+      "keys": [
+        {
+          "action": "Inventory",
+          "keys": "I"
+        },
+        {
+          "action": "Search a body or box",
+          "keys": "Hold I"
+        },
+        {
+          "action": "Put helmet on or off",
+          "keys": "Right Alt + H"
+        }
+      ],
+      "note": "Don't swap armor while you search a body with full bags: in 5.0 the things that don't fit are gone for good.",
+      "go": {
+        "screen": "search",
+        "params": {}
+      },
+      "related": [
+        "store-and-move-things",
+        "things-in-another-place",
+        "mistake-swap-armor-with-a-full-backpack",
+        "undersuit"
+      ],
+      "sources": [
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: equipping your character",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "store-and-move-things",
+      "ask": "How do I store my things and move them somewhere else?",
+      "also": [
+        "item bank",
+        "local storage",
+        "storage access",
+        "stash",
+        "transfer items",
+        "lost items",
+        "where are my things",
+        "move gear",
+        "warehouse",
+        "bank",
+        "store my stuff"
+      ],
+      "kind": "my character",
+      "short": "Put things into local storage at a Storage Access kiosk, or carry them to another place in your backpack or ship.",
+      "steps": [
+        "Press F at a Storage Access kiosk in your room, a hangar or a station.",
+        "Drag things into local storage to keep them safe.",
+        "To move them, take them out again at the same place.",
+        "Put them in your backpack or in your ship's storage.",
+        "Fly to the new place.",
+        "Put them into local storage at a kiosk there.",
+        "Don't leave things lying in a hangar away from home, because they disappear."
+      ],
+      "keys": [
+        {
+          "action": "Use the kiosk",
+          "keys": "F"
+        },
+        {
+          "action": "Inventory",
+          "keys": "I"
+        }
+      ],
+      "note": "Each place has its own storage. Boxes of 1 SCU (the size of a small cargo box) or more only go through the freight elevator. The Assets app shows where things are, but in 5.0 it may never finish loading.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "list": "stash"
+        }
+      },
+      "related": [
+        "things-in-another-place",
+        "local-storage",
+        "use-inventory",
+        "mistake-best-gear-in-backpack"
+      ],
+      "sources": [
+        {
+          "title": "Official help: personal inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Wiki: storage kiosks",
+          "url": "https://starcitizen.tools/Storage_access_kiosk",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: first session",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "heal-myself",
+      "ask": "How do I heal myself?",
+      "also": [
+        "how do I heal",
+        "medpen",
+        "hospital",
+        "injury",
+        "injured",
+        "bleeding",
+        "health",
+        "clinic",
+        "medical bed",
+        "drug level",
+        "overdose",
+        "dizzy",
+        "drunk",
+        "limping",
+        "doctor"
+      ],
+      "kind": "my character",
+      "short": "Use a MedPen for lost health, and a medical bed in a clinic or hospital for real injuries.",
+      "steps": [
+        "Hold 4 and pick the MedPen on the wheel.",
+        "Hold left mouse to use it on yourself.",
+        "Still limping or weak? Go to a clinic, or to a hospital for a bad injury.",
+        "Check in at the terminal in the lobby.",
+        "Follow the signs to the room it gives you.",
+        "Press F at the bed to lie down, which restores your health.",
+        "Open the Treatment tab to heal your injuries."
+      ],
+      "keys": [
+        {
+          "action": "Pick a MedPen",
+          "keys": "Hold 4"
+        },
+        {
+          "action": "Use it on yourself",
+          "keys": "Hold left mouse"
+        },
+        {
+          "action": "Use the bed",
+          "keys": "F"
+        }
+      ],
+      "note": "Too many pens make you ill, so keep your blood drug level under 50 percent.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "MedPen"
+        }
+      },
+      "related": [
+        "injury-wont-heal",
+        "mistake-pen-after-pen",
+        "hurt-or-bleeding",
+        "medical-bed"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: healing",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Official medical guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": "4.3.1"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: medical",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: fighting on foot",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "choose-wake-up-place",
+      "ask": "How do I choose where I wake up after I die?",
+      "also": [
+        "respawn",
+        "imprint",
+        "regeneration",
+        "regen",
+        "spawn point",
+        "home",
+        "set spawn",
+        "die",
+        "death",
+        "clone",
+        "where do I spawn"
+      ],
+      "kind": "my character",
+      "short": "Transfer your imprint, the saved copy you wake up from, at a hospital or clinic near where you play.",
+      "steps": [
+        "Go to a hospital or a station clinic.",
+        "Use a regeneration terminal there, or the screen at a medical bed.",
+        "Choose Transfer Imprint.",
+        "Confirm. If you die within its range you now wake up there, otherwise at home.",
+        "To undo it, transfer your imprint back to your home the same way."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "This does not work on the ground on Nyx I, so use People's Service Station Delta if you play there. The simplest beds in ships only reach 50 kilometers.",
+      "go": {
+        "screen": "places",
+        "params": {}
+      },
+      "related": [
+        "where-you-wake-up",
+        "mistake-respawn-far-away",
+        "imprint",
+        "lost-on-death"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official questions and answers about 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official medical guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": "4.3.1"
+        },
+        {
+          "title": "Official help: healing",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: medical",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "change-keys",
+      "ask": "How do I change the keys?",
+      "also": [
+        "keybindings",
+        "controls",
+        "rebind",
+        "joystick",
+        "gamepad",
+        "controller",
+        "settings",
+        "unbind",
+        "mouse",
+        "learn the keys",
+        "which keys"
+      ],
+      "kind": "my character",
+      "short": "Press Esc, open Options, go to Keybindings and then to Advanced Controls Customization.",
+      "steps": [
+        "Open Options at the bottom left of the main menu, or press Esc in the game.",
+        "Choose Keybindings, then Advanced Controls Customization.",
+        "Find the action you want to change.",
+        "Double-click it, then press the new key.",
+        "If other actions already use that key, choose what to do with them.",
+        "Right-click an action if you want to remove its key.",
+        "Save your setup under Control Profiles."
+      ],
+      "keys": [
+        {
+          "action": "Game menu",
+          "keys": "Esc"
+        }
+      ],
+      "note": "If your controls go wrong, reset them to the defaults under Control Profiles.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "get-up-and-walk",
+        "hotas-hosas"
+      ],
+      "sources": [
+        {
+          "title": "Official help: setting keys",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000134267-Set-up-keybindings-for-your-peripherals",
+          "date": "2026-02-17",
+          "patch": null
+        },
+        {
+          "title": "Official help: saving your keys",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000183328-Create-export-and-import-custom-profiles",
+          "date": "2026-02-17",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: voice and head tracking",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360009579674-FOIP-VOIP-and-Freelook-Guide",
+          "date": "2025-02-11",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "change-camera",
+      "ask": "How do I see myself or my ship from outside?",
+      "also": [
+        "camera",
+        "third person",
+        "third-person view",
+        "outside view",
+        "see my character",
+        "look behind me",
+        "look around",
+        "zoom"
+      ],
+      "kind": "my character",
+      "short": "Press F4 to look from outside. Press it again until you are back in your own view.",
+      "steps": [
+        "Press F4. It works on foot and in a ship.",
+        "In a ship, press F4 again for the next view.",
+        "Turn the mouse wheel to move closer or farther away.",
+        "Hold Z and move the mouse to look around. Your ship keeps its course.",
+        "Hold the comma key to look behind you."
+      ],
+      "keys": [
+        {
+          "action": "View from outside, next view",
+          "keys": "F4"
+        },
+        {
+          "action": "Closer or farther away",
+          "keys": "Mouse wheel"
+        },
+        {
+          "action": "Look around without steering",
+          "keys": "Hold Z"
+        },
+        {
+          "action": "Look behind you",
+          "keys": "Hold comma"
+        }
+      ],
+      "note": null,
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "change-keys"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "log-out-safely",
+      "ask": "How do I leave the game safely?",
+      "also": [
+        "log out",
+        "logout",
+        "log off",
+        "exit game",
+        "quit",
+        "stop playing",
+        "save my game",
+        "save",
+        "bed log",
+        "close the game",
+        "sleep"
+      ],
+      "kind": "my character",
+      "short": "Store your ship and your valuables at a station or city, then press Esc and choose Exit to Menu.",
+      "steps": [
+        "Land at a station or city and store your ship at a Fleet Manager terminal.",
+        "Put valuables into local storage at a Storage Access kiosk.",
+        "Put away what you hold in your hands, or it may be gone next time.",
+        "Press Esc and choose Exit to Menu.",
+        "If a warning says you stay in the game, cancel and find a safe place first.",
+        "Far from any station? Lie down in your ship's bed and choose Log Out."
+      ],
+      "keys": [
+        {
+          "action": "Game menu",
+          "keys": "Esc"
+        },
+        {
+          "action": "Use a kiosk or a bed",
+          "keys": "F"
+        }
+      ],
+      "note": "Never quit in the middle of a tutorial. RSI Support also advises against logging out in a ship's bed, because it can cause login errors.",
+      "go": null,
+      "related": [
+        "store-ship",
+        "store-and-move-things",
+        "bed-log"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: login errors 30009 and 30018",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360038342233-Error-Code-30009-30018",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: first session",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: fighting on foot",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "report-bug-or-player",
+      "ask": "How do I report a bug or a player?",
+      "also": [
+        "issue council",
+        "support ticket",
+        "cheater",
+        "harassment",
+        "block",
+        "mute",
+        "mute a player",
+        "griefer",
+        "complaint",
+        "glitch",
+        "crash"
+      ],
+      "kind": "my character",
+      "short": "Report a bug on the Issue Council website, and a player with a support ticket that includes proof.",
+      "steps": [
+        "For a bug, open the Issue Council website and sign in.",
+        "Search whether someone has already reported it.",
+        "Add to that report, or write a new one.",
+        "For a player, save a screenshot or video and note the time.",
+        "Send it with a support ticket on the official support website.",
+        "To stop their messages, press F11 and right-click their name.",
+        "Choose Block Player."
+      ],
+      "keys": [
+        {
+          "action": "Friends and chat",
+          "keys": "F11"
+        }
+      ],
+      "note": "The game itself has no button for reporting players, according to the support team in December 2025.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "Guide:Bug reporting"
+        }
+      },
+      "related": [
+        "block-a-player",
+        "known-bugs-5-0",
+        "issue-council",
+        "griefing"
+      ],
+      "sources": [
+        {
+          "title": "Official help: reporting bugs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115009643527-Bug-Reports-Using-the-Issue-Council",
+          "date": "2026-05-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: reporting players",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008048994-Reporting-Player-Misconduct",
+          "date": "2025-12-18",
+          "patch": null
+        },
+        {
+          "title": "Official help: blocking players",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36924856909079-In-Game-Block-Tool",
+          "date": "2025-12-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "buy-in-shop",
+      "ask": "How do I buy something in a shop?",
+      "also": [
+        "shopping",
+        "store",
+        "kiosk",
+        "buy gear",
+        "buy armor",
+        "buy weapon",
+        "purchase",
+        "where do my purchases go",
+        "buy a backpack for what I find"
+      ],
+      "kind": "money and shops",
+      "short": "Use the screen in the shop, or look at an item on display and hold F.",
+      "steps": [
+        "Press F at a shop screen to see everything it sells.",
+        "Under Choose Destination, pick yourself or local storage.",
+        "Choose the item and how many you want.",
+        "Confirm the purchase.",
+        "Or look at an item on display and hold F to buy it.",
+        "Fetch things sent to local storage at a Storage Access kiosk."
+      ],
+      "keys": [
+        {
+          "action": "Use a shop screen",
+          "keys": "F"
+        },
+        {
+          "action": "Buy an item on display",
+          "keys": "Hold F"
+        }
+      ],
+      "note": "What you buy goes to local storage unless you choose another destination.",
+      "go": {
+        "screen": "search",
+        "params": {}
+      },
+      "related": [
+        "things-in-another-place",
+        "sell-found-gear",
+        "use-inventory"
+      ],
+      "sources": [
+        {
+          "title": "Official help: shopping",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "sell-found-gear",
+      "ask": "How do I sell gear I found?",
+      "also": [
+        "sell something i found",
+        "sell loot",
+        "sell armor",
+        "sell weapons",
+        "junk",
+        "quick sell",
+        "sell items",
+        "sell what I find"
+      ],
+      "kind": "money and shops",
+      "short": "Take it to a shop that deals in that kind of item and sell it at the screen there.",
+      "steps": [
+        "Look the item up in the helper to see which shops buy it.",
+        "Put the gear in your backpack, or in local storage at that place.",
+        "Go to the shop, press F at its screen and open Sell.",
+        "Under Choose Source, pick where the gear is.",
+        "Choose the item, if the shop accepts it.",
+        "Press Sell and confirm."
+      ],
+      "keys": [
+        {
+          "action": "Use a shop screen",
+          "keys": "F"
+        }
+      ],
+      "note": "Ship parts sell in shops that stock the same part.",
+      "go": {
+        "screen": "search",
+        "params": {}
+      },
+      "related": [
+        "shop-wont-buy",
+        "buy-in-shop",
+        "mistake-swap-armor-with-a-full-backpack"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Wiki: salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "Patch notes for 4.10 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": "4.10.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "rent-ship",
+      "ask": "How do I rent a ship?",
+      "also": [
+        "rental",
+        "try a ship",
+        "borrow",
+        "hire",
+        "cheap ship",
+        "rent vehicle",
+        "rent one before you buy"
+      ],
+      "kind": "money and shops",
+      "short": "Use a rental screen at a spaceport or refinery deck and choose a ship and a number of days.",
+      "steps": [
+        "Find a rental screen at a spaceport or a refinery deck.",
+        "Choose a ship and read what it costs.",
+        "Choose how many days you want it.",
+        "Confirm and pay with aUEC, the game's money.",
+        "Call the ship at a Fleet Manager terminal."
+      ],
+      "keys": [
+        {
+          "action": "Use a rental screen",
+          "keys": "F"
+        }
+      ],
+      "note": "The time runs on while you are offline, and longer rentals cost less per day. In 5.0 a rented ship may be missing from the terminal, a known bug: restarting the router has helped some players.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "mistake-rent-for-too-long",
+        "call-ship",
+        "buy-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: renting ships",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        },
+        {
+          "title": "Wiki: ship renting",
+          "url": "https://starcitizen.tools/Ship_renting",
+          "date": "2026-09-24",
+          "patch": null
+        },
+        {
+          "title": "Wiki: refinery deck",
+          "url": "https://starcitizen.tools/Refinery_Deck",
+          "date": "2026-11-22",
+          "patch": null
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "buy-ship",
+      "ask": "How do I buy a ship with game money?",
+      "also": [
+        "purchase ship",
+        "new deal",
+        "astro armada",
+        "ship shop",
+        "auec",
+        "dealer",
+        "new ship",
+        "own a ship",
+        "save up",
+        "second ship"
+      ],
+      "kind": "money and shops",
+      "short": "Go to a ship shop, such as New Deal in Lorville or Astro Armada in Area 18, and buy at the screen.",
+      "steps": [
+        "Look up which shop sells the ship and what it costs.",
+        "Fly to that city and walk to the shop.",
+        "Press F at the shop's screen and choose the ship.",
+        "Press Purchase Ship, then Confirm Purchase.",
+        "Call the ship at a Fleet Manager terminal."
+      ],
+      "keys": [
+        {
+          "action": "Use a shop screen",
+          "keys": "F"
+        }
+      ],
+      "note": "There are no refunds, so rent the ship first if you can.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "ships-for-auec",
+        "mistake-buy-before-trying",
+        "rent-ship",
+        "call-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: buying ships with game money",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360011409454-Buying-Ships-with-aUEC",
+          "date": "2025-06-25",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "pay-fine",
+      "ask": "How do I pay a fine?",
+      "also": [
+        "ticket",
+        "penalty",
+        "impound",
+        "impounded",
+        "illegal parking",
+        "fines terminal",
+        "police",
+        "trespassing"
+      ],
+      "kind": "money and shops",
+      "short": "Use a fines terminal in the admin office of a station and choose Pay All Fines.",
+      "steps": [
+        "Fly to a station and find its admin office.",
+        "Press F at the terminal called Fines & Citations.",
+        "Read what you did and what it costs.",
+        "Choose Pay All Fines.",
+        "If your ship was impounded, go to a Fleet Manager terminal.",
+        "Find the ship in the list and choose Pay Fine."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "Pay soon, because unpaid fines grow and can make you a wanted criminal.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "ship-impounded",
+        "clear-name",
+        "got-a-fine",
+        "what-is-a-crime"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: crime rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Patch notes for 4.10.3 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.3",
+          "date": "2026-12-03",
+          "patch": "4.10.3"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "clear-name",
+      "ask": "How do I clear my name after a crime?",
+      "also": [
+        "crimestat",
+        "crime stat",
+        "wanted",
+        "prison",
+        "jail",
+        "klescher",
+        "criminal",
+        "bounty on me",
+        "hack",
+        "surrender",
+        "get rid of my CrimeStat",
+        "lose my CrimeStat"
+      ],
+      "kind": "money and shops",
+      "short": "Pay your fines or serve your time in prison, which are the two legal ways.",
+      "steps": [
+        "Look at your CrimeStat, the wanted level shown on your visor.",
+        "Pay all your fines at a fines terminal first.",
+        "If you are still wanted, choose Surrender at the fines terminal.",
+        "You go to Klescher Rehabilitation Facility, the prison.",
+        "Log out and stay offline until your time is up.",
+        "Or mine and do tasks there to get out sooner."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "In 5.0 a known bug restarts your prison time if you die there or log back in too early.",
+      "go": {
+        "screen": "guides",
+        "params": {
+          "id": "CrimeStat"
+        }
+      },
+      "related": [
+        "in-prison",
+        "pay-fine",
+        "wanted-by-law",
+        "crimestat"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: crime rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "take-job",
+      "ask": "How do I take a job?",
+      "also": [
+        "mission",
+        "contract",
+        "work",
+        "quest",
+        "accept",
+        "earn money",
+        "first job",
+        "make money",
+        "deliver a package",
+        "more deliveries for a company"
+      ],
+      "kind": "money and shops",
+      "short": "Press F1, open Contracts, pick a job and press Accept Offer.",
+      "steps": [
+        "Press F1 and open the Contracts app.",
+        "Open a category, such as hauling or delivery.",
+        "Choose a job and read the pay, the place and the time limit.",
+        "Press Accept Offer.",
+        "Open the Accepted tab and track the job.",
+        "Follow the marker on your visor."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        }
+      ],
+      "note": "Start with jobs that have evaluation or training in the name, because they open up steadier work from the same company.",
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "evaluation"
+        }
+      },
+      "related": [
+        "job-cant-accept",
+        "job-no-marker",
+        "job-wont-finish",
+        "share-a-job"
+      ],
+      "sources": [
+        {
+          "title": "Official help: missions and contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Wiki: contracts",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "drop-job",
+      "ask": "How do I drop a job?",
+      "also": [
+        "abandon mission",
+        "cancel contract",
+        "quit job",
+        "give up",
+        "remove mission",
+        "delete contract"
+      ],
+      "kind": "money and shops",
+      "short": "Open the Accepted tab in the Contracts app, select the job and press Abandon.",
+      "steps": [
+        "Press F1 and open the Contracts app.",
+        "Open the Accepted tab.",
+        "Select the job you want to drop.",
+        "Press Abandon.",
+        "Take any cargo you picked up for it back to where you got it."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        }
+      ],
+      "note": "Dropping a job can cost you points with the company, and cargo you keep can count as stolen.",
+      "go": {
+        "screen": "missions",
+        "params": {}
+      },
+      "related": [
+        "job-wont-finish",
+        "take-job",
+        "reputation"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Wiki: contracts",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Player report on dropped hauling jobs",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/is-stacking-hauling-contracts-nerfed-or-broken-in-",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-contract-boards",
+      "ask": "How do I use the contract boards on Nyx I?",
+      "also": [
+        "guild hall",
+        "notice board",
+        "career contract",
+        "personal contracts",
+        "nyx",
+        "guild contracts",
+        "job board",
+        "hub"
+      ],
+      "kind": "money and shops",
+      "short": "Fly to a hub, the main settlement of an area on Nyx I, and take a contract at a board in its guild hall.",
+      "steps": [
+        "Press F2 and find a guild hall on Nyx I.",
+        "Plan a route and land at that hub.",
+        "Walk into the guild hall, where no one can use weapons.",
+        "Press F at a board to see its contracts.",
+        "Choose the tab of the company you want to work for.",
+        "Check the pay, the rank it needs and the distance.",
+        "Press Accept Contract, and it shows up in your mobiGlas."
+      ],
+      "keys": [
+        {
+          "action": "Map",
+          "keys": "F2"
+        },
+        {
+          "action": "Use a board",
+          "keys": "F"
+        }
+      ],
+      "note": "Nyx I has no law outside its hubs, so other players may attack you on the way.",
+      "go": {
+        "screen": "places",
+        "params": {
+          "q": "Nyx I"
+        }
+      },
+      "related": [
+        "raise-guild-rank",
+        "job-cant-accept",
+        "contract-board",
+        "guild-hall"
+      ],
+      "sources": [
+        {
+          "title": "Official Patch Watch on guild halls and hauling",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official questions and answers about 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "raise-guild-rank",
+      "ask": "How do I raise my guild rank?",
+      "also": [
+        "guild reputation",
+        "interstellar transport guild",
+        "mercenary guild",
+        "united resource workers",
+        "promotion",
+        "rank up",
+        "standing",
+        "nyx"
+      ],
+      "kind": "money and shops",
+      "short": "Finish contracts from the guild boards, which raise your rank with the guild and with the company that hired you.",
+      "steps": [
+        "Choose a guild that suits you: transport, mining or fighting.",
+        "At its board, take a contract that your rank allows.",
+        "Finish it and hand everything in.",
+        "Work for the same company again to raise both ranks.",
+        "Check your progress in the Rep app of your mobiGlas.",
+        "Come back for higher contracts, which can go further and pay more."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        },
+        {
+          "action": "Use a board",
+          "keys": "F"
+        }
+      ],
+      "note": "Personal contracts from settlers pay money but don't raise any rank.",
+      "go": {
+        "screen": "reputation",
+        "params": {}
+      },
+      "related": [
+        "use-contract-boards",
+        "job-cant-accept",
+        "reputation",
+        "guild"
+      ],
+      "sources": [
+        {
+          "title": "Official Patch Watch on guild halls and hauling",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official questions and answers about 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official post on New Horizons",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/alpha-5-0-new-horizons",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-tractor-beam",
+      "ask": "How do I move boxes with a tractor beam?",
+      "also": [
+        "tractor beam",
+        "multi-tool",
+        "maxlift",
+        "move cargo",
+        "lift boxes",
+        "crates",
+        "truhold",
+        "carry box",
+        "heavy box"
+      ],
+      "kind": "cargo",
+      "short": "Point a tractor beam tool at the box, hold left mouse to lift it and turn the mouse wheel to move it.",
+      "steps": [
+        "Buy a MaxLift, or a Multi-Tool with a TruHold attachment.",
+        "Take it in your hand and point at the box.",
+        "Hold left mouse to grab the box.",
+        "Turn the mouse wheel to pull it closer or push it away.",
+        "Hold R and move the mouse to turn the box.",
+        "Set it down on the marked cargo floor of your ship.",
+        "Let go of left mouse."
+      ],
+      "keys": [
+        {
+          "action": "Grab",
+          "keys": "Hold left mouse"
+        },
+        {
+          "action": "Closer or further away",
+          "keys": "Mouse wheel"
+        },
+        {
+          "action": "Turn the box",
+          "keys": "Hold R"
+        },
+        {
+          "action": "Throw",
+          "keys": "Right mouse"
+        }
+      ],
+      "note": "A MaxLift is made for bigger and heavier boxes than a Multi-Tool can handle, but it costs far more.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "tractor beam"
+        }
+      },
+      "related": [
+        "use-freight-elevator",
+        "multi-tool",
+        "buy-and-load-cargo"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official cargo guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-freight-elevator",
+      "ask": "How do I use the freight elevator?",
+      "also": [
+        "cargo elevator",
+        "hangar elevator",
+        "warehouse",
+        "deliver boxes",
+        "hand in cargo",
+        "freight manager",
+        "unload",
+        "haul cargo"
+      ],
+      "kind": "cargo",
+      "short": "Use the Freight Manager screen next to it to bring boxes up from the warehouse or send them down.",
+      "steps": [
+        "Press F at the Freight Manager screen next to the elevator.",
+        "To get boxes, select them and move them to the elevator.",
+        "Press Raise Elevator and take the boxes off.",
+        "To send boxes, set them on the raised elevator.",
+        "Press Lower Elevator.",
+        "For a job, check its contract order on the screen and confirm."
+      ],
+      "keys": [
+        {
+          "action": "Use the screen",
+          "keys": "F"
+        }
+      ],
+      "note": "Take only one cargo job per place for now: with several, the elevator may refuse your boxes. A fix began on 21 December 2026, but players still reported it on the 23rd.",
+      "go": null,
+      "related": [
+        "job-wont-finish",
+        "use-tractor-beam",
+        "hauling"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for 5.0",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "buy-and-load-cargo",
+      "ask": "How do I buy and load cargo?",
+      "also": [
+        "trading",
+        "trade goods",
+        "commodities",
+        "commodity kiosk",
+        "auto load",
+        "load ship",
+        "trade route",
+        "trader",
+        "buy low and sell high"
+      ],
+      "kind": "cargo",
+      "short": "Buy goods at a trade kiosk and load them yourself, or pay to have them loaded.",
+      "steps": [
+        "Store your ship there first, so the kiosk can list it.",
+        "Find a trade kiosk in a city's trade building (TDD) or a station's admin office.",
+        "Press F and open Buy.",
+        "Under Choose Destination, pick your ship or this place.",
+        "Choose the goods and the amount, then confirm.",
+        "If you picked your ship, pay the fee and wait.",
+        "If you picked this place, bring the boxes up with the freight elevator and load them."
+      ],
+      "keys": [
+        {
+          "action": "Use the kiosk",
+          "keys": "F"
+        }
+      ],
+      "note": "Never put all your money into one load, because a crash or an attack can cost you everything.",
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "related": [
+        "sell-cargo",
+        "mistake-all-money-in-one-load",
+        "use-tractor-beam",
+        "shop-wont-buy"
+      ],
+      "sources": [
+        {
+          "title": "Official cargo guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "sell-cargo",
+      "ask": "How do I sell cargo?",
+      "also": [
+        "sell goods",
+        "commodities",
+        "sell ore",
+        "sell rmc",
+        "no questions asked",
+        "trade kiosk",
+        "sell metal",
+        "sell gems",
+        "buy low sell high",
+        "cargo terminal",
+        "trade terminal"
+      ],
+      "kind": "cargo",
+      "short": "Land where the goods are wanted, store your ship and sell at the trade kiosk.",
+      "steps": [
+        "Look up a place that buys your goods.",
+        "Ask for a landing spot there and land.",
+        "Store the ship at a Fleet Manager terminal.",
+        "Press F at the trade kiosk and open Sell.",
+        "Under Choose Source, pick your ship or local storage.",
+        "Choose the goods and the amount, then confirm."
+      ],
+      "keys": [
+        {
+          "action": "Use the kiosk",
+          "keys": "F"
+        },
+        {
+          "action": "Ask for a landing spot",
+          "keys": "Left Alt + N"
+        }
+      ],
+      "note": "Each kiosk takes only a limited amount at a time, and stolen goods sell only at terminals called No Questions Asked.",
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "related": [
+        "shop-wont-buy",
+        "buy-and-load-cargo",
+        "refine-ore"
+      ],
+      "sources": [
+        {
+          "title": "Official cargo guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Official help: trade goods",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "reload-weapon",
+      "ask": "How do I reload my weapon?",
+      "also": [
+        "ammo",
+        "magazine",
+        "out of bullets",
+        "clip",
+        "ammunition",
+        "gun empty"
+      ],
+      "kind": "fighting",
+      "short": "Press R, as long as you carry spare magazines for that weapon.",
+      "steps": [
+        "Buy magazines made for your weapon, or take them from enemies.",
+        "Press I and drag them onto your armor or into your backpack.",
+        "Press R to put in a new magazine.",
+        "Press Left Alt + 1 to combine half-empty magazines."
+      ],
+      "keys": [
+        {
+          "action": "Reload",
+          "keys": "R"
+        },
+        {
+          "action": "Combine magazines",
+          "keys": "Left Alt + 1"
+        },
+        {
+          "action": "Put the weapon away",
+          "keys": "Hold R"
+        }
+      ],
+      "note": "Armed enemies who wear a backpack carry two spare magazines for their weapon, except those with pistols.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "magazine"
+        }
+      },
+      "related": [
+        "weapon-wont-fire",
+        "fight-on-foot",
+        "use-inventory"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official Patch Watch on combat gear",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-combat-gear-and-clarity",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fight-on-foot",
+      "ask": "How do I fight on foot?",
+      "also": [
+        "fps",
+        "shoot",
+        "shooting",
+        "aim",
+        "gun",
+        "combat",
+        "enemies",
+        "cover",
+        "crouch",
+        "lean",
+        "bunker",
+        "firefight",
+        "security job on foot"
+      ],
+      "kind": "fighting",
+      "short": "Stay behind cover, hold right mouse to aim and press left mouse to fire.",
+      "steps": [
+        "Put on an undersuit, armor and a helmet.",
+        "Take a weapon, magazines made for it and a few MedPens.",
+        "Press 1, 2 or 3 to draw a weapon.",
+        "Get behind cover: press C to crouch, and hold Q or E to lean out.",
+        "Hold right mouse to aim and press left mouse to fire.",
+        "Press R to reload while you are behind cover.",
+        "Hurt? Get out of the line of fire, then hold 4 and pick a MedPen."
+      ],
+      "keys": [
+        {
+          "action": "Draw a weapon",
+          "keys": "1, 2 or 3"
+        },
+        {
+          "action": "Aim",
+          "keys": "Hold right mouse"
+        },
+        {
+          "action": "Fire",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Steady aim",
+          "keys": "Hold Left Shift while aiming"
+        },
+        {
+          "action": "Crouch",
+          "keys": "C"
+        },
+        {
+          "action": "Lean",
+          "keys": "Hold Q or E"
+        },
+        {
+          "action": "Reload",
+          "keys": "R"
+        },
+        {
+          "action": "Put the weapon away",
+          "keys": "Hold R"
+        }
+      ],
+      "note": "Weapons stay locked in armistice zones such as cities and stations, where fighting is not allowed. Practice first in Arena Commander, in the mode Elimination.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "reload-weapon",
+        "weapon-wont-fire",
+        "heal-myself",
+        "mistake-shoot-the-guards"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: fighting on foot",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fight-with-ship",
+      "ask": "How do I fight with my ship?",
+      "also": [
+        "dogfight",
+        "ship combat",
+        "space fight",
+        "shoot",
+        "guns",
+        "missiles",
+        "lock on",
+        "target",
+        "decoy",
+        "flares",
+        "shields",
+        "pirates",
+        "hunt a target",
+        "bounty"
+      ],
+      "kind": "fighting",
+      "short": "Switch to SCM, the fighting mode, lock the enemy with T and fire at the small mark ahead of it.",
+      "steps": [
+        "Hold B until your display says SCM, the mode with weapons and shields.",
+        "Press T to lock the ship in front of you, or 5 for the nearest enemy.",
+        "Slow down before you get close, so that you don't fly past.",
+        "Aim at the small mark ahead of the enemy and fire short bursts.",
+        "For a missile, click the middle mouse button and wait until it has locked on.",
+        "Then press left mouse to launch it.",
+        "A missile comes at you? Press H and change direction at once.",
+        "Shields almost gone? Hold Left Shift and get away until they are back."
+      ],
+      "keys": [
+        {
+          "action": "Fighting or travel mode",
+          "keys": "Hold B"
+        },
+        {
+          "action": "Lock the ship in front of you",
+          "keys": "T"
+        },
+        {
+          "action": "Lock the nearest enemy",
+          "keys": "5"
+        },
+        {
+          "action": "Fire",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Guns or missiles",
+          "keys": "Middle mouse"
+        },
+        {
+          "action": "Decoys against missiles",
+          "keys": "H"
+        },
+        {
+          "action": "Extra speed",
+          "keys": "Hold Left Shift"
+        }
+      ],
+      "note": "NAV, the travel mode, has no weapons and no shields, so switch to it only when you are well away.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "mistake-fight-without-shields",
+        "mistake-attack-a-big-ship",
+        "use-turret",
+        "nav-scm"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: ship combat",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "use-turret",
+      "ask": "How do I use a turret?",
+      "also": [
+        "gunner",
+        "remote turret",
+        "manned turret",
+        "gun seat",
+        "shoot from ship"
+      ],
+      "kind": "fighting",
+      "short": "Press F at the turret to get in, aim with the mouse and fire with left mouse.",
+      "steps": [
+        "Press F at the turret or at the seat that controls it.",
+        "Move the mouse to aim.",
+        "Press left mouse to fire.",
+        "Press E to keep your aim steady while the ship turns.",
+        "Press D or A to switch to another remote turret.",
+        "Hold Y to leave."
+      ],
+      "keys": [
+        {
+          "action": "Fire",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Steady aim",
+          "keys": "E"
+        },
+        {
+          "action": "Back to the middle",
+          "keys": "Hold C"
+        },
+        {
+          "action": "Next turret",
+          "keys": "D"
+        },
+        {
+          "action": "Previous turret",
+          "keys": "A"
+        },
+        {
+          "action": "Change position",
+          "keys": "S"
+        },
+        {
+          "action": "Leave",
+          "keys": "Hold Y"
+        }
+      ],
+      "note": "If the pilot uses a remote turret, nobody steers the ship until the pilot leaves the turret again.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "crew-a-ship",
+        "fight-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: flight",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "practise-arena",
+      "ask": "How do I practice or race without risk?",
+      "also": [
+        "arena commander",
+        "training",
+        "free flight",
+        "race",
+        "racing",
+        "pirate swarm",
+        "vanduul swarm",
+        "practice",
+        "simulator",
+        "learn to fly",
+        "dogfight",
+        "practice steering and braking"
+      ],
+      "kind": "fighting",
+      "short": "Choose Arena Commander in the main menu, a simulator with free flying, fights and races.",
+      "steps": [
+        "Open Arena Commander in the main menu.",
+        "Choose Free Flight to learn flying at your own pace.",
+        "Choose Pirate Swarm or Vanduul Swarm to fight computer enemies in a ship.",
+        "Choose Classic Race to race.",
+        "Choose Elimination to fight other players on foot.",
+        "Play offline if you want to be alone."
+      ],
+      "keys": [],
+      "note": "You earn no rewards when you play offline.",
+      "go": null,
+      "related": [
+        "fight-with-ship",
+        "fight-on-foot",
+        "arena-commander"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Arena Commander",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360003091714-Arena-Commander",
+          "date": "2025-06-10",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: ship combat",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: fighting on foot",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mine-by-hand",
+      "ask": "How do I mine by hand?",
+      "also": [
+        "hand mining",
+        "gems",
+        "orebit",
+        "multi-tool",
+        "cave",
+        "caves",
+        "hadanite",
+        "aphorite",
+        "dolivine",
+        "janalite"
+      ],
+      "kind": "mining and salvage",
+      "short": "Use a Multi-Tool with the OreBit Mining Attachment on small rocks with gems, in caves or on the ground.",
+      "steps": [
+        "Buy a Pyro RYT Multi-Tool and put an OreBit Mining Attachment on it.",
+        "Wear a backpack, because the gems need room.",
+        "Find a small rock with crystals in or near a cave, or on open rocky ground.",
+        "Hold right mouse on it to scan it.",
+        "Hold left mouse to heat it with the laser.",
+        "Hold Left Alt and turn the mouse wheel to stay in the green.",
+        "When it breaks, press F on each crystal to put it in your backpack.",
+        "Sell them at a trade kiosk."
+      ],
+      "keys": [
+        {
+          "action": "Scan",
+          "keys": "Hold right mouse"
+        },
+        {
+          "action": "Laser",
+          "keys": "Hold left mouse"
+        },
+        {
+          "action": "Laser power",
+          "keys": "Left Alt + mouse wheel"
+        },
+        {
+          "action": "Pick up a crystal",
+          "keys": "F"
+        }
+      ],
+      "note": "Too much power makes the rock explode, and that can kill you.",
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "ores"
+        }
+      },
+      "related": [
+        "mine-with-vehicle",
+        "mine-with-ship",
+        "multi-tool"
+      ],
+      "sources": [
+        {
+          "title": "Official mining and salvage guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mine-with-vehicle",
+      "ask": "How do I mine with a vehicle?",
+      "also": [
+        "roc",
+        "atls geo",
+        "ground mining",
+        "rover",
+        "mining vehicle",
+        "gems"
+      ],
+      "kind": "mining and salvage",
+      "short": "Drive a ROC or ATLS GEO up to gem rocks on the ground and break them with its laser.",
+      "steps": [
+        "Take it to a moon or planet in a ship that fits it.",
+        "Hold and release Tab to look for gem rocks nearby.",
+        "Drive close to a rock and press M for mining mode.",
+        "Press left mouse to start the laser.",
+        "Turn the mouse wheel to keep the power in the green.",
+        "When it breaks, press Left Alt + left mouse to switch to collecting.",
+        "Point at the gems to pull them in.",
+        "Watch how much room is left, then sell the gems at a trade kiosk that buys them."
+      ],
+      "keys": [
+        {
+          "action": "Ping",
+          "keys": "Hold and release Tab"
+        },
+        {
+          "action": "Mining mode",
+          "keys": "M"
+        },
+        {
+          "action": "Laser on or off",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Laser power",
+          "keys": "Mouse wheel"
+        },
+        {
+          "action": "Switch to collecting",
+          "keys": "Left Alt + left mouse"
+        },
+        {
+          "action": "Weaker laser for small rocks (ATLS GEO)",
+          "keys": "Left Alt + 4"
+        }
+      ],
+      "note": "The ATLS GEO does not protect you from heat or cold, so dress for the planet.",
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "ores"
+        }
+      },
+      "related": [
+        "mine-by-hand",
+        "mine-with-ship",
+        "roc"
+      ],
+      "sources": [
+        {
+          "title": "Official mining and salvage guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "mine-with-ship",
+      "ask": "How do I mine with a ship?",
+      "also": [
+        "prospector",
+        "golem",
+        "mole",
+        "mining ship",
+        "ore",
+        "mining laser",
+        "asteroid",
+        "rock",
+        "mineral"
+      ],
+      "kind": "mining and salvage",
+      "short": "Find a rock, heat it with the laser until it breaks, then switch the laser to collecting.",
+      "steps": [
+        "Rent a small mining ship, such as the Golem or the MISC Prospector.",
+        "At a moon or asteroid field, hold and release Tab to find rocks.",
+        "Fly close to one and press M for mining mode.",
+        "Press left mouse to start the laser.",
+        "Turn the mouse wheel to keep the power in the green.",
+        "When it breaks, press Left Alt + left mouse to switch to collecting.",
+        "Point at the purple pieces to pull them in.",
+        "Break yellow pieces again before you collect them."
+      ],
+      "keys": [
+        {
+          "action": "Ping",
+          "keys": "Hold and release Tab"
+        },
+        {
+          "action": "Mining mode",
+          "keys": "M"
+        },
+        {
+          "action": "Laser on or off",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Laser power",
+          "keys": "Mouse wheel"
+        },
+        {
+          "action": "Switch to collecting",
+          "keys": "Left Alt + left mouse"
+        }
+      ],
+      "note": "Too much power makes the rock explode, so ease off before the gauge leaves the green.",
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "areas"
+        }
+      },
+      "related": [
+        "refine-ore",
+        "mistake-full-laser-power",
+        "rent-ship",
+        "fracture"
+      ],
+      "sources": [
+        {
+          "title": "Official mining and salvage guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Official help: mining basics",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007611573-Mining-Basics",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "refine-ore",
+      "ask": "How do I refine ore?",
+      "also": [
+        "refinery",
+        "raw ore",
+        "work order",
+        "process ore",
+        "refined materials",
+        "yield",
+        "refinery deck"
+      ],
+      "kind": "mining and salvage",
+      "short": "Start a work order at a station's refinery deck and collect the goods when the time is up.",
+      "steps": [
+        "Land at a station with a refinery deck and store your ship.",
+        "Press F at the refinery terminal and choose Setup Work Order.",
+        "Pick where the ore is, then the ore you want refined.",
+        "Pick a method: slower ones usually cost less and give more.",
+        "Press Get Quote and read the cost, the time and the result.",
+        "Confirm, then come back later. It runs on while you are offline.",
+        "Press Collect at the same refinery and choose where the goods go."
+      ],
+      "keys": [
+        {
+          "action": "Use the terminal",
+          "keys": "F"
+        }
+      ],
+      "note": "Don't press Stop & Collect too early, because the rest stays unrefined. You can also sell raw ore right there for quick money, but refined ore brings more.",
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "refinery"
+        }
+      },
+      "related": [
+        "sell-cargo",
+        "mistake-sell-raw-ore",
+        "mine-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "Wiki: refining",
+          "url": "https://starcitizen.tools/Refining",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official mining and salvage guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "scrape-hull",
+      "ask": "How do I scrape a wreck?",
+      "also": [
+        "salvage",
+        "hull",
+        "rmc",
+        "vulture",
+        "cambio",
+        "scrap",
+        "hull scraping",
+        "shipwreck",
+        "salvage ship"
+      ],
+      "kind": "mining and salvage",
+      "short": "Point a salvage beam at a wreck's hull and it turns the metal into RMC, a material you can sell.",
+      "steps": [
+        "Take a salvage job under Contracts (F1) to get a wreck you may use.",
+        "Or press V and scan a wreck: owner Gamerules means it is free to take.",
+        "In a salvage ship such as the Vulture, press M for salvage mode.",
+        "Fly close and press left mouse to start the beam.",
+        "Move the beam slowly over the hull.",
+        "Move the finished boxes in your hold with a tractor beam.",
+        "Hand in what your job wants and sell the rest at a trade kiosk."
+      ],
+      "keys": [
+        {
+          "action": "Scanning mode",
+          "keys": "V"
+        },
+        {
+          "action": "Salvage mode",
+          "keys": "M"
+        },
+        {
+          "action": "Beam on or off",
+          "keys": "Left mouse"
+        },
+        {
+          "action": "Space between the beams",
+          "keys": "Mouse wheel"
+        }
+      ],
+      "note": "On foot, a Multi-Tool with the Cambio-Lite SRT Attachment scrapes too, but that material is only good for repairs and brings no profit.",
+      "go": {
+        "screen": "salvage",
+        "params": {
+          "tab": "jobs"
+        }
+      },
+      "related": [
+        "mistake-break-the-wreck-first",
+        "sell-cargo",
+        "scan",
+        "rmc"
+      ],
+      "sources": [
+        {
+          "title": "Official mining and salvage guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Wiki: salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: salvage",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "get-blueprint",
+      "ask": "How do I get a blueprint?",
+      "also": [
+        "recipe",
+        "schematic",
+        "unlock crafting",
+        "blueprint reward",
+        "learn to craft",
+        "plans"
+      ],
+      "kind": "crafting",
+      "short": "You own a few from the start and earn more by finishing jobs that give a blueprint as a reward.",
+      "steps": [
+        "Open an item fabricator's screen to see the blueprints you own.",
+        "Look up which jobs give the blueprint you want.",
+        "On Nyx I, look for Blueprint Rewards on the guild boards.",
+        "Take such a job and finish it.",
+        "Watch for the message Received Blueprint."
+      ],
+      "keys": [
+        {
+          "action": "Use the fabricator",
+          "keys": "F"
+        },
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        }
+      ],
+      "note": "Blueprints belong to your account, so you keep them when you die.",
+      "go": {
+        "screen": "blueprints",
+        "params": {}
+      },
+      "related": [
+        "craft-item",
+        "gather-materials",
+        "use-contract-boards"
+      ],
+      "sources": [
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Official crafting guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/19652-Crafting-Gameplay-Guide",
+          "date": "2026-03-26",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "craft-item",
+      "ask": "How do I read a blueprint and make something?",
+      "also": [
+        "craft",
+        "crafting",
+        "fabricator",
+        "make item",
+        "build gear",
+        "use blueprint",
+        "redimake",
+        "quality",
+        "auto fill",
+        "3d printer"
+      ],
+      "kind": "crafting",
+      "short": "Choose a blueprint at an item fabricator, put in the materials it lists and start.",
+      "steps": [
+        "Press F at an item fabricator in your hangar, ship or vehicle.",
+        "Open Blueprints and choose what you want to make.",
+        "Read each material, its amount and the lowest quality allowed.",
+        "Put materials in yourself, or press Auto Fill.",
+        "Watch how the stats change with better materials.",
+        "Choose where the finished item should go.",
+        "Start, then wait until it is done."
+      ],
+      "keys": [
+        {
+          "action": "Use the fabricator",
+          "keys": "F"
+        }
+      ],
+      "note": "You can buy a RediMake Item Fabricator for your hangar, for example at Kel-To in New Babbage or Dumper's Depot in Area 18. In 5.0 an item shows its better stats only after you put it on or hold it.",
+      "go": {
+        "screen": "blueprints",
+        "params": {}
+      },
+      "related": [
+        "gather-materials",
+        "get-blueprint",
+        "fabricator"
+      ],
+      "sources": [
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Official crafting guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/19652-Crafting-Gameplay-Guide",
+          "date": "2026-03-26",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official Patch Watch on combat gear",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-combat-gear-and-clarity",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of known issues in 5.0",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "gather-materials",
+      "ask": "How do I gather the materials for a blueprint?",
+      "also": [
+        "crafting materials",
+        "resources",
+        "ingredients",
+        "where to find",
+        "quality",
+        "ore for crafting",
+        "catalyst"
+      ],
+      "kind": "crafting",
+      "short": "Read what the blueprint needs, then mine it, buy it or take other things apart for it.",
+      "steps": [
+        "Open the blueprint and note each material and amount.",
+        "Look up where each material is found.",
+        "Mine it by hand, with a vehicle or with a ship.",
+        "Refine ship ore first if the blueprint asks for the finished metal.",
+        "Or buy refined materials at a People's Service Station.",
+        "Or take things apart that contain it.",
+        "Put everything into local storage where your fabricator stands."
+      ],
+      "keys": [
+        {
+          "action": "Use the fabricator",
+          "keys": "F"
+        }
+      ],
+      "note": "Materials have a quality from 0 to 1000, and better ones make a better item.",
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "ores"
+        }
+      },
+      "related": [
+        "craft-item",
+        "refine-ore",
+        "take-things-apart",
+        "mine-by-hand"
+      ],
+      "sources": [
+        {
+          "title": "Official crafting guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/19652-Crafting-Gameplay-Guide",
+          "date": "2026-03-26",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Patch notes for 5.0, copy on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "SC Quick Guides: crafting",
+          "url": "https://scquickguides.com/guides/crafting/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "take-things-apart",
+      "ask": "How do I take things apart?",
+      "also": [
+        "dismantle",
+        "recycle",
+        "break down",
+        "scrap items",
+        "get materials back",
+        "disassemble"
+      ],
+      "kind": "crafting",
+      "short": "Put the thing into an item fabricator and choose Dismantle to get materials back.",
+      "steps": [
+        "Press F at an item fabricator.",
+        "Open Dismantle.",
+        "Choose the thing you want to take apart.",
+        "Choose where the materials should go.",
+        "Start, then wait until it is done."
+      ],
+      "keys": [
+        {
+          "action": "Use the fabricator",
+          "keys": "F"
+        }
+      ],
+      "note": "It only works for things that have a blueprint, and you get back less than was used to make them.",
+      "go": {
+        "screen": "blueprints",
+        "params": {}
+      },
+      "related": [
+        "gather-materials",
+        "craft-item",
+        "fabricator"
+      ],
+      "sources": [
+        {
+          "title": "Patch notes for 4.7 on the wiki",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.7.0",
+          "date": "2026-09-24",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Official crafting guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/19652-Crafting-Gameplay-Guide",
+          "date": "2026-03-26",
+          "patch": "4.7.0"
+        },
+        {
+          "title": "Official questions and answers about 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "share-job",
+      "ask": "How do I share a job with my friends?",
+      "also": [
+        "share contract",
+        "share mission",
+        "party mission",
+        "do missions together",
+        "split pay",
+        "group mission"
+      ],
+      "kind": "with friends",
+      "short": "Select the job under Accepted in the Contracts app and press Share while you are in a party.",
+      "steps": [
+        "Make a party with your friends.",
+        "Press F1 and open the Contracts app.",
+        "Open the Accepted tab and select the job.",
+        "Press Share.",
+        "Ask your friends to accept it when the message appears."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        },
+        {
+          "action": "Accept an invite",
+          "keys": "["
+        }
+      ],
+      "note": "Pay and points are split equally, and the first job of a series often cannot be shared.",
+      "go": {
+        "screen": "missions",
+        "params": {}
+      },
+      "related": [
+        "play-with-friends",
+        "take-job",
+        "send-money"
+      ],
+      "sources": [
+        {
+          "title": "Official help: missions and contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Wiki: contracts",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "wake-friend",
+      "ask": "How do I wake a friend who is down?",
+      "also": [
+        "revive",
+        "incapacitated",
+        "downed",
+        "medpen",
+        "rescue",
+        "save a friend",
+        "unconscious",
+        "knocked out",
+        "answer a call for help",
+        "rescue beacon"
+      ],
+      "kind": "with friends",
+      "short": "Stand next to them with a MedPen in your hand and press right mouse.",
+      "steps": [
+        "Hold 4 and pick the MedPen.",
+        "Stand close to your friend and point at them.",
+        "Press right mouse to inject them before their time runs out.",
+        "If that fails or they are badly hurt, hold F on them and choose Drag Body.",
+        "Walk them to a medical bed and choose to place them in it."
+      ],
+      "keys": [
+        {
+          "action": "Pick a MedPen",
+          "keys": "Hold 4"
+        },
+        {
+          "action": "Inject someone else",
+          "keys": "Right mouse"
+        },
+        {
+          "action": "See what you can do with them",
+          "keys": "Hold F"
+        },
+        {
+          "action": "Call for rescue when you are down",
+          "keys": "Hold M"
+        }
+      ],
+      "note": "MedPens don't work on others in armistice zones, where fighting is not allowed. If you are down yourself, hold M to call for help, or hold Backspace to give up and wake up elsewhere.",
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "MedPen"
+        }
+      },
+      "related": [
+        "unconscious",
+        "medpen",
+        "medical-bed"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official medical guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": "4.3.1"
+        },
+        {
+          "title": "Official help: calling for rescue",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412097447063-Emergency-Rescue-Beacon-Keybind-Issues",
+          "date": "2026-04-14",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: medical",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "crew-ship",
+      "ask": "How do I crew a ship with friends?",
+      "also": [
+        "multicrew",
+        "multi-crew",
+        "co-pilot",
+        "copilot",
+        "gunner",
+        "engineer",
+        "join a ship",
+        "crew",
+        "big ship",
+        "fly together"
+      ],
+      "kind": "with friends",
+      "short": "Get on board and press F at a free seat, such as copilot, gunner or engineer.",
+      "steps": [
+        "Make a party, so your friends can enter the owner's hangar.",
+        "Meet at the ship and walk on board.",
+        "Let the pilot sit down and switch the ship on.",
+        "Press F at a free seat to sit down.",
+        "As a gunner, use a turret to protect the ship.",
+        "As an engineer, share out the power at the engineering console.",
+        "Hold Y to leave your seat."
+      ],
+      "keys": [
+        {
+          "action": "Sit down",
+          "keys": "F"
+        },
+        {
+          "action": "Leave your seat",
+          "keys": "Hold Y"
+        }
+      ],
+      "note": "The engineer also repairs damaged parts, which matters most on larger ships.",
+      "go": {
+        "screen": "ships",
+        "params": {}
+      },
+      "related": [
+        "use-turret",
+        "let-someone-in",
+        "visit-hangar",
+        "play-with-friends"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official engineering guide",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20935-Engineering-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": "4.5.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "play-with-friends",
+      "ask": "How do I add a friend and make a party?",
+      "also": [
+        "friend list",
+        "invite",
+        "group",
+        "party",
+        "join friend",
+        "commlink",
+        "multiplayer",
+        "play together",
+        "friend request"
+      ],
+      "kind": "with friends",
+      "short": "Press F11, send the player a friend request, and invite them to your party once they accept.",
+      "steps": [
+        "Press F11 to open Comms, the app for friends and chat.",
+        "Find the player in the list and right-click the name.",
+        "Choose Send Friend Request.",
+        "When they have accepted, right-click the name again.",
+        "Choose Invite to Party.",
+        "Ask them to press [ to accept.",
+        "If you don't see each other, join your friend from the main menu."
+      ],
+      "keys": [
+        {
+          "action": "Comms",
+          "keys": "F11"
+        },
+        {
+          "action": "Accept an invite",
+          "keys": "["
+        },
+        {
+          "action": "Decline an invite",
+          "keys": "]"
+        }
+      ],
+      "note": "You can also add friends on the right side of the main menu or on the Spectrum website.",
+      "go": null,
+      "related": [
+        "friends-cant-join",
+        "same-server",
+        "share-a-job",
+        "crew-a-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: playing with friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: blocking players",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36924856909079-In-Game-Block-Tool",
+          "date": "2025-12-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "talk-to-players",
+      "ask": "How do I talk to other players?",
+      "also": [
+        "chat",
+        "global chat",
+        "type",
+        "write a message",
+        "voice",
+        "voice chat",
+        "microphone",
+        "push to talk",
+        "voip",
+        "ask for help",
+        "ask a volunteer guide",
+        "lesson",
+        "talk to people"
+      ],
+      "kind": "with friends",
+      "short": "Press F12 to see the chat, press Enter to write, and hold the plus key on the number pad to speak.",
+      "steps": [
+        "Press F12 to show the chat window. Press it again to hide it.",
+        "Press Enter and type your message.",
+        "Press Tab to choose who gets it, such as everyone or your party.",
+        "Press Enter again to send it.",
+        "To use your voice, press F11, choose a channel and click its microphone.",
+        "Hold the plus key on the number pad while you speak."
+      ],
+      "keys": [
+        {
+          "action": "Chat window",
+          "keys": "F12"
+        },
+        {
+          "action": "Write",
+          "keys": "Enter"
+        },
+        {
+          "action": "Next channel",
+          "keys": "Tab"
+        },
+        {
+          "action": "Speak",
+          "keys": "Hold + on the number pad"
+        },
+        {
+          "action": "Speak only to people close by",
+          "keys": "Hold Left Alt and + on the number pad"
+        }
+      ],
+      "note": "Global Chat reaches everyone on your server: ask for help there, but write nothing private.",
+      "go": {
+        "screen": "keys",
+        "params": {}
+      },
+      "related": [
+        "block-a-player",
+        "play-with-friends",
+        "voip",
+        "global-chat"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: voice chat problems",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360033246154-Troubleshooting-FOIP-VOIP-and-Faceware",
+          "date": "2026-02-04",
+          "patch": null
+        },
+        {
+          "title": "Citizen Starter Guide: list of keys",
+          "url": "https://citizen-starter-guide.com/star-citizen-keybinds/",
+          "date": "2026-12-09",
+          "patch": "4.10"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "send-money",
+      "ask": "How do I send money to another player?",
+      "also": [
+        "transfer auec",
+        "give credits",
+        "pay a friend",
+        "mo.trader",
+        "wallet",
+        "share money",
+        "gift"
+      ],
+      "kind": "with friends",
+      "short": "Open the Wallet app in your mobiGlas, choose the player, enter the amount and press Send.",
+      "steps": [
+        "Press F1 and open the Wallet app.",
+        "Choose a friend or party member, or search for a player.",
+        "Enter how much you want to send.",
+        "Check the total, which includes a small service fee.",
+        "Press Send.",
+        "Ask the player to accept it before the request runs out."
+      ],
+      "keys": [
+        {
+          "action": "mobiGlas",
+          "keys": "F1"
+        }
+      ],
+      "note": "Both of you must be online. Nothing protects you if a stranger breaks a deal.",
+      "go": null,
+      "related": [
+        "share-a-job",
+        "wallet",
+        "give-things"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player-to-Player Trade Update (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/player-to-player-trade-update",
+          "date": "2026-06-06",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    }
+  ]
+}

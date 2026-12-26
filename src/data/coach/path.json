@@ -1,0 +1,3774 @@
+{
+  "stages": [
+    {
+      "id": "get-ready",
+      "name": "Get ready and practice",
+      "goal": "Make the game run smoothly and try flying where nothing can be lost.",
+      "level": "new",
+      "steps": [
+        {
+          "id": "graphics",
+          "title": "Set your graphics before you play",
+          "why": "A smooth picture makes walking, flying and landing much easier to learn.",
+          "how": [
+            "Start the game from its launcher. The very first start takes longer.",
+            "In the main menu, open Options and then Graphics.",
+            "Start with a medium quality preset.",
+            "Turn on upscaling, which makes the game run faster: DLSS for Nvidia cards, otherwise CIG-TSR.",
+            "Keep the video memory bar at the bottom right below its maximum.",
+            "Does the game stutter later? Come back here and lower the resolution.",
+            "Still slow? Try the other Graphics Renderer, Vulkan or DirectX."
+          ],
+          "keys": [],
+          "where": null,
+          "done": "The memory bar stays below its maximum. The practice flight two steps on shows you how smooth the game runs.",
+          "minutes": 10,
+          "tip": "Busy cities always run slower than stations, and after a big update the game stutters for the first few minutes. Both are normal.",
+          "fixes": [
+            "low-frame-rate",
+            "game-crashes",
+            "frozen-loading"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:Troubleshooting Game Performance"
+            }
+          },
+          "sources": [
+            {
+              "title": "Official help: graphics settings",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/37500283848983-Optimizing-Graphics-Settings",
+              "date": "2026-01-14",
+              "patch": null
+            },
+            {
+              "title": "Beacon Mag guide: first login and settings",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-01-premiere-connexion-et-reglages/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "first-keys",
+          "title": "Learn these ten keys first",
+          "why": "With these ten keys you can use what you see and call up your menus.",
+          "how": [
+            "Read the ten keys that are listed in this step.",
+            "To see every key in the game, open Options, then Keybindings, then Advanced Controls Customization.",
+            "Keep the standard keys for your first days.",
+            "Try the ten keys as soon as you can walk."
+          ],
+          "keys": [
+            {
+              "action": "Use what you look at",
+              "keys": "F"
+            },
+            {
+              "action": "Point at something and choose",
+              "keys": "Hold F"
+            },
+            {
+              "action": "Get out of a ship seat",
+              "keys": "Hold Y"
+            },
+            {
+              "action": "mobiGlas, your wrist computer",
+              "keys": "F1"
+            },
+            {
+              "action": "Map",
+              "keys": "F2"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            },
+            {
+              "action": "Medicine",
+              "keys": "Hold 4"
+            },
+            {
+              "action": "Helmet on or off",
+              "keys": "Right Alt + H"
+            },
+            {
+              "action": "Light",
+              "keys": "T"
+            },
+            {
+              "action": "Outside view",
+              "keys": "F4"
+            }
+          ],
+          "where": null,
+          "done": "You know what F, F1, F2 and I do without looking.",
+          "minutes": 10,
+          "tip": "Many older videos show keys that have changed, so trust this list.",
+          "fixes": [
+            "change-keys",
+            "get-up-and-walk"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: keybindings",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000134267-Set-up-keybindings-for-your-peripherals",
+              "date": "2026-02-17",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "free-flight",
+          "title": "Practice flying in Arena Commander",
+          "why": "It's a simulator inside the game, so a crash costs you nothing.",
+          "how": [
+            "In the main menu, choose Arena Commander.",
+            "Choose Free Flight.",
+            "Pick a small ship, if possible the one you own.",
+            "Fly with W, A, S and D and steer with the mouse.",
+            "Rise with Space and sink with Left Ctrl.",
+            "Stop with X again and again until it feels easy.",
+            "Later, choose Pirate Swarm to practice shooting."
+          ],
+          "keys": [
+            {
+              "action": "Forward and back",
+              "keys": "W / S"
+            },
+            {
+              "action": "Sideways",
+              "keys": "A / D"
+            },
+            {
+              "action": "Up",
+              "keys": "Space"
+            },
+            {
+              "action": "Down",
+              "keys": "Left Ctrl"
+            },
+            {
+              "action": "Brake",
+              "keys": "X"
+            },
+            {
+              "action": "Roll",
+              "keys": "Q / E"
+            }
+          ],
+          "where": null,
+          "done": "You can fly to a point, stop in front of it and turn around.",
+          "minutes": 20,
+          "tip": "You can also play it offline, without other players.",
+          "fixes": [
+            "practise-arena",
+            "change-keys"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Official help: Arena Commander",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360003091714-Arena-Commander",
+              "date": "2025-06-10",
+              "patch": null
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "find-a-guide",
+          "title": "Ask a volunteer guide for a lesson",
+          "why": "An experienced player can show you the first steps while you play.",
+          "how": [
+            "Open the launcher and sign in.",
+            "Click the guide option at the top right, near your account picture.",
+            "Choose a topic, for example Basics.",
+            "Pick a guide from the list and send the request.",
+            "Answer the message you get on Spectrum, the official chat.",
+            "Accept the friend request so you can meet in the game."
+          ],
+          "keys": [],
+          "where": null,
+          "done": "A guide has accepted and you have agreed on a time.",
+          "minutes": 10,
+          "tip": "No time for a lesson now? Skip this, you can ask for one on any other day. A real guide never needs your password or a sign-in code.",
+          "fixes": [
+            "talk-to-players",
+            "play-with-friends"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Official help: Guide System",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360038526034-Guide-System",
+              "date": "2026-07-31",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "wake-up",
+      "name": "Pick a home and wake up",
+      "goal": "Choose where you live, get out of bed and look after your body.",
+      "level": "new",
+      "steps": [
+        {
+          "id": "choose-home",
+          "title": "Choose your first home",
+          "why": "Your ships, gear and hangar start there, and you can only choose again after a big update. Area 18 is the easiest start: one elevator, a short walk and one train ride bring you to your ship.",
+          "how": [
+            "In the launcher, check that it says LIVE, the normal version of the game.",
+            "Start the game and choose Universe, also called Persistent Universe.",
+            "Create your character.",
+            "Under Select System, choose Stanton, the safest of the three star systems.",
+            "Under Select Location, choose Area 18.",
+            "Read the summary and press Confirm."
+          ],
+          "keys": [],
+          "where": null,
+          "done": "The game asks whether you want to play the tutorial.",
+          "minutes": 10,
+          "tip": "Do you have a home already? Keep it, and change your answer in this guide so that its directions fit. Nyx and Pyro are more dangerous and have no tutorial, so visit them later.",
+          "fixes": [
+            "frozen-loading",
+            "long-queue",
+            "login-error"
+          ],
+          "go": {
+            "screen": "places",
+            "params": {
+              "q": "area 18"
+            }
+          },
+          "sources": [
+            {
+              "title": "Official help: getting started",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Wiki: primary residence",
+              "url": "https://starcitizen.tools/Primary_Residence",
+              "date": "2026-10-05",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "tutorial",
+          "title": "Take the tutorial when it is offered",
+          "why": "It teaches walking, the computer on your wrist and flying in a borrowed ship, and it is listed at 40,000 to 45,000 aUEC, the money of the game (December 2026).",
+          "how": [
+            "Choose Play the Tutorial when the game asks. With Skip you start in your own hangar instead.",
+            "Follow the marker on your screen and read each hint before you move on.",
+            "In part two, visit the shop the tutorial names.",
+            "In part three, fly the borrowed C8 Pisces to the station above your city and land there.",
+            "Store it at the Fleet Manager terminal the tutorial shows you.",
+            "Finish all three parts before you close the game. Until then your own ships stay locked."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": {
+            "Area 18": "In part two, the tutorial sends you to the shop Cubby Blast at ArcCorp Plaza.",
+            "Lorville": "In part two, the tutorial sends you to the shop Tammany and Sons at Metro Center.",
+            "New Babbage": "In part two, the tutorial sends you to the shop Kel-To.",
+            "Orison": "Part three used to get stuck here. Update 5.0 repaired it.",
+            "Levski": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "People's Service Station Alpha": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "People's Service Station Delta": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "People's Service Station Lambda": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "People's Service Station Theta": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "Checkmate": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "Orbituary": "The tutorial exists only in the four cities of Stanton, so skip this step.",
+            "Ruin Station": "The tutorial exists only in the four cities of Stanton, so skip this step."
+          },
+          "done": "The last part is finished, and Wallet in your mobiGlas (F1) shows the reward.",
+          "minutes": 40,
+          "tip": "The next steps repeat what the tutorial teaches, so tick off all that you can do already. Skipped it? According to the game's files, Tutorial - Your First Steps is also in Contracts (F1).",
+          "fixes": [
+            "tutorial-stuck",
+            "broken-character",
+            "disconnected-30k"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:New Player Guide"
+            }
+          },
+          "sources": [
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Citizen Starter Guide: the tutorial",
+              "url": "https://citizen-starter-guide.com/star-citizen-tutorial-guide/",
+              "date": "2026-12-10",
+              "patch": null
+            },
+            {
+              "title": "Official help: getting started",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "get-up",
+          "title": "Get up and open your mobiGlas",
+          "why": "The mobiGlas on your wrist holds your jobs, map, messages and money.",
+          "how": [
+            "Still in bed? Press Y to get up.",
+            "Walk with W, A, S and D.",
+            "Press F1 to open the mobiGlas.",
+            "Open each app once to see what it does.",
+            "Open Wallet to see your money.",
+            "Press F1 again to close it.",
+            "Go to a door and press F to open it."
+          ],
+          "keys": [
+            {
+              "action": "Get up",
+              "keys": "Y"
+            },
+            {
+              "action": "Walk",
+              "keys": "W A S D"
+            },
+            {
+              "action": "Run",
+              "keys": "Left Shift"
+            },
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            },
+            {
+              "action": "Use something",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "You know how much money you have, and the door opens.",
+          "minutes": 5,
+          "tip": "Did you do all this in the tutorial? Then tick it off and go on. You start with 20,000 aUEC, the money of the game.",
+          "fixes": [
+            "get-up-and-walk",
+            "open-mobiglas",
+            "broken-character"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Day One Citizen: your first day",
+              "url": "https://dayonecitizen.com/day-one-citizen/first-day",
+              "date": "2026-12-01",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "eat-drink",
+          "title": "Eat and drink something",
+          "why": "Hunger and thirst still matter: when they run out you lose health and pass out.",
+          "how": [
+            "Look at the food and water signs at the bottom left of your screen.",
+            "Buy food and a drink at a shop or vending machine.",
+            "On a shop screen, choose your personal inventory as the destination.",
+            "Wearing a helmet? Press Left Alt + H to hang it on your hip.",
+            "Press I and take the food into your hand.",
+            "Hold left mouse to eat it, then do the same with the drink.",
+            "Press Left Alt + H again to put the helmet back on before you go outside."
+          ],
+          "keys": [
+            {
+              "action": "Inventory",
+              "keys": "I"
+            },
+            {
+              "action": "Hang the helmet on your hip or put it back on",
+              "keys": "Left Alt + H"
+            },
+            {
+              "action": "Eat or drink",
+              "keys": "Hold left mouse"
+            }
+          ],
+          "where": {
+            "Area 18": "Shops with food and drinks: Torpedo Burrito, Coffee To Go or Cubby Blast; at Riker Memorial Spaceport there is a Kel-To.",
+            "Lorville": "Shops with food and drinks: Noodle Bar or Tammany and Sons; at Teasa Spaceport there is a Kel-To.",
+            "New Babbage": "Shops with food and drinks: Kel-To at Aspire Grand, Whammer's or Ellroy's.",
+            "Orison": "Shops with food and drinks: Ellroy's at Green Circle, Kel-To at Cloudview Center or Covalex Shipping.",
+            "Levski": "Shops with food and drinks: Shelf Stable, Feed The People or Cargo Services.",
+            "People's Service Station Alpha": "Shops with food and drinks: Shelf Stable or Sundries. Reclaimed Water costs about 3 aUEC.",
+            "People's Service Station Delta": "Shops with food and drinks: Shelf Stable or Sundries. Reclaimed Water costs about 3 aUEC.",
+            "People's Service Station Lambda": "Shops with food and drinks: Shelf Stable or Sundries. Reclaimed Water costs about 3 aUEC.",
+            "People's Service Station Theta": "Shops with food and drinks: Shelf Stable or Sundries. Reclaimed Water costs about 3 aUEC.",
+            "Checkmate": "Cargo Services in the station sells food and drinks.",
+            "Orbituary": "Cargo Services in the station sells food and drinks.",
+            "Ruin Station": "Cargo Services in the station sells food and drinks."
+          },
+          "done": "Both signs are nearly full again.",
+          "minutes": 5,
+          "tip": "A CRUZ Lux drink costs about 7 aUEC (December 2026), so always carry one.",
+          "fixes": [
+            "hungry-or-thirsty",
+            "use-inventory",
+            "things-in-another-place"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "CRUZ Lux"
+            }
+          },
+          "sources": [
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Help: food and drink",
+              "url": "https://starcitizenhelp.com/game-guides/food-drink-survival",
+              "date": "2026-10-01",
+              "patch": null
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: shopping",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+              "date": "2025-06-22",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "suit-up",
+          "title": "Put on a suit and helmet",
+          "why": "Outside your ship there is often no air to breathe.",
+          "how": [
+            "Press F at a storage kiosk, the screen that keeps your things. You find one in your room or hangar.",
+            "Take off normal clothes first, because they don't fit together with a suit.",
+            "Drag an undersuit, the thin suit worn below armor, onto your character.",
+            "Add armor pieces if you own any.",
+            "Put on the helmet.",
+            "Check that you wear everything and don't just carry it.",
+            "Press F4 to look at yourself."
+          ],
+          "keys": [
+            {
+              "action": "Use something",
+              "keys": "F"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            },
+            {
+              "action": "Helmet on or off",
+              "keys": "Right Alt + H"
+            },
+            {
+              "action": "Outside view",
+              "keys": "F4"
+            }
+          ],
+          "where": {
+            "Area 18": "No suit yet? Cubby Blast sells the TCS-4 Undersuit for 851 aUEC.",
+            "Lorville": "No suit yet? Tammany and Sons sells the TCS-4 Undersuit for 883 aUEC (reported in September 2026).",
+            "New Babbage": "No suit yet? Kel-To at Aspire Grand sells the Venture Undersuit Base for 1,000 aUEC.",
+            "Orison": "No suit yet? Covalex Shipping at Providence Platform sells the Beacon Undersuit for 500 aUEC.",
+            "Levski": "No suit yet? Cargo Services sells the Beacon Undersuit for 500 aUEC.",
+            "People's Service Station Alpha": "No suit yet? Weapons and Armor sells the Second Life Undersuit for 800 aUEC.",
+            "People's Service Station Delta": "No suit yet? Weapons and Armor sells the Second Life Undersuit for 800 aUEC.",
+            "People's Service Station Lambda": "No suit yet? Weapons and Armor sells the Second Life Undersuit for 800 aUEC.",
+            "People's Service Station Theta": "No suit yet? Weapons and Armor sells the Second Life Undersuit for 800 aUEC.",
+            "Checkmate": "No suit yet? Cargo Services sells the Beacon Undersuit for 500 aUEC.",
+            "Orbituary": "No suit yet? Cargo Services sells the Beacon Undersuit for 500 aUEC.",
+            "Ruin Station": "No suit yet? Cargo Services sells the Beacon Undersuit for 500 aUEC."
+          },
+          "done": "You see yourself in a closed suit with a helmet on.",
+          "minutes": 5,
+          "tip": "Things you buy usually land in the storage of that place, so fetch a new suit at a storage kiosk.",
+          "fixes": [
+            "use-inventory",
+            "things-in-another-place",
+            "cant-see-through-helmet"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "TCS-4 Undersuit"
+            }
+          },
+          "sources": [
+            {
+              "title": "Official help: equipping your character",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+              "date": "2026-06-10",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: shopping",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+              "date": "2025-06-22",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "reach-ship",
+      "name": "Reach your ship",
+      "goal": "Find the way from your bed to the pilot seat of your own ship.",
+      "level": "new",
+      "steps": [
+        {
+          "id": "walk-to-hangars",
+          "title": "Walk from your bed to the spaceport",
+          "why": "Your ship waits at the spaceport, and each city has its own way there.",
+          "how": [
+            "Leave your room and find the elevators.",
+            "Hold F, point at the floor you want and click.",
+            "Follow the signs to the spaceport.",
+            "Check the line name before you board a train or shuttle.",
+            "Get off at the spaceport.",
+            "Walk through security to the Fleet Manager terminals, the screens that bring your ship."
+          ],
+          "keys": [
+            {
+              "action": "Point and choose",
+              "keys": "Hold F"
+            },
+            {
+              "action": "Run",
+              "keys": "Left Shift"
+            }
+          ],
+          "where": {
+            "Area 18": "Take the elevator to the Ground Floor, turn right and follow the alley to ArcCorp Plaza. Below the FIZZ hologram, go down into AC CityFlight and keep right for the Spaceport train. Get off at Riker, the first stop, turn right and walk through customs.",
+            "Lorville": "Take the elevator to the Ground Floor and follow the signs to Metro Center. Ride the Spaceport Line one stop to Teasa Spaceport, standing well away from the doors, because they can kill you in 5.0. Go left through customs and up the stairs.",
+            "New Babbage": "Take the elevator down and follow the signs to the MT Metroloop. At the bottom of the stairs go left and ride one stop. Take any elevator up, pass security, climb the stairs and turn left. Stay indoors, because the cold outside is deadly.",
+            "Orison": "Turn right to the elevators and ride to Green Circle Lobby. Go left, follow the exit signs and take the shuttle to Providence Platform. Ride the elevator to August Dunlow Spaceport, pass security and follow the signs for Hangars.",
+            "Levski": "No train here. Beds, hangars and the security checkpoint are all on Sublevel 01, so stay on that level and follow the signs to the hangars.",
+            "People's Service Station Alpha": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "People's Service Station Delta": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "People's Service Station Lambda": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "People's Service Station Theta": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "Checkmate": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "Orbituary": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet.",
+            "Ruin Station": "Without the tutorial you first start in your hangar beside the terminal. When you later wake up in a bed, follow the signs to ship retrieval or the hangars. No guide describes this walk exactly yet."
+          },
+          "done": "You stand in front of a row of Fleet Manager terminals.",
+          "minutes": 12,
+          "tip": "Did you just finish the tutorial? Then you are at such a terminal already, so go on with the next step. On the wrong train? Get off at the next stop and ride back.",
+          "fixes": [
+            "find-way-in-city",
+            "lost-in-city",
+            "stuck-in-elevator-or-train"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Official help: leaving Area 18",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360047674554-Now-Leaving-Area18",
+              "date": "2025-06-24",
+              "patch": null
+            },
+            {
+              "title": "Official help: leaving Lorville",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403313-Now-Leaving-Lorville",
+              "date": "2025-06-24",
+              "patch": null
+            },
+            {
+              "title": "Official help: leaving New Babbage",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360048403193-Now-Leaving-New-Babbage",
+              "date": "2025-06-24",
+              "patch": null
+            },
+            {
+              "title": "Official help: leaving Orison",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/32579562665239-Now-Leaving-Orison",
+              "date": "2025-06-18",
+              "patch": null
+            },
+            {
+              "title": "Star Citizen Wiki: Levski",
+              "url": "https://starcitizen.tools/Levski",
+              "date": "2026-09-27",
+              "patch": null
+            },
+            {
+              "title": "Official help: getting started",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "medium"
+        },
+        {
+          "id": "call-ship",
+          "title": "Call your ship at a terminal",
+          "why": "Your ship is in storage until you ask for it at a Fleet Manager terminal, which many guides call ASOP.",
+          "how": [
+            "Press F at a Fleet Manager terminal.",
+            "Choose your ship from the list.",
+            "Do you see Deliver? Then the ship is in another place: press it and wait until the ship is here.",
+            "Press Retrieve.",
+            "Read the hangar number at the top right and remember it."
+          ],
+          "keys": [
+            {
+              "action": "Use the terminal",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "A message names the hangar where your ship waits.",
+          "minutes": 3,
+          "tip": "Deliver can be missing at Levski and Checkmate in 5.0; restart the game or try another place.",
+          "fixes": [
+            "ship-gone",
+            "ship-stored-elsewhere",
+            "call-ship"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:Troubleshooting Hangar and Ship Issues"
+            }
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "find-hangar",
+          "title": "Ride the elevator to your hangar",
+          "why": "Every hangar elevator reaches every hangar, so you only need to pick the right name.",
+          "how": [
+            "Walk to any hangar elevator near the terminals.",
+            "Press F to call it.",
+            "Hold F and choose your hangar from the list.",
+            "At home, choose Personal Hangar.",
+            "Wait 30 to 60 seconds for the ship to arrive.",
+            "Stay off the middle of the hangar until then."
+          ],
+          "keys": [
+            {
+              "action": "Use something",
+              "keys": "F"
+            },
+            {
+              "action": "Point and choose",
+              "keys": "Hold F"
+            }
+          ],
+          "where": null,
+          "done": "Your ship stands in front of you.",
+          "minutes": 3,
+          "tip": "If your hangar isn't in the list, scroll down, or step out and try the next elevator.",
+          "fixes": [
+            "lost-in-city",
+            "stuck-in-elevator-or-train",
+            "ship-gone"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:Troubleshooting Hangar and Ship Issues"
+            }
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "board-ship",
+          "title": "Climb in and take the pilot seat",
+          "why": "Every ship has a different way in, so look for it once without hurry.",
+          "how": [
+            "Walk up to the ship and hold F on its hull.",
+            "Look for a door, ramp or ladder that lights up.",
+            "Click it to open it.",
+            "Walk to the seat at the front.",
+            "Press F to sit down.",
+            "Hold Z and move the mouse to look around."
+          ],
+          "keys": [
+            {
+              "action": "Point and choose",
+              "keys": "Hold F"
+            },
+            {
+              "action": "Sit down",
+              "keys": "F"
+            },
+            {
+              "action": "Look around",
+              "keys": "Hold Z"
+            },
+            {
+              "action": "Leave the seat",
+              "keys": "Hold Y"
+            }
+          ],
+          "where": null,
+          "done": "You sit in the pilot seat and see the ship's screens.",
+          "minutes": 4,
+          "tip": "In the pilot seat the I key switches the engines and no longer opens your inventory.",
+          "fixes": [
+            "ship-doors-wont-open",
+            "ship-gone",
+            "stuck-in-wall"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "fly-and-land",
+      "name": "Fly and land",
+      "goal": "Take off, jump to a station, land there and put your ship away.",
+      "level": "new",
+      "steps": [
+        {
+          "id": "take-off",
+          "title": "Start up and leave the hangar",
+          "why": "The hangar doors only open after you ask for permission.",
+          "how": [
+            "Press Right Alt + R to get the ship ready.",
+            "Press Left Alt + N to ask for take-off.",
+            "Wait until the doors are fully open; some are in the roof.",
+            "Hold Space to rise slowly.",
+            "Press N to raise the landing gear.",
+            "Hold W gently and fly out."
+          ],
+          "keys": [
+            {
+              "action": "Get the ship ready",
+              "keys": "Right Alt + R"
+            },
+            {
+              "action": "Ask for take-off",
+              "keys": "Left Alt + N"
+            },
+            {
+              "action": "Up",
+              "keys": "Space"
+            },
+            {
+              "action": "Landing gear",
+              "keys": "N"
+            },
+            {
+              "action": "Forward",
+              "keys": "W"
+            }
+          ],
+          "where": null,
+          "done": "You're outside and the hangar is behind you.",
+          "minutes": 8,
+          "tip": "If nobody answers, press F11, open Friends, pick the spaceport at the top and ask again; if the ship won't move, press I, which switches the engines on.",
+          "fixes": [
+            "hangar-doors-wont-open",
+            "ship-wont-start",
+            "take-off"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "climb-away",
+          "title": "Climb away from the city",
+          "why": "The quantum drive, your engine for long trips, only works outside the air of a planet.",
+          "how": [
+            "Point the nose at the sky and hold W.",
+            "If you see a tunnel of markers, stay inside it until it ends.",
+            "Keep away from tall buildings.",
+            "Turn away at once if you see a no-fly warning.",
+            "Hold Left Shift to go faster once the sky is clear.",
+            "Climb until the altitude number disappears."
+          ],
+          "keys": [
+            {
+              "action": "Forward",
+              "keys": "W"
+            },
+            {
+              "action": "Faster",
+              "keys": "Hold Left Shift"
+            },
+            {
+              "action": "Steer",
+              "keys": "Mouse"
+            }
+          ],
+          "where": {
+            "Area 18": "You start on a planet, so climb straight up until you reach space. Already at a station? Then you're in space, so go on with the next step.",
+            "Lorville": "You start on a planet, so climb straight up until you reach space. Already at a station? Then you're in space, so go on with the next step.",
+            "New Babbage": "You start on a planet, so climb straight up until you reach space. Already at a station? Then you're in space, so go on with the next step.",
+            "Orison": "You start in the clouds of Crusader, so climb straight up until you reach space. Already at a station? Then you're in space, so go on with the next step.",
+            "Levski": "Levski sits on an asteroid. Fly clear of the port, then go on with the jump.",
+            "People's Service Station Alpha": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "People's Service Station Delta": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "People's Service Station Lambda": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "People's Service Station Theta": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "Checkmate": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "Orbituary": "You're already in space. Fly a few kilometers away from the station, then go on with the jump.",
+            "Ruin Station": "You're already in space. Fly a few kilometers away from the station, then go on with the jump."
+          },
+          "done": "The altitude number is gone and you're in space.",
+          "minutes": 6,
+          "tip": "If you stay in a no-fly zone, your ship is taken away.",
+          "fixes": [
+            "take-off",
+            "ship-impounded"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: quantum travel",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+              "date": "2025-06-12",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "steer-and-brake",
+          "title": "Practice steering and braking",
+          "why": "Ships need time to stop, so practice before you fly near a station.",
+          "how": [
+            "Hold B until your screen shows SCM, the mode for slow flying.",
+            "Hold W for a moment, then hold X until you stop.",
+            "Set a top speed with Left Alt + mouse wheel.",
+            "Slide sideways with A and D.",
+            "Go up with Space and down with Left Ctrl.",
+            "Roll with Q and E.",
+            "Press F4 to see your ship from outside."
+          ],
+          "keys": [
+            {
+              "action": "Slow or travel mode",
+              "keys": "Hold B"
+            },
+            {
+              "action": "Brake",
+              "keys": "X"
+            },
+            {
+              "action": "Top speed",
+              "keys": "Left Alt + mouse wheel"
+            },
+            {
+              "action": "Sideways",
+              "keys": "A / D"
+            },
+            {
+              "action": "Up and down",
+              "keys": "Space / Left Ctrl"
+            },
+            {
+              "action": "Roll",
+              "keys": "Q / E"
+            },
+            {
+              "action": "Outside view",
+              "keys": "F4"
+            },
+            {
+              "action": "Forward",
+              "keys": "W"
+            }
+          ],
+          "where": null,
+          "done": "You can stop where you want and hold still.",
+          "minutes": 8,
+          "tip": "If the ship keeps drifting, press C once to turn the flight help back on.",
+          "fixes": [
+            "practise-arena",
+            "change-camera",
+            "change-keys"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: flight",
+              "url": "https://scquickguides.com/guides/flight/",
+              "date": null,
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "first-jump",
+          "title": "Jump to the nearest station",
+          "why": "Quantum travel is how you cross space, and a short trip is the best practice.",
+          "how": [
+            "Press F2 and search for the station nearest to you. Are you there already? Pick the next one.",
+            "Click it and choose Route to this Location.",
+            "Check that you have more quantum fuel, the fuel for jumps, than the route needs.",
+            "Close the map and hold B until NAV, the travel mode, shows.",
+            "Click the middle mouse button until QT, for quantum travel, shows.",
+            "Point the nose at the marker and wait 5 to 15 seconds.",
+            "Hold left mouse until the jump starts."
+          ],
+          "keys": [
+            {
+              "action": "Map",
+              "keys": "F2"
+            },
+            {
+              "action": "Travel mode",
+              "keys": "Hold B"
+            },
+            {
+              "action": "Quantum mode",
+              "keys": "Middle mouse"
+            },
+            {
+              "action": "Start the jump",
+              "keys": "Hold left mouse"
+            }
+          ],
+          "where": {
+            "Area 18": "Search for Baijini Point, the station above ArcCorp.",
+            "Lorville": "Search for Everus Harbor, the station above Hurston.",
+            "New Babbage": "Search for Port Tressler, the station above microTech.",
+            "Orison": "Search for Seraphim Station, the station above Crusader.",
+            "Levski": "Search for People's Service Station Delta. It has fuel, repairs and a clinic.",
+            "People's Service Station Alpha": "Search for Levski. It has shops, repairs and a hospital.",
+            "People's Service Station Delta": "Search for Levski. It has shops, repairs and a hospital.",
+            "People's Service Station Lambda": "Search for People's Service Station Delta. It's closer than Levski and has fuel, repairs and a clinic.",
+            "People's Service Station Theta": "Search for People's Service Station Delta. It's closer than Levski and has fuel, repairs and a clinic.",
+            "Checkmate": "Search for Patch City, the nearest station. It has fuel, repairs and a clinic.",
+            "Orbituary": "Search for Starlight Service Station at Bloom. It has fuel, repairs and a clinic.",
+            "Ruin Station": "Search for Orbituary, the nearest station. The trip nearly empties a small tank, so start with a full one."
+          },
+          "done": "The jump ends and the station is ahead of you; fly the last part yourself.",
+          "minutes": 8,
+          "tip": "In travel mode your shields and weapons are off, so hold B again when you arrive.",
+          "fixes": [
+            "quantum-wont-start",
+            "quantum-interrupted",
+            "quantum-travel"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:Quantum Travel"
+            }
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Day One Citizen: quantum travel",
+              "url": "https://dayonecitizen.com/beyond-the-basics/quantum-travel",
+              "date": "2026-12-22",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: flight",
+              "url": "https://scquickguides.com/guides/flight/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "land",
+          "title": "Ask to land and touch down",
+          "why": "Stations tell you where to land, and parking anywhere else can cost you the ship for a while.",
+          "how": [
+            "Hold B until SCM shows.",
+            "Fly to within about 5 kilometers of the station.",
+            "Press Left Alt + N to ask for a landing spot.",
+            "Follow the new marker to your hangar or pad.",
+            "Press N to lower the landing gear.",
+            "Stop above the middle of the pad.",
+            "Hold Left Ctrl to sink gently until you touch down."
+          ],
+          "keys": [
+            {
+              "action": "Ask for a landing spot",
+              "keys": "Left Alt + N"
+            },
+            {
+              "action": "Landing gear",
+              "keys": "N"
+            },
+            {
+              "action": "Land by itself",
+              "keys": "Hold N"
+            },
+            {
+              "action": "Down",
+              "keys": "Left Ctrl"
+            },
+            {
+              "action": "Brake",
+              "keys": "X"
+            },
+            {
+              "action": "Outside view",
+              "keys": "F4"
+            },
+            {
+              "action": "Slow or travel mode",
+              "keys": "Hold B"
+            }
+          ],
+          "where": null,
+          "done": "The ship stands still and the station confirms the landing.",
+          "minutes": 10,
+          "tip": "If it's too hard, stop above the pad and hold N, and the ship lands by itself.",
+          "fixes": [
+            "no-landing-clearance",
+            "land",
+            "dock"
+          ],
+          "go": {
+            "screen": "keys",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: landing your ship",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+              "date": "2025-06-22",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "refuel-repair",
+          "title": "Refuel and repair after landing",
+          "why": "Empty tanks or a damaged ship can leave you stuck in space.",
+          "how": [
+            "Stay in the pilot seat after landing.",
+            "Wait until the hangar doors have closed.",
+            "Press F1 and open the Landing app, also called Landing Services.",
+            "No options yet? Close the app, wait a few minutes and open it again.",
+            "Choose Refuel or Repair.",
+            "Check the price and confirm.",
+            "Wait until it's done; this can take some minutes in 5.0."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "The app shows full fuel and no damage.",
+          "minutes": 4,
+          "tip": "A full tank takes a Mustang Alpha about 56 million km and an Aurora Mk II about 99, so refuel before every long trip.",
+          "fixes": [
+            "refuel-repair-restock",
+            "ship-damaged",
+            "out-of-fuel"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Refueling"
+            }
+          },
+          "sources": [
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: vehicle services",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+              "date": "2026-07-28",
+              "patch": null
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "store-and-quit",
+          "title": "Store your ship and log out",
+          "why": "A stored ship is safe, and logging out inside a ship has caused loading errors.",
+          "how": [
+            "Press U to switch the ship off.",
+            "Hold Y to stand up, then leave the ship.",
+            "Leave the hangar, then press F at a Fleet Manager terminal.",
+            "Choose your ship and press Store.",
+            "Put away anything you hold in your hands.",
+            "Go inside the station, press Esc and choose Exit to Menu."
+          ],
+          "keys": [
+            {
+              "action": "Power on or off",
+              "keys": "U"
+            },
+            {
+              "action": "Leave the seat",
+              "keys": "Hold Y"
+            },
+            {
+              "action": "Use the terminal",
+              "keys": "F"
+            },
+            {
+              "action": "Game menu",
+              "keys": "Esc"
+            }
+          ],
+          "where": null,
+          "done": "The terminal lists your ship as stored. Next time you wake up at the last place with beds you flew to.",
+          "minutes": 6,
+          "tip": "Storing a ship from inside the hangar can freeze you at Area 18 in 5.0; then exit to the main menu and join again. Things in your hands can vanish when you log out away from home.",
+          "fixes": [
+            "store-ship",
+            "log-out-safely",
+            "stuck-in-wall"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: getting started",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "first-jobs",
+      "name": "Do your first jobs",
+      "goal": "Earn your first money with safe jobs and learn how they work.",
+      "level": "flying",
+      "steps": [
+        {
+          "id": "first-tools",
+          "title": "Buy a multi-tool and tractor beam",
+          "why": "The tractor beam lifts boxes and crates, and several delivery companies ask you to bring one.",
+          "how": [
+            "Go to a shop that sells tools.",
+            "Buy a Pyro RYT Multi-Tool and a TruHold Tractor Beam Attachment.",
+            "Choose your personal inventory as the destination, or fetch both at a storage kiosk.",
+            "Press I and drag the attachment onto the tool.",
+            "Put the tool into its slot on your leg armor.",
+            "Press 5 to take the tool out.",
+            "Hold left mouse on a box to lift it."
+          ],
+          "keys": [
+            {
+              "action": "Take out the tool",
+              "keys": "5"
+            },
+            {
+              "action": "Lift",
+              "keys": "Hold left mouse"
+            },
+            {
+              "action": "Closer or farther",
+              "keys": "Mouse wheel"
+            },
+            {
+              "action": "Turn the box",
+              "keys": "Hold R"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            }
+          ],
+          "where": {
+            "Area 18": "At Baijini Point, Cargo Center Supplies: multi-tool 485 aUEC, tractor beam 450 aUEC. In the city, Cubby Blast at ArcCorp Plaza: 413 and 450 aUEC.",
+            "Lorville": "At Everus Harbor, Cargo Center Supplies: multi-tool 461 aUEC, tractor beam 428 aUEC. In the city, Tammany and Sons at Metro Center: 428 aUEC each (September 2026).",
+            "New Babbage": "At Port Tressler, Platinum Bay: multi-tool 485 aUEC, tractor beam 450 aUEC. In the city, Kel-To at Aspire Grand asks the same.",
+            "Orison": "At Seraphim Station, Cargo Center Supplies: multi-tool 485 aUEC, tractor beam 450 aUEC. In the city, Covalex Shipping at Providence Platform asks the same.",
+            "Levski": "Refinery Shop: multi-tool 485 aUEC, tractor beam 450 aUEC.",
+            "People's Service Station Alpha": "Tools & Supplies: multi-tool 1,105 aUEC, tractor beam 450 aUEC. Refinery Shop at Levski sells the multi-tool for 485 aUEC.",
+            "People's Service Station Delta": "Tools & Supplies: multi-tool 1,105 aUEC, tractor beam 450 aUEC. Refinery Shop at Levski sells the multi-tool for 485 aUEC.",
+            "People's Service Station Lambda": "Tools & Supplies: multi-tool 1,105 aUEC, tractor beam 450 aUEC. Refinery Shop at Levski sells the multi-tool for 485 aUEC.",
+            "People's Service Station Theta": "Tools & Supplies: multi-tool 1,105 aUEC, tractor beam 450 aUEC. Refinery Shop at Levski sells the multi-tool for 485 aUEC.",
+            "Checkmate": "Refinery Shop: multi-tool 485 aUEC, tractor beam 450 aUEC (September 2026).",
+            "Orbituary": "Refinery Shop: multi-tool 485 aUEC, tractor beam 450 aUEC.",
+            "Ruin Station": "Refinery Shop: multi-tool 485 aUEC, tractor beam 450 aUEC."
+          },
+          "done": "A box floats in front of you while you hold left mouse.",
+          "minutes": 12,
+          "tip": "If you have no leg armor, simple ones cost about 600 to 1,100 aUEC (December 2026).",
+          "fixes": [
+            "use-tractor-beam",
+            "buy-in-shop",
+            "things-in-another-place"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "Pyro RYT Multi-Tool"
+            }
+          },
+          "sources": [
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: equipping your character",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+              "date": "2026-06-10",
+              "patch": null
+            },
+            {
+              "title": "Official guide: cargo",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Official help: shopping",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+              "date": "2025-06-22",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "read-contract",
+          "title": "Read a job before you accept it",
+          "why": "A minute of reading saves you from jobs that are too far, too big or too dangerous.",
+          "how": [
+            "Press F1 and open Contracts.",
+            "On the Offers tab, open a group such as delivery.",
+            "Read where you pick up and where you deliver.",
+            "Check how big the boxes are.",
+            "Check the pay, the time limit and any fee.",
+            "Skip jobs that mention enemies or illegal goods."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "You found the pickup, the goal, the box size and the pay of one job.",
+          "minutes": 5,
+          "tip": "Only read for now, the next step names a good first job. Giving up a job you accepted lowers your standing with the company.",
+          "fixes": [
+            "take-job",
+            "job-cant-accept",
+            "drop-job"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "mine": "can",
+              "type": "Delivery",
+              "solo": true
+            }
+          },
+          "sources": [
+            {
+              "title": "Official help: missions and contracts",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+              "date": "2025-06-22",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Beacon Mag guide: reputation",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-23-reputation-et-progression/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "first-delivery",
+          "title": "Deliver your first package",
+          "why": "One small box teaches you everything: accept, fly, carry and hand in.",
+          "how": [
+            "Press F1, open Contracts, choose the delivery job and press Accept Offer.",
+            "Press F2, click the pickup marker and press Track.",
+            "Fly there and land.",
+            "Take the package with F.",
+            "Set it down safely inside your ship.",
+            "Fly to the next marker and land.",
+            "Put the package in the marked locker or hand it over."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            },
+            {
+              "action": "Map",
+              "keys": "F2"
+            },
+            {
+              "action": "Take",
+              "keys": "F"
+            }
+          ],
+          "where": {
+            "Area 18": "Look for ENTRY LVL. COURIER NEEDED IN STANTON from FTL Courier: small boxes, worked out at about 37,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers from Red Wind Linehaul, for about 26,000 aUEC.",
+            "Lorville": "Look for ENTRY LVL. COURIER NEEDED IN STANTON from FTL Courier: small boxes, worked out at about 37,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers from Red Wind Linehaul, for about 26,000 aUEC.",
+            "New Babbage": "Look for ENTRY LVL. COURIER NEEDED IN STANTON from FTL Courier: small boxes, worked out at about 37,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers from Red Wind Linehaul, for about 26,000 aUEC.",
+            "Orison": "Look for ENTRY LVL. COURIER NEEDED IN STANTON from FTL Courier: small boxes, worked out at about 37,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers from Red Wind Linehaul, for about 26,000 aUEC.",
+            "Levski": "Look for ENTRY LVL. COURIER NEEDED IN NYX from FTL Courier: small boxes you can carry, about 10 minutes. The pay is worked out at about 41,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers, for about 28,000 aUEC.",
+            "People's Service Station Alpha": "Look for ENTRY LVL. COURIER NEEDED IN NYX from FTL Courier: small boxes you can carry, about 10 minutes. The pay is worked out at about 41,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers, for about 28,000 aUEC.",
+            "People's Service Station Delta": "Look for ENTRY LVL. COURIER NEEDED IN NYX from FTL Courier: small boxes you can carry, about 10 minutes. The pay is worked out at about 41,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers, for about 28,000 aUEC.",
+            "People's Service Station Lambda": "Look for ENTRY LVL. COURIER NEEDED IN NYX from FTL Courier: small boxes you can carry, about 10 minutes. The pay is worked out at about 41,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers, for about 28,000 aUEC.",
+            "People's Service Station Theta": "Look for ENTRY LVL. COURIER NEEDED IN NYX from FTL Courier: small boxes you can carry, about 10 minutes. The pay is worked out at about 41,000 aUEC; the contract shows the real sum. Not in your list? Take Red Wind Seeking New Couriers, for about 28,000 aUEC.",
+            "Checkmate": "Fly to Sunset Mesa on Monox first. There, accept Inter-Outpost Delivery from Citizens For Prosperity and carry one box from building to building on foot. The pay is worked out at about 48,500 aUEC; the contract shows the real sum.",
+            "Orbituary": "Fly to Shepherd's Rest on Bloom first. There, accept Inter-Outpost Delivery from Citizens For Prosperity and carry one box from building to building on foot. The pay is worked out at about 48,500 aUEC; the contract shows the real sum.",
+            "Ruin Station": "Refuel at Orbituary and fly to Shepherd's Rest on Bloom. There, accept Inter-Outpost Delivery from Citizens For Prosperity and carry one box between buildings on foot. The pay is worked out at about 48,500 aUEC; the contract shows the real sum."
+          },
+          "done": "A message says the job is complete and your money goes up.",
+          "minutes": 40,
+          "tip": "No such job in your list? Take any delivery with one small box and two stops close together.",
+          "fixes": [
+            "job-no-marker",
+            "job-wont-finish",
+            "take-job"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "ENTRY LVL. COURIER"
+            }
+          },
+          "jobs": [
+            { "title": "ENTRY LVL. COURIER NEEDED IN STANTON", "from": "FTL Courier", "system": "Stanton" },
+            { "title": "ENTRY LVL. COURIER NEEDED IN NYX", "from": "FTL Courier", "system": "Nyx" },
+            { "title": "Inter-Outpost Delivery at (location)", "from": "Citizens For Prosperity", "system": "Pyro" }
+          ],
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job page: ENTRY LVL. COURIER NEEDED IN NYX",
+              "url": "https://api.star-citizen.wiki/missions/entry-lvl-courier-needed-in-nyx-2",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Job page: Inter-Outpost Delivery",
+              "url": "https://api.star-citizen.wiki/missions/inter-outpost-delivery-at-destination-4",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "more-deliveries",
+          "title": "Do more deliveries for one company",
+          "why": "Each finished job raises your standing, and a higher rank brings better jobs.",
+          "how": [
+            "Choose jobs from the company that gave you the first one.",
+            "Pick jobs whose stops lie close together.",
+            "Accept two that end at different places, because a freight elevator can refuse the boxes of two jobs right now.",
+            "Fly both in one round.",
+            "Hand in each package at its own marker.",
+            "Open the Rep app and see your standing grow."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "Your standing with the company has grown.",
+          "minutes": 60,
+          "tip": "In Stanton and Nyx, you can take ENTRY LVL. COURIER NEEDED from FTL Courier again and again; a run takes about 10 minutes.",
+          "fixes": [
+            "job-wont-finish",
+            "job-cant-accept",
+            "take-job"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "mine": "can",
+              "type": "Delivery",
+              "solo": true
+            }
+          },
+          "sources": [
+            {
+              "title": "SC Quick Guides: hauling",
+              "url": "https://scquickguides.com/guides/hauling/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Beacon Mag guide: the best first missions",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-05-meilleures-missions-pour-debuter/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "haul-crates",
+          "title": "Haul crates with the freight elevator",
+          "why": "This starter job opens the hauling career and shows you how the freight elevator works.",
+          "how": [
+            "Accept Opportunity for Independent Cargo Hauler from Covalex.",
+            "At the pickup, press F at the Freight Manager screen.",
+            "Select the job's crates and raise the elevator.",
+            "Lift each crate with your tractor beam.",
+            "Set it on your ship's cargo floor until it snaps in.",
+            "At the goal, set the crates on the marked elevator.",
+            "Lower the elevator and wait until the screen counts them."
+          ],
+          "keys": [
+            {
+              "action": "Use the screen",
+              "keys": "F"
+            },
+            {
+              "action": "Take out the tool",
+              "keys": "5"
+            },
+            {
+              "action": "Lift",
+              "keys": "Hold left mouse"
+            },
+            {
+              "action": "Turn the crate",
+              "keys": "Hold R"
+            }
+          ],
+          "where": {
+            "Area 18": "In Stanton, this job moves six small crates and is listed at 50,250 aUEC (December 2026).",
+            "Lorville": "In Stanton, this job moves six small crates and is listed at 50,250 aUEC (December 2026).",
+            "New Babbage": "In Stanton, this job moves six small crates and is listed at 50,250 aUEC (December 2026).",
+            "Orison": "In Stanton, this job moves six small crates and is listed at 50,250 aUEC (December 2026).",
+            "Levski": "In Nyx, this job takes about 12 minutes. The pay is worked out at about 23,000 aUEC.",
+            "People's Service Station Alpha": "In Nyx, this job takes about 12 minutes. The pay is worked out at about 23,000 aUEC.",
+            "People's Service Station Delta": "In Nyx, this job takes about 12 minutes. The pay is worked out at about 23,000 aUEC.",
+            "People's Service Station Lambda": "In Nyx, this job takes about 12 minutes. The pay is worked out at about 23,000 aUEC.",
+            "People's Service Station Theta": "In Nyx, this job takes about 12 minutes. The pay is worked out at about 23,000 aUEC.",
+            "Checkmate": "In Pyro, this job runs between Checkmate and Patch City and takes about 20 minutes. The pay is worked out at about 119,500 aUEC; the contract shows the real sum.",
+            "Orbituary": "Fly to Checkmate first: in Pyro, this job runs between there and Patch City. The pay is worked out at about 119,500 aUEC; the contract shows the real sum.",
+            "Ruin Station": "Fly to Checkmate and refuel at Orbituary on the way: in Pyro, this job runs between Checkmate and Patch City. The pay is worked out at about 119,500 aUEC; the contract shows the real sum."
+          },
+          "done": "The screen shows the crates as delivered and the job pays out.",
+          "minutes": 45,
+          "tip": "The First Flight Pack, the starter package, lends you an Intrepid, which takes all six crates at once; an Aurora Mk II without its cargo module takes two per trip.",
+          "fixes": [
+            "use-freight-elevator",
+            "use-tractor-beam",
+            "job-wont-finish"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "Opportunity for Independent Cargo Hauler"
+            }
+          },
+          "jobs": [
+            { "title": "Opportunity for Independent Cargo Hauler", "from": "Covalex Independent Contractors", "system": "Stanton" },
+            { "title": "Opportunity for Independent Cargo Hauler", "from": "Covalex", "system": "Nyx" },
+            { "title": "Opportunity for Independent Cargo Hauler", "from": "Covalex", "system": "Pyro" }
+          ],
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job data: Opportunity for Independent Cargo Hauler",
+              "url": "https://api.star-citizen.wiki/missions/opportunity-for-independent-cargo-hauler",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Official guide: cargo",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: hauling",
+              "url": "https://scquickguides.com/guides/hauling/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Wiki: Aurora Mk II",
+              "url": "https://starcitizen.tools/Aurora_Mk_II",
+              "date": "2026-12-15",
+              "patch": null
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "watch-reputation",
+          "title": "Check your ranks and pick a company",
+          "why": "A higher rank with a company opens better paid jobs.",
+          "how": [
+            "Press F1 and open the Rep app, which shows your ranks.",
+            "Find the company you worked for.",
+            "Read your rank and what the next one needs.",
+            "Choose two or three companies to stay with.",
+            "Finish every job you accept."
+          ],
+          "keys": [
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "You know your rank and what you need for the next one.",
+          "minutes": 5,
+          "tip": "Tell the helper your rank under Progress, Ranks, and it shows which jobs are open to you and which come next.",
+          "fixes": [
+            "raise-guild-rank",
+            "job-cant-accept"
+          ],
+          "go": {
+            "screen": "reputation",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: guild halls",
+              "url": "https://scquickguides.com/guides/nyx/guild-halls/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Beacon Mag guide: reputation",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-23-reputation-et-progression/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "skip-for-now",
+          "title": "Leave these jobs for later",
+          "why": "Some jobs are broken in 5.0 or far too hard for a new player.",
+          "how": [
+            "If Evict Illegal Occupants or Repel Raid on Orison comes up, leave it: its targets don't appear.",
+            "Leave Foxwell's Red Level Contracts for later, even if you may take them. Yellow is easiest, then Orange.",
+            "Skip jobs that hunt other players.",
+            "Stay away from Contested Zones, where everybody may shoot.",
+            "After an underground job, leave the place within 15 minutes."
+          ],
+          "keys": [],
+          "where": {
+            "Area 18": "Stay out of Pyro until you know your ship well.",
+            "Lorville": "Stay out of Pyro until you know your ship well.",
+            "New Babbage": "Stay out of Pyro until you know your ship well.",
+            "Orison": "Stay out of Pyro until you know your ship well.",
+            "Levski": "Stay out of Pyro until you know your ship well.",
+            "People's Service Station Alpha": "Stay out of Pyro until you know your ship well.",
+            "People's Service Station Delta": "Stay out of Pyro until you know your ship well.",
+            "People's Service Station Lambda": "Stay out of Pyro until you know your ship well.",
+            "People's Service Station Theta": "Stay out of Pyro until you know your ship well.",
+            "Checkmate": "You already live in Pyro, so keep away from the Contested Zone of your station and from ships you don't know. Leave First Haul in System for later: it's listed as one try only, and its crates are too big for most starter ships.",
+            "Orbituary": "You already live in Pyro, so keep away from the Contested Zone of your station and from ships you don't know. Leave First Haul in System for later: it's listed as one try only, and its crates are too big for most starter ships.",
+            "Ruin Station": "You already live in Pyro, so keep away from the Contested Zone of your station and from ships you don't know. Leave First Haul in System for later: it's listed as one try only, and its crates are too big for most starter ships."
+          },
+          "done": "Your Accepted tab holds only jobs you can finish alone.",
+          "minutes": 3,
+          "tip": "An empty mission history is only a display fault; your money and standing are safe.",
+          "fixes": [
+            "drop-job",
+            "job-no-marker",
+            "job-wont-finish"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: guild halls",
+              "url": "https://scquickguides.com/guides/nyx/guild-halls/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "stay-alive",
+      "name": "Stay alive and recover",
+      "goal": "Know what to do when you're hurt, down or without a ship.",
+      "level": "flying",
+      "steps": [
+        {
+          "id": "carry-medpens",
+          "title": "Carry two MedPens at all times",
+          "why": "A MedPen stops bleeding, gives health back and can wake up a player who is down.",
+          "how": [
+            "Buy two MedPens.",
+            "Press I and check that you carry them; otherwise fetch them at a storage kiosk.",
+            "When you're hurt, hold 4 and choose the MedPen.",
+            "Hold left mouse to use it on yourself.",
+            "Press right mouse to use it on somebody else.",
+            "Stop when the drug level on your screen comes close to 50 percent."
+          ],
+          "keys": [
+            {
+              "action": "Medicine",
+              "keys": "Hold 4"
+            },
+            {
+              "action": "Use on yourself",
+              "keys": "Hold left mouse"
+            },
+            {
+              "action": "Use on someone else",
+              "keys": "Right mouse"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            }
+          ],
+          "where": {
+            "Area 18": "Kel-To at Riker Memorial Spaceport or the Pharmacy at Baijini Point, 265 aUEC each.",
+            "Lorville": "Tammany and Sons at Metro Center or the Pharmacy at Everus Harbor, about 250 aUEC each.",
+            "New Babbage": "Kel-To at Aspire Grand or the Pharmacy at Port Tressler, about 265 aUEC each.",
+            "Orison": "Covalex Shipping at Providence Platform or the Pharmacy at Seraphim Station, about 265 aUEC each.",
+            "Levski": "Refinery Shop, 265 aUEC each.",
+            "People's Service Station Alpha": "The station's Pharmacy, 265 aUEC each.",
+            "People's Service Station Delta": "The station's Pharmacy, 265 aUEC each.",
+            "People's Service Station Lambda": "The station's Pharmacy, 265 aUEC each.",
+            "People's Service Station Theta": "The station's Pharmacy, 265 aUEC each.",
+            "Checkmate": "Refinery Shop, 265 aUEC each.",
+            "Orbituary": "Refinery Shop, 265 aUEC each.",
+            "Ruin Station": "Refinery Shop, 265 aUEC each."
+          },
+          "done": "You carry two MedPens.",
+          "minutes": 8,
+          "tip": "In a no-weapons zone, such as a city or most stations, you can't use a MedPen on somebody else.",
+          "fixes": [
+            "hurt-or-bleeding",
+            "heal-myself",
+            "things-in-another-place"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "MedPen"
+            }
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: medical",
+              "url": "https://scquickguides.com/guides/medical/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "wake-up-place",
+          "title": "Choose where you wake up",
+          "why": "After you die you wake up in a medical bed at home, which can be far from your work.",
+          "how": [
+            "Go to a hospital or station clinic near your work.",
+            "Use the screen at a medical bed or a regeneration terminal.",
+            "Choose Transfer Imprint and confirm.",
+            "Check that the screen names this place.",
+            "To wake up at home again, do the same at the hospital there."
+          ],
+          "keys": [
+            {
+              "action": "Use the screen",
+              "keys": "F"
+            }
+          ],
+          "where": {
+            "Area 18": "The hospital is Empire Health Services.",
+            "Lorville": "The hospital is Maria Pure of Heart.",
+            "New Babbage": "The hospital is Brentworth Care Center.",
+            "Orison": "The hospital is Orison General at Cloudview Center.",
+            "Levski": "The hospital is Mercy Hospital on Sublevel 01.",
+            "People's Service Station Alpha": "Use the clinic inside the station.",
+            "People's Service Station Delta": "Use the clinic inside the station.",
+            "People's Service Station Lambda": "Use the clinic inside the station.",
+            "People's Service Station Theta": "Use the clinic inside the station.",
+            "Checkmate": "Use Checkmate Clinic inside the station.",
+            "Orbituary": "Use Orbituary Clinic inside the station.",
+            "Ruin Station": "Use Ruin Clinic inside the station."
+          },
+          "done": "The screen names this place as the one where you wake up.",
+          "minutes": 6,
+          "tip": "City hospitals reach across a whole star system, but the smallest beds only reach about 50 km, and clinics on the ground of Nyx I can't be chosen.",
+          "fixes": [
+            "choose-wake-up-place",
+            "woke-up-in-clinic"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: medical",
+              "url": "https://scquickguides.com/guides/medical/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official guide: medical",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Q&A: Alpha 5.0 new features and content (official)",
+              "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+              "date": "2026-12-22",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "heal-injuries",
+          "title": "Know how an injury heals",
+          "why": "Not hurt? Read this once and go on. A MedPen gives health back, but an injury stays until a medical bed treats it.",
+          "how": [
+            "Look for an injury sign at the bottom left of your helmet display.",
+            "Fly to a city or a station with a clinic.",
+            "Take the Emergency Medical Drop-Off elevator in the hangar.",
+            "Check in at the terminal in the lobby.",
+            "Lie down on the bed you are given.",
+            "Open the Treatment tab and treat each injury."
+          ],
+          "keys": [
+            {
+              "action": "Use something",
+              "keys": "F"
+            },
+            {
+              "action": "Get up",
+              "keys": "Y"
+            }
+          ],
+          "where": null,
+          "done": "You know where your nearest hospital or clinic is, or your injury signs are gone.",
+          "minutes": 3,
+          "tip": "Beds have tiers: Tier 3 heals light injuries, Tier 2 also moderate ones, and Tier 1 and city hospitals heal everything.",
+          "fixes": [
+            "injury-wont-heal",
+            "heal-myself",
+            "hurt-or-bleeding"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "SC Quick Guides: medical",
+              "url": "https://scquickguides.com/guides/medical/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official guide: medical",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Official help: healing",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+              "date": "2025-09-18",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "when-down",
+          "title": "Know what to do when you're knocked out",
+          "why": "Read this before it happens, because then a timer runs. If another player wakes you in time, you keep everything.",
+          "how": [
+            "Look at the timer on your screen.",
+            "Hold M to ask other players for rescue.",
+            "Check the reward you offer and confirm.",
+            "Ask in chat or tell your friends.",
+            "Wait as long as the timer runs.",
+            "Hold Backspace only if nobody comes."
+          ],
+          "keys": [
+            {
+              "action": "Ask for rescue",
+              "keys": "Hold M"
+            },
+            {
+              "action": "Chat",
+              "keys": "Enter"
+            },
+            {
+              "action": "Give up",
+              "keys": "Hold Backspace"
+            }
+          ],
+          "where": null,
+          "done": "You know both keys: M calls for help, Backspace gives up.",
+          "minutes": 3,
+          "tip": "The reward is 15,000 aUEC by default, and you pay it.",
+          "fixes": [
+            "unconscious",
+            "wake-friend"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "SC Quick Guides: medical",
+              "url": "https://scquickguides.com/guides/medical/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official guide: medical",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "after-dying",
+          "title": "Know how to get your things back",
+          "why": "Sooner or later everybody dies here. You keep what you wore, but the contents of your backpack stay with your old body.",
+          "how": [
+            "Press I to see what you still wear.",
+            "No suit? Take the free flight suit and helmet from the storage kiosk.",
+            "Eat, drink and take new MedPens with you.",
+            "Follow the Corpse marker to your old body.",
+            "Hold I beside the body to see its things.",
+            "Take them and leave quickly.",
+            "Turn back if someone is waiting there."
+          ],
+          "keys": [
+            {
+              "action": "Inventory",
+              "keys": "I"
+            },
+            {
+              "action": "Take from a body",
+              "keys": "Hold I"
+            }
+          ],
+          "where": null,
+          "done": "You know what stays with you and where the rest is, or your things are with you again.",
+          "minutes": 3,
+          "tip": "Things in a storage kiosk are safe, so leave there what you don't need.",
+          "fixes": [
+            "lost-things-after-dying",
+            "woke-up-in-clinic",
+            "use-inventory"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Official help: items lost on death",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+              "date": "2026-05-04",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: new players",
+              "url": "https://scquickguides.com/guides/new-player/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "claim-ship",
+          "title": "Know how to get a lost ship back",
+          "why": "Losing a ship is no disaster: every ship is insured, so you get it back for free after a wait.",
+          "how": [
+            "Press F at a Fleet Manager terminal.",
+            "Choose the ship; if it's only stored, press Retrieve.",
+            "If it's lost or destroyed, press Claim.",
+            "Choose Claim Default Loadout, which is free.",
+            "Wait until the timer ends.",
+            "Press Retrieve and go to the hangar."
+          ],
+          "keys": [
+            {
+              "action": "Use the terminal",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "You know when to press Retrieve and when Claim, or your ship stands in a hangar again.",
+          "minutes": 3,
+          "tip": "Cargo never comes back, so empty a ship you can still reach before you claim it.",
+          "fixes": [
+            "claim-ship",
+            "ship-destroyed",
+            "ship-gone"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Guide:Troubleshooting Hangar and Ship Issues"
+            }
+          },
+          "sources": [
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: insurance",
+              "url": "https://scquickguides.com/guides/insurance/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: ship insurance",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+              "date": "2026-06-02",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "pay-fines",
+          "title": "Know how to pay a fine",
+          "why": "No fine? Read this once and go on. With open charges a place can refuse you, and more charges can send you to prison.",
+          "how": [
+            "Look for a CrimeStat on your screen; it shows how wanted you are.",
+            "Fly to a station and find its Admin office.",
+            "Press F at a Fines & Citations terminal.",
+            "Read every charge.",
+            "Pay all charges that can be paid.",
+            "Check that the CrimeStat is gone."
+          ],
+          "keys": [
+            {
+              "action": "Use the terminal",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "You know where to pay, or the terminal shows no open charges.",
+          "minutes": 3,
+          "tip": "Don't shoot near stations or guards: serious crimes can't be paid off and lead to Klescher, the prison.",
+          "fixes": [
+            "pay-fine",
+            "got-a-fine",
+            "wanted-by-law"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "CrimeStat"
+            }
+          },
+          "sources": [
+            {
+              "title": "SC Quick Guides: CrimeStat",
+              "url": "https://scquickguides.com/guides/crimestat/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: crime rating",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+              "date": "2026-03-31",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "earn-and-spend",
+      "name": "Earn and spend wisely",
+      "goal": "Turn what you find into money and buy only what helps you earn more.",
+      "level": "earning",
+      "steps": [
+        {
+          "id": "sell-finds",
+          "title": "Sell what you find",
+          "why": "Gems, metal and gear you pick up are worth money in the right place.",
+          "how": [
+            "Search for it in the helper to see who buys it.",
+            "Fly there and land with permission.",
+            "For gems and metal, press F at a trade kiosk. It stands in a city's trade building or a station's Admin office.",
+            "For weapons and armor, go to a shop of that kind.",
+            "Open Sell and choose where the goods are.",
+            "Check the price and confirm."
+          ],
+          "keys": [
+            {
+              "action": "Use the screen",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "Your money goes up by the price you saw.",
+          "minutes": 10,
+          "tip": "Raw ore earns more after a refinery has cleaned it; gems can be sold as they are.",
+          "fixes": [
+            "sell-found-gear",
+            "shop-wont-buy",
+            "sell-cargo"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Official help: commodities",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Official help: shopping",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+              "date": "2025-06-22",
+              "patch": null
+            },
+            {
+              "title": "Official guide: mining and salvage",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "buy-backpack",
+          "title": "Buy a backpack for what you find",
+          "why": "More room means more gems, gear and food on every trip.",
+          "how": [
+            "Buy chest armor first, because the backpack hangs on it.",
+            "Choose a light backpack, which fits every kind of chest armor.",
+            "Go to a storage kiosk, where the things you bought are waiting.",
+            "Drag the chest armor onto your character.",
+            "Drag the backpack onto your character.",
+            "Put a drink, food and MedPens inside."
+          ],
+          "keys": [
+            {
+              "action": "Use the kiosk",
+              "keys": "F"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            }
+          ],
+          "where": {
+            "Area 18": "At Baijini Point, Cargo Center Supplies: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC. Cubby Blast in the city asks about twice as much.",
+            "Lorville": "At Everus Harbor, Cargo Center Supplies: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC.",
+            "New Babbage": "Kel-To at Aspire Grand: MacFlex \"Rucksack\" Backpack 1,320 aUEC, Venture Core (chest armor) 1,780 aUEC.",
+            "Orison": "Covalex Shipping at Providence Platform: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC.",
+            "Levski": "Cargo Services: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC.",
+            "People's Service Station Alpha": "No shop here is known to sell backpacks. Cargo Services at Levski sells the MacFlex \"Rucksack\" Backpack for 660 aUEC and the MacFlex Core (chest armor) for 890 aUEC.",
+            "People's Service Station Delta": "No shop here is known to sell backpacks. Cargo Services at Levski sells the MacFlex \"Rucksack\" Backpack for 660 aUEC and the MacFlex Core (chest armor) for 890 aUEC.",
+            "People's Service Station Lambda": "No shop here is known to sell backpacks. Cargo Services at Levski sells the MacFlex \"Rucksack\" Backpack for 660 aUEC and the MacFlex Core (chest armor) for 890 aUEC.",
+            "People's Service Station Theta": "No shop here is known to sell backpacks. Cargo Services at Levski sells the MacFlex \"Rucksack\" Backpack for 660 aUEC and the MacFlex Core (chest armor) for 890 aUEC.",
+            "Checkmate": "Cargo Services: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC.",
+            "Orbituary": "Cargo Services: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC.",
+            "Ruin Station": "Cargo Services: MacFlex \"Rucksack\" Backpack 660 aUEC, MacFlex Core (chest armor) 890 aUEC."
+          },
+          "done": "Your inventory shows more room.",
+          "minutes": 8,
+          "tip": "If you die, the contents stay with your body, so never pack what you can't lose.",
+          "fixes": [
+            "buy-in-shop",
+            "things-in-another-place",
+            "use-inventory"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "MacFlex \"Rucksack\" Backpack"
+            }
+          },
+          "sources": [
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: personal inventory",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+              "date": "2026-06-10",
+              "patch": null
+            },
+            {
+              "title": "Official help: shopping",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006780033-Shopping-in-the-Verse",
+              "date": "2025-06-22",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "store-gear",
+          "title": "Keep spares and valuables in storage",
+          "why": "Things in storage at a city or station survive your death and the loss of your ship.",
+          "how": [
+            "Press F at a storage kiosk in your room, hangar or station.",
+            "Drag spare things into the local storage.",
+            "Keep only what the next trip needs.",
+            "Remember the place, because each place has its own storage.",
+            "Open Assets in your mobiGlas to look up what lies where."
+          ],
+          "keys": [
+            {
+              "action": "Use the kiosk",
+              "keys": "F"
+            },
+            {
+              "action": "Inventory",
+              "keys": "I"
+            },
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "Your spare things are listed in the storage of this place.",
+          "minutes": 5,
+          "tip": "The Assets app can get stuck while loading in 5.0, so note important places yourself.",
+          "fixes": [
+            "store-and-move-things",
+            "things-in-another-place"
+          ],
+          "go": null,
+          "sources": [
+            {
+              "title": "Official help: personal inventory",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+              "date": "2026-06-10",
+              "patch": null
+            },
+            {
+              "title": "Official help: equipping your character",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+              "date": "2026-06-10",
+              "patch": null
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-loaners",
+          "title": "Try three kinds of work with loaner ships",
+          "why": "The First Flight Pack lends you a mining, a salvage and a cargo ship for 30 days.",
+          "how": [
+            "Didn't buy the First Flight Pack, the starter package? Then skip this step.",
+            "Press F at a Fleet Manager terminal.",
+            "Look for Golem, MISC Fortune and Intrepid in the list.",
+            "Not there? Look for a Loaner tab on the same screen.",
+            "Take the Intrepid for jobs with crates.",
+            "Take the Golem to mine rocks.",
+            "Take the MISC Fortune to scrape wrecks."
+          ],
+          "keys": [
+            {
+              "action": "Use the terminal",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "You have flown each of the three once.",
+          "minutes": 45,
+          "tip": "You can rent such ships too. The next step shows how.",
+          "fixes": [
+            "ship-gone",
+            "ship-stored-elsewhere",
+            "call-ship"
+          ],
+          "go": {
+            "screen": "ships",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Store page: First Flight Pack",
+              "url": "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
+              "date": null,
+              "patch": null
+            },
+            {
+              "title": "Day One Citizen: starter package",
+              "url": "https://dayonecitizen.com/day-one-citizen/starter-package",
+              "date": "2026-12-01",
+              "patch": null
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "medium"
+        },
+        {
+          "id": "rent-ship",
+          "title": "Rent a ship before you buy one",
+          "why": "A short rental shows you for a small part of the price whether a ship suits you.",
+          "how": [
+            "Go to a rental desk.",
+            "Choose a ship for the work you want to try.",
+            "Choose 1 Day Rental. The prices in this step are for one day; the screen shows the real one.",
+            "Press Confirm Rental and pay with aUEC.",
+            "Call the ship at a Fleet Manager terminal.",
+            "Take your things out before the time ends."
+          ],
+          "keys": [
+            {
+              "action": "Use the screen",
+              "keys": "F"
+            }
+          ],
+          "where": {
+            "Area 18": "At Baijini Point, Traveler Rentals in the Cargo Center: Cutter for small cargo, 9,525 aUEC. In the city, Traveler Rentals at Riker Memorial Spaceport: Golem for mining, 15,876 aUEC (both reported 19 December 2026).",
+            "Lorville": "At Everus Harbor, Traveler Rentals in the Cargo Center: Cutter for small cargo, 9,050 aUEC (reported in October 2026). In the city, Vantage Rentals at Teasa Spaceport: Golem for mining, 15,082 aUEC (reported in November 2026).",
+            "New Babbage": "At Port Tressler, Traveler Rentals in the Cargo Center: Cutter for small cargo, 9,526 aUEC, or Salvation for salvage, 31,185 aUEC (both reported 23 December 2026). In the city, Regal Luxury Rentals is at the spaceport.",
+            "Orison": "At Seraphim Station, Traveler Rentals in the Cargo Center: Cutter for small cargo, 9,525 aUEC. In the city, Traveler Rentals at August Dunlow Spaceport: Golem for mining, 15,876 aUEC (both reported 22 December 2026).",
+            "Levski": "Teach's Rentals: Cutter for small cargo, 9,525 aUEC, or Golem for mining, 27,783 aUEC (both reported 19 December 2026).",
+            "People's Service Station Alpha": "No rental desk is reported here. Teach's Rentals at Levski: Cutter for small cargo, 9,525 aUEC, or Golem for mining, 27,783 aUEC (both reported 19 December 2026).",
+            "People's Service Station Delta": "No rental desk is reported here. Teach's Rentals at Levski: Cutter for small cargo, 9,525 aUEC, or Golem for mining, 27,783 aUEC (both reported 19 December 2026).",
+            "People's Service Station Lambda": "No rental desk is reported here. Teach's Rentals at Levski: Cutter for small cargo, 9,525 aUEC, or Golem for mining, 27,783 aUEC (both reported 19 December 2026).",
+            "People's Service Station Theta": "No rental desk is reported here. Teach's Rentals at Levski: Cutter for small cargo, 9,525 aUEC, or Golem for mining, 27,783 aUEC (both reported 19 December 2026).",
+            "Checkmate": "No rental desk is reported here. The nearest ones are at Stanton Gateway (Pyro), so you stay in Pyro: Cutter for small cargo, 9,526 aUEC, or Golem for mining, 15,876 aUEC (reported in October 2026).",
+            "Orbituary": "No rental desk is reported here. The nearest ones are at Nyx Gateway (Pyro), so you stay in Pyro: Cutter for small cargo, 9,526 aUEC, or Golem for mining, 15,876 aUEC (reported in November 2026).",
+            "Ruin Station": "No rental desk is reported here. Refuel at Orbituary, then fly to Nyx Gateway (Pyro): Cutter for small cargo, 9,526 aUEC, or Golem for mining, 15,876 aUEC (reported in November 2026)."
+          },
+          "done": "The rented ship appears in your ship list.",
+          "minutes": 15,
+          "tip": "The time also runs while you're offline, and some rented ships don't show up in 5.0.",
+          "fixes": [
+            "rent-ship",
+            "ship-gone",
+            "call-ship"
+          ],
+          "go": {
+            "screen": "ships",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Player price reports on UEX: ships for rent",
+              "url": "https://uexcorp.space/vehicles/home/list/in_game_rent/1",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: renting ships",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+              "date": "2026-04-28",
+              "patch": null
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "save-for-ship",
+          "title": "Save up for your second ship",
+          "why": "One ship that fits your favorite work helps you more than many small buys.",
+          "how": [
+            "Choose the work you liked best.",
+            "Compare ships for it under Ships and gear.",
+            "Look up the shop and the price.",
+            "Add the ship to your goals.",
+            "Keep enough money for fuel, food and repairs.",
+            "Buy the ship at the shop's screen when you have the full price."
+          ],
+          "keys": [],
+          "where": null,
+          "done": "The ship is on your goals list with its price.",
+          "minutes": 10,
+          "tip": "At New Deal in Lorville (December 2026): Golem 1,005,480 aUEC, Intrepid 1,173,060 aUEC, Avenger Titan 1,290,370 aUEC; other shops can ask more.",
+          "fixes": [
+            "buy-ship",
+            "money-missing"
+          ],
+          "go": {
+            "screen": "goals",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Player price reports on UEX: ships",
+              "url": "https://uexcorp.space/vehicles",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: buying ships with aUEC",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360011409454-Buying-Ships-with-aUEC",
+              "date": "2025-06-25",
+              "patch": null
+            },
+            {
+              "title": "Beacon Mag guide: buying and renting ships",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-20-acheter-louer-et-equiper-un-vaisseau-en-jeu/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    },
+    {
+      "id": "choose-trade",
+      "name": "Choose your trade",
+      "goal": "Try each kind of work once and keep the one you enjoy.",
+      "level": "settled",
+      "steps": [
+        {
+          "id": "try-mining",
+          "title": "Mine gems by hand",
+          "why": "It needs no special ship, only your multi-tool, a mining attachment and a backpack.",
+          "how": [
+            "Buy an OreBit Mining Attachment and put it on your multi-tool.",
+            "Fly to a moon or planet with caves and land near one.",
+            "Find a small rock with crystals and hold right mouse to scan it.",
+            "Hold left mouse to fire the mining laser at it.",
+            "Keep the power in the green zone; too much makes the rock explode.",
+            "Press F on each gem to put it in your backpack.",
+            "Sell the gems at a trade kiosk that buys them."
+          ],
+          "keys": [
+            {
+              "action": "Take out the tool",
+              "keys": "5"
+            },
+            {
+              "action": "Scan the rock",
+              "keys": "Hold right mouse"
+            },
+            {
+              "action": "Laser",
+              "keys": "Hold left mouse"
+            },
+            {
+              "action": "Laser power",
+              "keys": "Left Alt + mouse wheel"
+            },
+            {
+              "action": "Pick up a gem",
+              "keys": "F"
+            },
+            {
+              "action": "Light",
+              "keys": "T"
+            }
+          ],
+          "where": {
+            "Area 18": "Fly to Lyria or Wala, the moons of ArcCorp. Cubby Blast sells the OreBit Mining Attachment for 319 aUEC.",
+            "Lorville": "Fly to Arial, Ita or Magda, moons of Hurston. Cargo Center Supplies at Everus Harbor sells the OreBit Mining Attachment for 357 aUEC.",
+            "New Babbage": "Fly to Calliope, Clio or Euterpe, the moons of microTech. Kel-To at Aspire Grand sells the OreBit Mining Attachment for 375 aUEC.",
+            "Orison": "Fly to Cellin, Daymar or Yela, the moons of Crusader. Covalex Shipping at Providence Platform sells the OreBit Mining Attachment for 375 aUEC.",
+            "Levski": "Nyx I has such gems, but no law: take only what you can lose. Refinery Shop at Levski sells the attachment for 375 aUEC.",
+            "People's Service Station Alpha": "Nyx I has such gems, but no law: take only what you can lose. Tools & Supplies in your station sells the attachment for 375 aUEC.",
+            "People's Service Station Delta": "Nyx I has such gems, but no law: take only what you can lose. Tools & Supplies in your station sells the attachment for 375 aUEC.",
+            "People's Service Station Lambda": "Nyx I has such gems, but no law: take only what you can lose. Tools & Supplies in your station sells the attachment for 375 aUEC.",
+            "People's Service Station Theta": "Nyx I has such gems, but no law: take only what you can lose. Tools & Supplies in your station sells the attachment for 375 aUEC.",
+            "Checkmate": "Fly to Monox, the planet that shares its orbit with your station. Refinery Shop sells the OreBit Mining Attachment for 375 aUEC (September 2026).",
+            "Orbituary": "Fly to Bloom, the planet below your station. Refinery Shop sells the OreBit Mining Attachment for 375 aUEC.",
+            "Ruin Station": "Fly to Terminus, the planet below your station. Refinery Shop sells the OreBit Mining Attachment for 375 aUEC."
+          },
+          "done": "The gems are in your backpack and a kiosk buys them.",
+          "minutes": 45,
+          "tip": "In Stanton and Pyro, Shubin Interstellar also pays for such gems, in the job Small Purchase Order: Hand Mined Materials.",
+          "fixes": [
+            "mine-by-hand",
+            "scan",
+            "shop-wont-buy"
+          ],
+          "go": {
+            "screen": "mining",
+            "params": {
+              "tab": "areas"
+            }
+          },
+          "sources": [
+            {
+              "title": "Official guide: mining and salvage",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: mining",
+              "url": "https://scquickguides.com/guides/mining/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official help: mining basics",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007611573-Mining-Basics",
+              "date": "2026-06-08",
+              "patch": null
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-salvage",
+          "title": "Scrape a wreck for metal",
+          "why": "Old hulls turn into RMC, a recycled metal that many stations buy.",
+          "how": [
+            "Take the loaner MISC Fortune, which packs its own boxes, or rent a salvage ship.",
+            "In Contracts, accept Adagio Holdings in Need of Salvagers.",
+            "Fly close to the wreck and press M for salvage mode.",
+            "Press left mouse to start the beam.",
+            "Move the beam slowly over the hull.",
+            "Stop when you have as much RMC as the job asks for.",
+            "Put the RMC on the freight elevator the job names."
+          ],
+          "keys": [
+            {
+              "action": "Salvage mode",
+              "keys": "M"
+            },
+            {
+              "action": "Beam on or off",
+              "keys": "Left mouse"
+            },
+            {
+              "action": "Slow or travel mode",
+              "keys": "Hold B"
+            }
+          ],
+          "where": null,
+          "done": "The job is complete and pays out.",
+          "minutes": 60,
+          "tip": "Taking this job costs nothing, and extra RMC brings 5,000 to 7,600 aUEC for 1 SCU, the game's unit for cargo, in Stanton and up to 8,500 in Pyro (December 2026).",
+          "fixes": [
+            "scrape-hull",
+            "use-freight-elevator",
+            "job-wont-finish"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "Adagio Holdings in Need of Salvagers"
+            }
+          },
+          "jobs": [
+            { "title": "Adagio Holdings in Need of Salvagers", "from": "Adagio Holdings", "system": "Stanton" },
+            { "title": "Adagio Holdings in Need of Salvagers", "from": "Adagio Holdings", "system": "Pyro" },
+            { "title": "Adagio Holdings in Need of Salvagers", "from": "Adagio Holdings", "system": "Nyx" }
+          ],
+          "sources": [
+            {
+              "title": "Official guide: mining and salvage",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: salvage",
+              "url": "https://scquickguides.com/guides/salvaging/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX",
+              "url": "https://uexcorp.space/",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job page: Adagio Holdings in Need of Salvagers",
+              "url": "https://api.star-citizen.wiki/missions/adagio-holdings-in-need-of-salvagers",
+              "date": null,
+              "patch": "4.10.3"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-hauling",
+          "title": "Haul cargo for one company",
+          "why": "Every finished haul raises your rank, and higher ranks pay more.",
+          "how": [
+            "Take a ship with a cargo hold, such as the loaner Intrepid.",
+            "Press F1, open Contracts and accept a small haul.",
+            "Load the crates for the last stop first.",
+            "Fly to each stop and lower its crates on the elevator.",
+            "Check on the screen that every crate counted.",
+            "Repeat until you reach the next rank."
+          ],
+          "keys": [
+            {
+              "action": "Take out the tool",
+              "keys": "5"
+            },
+            {
+              "action": "Lift",
+              "keys": "Hold left mouse"
+            },
+            {
+              "action": "Turn the crate",
+              "keys": "Hold R"
+            },
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": {
+            "Area 18": "Take Covalex Cargo Hauling Re-evaluation from Covalex, listed at 50,250 aUEC (December 2026). It counts toward the rank of Rookie, which opens bigger hauls.",
+            "Lorville": "Take Covalex Cargo Hauling Re-evaluation from Covalex, listed at 50,250 aUEC (December 2026). It counts toward the rank of Rookie, which opens bigger hauls.",
+            "New Babbage": "Take Covalex Cargo Hauling Re-evaluation from Covalex, listed at 50,250 aUEC (December 2026). It counts toward the rank of Rookie, which opens bigger hauls.",
+            "Orison": "Take Covalex Cargo Hauling Re-evaluation from Covalex, listed at 50,250 aUEC (December 2026). It counts toward the rank of Rookie, which opens bigger hauls.",
+            "Levski": "After Opportunity for Independent Cargo Hauler, take Small Multi-Delivery Supply Run from Covalex. The pay is worked out at about 72,000 aUEC; the crate size isn't known yet, so read the job first.",
+            "People's Service Station Alpha": "After Opportunity for Independent Cargo Hauler, take Small Multi-Delivery Supply Run from Covalex. The pay is worked out at about 72,000 aUEC; the crate size isn't known yet, so read the job first.",
+            "People's Service Station Delta": "After Opportunity for Independent Cargo Hauler, take Small Multi-Delivery Supply Run from Covalex. The pay is worked out at about 72,000 aUEC; the crate size isn't known yet, so read the job first.",
+            "People's Service Station Lambda": "After Opportunity for Independent Cargo Hauler, take Small Multi-Delivery Supply Run from Covalex. The pay is worked out at about 72,000 aUEC; the crate size isn't known yet, so read the job first.",
+            "People's Service Station Theta": "After Opportunity for Independent Cargo Hauler, take Small Multi-Delivery Supply Run from Covalex. The pay is worked out at about 72,000 aUEC; the crate size isn't known yet, so read the job first.",
+            "Checkmate": "Take Trainee Hauler Needed for Direct Small Shipment from Red Wind Linehaul. Your ship must hold crates of 4 SCU, the cargo unit of the game. The pay is worked out at about 105,000 aUEC; the contract shows the real sum.",
+            "Orbituary": "Take Trainee Hauler Needed for Direct Small Shipment from Red Wind Linehaul. Your ship must hold crates of 4 SCU, the cargo unit of the game. The pay is worked out at about 105,000 aUEC; the contract shows the real sum.",
+            "Ruin Station": "Take Trainee Hauler Needed for Direct Small Shipment from Red Wind Linehaul. Your ship must hold crates of 4 SCU, the cargo unit of the game. The pay is worked out at about 105,000 aUEC; the contract shows the real sum."
+          },
+          "done": "Your rank at the company has gone up.",
+          "minutes": 60,
+          "tip": "Take only one haul to each place for now, because the freight elevator can refuse the crates of a second one (December 2026).",
+          "fixes": [
+            "use-freight-elevator",
+            "use-tractor-beam",
+            "job-wont-finish"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "Cargo Haul"
+            }
+          },
+          "jobs": [
+            { "title": "Covalex Cargo Hauling Re-evaluation", "from": "Covalex Independent Contractors", "system": "Stanton" },
+            { "title": "Trainee Hauler Needed for Direct Small Shipment", "from": "Red Wind Linehaul", "system": "Pyro" },
+            { "title": "Small Multi-Delivery Supply Run", "from": "Covalex", "system": "Nyx" },
+            { "title": "Opportunity for Independent Cargo Hauler", "from": "Covalex", "system": "Nyx" }
+          ],
+          "sources": [
+            {
+              "title": "SC Quick Guides: hauling",
+              "url": "https://scquickguides.com/guides/hauling/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official guide: cargo",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job page: Trainee Hauler Needed for Direct Small Shipment",
+              "url": "https://api.star-citizen.wiki/missions/06f5d635-c8d0-42f6-9afc-8fca634e9d24",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-trading",
+          "title": "Buy low and sell high",
+          "why": "You trade with your own money, so a small first load keeps the risk small.",
+          "how": [
+            "Pick a short run under Sell and trade, Trade runs.",
+            "Land at the seller and store your ship.",
+            "Press F at the trade kiosk and open Buy.",
+            "Choose your ship as the destination and buy half a load.",
+            "Wait until the loading is done, then retrieve your ship.",
+            "Fly straight to the buyer, land and store your ship.",
+            "Open Sell at the kiosk and compare with what you paid."
+          ],
+          "keys": [
+            {
+              "action": "Use the kiosk",
+              "keys": "F"
+            }
+          ],
+          "where": null,
+          "done": "You have more money than before the trip.",
+          "minutes": 40,
+          "tip": "Never put all your money into one load, because cargo is not insured.",
+          "fixes": [
+            "buy-and-load-cargo",
+            "sell-cargo",
+            "shop-wont-buy"
+          ],
+          "go": {
+            "screen": "trade",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Official guide: cargo",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "Official help: commodities",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+              "date": "2026-07-24",
+              "patch": null
+            },
+            {
+              "title": "Beacon Mag guide: trading",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-16-commerce-acheter-bas-vendre-haut/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-ground-combat",
+          "title": "Try a security job on foot",
+          "why": "The trial job opens security work, and in Stanton the guards of the site fight on your side.",
+          "how": [
+            "Wear armor and take a gun with spare magazines of its own kind.",
+            "Pack three MedPens.",
+            "Accept a trial job in Contracts and look up its site on the map.",
+            "Choose a wake-up place near the site.",
+            "Land a short walk away from the site.",
+            "Shoot only at targets with red markers, never at guards.",
+            "Look around corners with Q and E before you step out."
+          ],
+          "keys": [
+            {
+              "action": "Aim",
+              "keys": "Right mouse"
+            },
+            {
+              "action": "Fire",
+              "keys": "Left mouse"
+            },
+            {
+              "action": "Reload",
+              "keys": "R"
+            },
+            {
+              "action": "Lean",
+              "keys": "Q / E"
+            },
+            {
+              "action": "Crouch",
+              "keys": "C"
+            },
+            {
+              "action": "Medicine",
+              "keys": "Hold 4"
+            }
+          ],
+          "where": {
+            "Area 18": "Take Exciting New Opportunities with Foxwell Enforcement, worked out at about 41,500 aUEC; the contract shows the real sum. CenterMass at IO North Tower sells the C54 SMG, a small automatic gun, for 2,993 aUEC.",
+            "Lorville": "Take Exciting New Opportunities with Foxwell Enforcement, worked out at about 41,500 aUEC; the contract shows the real sum. The shop called Armor at Everus Harbor sells the Karna Rifle for 3,710 aUEC.",
+            "New Babbage": "Take Exciting New Opportunities with Foxwell Enforcement, worked out at about 41,500 aUEC; the contract shows the real sum. CenterMass sells the C54 SMG, a small automatic gun, for 2,993 aUEC.",
+            "Orison": "Take Exciting New Opportunities with Foxwell Enforcement, worked out at about 41,500 aUEC; the contract shows the real sum. Kel-To at Cloudview Center sells the C54 SMG, a small automatic gun, for 2,745 aUEC.",
+            "Levski": "These trial jobs are in Stanton. In Nyx, look for combat work at a guild hall on Nyx I. Conscientious Objects at Levski sells the Killshot Rifle for 4,074 aUEC.",
+            "People's Service Station Alpha": "These trial jobs are in Stanton. In Nyx, look for combat work at a guild hall on Nyx I. Weapons and Armor in your station sells the P8-SC SMG, a small automatic gun, for 3,116 aUEC.",
+            "People's Service Station Delta": "These trial jobs are in Stanton. In Nyx, look for combat work at a guild hall on Nyx I. Weapons and Armor in your station sells the P8-SC SMG, a small automatic gun, for 3,116 aUEC.",
+            "People's Service Station Lambda": "These trial jobs are in Stanton. In Nyx, look for combat work at a guild hall on Nyx I. Weapons and Armor in your station sells the P8-SC SMG, a small automatic gun, for 3,116 aUEC.",
+            "People's Service Station Theta": "These trial jobs are in Stanton. In Nyx, look for combat work at a guild hall on Nyx I. Weapons and Armor in your station sells the P8-SC SMG, a small automatic gun, for 3,116 aUEC.",
+            "Checkmate": "Take Establishing Security from Citizens For Prosperity: free an outpost that outlaws have taken. The pay is worked out at about 29,500 aUEC. The shop called Guns in your station sells the P4-AR Rifle for 4,138 aUEC.",
+            "Orbituary": "Take Establishing Security from Citizens For Prosperity: free an outpost that outlaws have taken. The pay is worked out at about 29,500 aUEC. The shop called Guns in your station sells the P4-AR Rifle for 4,138 aUEC.",
+            "Ruin Station": "Take Establishing Security from Citizens For Prosperity: free an outpost that outlaws have taken. The pay is worked out at about 29,500 aUEC. The shop called Guns in your station sells the P4-AR Rifle for 4,138 aUEC."
+          },
+          "done": "The job is complete and you walk back to your ship.",
+          "minutes": 45,
+          "tip": "You can do such a trial only once, so take your time inside; a magazine or battery costs about 170 to 320 aUEC (December 2026).",
+          "fixes": [
+            "fight-on-foot",
+            "guards-shoot-at-me",
+            "weapon-wont-fire"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "Exciting New Opportunities"
+            }
+          },
+          "jobs": [
+            { "title": "Exciting New Opportunities with Foxwell Enforcement", "from": "Foxwell Enforcement", "system": "Stanton" },
+            { "title": "Establishing Security", "from": "Citizens For Prosperity", "system": "Pyro" }
+          ],
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job data: Establishing Security",
+              "url": "https://api.star-citizen.wiki/missions/establishing-security",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Beacon Mag guide: your first bunker",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-11-fps-survivre-au-premier-bunker/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-ship-combat",
+          "title": "Hunt one very easy target",
+          "why": "The permit job is the first step into bounty hunting and its target is weak.",
+          "how": [
+            "Practice in Pirate Swarm in Arena Commander first.",
+            "Accept Tracker Training Permit Certification in Contracts.",
+            "Fly to the marker and hold B until SCM shows.",
+            "Press T to lock the target in front of you.",
+            "Aim at the sign in front of the target and hold left mouse.",
+            "Keep moving so that you're hard to hit.",
+            "Hold Left Shift and fly away when your shields are gone."
+          ],
+          "keys": [
+            {
+              "action": "Slow or travel mode",
+              "keys": "Hold B"
+            },
+            {
+              "action": "Lock target",
+              "keys": "T"
+            },
+            {
+              "action": "Closest enemy",
+              "keys": "5"
+            },
+            {
+              "action": "Fire",
+              "keys": "Left mouse"
+            },
+            {
+              "action": "Faster",
+              "keys": "Hold Left Shift"
+            },
+            {
+              "action": "Decoy against missiles",
+              "keys": "H"
+            }
+          ],
+          "where": null,
+          "done": "The target is destroyed and the job pays out.",
+          "minutes": 30,
+          "tip": "It costs 500 aUEC to take and is listed as one try only, so practice first; the pay is worked out at about 38,750 aUEC, though one list names 4,000 for Stanton.",
+          "fixes": [
+            "fight-with-ship",
+            "ship-damaged",
+            "practise-arena"
+          ],
+          "go": {
+            "screen": "missions",
+            "params": {
+              "q": "Tracker Training Permit"
+            }
+          },
+          "jobs": [
+            { "title": "Tracker Training Permit Certification", "from": "Bounty Hunters Guild", "system": null }
+          ],
+          "sources": [
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Job data: Tracker Training Permit Certification",
+              "url": "https://api.star-citizen.wiki/missions/tracker-training-permit-certification",
+              "date": null,
+              "patch": "4.10.3"
+            },
+            {
+              "title": "Beacon Mag guide: space combat",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-10-combat-spatial-pour-les-nuls/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Beacon Mag guide: bounty hunting",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-17-chasseur-de-primes/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-rescue",
+          "title": "Answer a call for help",
+          "why": "Players who are down pay for their rescue, and every pilot with MedPens can help.",
+          "how": [
+            "Carry three MedPens, or buy a ParaMed Medical Device.",
+            "Press F1 and look for a rescue call in Contracts.",
+            "Check how far it is and whether there is fighting.",
+            "Look around from your ship before you get out.",
+            "Walk to the player and press right mouse with the MedPen.",
+            "Bring the player to a medical bed or an Emergency Medical Drop-Off."
+          ],
+          "keys": [
+            {
+              "action": "Medicine",
+              "keys": "Hold 4"
+            },
+            {
+              "action": "Use on someone else",
+              "keys": "Right mouse"
+            },
+            {
+              "action": "Look for ships nearby",
+              "keys": "Hold Tab, then release"
+            },
+            {
+              "action": "mobiGlas",
+              "keys": "F1"
+            }
+          ],
+          "where": null,
+          "done": "The player is at a medical bed and the call pays out.",
+          "minutes": 40,
+          "tip": "A call pays 15,000 aUEC by default, but be careful: some strangers use friendliness for an ambush.",
+          "fixes": [
+            "wake-friend",
+            "attacked-by-players"
+          ],
+          "go": {
+            "screen": "search",
+            "params": {
+              "q": "ParaMed Medical Device"
+            }
+          },
+          "sources": [
+            {
+              "title": "Official guide: medical",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20750-Medical-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "SC Quick Guides: medical",
+              "url": "https://scquickguides.com/guides/medical/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Beacon Mag guide: medic and rescue",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-18-medecin-et-sauvetage/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Free Fly Guide: beginner's guide",
+              "url": "https://starcitizenfreefly.com/beginners-guide/",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "try-exploring",
+          "title": "Explore a moon or a cave",
+          "why": "You see the best places of the game and often bring something home to sell.",
+          "how": [
+            "Fill your fuel tanks.",
+            "Pack water, food, MedPens and an OxyPen, which refills your air.",
+            "Pick a moon on the map.",
+            "Choose a wake-up place near it, such as the closest station clinic.",
+            "Set a route and check that it doesn't cross the star.",
+            "Hold Tab and release it to find things near you.",
+            "Keep your helmet on outside your ship."
+          ],
+          "keys": [
+            {
+              "action": "Map",
+              "keys": "F2"
+            },
+            {
+              "action": "Look for things nearby",
+              "keys": "Hold Tab, then release"
+            },
+            {
+              "action": "Light",
+              "keys": "T"
+            },
+            {
+              "action": "Helmet on or off",
+              "keys": "Right Alt + H"
+            }
+          ],
+          "where": null,
+          "done": "You're back at a station with your finds.",
+          "minutes": 60,
+          "tip": "Start home while you still have plenty of fuel; an OxyPen costs about 260 aUEC where MedPens are sold (December 2026).",
+          "fixes": [
+            "use-the-map",
+            "no-oxygen",
+            "too-hot-or-cold"
+          ],
+          "go": {
+            "screen": "guides",
+            "params": {
+              "id": "Sightseeing and Travel Guide"
+            }
+          },
+          "sources": [
+            {
+              "title": "Beacon Mag guide: exploration",
+              "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-27-exploration-et-expeditions/",
+              "date": "2026-10-18",
+              "patch": "4.10.2"
+            },
+            {
+              "title": "Official help: known issues in 5.0",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+              "date": "2026-12-21",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: arriving at Nyx I",
+              "url": "https://scquickguides.com/guides/nyx/arrival/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Official guide: mining and salvage",
+              "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+              "date": "2026-05-25",
+              "patch": null
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Player price reports on UEX: items",
+              "url": "https://uexcorp.space/items",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "guild-hall",
+          "title": "Visit a guild hall on Nyx I",
+          "why": "Its boards offer ranked work for every trade, but the planet has no law, so take a cheap ship.",
+          "how": [
+            "Set your wake-up place at People's Service Station Delta.",
+            "Fill your tanks there, because the planet has no fuel.",
+            "Press F2 and set a route to Burchard's Main Site.",
+            "Come down slowly, because fog can hide the ground.",
+            "Ask to land with Left Alt + N, or use a free pad.",
+            "Walk to the tower with the Guild Hall sign.",
+            "Press F at a board and read the jobs."
+          ],
+          "keys": [
+            {
+              "action": "Map",
+              "keys": "F2"
+            },
+            {
+              "action": "Ask for a landing spot",
+              "keys": "Left Alt + N"
+            },
+            {
+              "action": "Use a board",
+              "keys": "F"
+            },
+            {
+              "action": "Open the jump point",
+              "keys": "Left mouse"
+            }
+          ],
+          "where": {
+            "Area 18": "Refuel at Seraphim Station, then at Nyx Gateway (Stanton). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "Lorville": "Refuel at Seraphim Station, then at Nyx Gateway (Stanton). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "New Babbage": "Refuel at Everus Harbor, Seraphim Station and Nyx Gateway (Stanton). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "Orison": "Refuel at Seraphim Station, then at Nyx Gateway (Stanton). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "Levski": "You're already in Nyx, so set the route straight to the planet.",
+            "People's Service Station Alpha": "You're already in Nyx, so set the route straight to the planet.",
+            "People's Service Station Delta": "You're already in Nyx, so set the route straight to the planet.",
+            "People's Service Station Lambda": "You're already in Nyx, so set the route straight to the planet.",
+            "People's Service Station Theta": "You're already in Nyx, so set the route straight to the planet.",
+            "Checkmate": "Refuel at Orbituary, then at Nyx Gateway (Pyro). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "Orbituary": "Refuel at your own station, then at Nyx Gateway (Pyro). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in.",
+            "Ruin Station": "Refuel at Orbituary, then at Nyx Gateway (Pyro). At the jump point beside it, wait for Activate Jump Point, click left mouse and fly in."
+          },
+          "done": "You stand at a board with jobs. Guild Contracts raise your rank; Personal Contracts are local work.",
+          "minutes": 60,
+          "tip": "An easy first job here is COURIER NEEDED: SUPPLY, with one box and little risk; the gathering jobs under Personal Contracts need no rank either and should bring about 72,000 to 127,000 aUEC. Your ship needs a jump drive: the Aurora Mk II has one, most Aurora Mk I models don't.",
+          "fixes": [
+            "use-contract-boards",
+            "fly-to-another-system",
+            "jump-point-wont-open"
+          ],
+          "go": {
+            "screen": "places",
+            "params": {
+              "q": "nyx i"
+            }
+          },
+          "sources": [
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: arriving at Nyx I",
+              "url": "https://scquickguides.com/guides/nyx/arrival/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "SC Quick Guides: guild halls",
+              "url": "https://scquickguides.com/guides/nyx/guild-halls/",
+              "date": null,
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Lists taken from the game's files, 5.0",
+              "url": "https://github.com/voidput/sc-gamedata-dumps",
+              "date": "2026-12-23",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "The game's own English texts, 5.0",
+              "url": "https://github.com/Azharran/sc-unpacked-data",
+              "date": "2026-12-19",
+              "patch": "5.0.0"
+            },
+            {
+              "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+              "url": "https://starcitizen.tools/RSI_Discovery_Month",
+              "date": "2026-11-15",
+              "patch": null
+            },
+            {
+              "title": "Q&A: Alpha 5.0 new features and content (official)",
+              "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+              "date": "2026-12-22",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        },
+        {
+          "id": "next-goal",
+          "title": "Set your own next goal",
+          "why": "From here on you decide, and a clear goal keeps the game fun.",
+          "how": [
+            "Think about the work you enjoyed most.",
+            "Open Progress, Goals.",
+            "Add one ship, tool or rank you want.",
+            "Look at Ships and gear, Blueprints too: some jobs reward plans for making your own gear.",
+            "Do three more jobs for the same company.",
+            "Ask a friend or a guide to join you for one of them."
+          ],
+          "keys": [],
+          "where": null,
+          "done": "Your goals show what you're working toward.",
+          "minutes": 10,
+          "tip": "aUEC can be reset in a big update, so use your money instead of hoarding it.",
+          "fixes": [
+            "get-blueprint",
+            "raise-guild-rank",
+            "buy-ship"
+          ],
+          "go": {
+            "screen": "goals",
+            "params": {}
+          },
+          "sources": [
+            {
+              "title": "Official help: daily life",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+              "date": "2026-07-27",
+              "patch": null
+            },
+            {
+              "title": "Official help: currencies",
+              "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+              "date": "2026-08-06",
+              "patch": null
+            },
+            {
+              "title": "Star Citizen Alpha 5.0.0 patch notes",
+              "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+              "date": "2026-12-20",
+              "patch": "5.0.0"
+            }
+          ],
+          "sure": "high"
+        }
+      ]
+    }
+  ]
+}

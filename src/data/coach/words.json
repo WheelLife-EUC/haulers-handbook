@@ -1,0 +1,4836 @@
+{
+  "words": [
+    {
+      "id": "auec",
+      "word": "aUEC",
+      "also": [
+        "Alpha UEC",
+        "credits"
+      ],
+      "means": "The money you earn and spend in the game today. The \"a\" stands for alpha, the test stage the game is in.",
+      "matters": "It can be reset at any time, so use it and enjoy it.",
+      "related": [
+        "ships-for-auec",
+        "wallet",
+        "uec"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Alpha UEC",
+          "url": "https://starcitizen.tools/Alpha_UEC",
+          "date": "2026-05-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Currencies of Star Citizen (UEC/aUEC/REC/Store Credit)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+          "date": "2026-08-06",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "uec",
+      "word": "UEC",
+      "also": [
+        "United Earth Credits"
+      ],
+      "means": "The money planned for the finished game. Some of it comes with your game package.",
+      "matters": "You can't spend your package's UEC yet, so for now you use aUEC.",
+      "related": [
+        "money-missing",
+        "referral-bonus",
+        "auec"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Currencies of Star Citizen (UEC/aUEC/REC/Store Credit)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+          "date": "2026-08-06",
+          "patch": null
+        },
+        {
+          "title": "Official help: Where is my Game Package UEC?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360041626714-Where-is-my-Game-Package-UEC",
+          "date": "2026-02-17",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "rec",
+      "word": "REC",
+      "also": [
+        "Rental Equipment Credits"
+      ],
+      "means": "Points you earn in Arena Commander matches. You use them there to rent ships and weapons.",
+      "matters": "They don't work in the main game.",
+      "related": [
+        "practise-arena",
+        "arena-commander"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Currencies of Star Citizen (UEC/aUEC/REC/Store Credit)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+          "date": "2026-08-06",
+          "patch": null
+        },
+        {
+          "title": "Official help: Renting Ships & Equipment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "store-credit",
+      "word": "Store credit",
+      "also": [],
+      "means": "What you get on your website account when you hand back something you bought there.",
+      "matters": "It pays for most things in the website store, but not for warbond offers.",
+      "related": [],
+      "sources": [
+        {
+          "title": "Official help: Reclaim a Pledge",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013193627-Reclaim-a-Pledge",
+          "date": "2026-11-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: What is a Warbond Pledge?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360043504053-What-is-a-Warbond-Pledge",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Store credit",
+          "url": "https://starcitizen.tools/Store_credit",
+          "date": "2025-02-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "pledge",
+      "word": "Pledge",
+      "also": [
+        "pledging"
+      ],
+      "means": "The makers' word for buying something with real money on the game's website.",
+      "matters": "One game package is all you need, because ships can be earned in the game.",
+      "related": [
+        "ships-for-auec",
+        "game-package",
+        "store-credit"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Daily Life in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "game-package",
+      "word": "Game package",
+      "also": [
+        "starter pack",
+        "First Flight Pack"
+      ],
+      "means": "The one purchase you need to play. It holds the game, a starter ship and some extras.",
+      "matters": "Don't hand back your only package: without one you can't start the game.",
+      "related": [],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Game package",
+          "url": "https://starcitizen.tools/Game_package",
+          "date": "2026-10-15",
+          "patch": null
+        },
+        {
+          "title": "Official help: Reclaim a Pledge",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013193627-Reclaim-a-Pledge",
+          "date": "2026-11-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "warbond",
+      "word": "Warbond",
+      "also": [
+        "WB"
+      ],
+      "means": "An offer in the website store that only takes new money, no store credit. It may be cheaper or include extras.",
+      "matters": "Before you pay, check if you can earn the ship in the game.",
+      "related": [
+        "ships-for-auec",
+        "store-credit",
+        "pledge"
+      ],
+      "sources": [
+        {
+          "title": "Official help: What is a Warbond Pledge?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360043504053-What-is-a-Warbond-Pledge",
+          "date": "2026-07-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ccu",
+      "word": "CCU",
+      "also": [
+        "ship upgrade",
+        "Cross Chassis Upgrade"
+      ],
+      "means": "An upgrade from the website store that turns a ship you bought there into a more expensive one.",
+      "matters": "It's permanent, and you can't go down to a cheaper ship.",
+      "related": [],
+      "sources": [
+        {
+          "title": "Official help: Ship Upgrades (CCUs)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115010056848-Ship-Upgrades-CCUs",
+          "date": "2026-06-03",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "lti",
+      "word": "LTI",
+      "also": [
+        "Lifetime Insurance"
+      ],
+      "means": "Insurance without an end date that comes with some ships bought for real money.",
+      "matters": "It makes no difference yet: for now every ship has insurance that doesn't run out.",
+      "related": [
+        "how-insurance-works"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "melt",
+      "word": "Melt",
+      "also": [
+        "melting",
+        "reclaim"
+      ],
+      "means": "Handing back a website purchase for store credit.",
+      "matters": "It's meant to be final: upgrades are lost, and you can't buy everything back.",
+      "related": [
+        "store-credit",
+        "ccu",
+        "pledge"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Reclaim a Pledge",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013193627-Reclaim-a-Pledge",
+          "date": "2026-11-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "loaner",
+      "word": "Loaner",
+      "also": [
+        "loaner ship"
+      ],
+      "means": "A ship you may fly while the one you bought isn't in the game yet. The First Flight Pack also lends you three ships for 30 days.",
+      "matters": "It goes away when your real ship is ready or the time is up.",
+      "related": [
+        "call-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Loaner Ship Matrix",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360003093114-Loaner-Ship-Matrix",
+          "date": "2026-12-18",
+          "patch": null
+        },
+        {
+          "title": "Official help: Loaner Ships FAQ",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013350528-Loaner-Ships-FAQ",
+          "date": "2026-02-17",
+          "patch": null
+        },
+        {
+          "title": "Store page: First Flight Pack",
+          "url": "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
+          "date": null,
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mobiglas",
+      "word": "mobiGlas",
+      "also": [
+        "mobi"
+      ],
+      "means": "The computer on your wrist with your map, jobs, messages, money and gear.",
+      "matters": "You need it all the time, and F1 opens it.",
+      "related": [
+        "open-mobiglas"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: MobiGlas",
+          "url": "https://starcitizen.tools/MobiGlas",
+          "date": "2026-09-19",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "commlink",
+      "word": "CommLink",
+      "also": [
+        "Comms"
+      ],
+      "means": "The app with your friends, the players on your server and the chat channels.",
+      "matters": "F11 opens it, and some screens call it Comms.",
+      "related": [
+        "play-with-friends",
+        "talk-to-players"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: FOIP, VOIP, and Freelook Guide",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360009579674-FOIP-VOIP-and-Freelook-Guide",
+          "date": "2025-02-11",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "interaction-mode",
+      "word": "Interaction mode",
+      "also": [],
+      "means": "Hold F to get a pointer for doors, buttons, seats and things you can pick up.",
+      "matters": "Almost everything you touch works this way.",
+      "related": [
+        "get-up-and-walk"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Getting Started in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "inner-thought",
+      "word": "Inner thought menu",
+      "also": [
+        "PIT",
+        "Personal Inner Thought"
+      ],
+      "means": "A wheel of actions for you and your ship, such as your helmet, lights or doors.",
+      "matters": "Press Left Alt + F to open it.",
+      "related": [
+        "get-up-and-walk"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Getting Started in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hud",
+      "word": "HUD",
+      "also": [
+        "heads-up display",
+        "visor"
+      ],
+      "means": "The signs and numbers on your helmet glass or cockpit window, such as speed, health and markers.",
+      "matters": null,
+      "related": [],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mfd",
+      "word": "MFD",
+      "also": [
+        "multi-function display"
+      ],
+      "means": "A screen in your cockpit for power, heat, weapons, shields and calls.",
+      "matters": "Hold F to point at it and switch pages.",
+      "related": [],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "asop",
+      "word": "ASOP",
+      "also": [
+        "Fleet Manager",
+        "ship kiosk"
+      ],
+      "means": "The kiosk that brings your ship to a hangar or starts an insurance claim.",
+      "matters": "Stand at it, pick your ship and choose Retrieve.",
+      "related": [
+        "call-ship",
+        "claim-ship",
+        "store-ship"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Automated Ship Organization Program",
+          "url": "https://starcitizen.tools/Automated_Ship_Organization_Program",
+          "date": "2026-01-29",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "atc",
+      "word": "ATC",
+      "also": [
+        "Air Traffic Control",
+        "landing services"
+      ],
+      "means": "The service that gives you a hangar and opens its doors.",
+      "matters": "Ask before you land or take off: press Left Alt + N.",
+      "related": [
+        "land",
+        "take-off",
+        "no-landing-clearance",
+        "hangar-doors-wont-open"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "repair-refuel-restock",
+      "word": "Repair, refuel, restock",
+      "also": [
+        "RRR",
+        "Landing Services",
+        "Vehicle Maintenance Services"
+      ],
+      "means": "The service that fixes your ship and fills up fuel and ammo on a pad or in a hangar.",
+      "matters": "Stay in the pilot seat, press F1 and open the Landing app. If it offers nothing yet, wait until the hangar doors are closed and open it again.",
+      "related": [
+        "refuel-repair-restock",
+        "ship-damaged",
+        "out-of-fuel"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Vehicle Maintenance Services",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "operator-mode",
+      "word": "Operator mode",
+      "also": [],
+      "means": "What your ship is set to do right now: fly, shoot, scan, mine or salvage.",
+      "matters": "The middle mouse button goes to the next mode.",
+      "related": [
+        "fight-with-ship",
+        "scan",
+        "mine-with-ship",
+        "scrape-hull"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantum-travel",
+      "word": "Quantum travel",
+      "also": [
+        "QT"
+      ],
+      "means": "Very fast flight between planets, moons and stations of one star system.",
+      "matters": "Set a route on the map, hold B for NAV mode, aim at the marker and hold the left mouse button.",
+      "related": [
+        "quantum-travel",
+        "quantum-wont-start",
+        "quantum-interrupted",
+        "quantum-drive"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Quantum Travel",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "date": "2025-06-12",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantum-drive",
+      "word": "Quantum drive",
+      "also": [
+        "QD"
+      ],
+      "means": "The part of your ship that makes quantum travel possible.",
+      "matters": "Only a drive of the right size fits your ship.",
+      "related": [
+        "quantum-travel",
+        "quantum-wont-start",
+        "change-ship-parts",
+        "part-size"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Quantum drive",
+          "url": "https://starcitizen.tools/Quantum_drive",
+          "date": "2026-12-04",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "part-size",
+      "word": "S1, S2, S3",
+      "also": [
+        "size 1",
+        "size 2",
+        "size 3"
+      ],
+      "means": "The size of a ship part, such as a quantum drive, cooler or shield: 1 is small, 2 medium, 3 large. Guns have a longer scale of their own.",
+      "matters": "A part only fits a slot of its own size, so check your ship before you buy.",
+      "related": [
+        "change-ship-parts",
+        "part-grade",
+        "loadout"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Ship components",
+          "url": "https://starcitizen.tools/Ship_components",
+          "date": "2026-05-29",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "part-grade",
+      "word": "Grade and class",
+      "also": [
+        "grade A to D",
+        "component class"
+      ],
+      "means": "The grade says how good a ship part is, from A (best) to D. The class is its style, such as civilian, military or stealth.",
+      "matters": "Military parts are strong but easy to detect, stealth parts are quiet but break sooner.",
+      "related": [
+        "change-ship-parts",
+        "part-size",
+        "loadout"
+      ],
+      "sources": [
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Ship components",
+          "url": "https://starcitizen.tools/Ship_components",
+          "date": "2026-05-29",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "spool",
+      "word": "Spool",
+      "also": [
+        "spool up",
+        "spooling"
+      ],
+      "means": "Charging the quantum drive before a jump.",
+      "matters": "It takes power from your weapons and shields while it charges.",
+      "related": [
+        "quantum-travel"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "calibrate",
+      "word": "Calibrate",
+      "also": [
+        "align"
+      ],
+      "means": "Pointing your ship at the target until the quantum drive has locked on.",
+      "matters": "If it says obstructed, something is in the way: jump to another place first.",
+      "related": [
+        "quantum-travel",
+        "quantum-wont-start"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "nav-scm",
+      "word": "NAV and SCM",
+      "also": [
+        "NAV mode",
+        "SCM mode",
+        "Space Combat Maneuvering"
+      ],
+      "means": "The two flight modes. NAV is fast for long trips, SCM is slower but lets you use weapons and shields.",
+      "matters": "Hold B to switch between them.",
+      "related": [
+        "mistake-nav-near-danger",
+        "quantum-travel",
+        "fight-with-ship",
+        "weapon-wont-fire"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Quantum Travel",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "date": "2025-06-12",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "decoupled",
+      "word": "Decoupled",
+      "also": [],
+      "means": "A flight mode where the ship keeps drifting and no longer corrects your path.",
+      "matters": "If your ship slides around and you don't want that, press C to turn it off.",
+      "related": [],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hydrogen-fuel",
+      "word": "Hydrogen fuel",
+      "also": [],
+      "means": "The fuel for normal flight. Ships with intakes refill it slowly when you fly gently.",
+      "matters": "You can also fill up on a landing pad or in a hangar.",
+      "related": [
+        "out-of-fuel",
+        "refuel-repair-restock",
+        "quantum-fuel"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Vehicle Maintenance Services",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantum-fuel",
+      "word": "Quantum fuel",
+      "also": [
+        "QF"
+      ],
+      "means": "A second fuel that only the quantum drive uses.",
+      "matters": "Check it before a long trip.",
+      "related": [
+        "refuel-repair-restock",
+        "out-of-fuel",
+        "quantum-travel",
+        "hydrogen-fuel"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Vehicle Maintenance Services",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum drive",
+          "url": "https://starcitizen.tools/Quantum_drive",
+          "date": "2026-12-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "gimbal",
+      "word": "Gimbal",
+      "also": [
+        "gimbal mount"
+      ],
+      "means": "A gun mount that turns a little and follows your aim. A fixed gun only shoots straight ahead.",
+      "matters": "Gimbals are easier to hit with, fixed guns do more damage.",
+      "related": [
+        "change-ship-parts",
+        "fight-with-ship",
+        "loadout"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Guide:New Player Guide",
+          "url": "https://starcitizen.tools/Guide:New_Player_Guide",
+          "date": "2026-06-06",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ballistic-energy",
+      "word": "Ballistic and energy",
+      "also": [
+        "laser"
+      ],
+      "means": "Ballistic guns fire bullets and need ammo. Energy guns need no ammo, but they use your ship's power.",
+      "matters": "With energy guns you never run out of bullets.",
+      "related": [
+        "fight-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Guide:New Player Guide",
+          "url": "https://starcitizen.tools/Guide:New_Player_Guide",
+          "date": "2026-06-06",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ttk",
+      "word": "TTK",
+      "also": [
+        "time to kill"
+      ],
+      "means": "How long it takes to destroy a ship in a fight.",
+      "matters": "Since 5.0 fights between small ships end faster, and large ships should last much longer.",
+      "related": [
+        "fight-with-ship",
+        "mistake-attack-a-big-ship"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "signature",
+      "word": "Signature",
+      "also": [
+        "EM",
+        "IR",
+        "CS"
+      ],
+      "means": "How easy your ship is to detect: by its electronics (EM), its heat (IR) and its size (CS).",
+      "matters": "Use less power to be harder to find.",
+      "related": [
+        "ping"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ping",
+      "word": "Ping",
+      "also": [
+        "radar ping"
+      ],
+      "means": "A radar wave that shows ships, rocks and wrecks around you. Hold Tab in your ship, then let go.",
+      "matters": "For a moment it also makes you easier to detect.",
+      "related": [
+        "scan",
+        "signature"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "qed",
+      "word": "QED",
+      "also": [
+        "Quantum Enforcement Device",
+        "quantum snare"
+      ],
+      "means": "A device that pulls ships out of quantum travel and stops them from jumping away.",
+      "matters": "If it catches you, you can't jump until you're out of its reach.",
+      "related": [
+        "quantum-interrupted",
+        "attacked-by-players"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum enforcement",
+          "url": "https://starcitizen.tools/Quantum_enforcement",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum interdiction generator",
+          "url": "https://starcitizen.tools/Quantum_interdiction_generator",
+          "date": "2026-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "emp",
+      "word": "EMP",
+      "also": [
+        "electromagnetic pulse"
+      ],
+      "means": "A burst from a special ship device that knocks out the electronics of ships close by.",
+      "matters": "It can stop you from jumping away.",
+      "related": [
+        "attacked-by-players",
+        "qed"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum drive",
+          "url": "https://starcitizen.tools/Quantum_drive",
+          "date": "2026-12-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "countermeasures",
+      "word": "Countermeasures",
+      "also": [
+        "decoys",
+        "noise",
+        "flares",
+        "chaff"
+      ],
+      "means": "Things your ship throws out to lead missiles away: decoys and noise.",
+      "matters": "When a missile warning appears, press H for decoys or J for noise.",
+      "related": [
+        "fight-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "eva",
+      "word": "EVA",
+      "also": [
+        "spacewalk"
+      ],
+      "means": "Floating in open space outside your ship.",
+      "matters": "Wear an undersuit and a helmet before you go out.",
+      "related": [
+        "float-in-space",
+        "no-oxygen",
+        "undersuit"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Extravehicular activity",
+          "url": "https://starcitizen.tools/Extravehicular_activity",
+          "date": "2026-10-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hotas-hosas",
+      "word": "HOTAS and HOSAS",
+      "also": [
+        "flight sticks"
+      ],
+      "means": "Controllers for flying: a stick with a throttle, or two sticks.",
+      "matters": "You don't need them: mouse and keyboard work from the start.",
+      "related": [
+        "change-keys"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "bed-log",
+      "word": "Bed log",
+      "also": [
+        "bedlogging"
+      ],
+      "means": "Leaving the game from the bed of your ship, so you wake up there next time. If people are near, the ship stays behind for a while.",
+      "matters": "It can cause login errors, so the support team advises against it for now.",
+      "related": [
+        "log-out-safely"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Official help: Error Code 30009/30018",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360038342233-Error-Code-30009-30018",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "claim",
+      "word": "Claim",
+      "also": [
+        "insurance claim"
+      ],
+      "means": "Asking your insurance for a new copy of a ship that was lost, destroyed or left somewhere.",
+      "matters": "It takes a while unless you pay to speed it up, and the cargo on the old ship is gone.",
+      "related": [
+        "claim-ship",
+        "ship-destroyed",
+        "how-insurance-works",
+        "mistake-claim-a-loaded-ship"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Guide:New Player Guide",
+          "url": "https://starcitizen.tools/Guide:New_Player_Guide",
+          "date": "2026-06-06",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "loadout",
+      "word": "Loadout",
+      "also": [],
+      "means": "The weapons and parts fitted to your ship, or the gear you wear.",
+      "matters": "You change your ship's loadout in the Vehicles app of your mobiGlas, while the ship is stored where you are.",
+      "related": [
+        "change-ship-parts",
+        "mistake-uninsured-parts",
+        "insure-loadout"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "insure-loadout",
+      "word": "Insure loadout",
+      "also": [
+        "loadout insurance"
+      ],
+      "means": "A choice at the ship kiosk that saves your ship's parts, weapons and locker contents. Ammo and missiles aren't covered.",
+      "matters": "Without it a claim gives you factory parts, so use it after you change something.",
+      "related": [
+        "change-ship-parts",
+        "how-insurance-works",
+        "mistake-uninsured-parts"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.8.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.8.0",
+          "date": "2026-12-06",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "bricked",
+      "word": "Bricked",
+      "also": [],
+      "means": "An old copy of a ship or item that stopped working because its owner got a new one from insurance.",
+      "matters": "Take out any cargo first, then scrap it at a ship kiosk.",
+      "related": [
+        "how-insurance-works",
+        "claim"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Bricked Items and Ships",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships",
+          "date": "2026-11-19",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "stanton",
+      "word": "Stanton",
+      "also": [
+        "Hurston",
+        "Crusader",
+        "ArcCorp",
+        "microTech"
+      ],
+      "means": "The best star system for your start. It has four company planets with cities, shops and guards: Hurston, Crusader, ArcCorp and microTech.",
+      "matters": "It's much safer than Pyro and Nyx while you learn.",
+      "related": [
+        "fly-to-another-system",
+        "mistake-start-in-pyro",
+        "pyro",
+        "nyx"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Locations in Star Citizen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Getting Started in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "pyro",
+      "word": "Pyro",
+      "also": [],
+      "means": "A star system without law. Nobody protects you there.",
+      "matters": "Leave it for later, and don't bring what you can't lose.",
+      "related": [
+        "mistake-start-in-pyro",
+        "where-players-attack",
+        "fly-to-another-system",
+        "contested-zone"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Locations in Star Citizen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "nyx",
+      "word": "Nyx",
+      "also": [],
+      "means": "The third star system. Its city is Levski, and 5.0 added its first planet, Nyx I.",
+      "matters": "There's no law outside its stations and main settlements, so learn the basics in Stanton first.",
+      "related": [
+        "fly-to-another-system",
+        "use-contract-boards",
+        "where-players-attack",
+        "hub"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Locations in Star Citizen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "landing-zone",
+      "word": "Landing zone",
+      "also": [
+        "LZ"
+      ],
+      "means": "A city where you can land, shop, see a doctor and pick up ships, such as Area 18 (A18), Lorville, New Babbage (NB) or Orison.",
+      "matters": "Your first home is one of them.",
+      "related": [
+        "land"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Official help: Locations in Star Citizen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "rest-stop",
+      "word": "Rest stop",
+      "also": [
+        "R&R",
+        "Rest & Relax"
+      ],
+      "means": "A space station with fuel, repairs, shops, a clinic and beds.",
+      "matters": "Some also have a refinery.",
+      "related": [
+        "refuel-repair-restock"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Rest Stop",
+          "url": "https://starcitizen.tools/Rest_Stop",
+          "date": "2025-08-09",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "lagrange-point",
+      "word": "Lagrange point",
+      "also": [
+        "L1 to L5",
+        "LP"
+      ],
+      "means": "A calm spot in space near a planet, called L1 to L5.",
+      "matters": "Many rest stops and asteroids are at these points.",
+      "related": [
+        "quantum-travel",
+        "rest-stop"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Lagrangian point",
+          "url": "https://starcitizen.tools/Lagrangian_point",
+          "date": "2026-09-23",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Rest Stop",
+          "url": "https://starcitizen.tools/Rest_Stop",
+          "date": "2025-08-09",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "orbital-marker",
+      "word": "OM",
+      "also": [
+        "orbital marker",
+        "OM-1 to OM-6"
+      ],
+      "means": "A fixed point around a planet or moon that you can jump to. OM-1 is in the north, OM-2 in the south.",
+      "matters": "The map plans routes over them by itself. In 5.0 a jump to one that you pick yourself fails in most places, a known bug.",
+      "related": [
+        "use-the-map"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Quantum drive",
+          "url": "https://starcitizen.tools/Quantum_drive",
+          "date": "2026-12-04",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "jump-point",
+      "word": "Jump point",
+      "also": [
+        "JP",
+        "wormhole"
+      ],
+      "means": "The tunnel that leads from one star system to another. A station called a gateway is close to it.",
+      "matters": "In NAV mode aim at it and tap the left mouse button to open it. Fly through the middle and don't touch the walls.",
+      "related": [
+        "fly-to-another-system",
+        "jump-point-wont-open"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Jump point",
+          "url": "https://starcitizen.tools/Jump_point",
+          "date": "2026-09-23",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "hab",
+      "word": "Hab",
+      "also": [
+        "habitat",
+        "habitation unit"
+      ],
+      "means": "A small room with a bed in a city or station. With the tutorial you wake up in one, without it you start in your hangar.",
+      "matters": "Press Y to get out of bed, then F at the panel next to the door.",
+      "related": [
+        "find-way-in-city",
+        "get-up-and-walk",
+        "primary-residence"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Getting Started in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "primary-residence",
+      "word": "Primary residence",
+      "also": [
+        "home"
+      ],
+      "means": "The city you choose as your home at the start. Your hangar is there and website purchases arrive there.",
+      "matters": "You also wake up there after you die, unless you choose another place.",
+      "related": [
+        "choose-wake-up-place",
+        "where-you-wake-up",
+        "find-way-in-city",
+        "personal-hangar"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Personal Inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "personal-hangar",
+      "word": "Personal hangar",
+      "also": [
+        "persistent hangar"
+      ],
+      "means": "Your own hangar in your home city. You can decorate it, and only your party can visit.",
+      "matters": "Hangars elsewhere are only lent to you, so leave nothing on the floor there.",
+      "related": [
+        "visit-hangar"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "local-storage",
+      "word": "Local storage",
+      "also": [
+        "local inventory"
+      ],
+      "means": "Your storage at one place. What you buy there stays there until you take it along.",
+      "matters": "It isn't shared with other places, and the Assets app in your mobiGlas shows where your things are.",
+      "related": [
+        "store-and-move-things",
+        "things-in-another-place",
+        "buy-in-shop"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Personal Inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "armistice-zone",
+      "word": "Armistice zone",
+      "also": [
+        "green zone",
+        "safe zone"
+      ],
+      "means": "An area where fighting isn't allowed, such as cities and stations.",
+      "matters": "Using a weapon there is a crime, and once you leave it you can be attacked.",
+      "related": [
+        "weapon-wont-fire",
+        "where-players-attack"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "no-fly-zone",
+      "word": "No-fly zone",
+      "also": [
+        "restricted area"
+      ],
+      "means": "The air over a city where you may not fly. Light beacons show the way to the landing zone.",
+      "matters": "If you stay inside it, your ship gets impounded.",
+      "related": [
+        "mistake-ignore-no-fly-zone",
+        "ship-impounded",
+        "land"
+      ],
+      "sources": [
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "impounded",
+      "word": "Impounded",
+      "also": [
+        "impound"
+      ],
+      "means": "Your ship was taken away, for example because it blocked a pad or flew in a no-fly zone.",
+      "matters": "Go to a ship kiosk and pay the fine to get it back.",
+      "related": [
+        "ship-impounded",
+        "pay-fine",
+        "no-fly-zone"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: How to Land Your Ship",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "monitored-space",
+      "word": "Monitored space and comm array",
+      "also": [
+        "communication array"
+      ],
+      "means": "An area where crimes are noticed, often by satellites called comm arrays. An eye sign on your visor shows it.",
+      "matters": "Don't enter a comm array without a job there: it counts as trespassing.",
+      "related": [
+        "what-is-a-crime"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "contested-zone",
+      "word": "Contested zone and Executive Hangar",
+      "also": [
+        "CZ",
+        "exec hangar"
+      ],
+      "means": "A dangerous part of some stations in Pyro with locked doors, enemies and rare loot. The big prize is the Executive Hangar, where seven boards get you a ship.",
+      "matters": "Players attack each other there, so don't bring gear you want to keep.",
+      "related": [
+        "where-players-attack",
+        "fight-on-foot",
+        "pyro"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Contested Zones",
+          "url": "https://starcitizen.tools/Contested_Zones",
+          "date": "2026-06-12",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Guide:Executive Hangars",
+          "url": "https://starcitizen.tools/Guide:Executive_Hangars",
+          "date": "2026-11-17",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "bunker",
+      "word": "Bunker",
+      "also": [
+        "UGF",
+        "underground facility"
+      ],
+      "means": "An underground base full of armed enemies. Many fighting jobs take place there.",
+      "matters": "Bring armor, ammo and MedPens.",
+      "related": [
+        "fight-on-foot",
+        "mistake-shoot-the-guards",
+        "mistake-stay-in-the-bunker",
+        "guards-shoot-at-me"
+      ],
+      "sources": [
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hub",
+      "word": "Hub and cluster",
+      "also": [],
+      "means": "A hub is the main settlement of an area on Nyx I. The smaller places around it form its cluster, and local jobs stay inside it.",
+      "matters": "You can't refuel, repair or set an imprint on Nyx I itself, so fly to People's Service Station Delta for that.",
+      "related": [
+        "use-contract-boards",
+        "guild-hall",
+        "nyx"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "guild-hall",
+      "word": "Guild Hall",
+      "also": [],
+      "means": "A building in many hubs on Nyx I where guilds offer ranked jobs. It has a clinic and lies in a safe zone.",
+      "matters": "Players report attacks right outside, so land close and don't stay in the open.",
+      "related": [
+        "use-contract-boards",
+        "raise-guild-rank",
+        "guild",
+        "hub"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0 Patch Watch: Guild Halls and contract boards (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player reports: attacks on Nyx (forum)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/big-griefer-problem-on-nyx-possible-solution",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "contract",
+      "word": "Contract",
+      "also": [
+        "mission",
+        "job"
+      ],
+      "means": "A job you accept for pay. Most are in the Contracts app of your mobiGlas.",
+      "matters": "Read the pay, the place and the rank you need before you accept.",
+      "related": [
+        "take-job"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Missions and Contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "contract-board",
+      "word": "Contract board",
+      "also": [
+        "career board",
+        "Notice Board"
+      ],
+      "means": "A screen in a hub or Guild Hall where you pick up jobs, new in 5.0. Career boards hold ranked guild jobs, Notice Boards hold small jobs from settlers.",
+      "matters": "What a board offers depends on the place, so look at other boards too.",
+      "related": [
+        "use-contract-boards",
+        "job-cant-accept",
+        "career-contract"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0 Patch Watch: Guild Halls and contract boards (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "career-contract",
+      "word": "Career contract",
+      "also": [
+        "guild contract"
+      ],
+      "means": "A ranked job that you take at the board in a Guild Hall. New in 5.0.",
+      "matters": "It raises your standing with the guild and with the company behind the job.",
+      "related": [
+        "take-job"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0 Patch Watch: Guild Halls and contract boards (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "personal-contract",
+      "word": "Personal contract",
+      "also": [],
+      "means": "Local work from settlers that you find at a Notice Board in a hub. New in 5.0.",
+      "matters": "It pays aUEC but doesn't raise your rank.",
+      "related": [
+        "take-job"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0 Patch Watch: Guild Halls and contract boards (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "guild",
+      "word": "Guild",
+      "also": [],
+      "means": "A union for one trade. Three of them offer jobs on Nyx I: the Interstellar Transport Guild, the United Resource Workers and the Mercenary Guild.",
+      "matters": "A higher guild rank opens more jobs. A club of players is called an org, not a guild.",
+      "related": [
+        "raise-guild-rank",
+        "use-contract-boards",
+        "reputation",
+        "guild-hall"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0 Patch Watch: Guild Halls and contract boards (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/alpha-5-0-patch-watch-new-horizons-new-opportuniti",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "reputation",
+      "word": "Reputation",
+      "also": [
+        "rep",
+        "standing"
+      ],
+      "means": "How much a company or guild trusts you, counted in points. Finished jobs raise it, failed ones lower it.",
+      "matters": "Some jobs need a higher rank, and the Rep app in your mobiGlas shows yours.",
+      "related": [
+        "raise-guild-rank",
+        "job-cant-accept",
+        "drop-job"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Bounty hunting",
+          "url": "https://starcitizen.tools/Bounty_hunting",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "verified",
+      "word": "Verified and unverified",
+      "also": [
+        "lawful",
+        "unlawful",
+        "legal job",
+        "illegal job"
+      ],
+      "means": "Verified jobs are legal. Unverified ones can break the law.",
+      "matters": "Stay with verified jobs while you learn.",
+      "related": [
+        "take-job"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Missions and Contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2025-06-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "bounty",
+      "word": "Bounty",
+      "also": [],
+      "means": "A job to find and defeat a wanted person.",
+      "matters": "You first earn a permit with the job Tracker Training Permit Certification.",
+      "related": [
+        "take-job",
+        "fight-with-ship",
+        "ert"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Bounty hunting",
+          "url": "https://starcitizen.tools/Bounty_hunting",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ert",
+      "word": "VLRT to ERT",
+      "also": [
+        "VLRT",
+        "LRT",
+        "MRT",
+        "HRT",
+        "VHRT",
+        "ERT"
+      ],
+      "means": "The danger of a bounty, from very low risk target to extreme risk target.",
+      "matters": "Start with VLRT, because you need a permit for each higher level.",
+      "related": [
+        "take-job",
+        "fight-with-ship",
+        "bounty"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Bounty hunting",
+          "url": "https://starcitizen.tools/Bounty_hunting",
+          "date": "2026-10-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hauling",
+      "word": "Hauling",
+      "also": [
+        "cargo run"
+      ],
+      "means": "Moving boxes from one place to another for a fixed reward.",
+      "matters": "The goods aren't yours, so you don't have to buy them first.",
+      "related": [
+        "take-job",
+        "use-freight-elevator",
+        "use-tractor-beam",
+        "job-wont-finish"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "commodity",
+      "word": "Commodity",
+      "also": [
+        "goods",
+        "cargo"
+      ],
+      "means": "Goods you buy and sell in bulk, such as metals, food or medicine.",
+      "matters": "Trade with money you can lose: nobody pays you back for lost cargo.",
+      "related": [
+        "buy-and-load-cargo",
+        "sell-cargo",
+        "trading-console"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Commodities",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo Missing After Crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-04-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "trading-console",
+      "word": "Trading console",
+      "also": [
+        "trade kiosk",
+        "trade terminal",
+        "commodity terminal",
+        "TDD",
+        "CBD"
+      ],
+      "means": "The screen where you buy and sell cargo. In big cities it's at the trade office called TDD, in Lorville at the CBD.",
+      "matters": "Ask for a landing spot and land there, or your ship won't show up on the screen.",
+      "related": [
+        "sell-cargo"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Commodities",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "scu",
+      "word": "SCU",
+      "also": [
+        "Standard Cargo Unit"
+      ],
+      "means": "The unit for cargo space. One SCU is a box about 1.25 meters wide, deep and high.",
+      "matters": "A ship's SCU number tells you how much it carries.",
+      "related": [
+        "buy-and-load-cargo",
+        "microscu"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Standard Cargo Unit",
+          "url": "https://starcitizen.tools/Standard_Cargo_Unit",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "microscu",
+      "word": "microSCU",
+      "also": [
+        "µSCU"
+      ],
+      "means": "A millionth of an SCU, written µSCU in the game. The room in pockets and backpacks is measured in it.",
+      "matters": "You'll also see cSCU, a hundredth of an SCU.",
+      "related": [
+        "use-inventory",
+        "scu"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Standard Cargo Unit",
+          "url": "https://starcitizen.tools/Standard_Cargo_Unit",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "freight-elevator",
+      "word": "Freight elevator",
+      "also": [
+        "cargo lift"
+      ],
+      "means": "The lift that moves boxes between a hangar floor and your storage.",
+      "matters": "For delivery jobs, put the boxes on it and send it down.",
+      "related": [
+        "use-freight-elevator"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Freight elevator",
+          "url": "https://starcitizen.tools/Freight_elevator",
+          "date": "2026-10-14",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "tractor-beam",
+      "word": "Tractor beam",
+      "also": [],
+      "means": "A tool that lifts and moves boxes from a distance.",
+      "matters": "There's one for your hands (MaxLift) and an add-on for the Multi-Tool (TruHold).",
+      "related": [
+        "use-tractor-beam",
+        "multi-tool"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Tractor beam",
+          "url": "https://starcitizen.tools/Tractor_beam",
+          "date": "2026-10-06",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "multi-tool",
+      "word": "Multi-Tool",
+      "also": [
+        "Pyro RYT"
+      ],
+      "means": "A hand tool with add-ons for moving boxes, mining, healing, repairing or cutting.",
+      "matters": "The add-ons are sold separately.",
+      "related": [
+        "use-tractor-beam",
+        "mine-by-hand"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Pyro RYT Multi-Tool",
+          "url": "https://starcitizen.tools/Pyro_RYT_Multi-Tool",
+          "date": "2026-09-19",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "rmc",
+      "word": "RMC",
+      "also": [
+        "Recycled Material Composite"
+      ],
+      "means": "The material you scrape off the hull of a wreck. This work is called salvage.",
+      "matters": "Sell the boxes that a salvage ship makes. Canisters filled with a hand tool are only good for repairs.",
+      "related": [
+        "scrape-hull",
+        "sell-cargo",
+        "construction-material"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Recycled Material Composite",
+          "url": "https://starcitizen.tools/Recycled_Material_Composite",
+          "date": "2026-09-24",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "construction-material",
+      "word": "Construction material",
+      "also": [
+        "Construction Materials"
+      ],
+      "means": "What you get when a salvage ship breaks up a whole wreck.",
+      "matters": "Often it has to go through a refinery before you sell it.",
+      "related": [
+        "refine-ore",
+        "scrape-hull",
+        "mistake-break-the-wreck-first",
+        "rmc"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Refinery Deck",
+          "url": "https://starcitizen.tools/Refinery_Deck",
+          "date": "2026-11-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fracture",
+      "word": "Fracture and extraction",
+      "also": [],
+      "means": "The two steps of mining: break the rock, then pull in the small pieces.",
+      "matters": "Keep the energy in the green zone, or the rock can explode.",
+      "related": [
+        "mine-with-ship",
+        "mistake-full-laser-power"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "refinery",
+      "word": "Refinery",
+      "also": [
+        "refinery deck"
+      ],
+      "means": "A place on some stations that turns raw ore into material you can sell.",
+      "matters": "It costs money and time, so come back later to pick it up.",
+      "related": [
+        "refine-ore",
+        "mistake-sell-raw-ore",
+        "sell-cargo"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Refinery Deck",
+          "url": "https://starcitizen.tools/Refinery_Deck",
+          "date": "2026-11-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Commodities",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "roc",
+      "word": "ROC",
+      "also": [
+        "Remote Ore Collector"
+      ],
+      "means": "A small car with a mining laser for gems on the ground.",
+      "matters": null,
+      "related": [
+        "mine-with-vehicle"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "quantainium",
+      "word": "Quantainium",
+      "also": [
+        "quant",
+        "Quantanium"
+      ],
+      "means": "A rare ore that is made into quantum fuel. The raw ore is unstable.",
+      "matters": "Leave it until you know mining well.",
+      "related": [
+        "mine-with-ship",
+        "refine-ore",
+        "quantum-fuel"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Quantainium",
+          "url": "https://starcitizen.tools/Quantainium",
+          "date": "2026-09-24",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "wikelo",
+      "word": "Wikelo",
+      "also": [
+        "Wikelo Emporium"
+      ],
+      "means": "An alien trader who swaps things you collect for special gear and ships.",
+      "matters": "He has three stations, near Hurston, Crusader and microTech.",
+      "related": [
+        "scrip"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Wikelo",
+          "url": "https://starcitizen.tools/Wikelo",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "scrip",
+      "word": "Scrip",
+      "also": [
+        "MG Scrip",
+        "Council Scrip"
+      ],
+      "means": "Tokens that some groups pay for work, such as the Mercenary Guild with its MG Scrip. They aren't money, but some people swap them for goods.",
+      "matters": "The trader Wikelo swaps 50 MG Scrip or 50 Council Scrip for one Wikelo Favor, which he takes as payment for special gear.",
+      "related": [],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Mercenary Guild",
+          "url": "https://starcitizen.tools/Mercenary_Guild",
+          "date": "2025-10-10",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Wikelo",
+          "url": "https://starcitizen.tools/Wikelo",
+          "date": "2026-12-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "blueprint",
+      "word": "Blueprint",
+      "also": [
+        "BP"
+      ],
+      "means": "A plan for building an item yourself. Once you have it, you keep it.",
+      "matters": "Blueprints that players had earned even survived the big reset in May 2026.",
+      "related": [
+        "get-blueprint",
+        "craft-item",
+        "gather-materials"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Blueprint",
+          "url": "https://starcitizen.tools/Blueprint",
+          "date": "2026-10-25",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-8-live-release-notes",
+          "date": "2026-05-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fabricator",
+      "word": "Fabricator",
+      "also": [
+        "Item Fabricator",
+        "RediMake"
+      ],
+      "means": "A machine that builds an item from a blueprint and materials.",
+      "matters": null,
+      "related": [
+        "craft-item",
+        "take-things-apart",
+        "blueprint"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Blueprint",
+          "url": "https://starcitizen.tools/Blueprint",
+          "date": "2026-10-25",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Crafting",
+          "url": "https://starcitizen.tools/Crafting",
+          "date": "2026-03-27",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "service-beacon",
+      "word": "Service beacon",
+      "also": [
+        "rescue beacon"
+      ],
+      "means": "A paid call for help that other players can accept, for example when you're down or out of fuel.",
+      "matters": "You make one in the Contracts app of your mobiGlas, under Beacons.",
+      "related": [
+        "unconscious",
+        "out-of-fuel"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "incapacitated",
+      "word": "Incapacitated",
+      "also": [
+        "downed"
+      ],
+      "means": "You're badly hurt and can't move. Others can still save you until the timer ends.",
+      "matters": "Hold M to ask for rescue, or hold Backspace to give up and wake up elsewhere.",
+      "related": [
+        "unconscious",
+        "wake-friend"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "medpen",
+      "word": "MedPen",
+      "also": [
+        "Hemozal"
+      ],
+      "means": "A pen that heals you and stops bleeding.",
+      "matters": "Always carry a few, but don't use many at once.",
+      "related": [
+        "heal-myself",
+        "mistake-pen-after-pen",
+        "wake-friend",
+        "bdl"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: MedPen (Hemozal)",
+          "url": "https://starcitizen.tools/MedPen_(Hemozal)",
+          "date": "2026-09-19",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "oxypen",
+      "word": "OxyPen",
+      "also": [],
+      "means": "A pen that refills the oxygen in your suit.",
+      "matters": "Buy a few in a shop before you go out into space.",
+      "related": [
+        "no-oxygen",
+        "undersuit"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "bdl",
+      "word": "BDL",
+      "also": [
+        "Blood Drug Level"
+      ],
+      "means": "How much medicine is in your blood.",
+      "matters": "Too much can knock you out, but it drops with time and a medical bed resets it.",
+      "related": [
+        "mistake-pen-after-pen",
+        "heal-myself",
+        "medpen"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "med-gun",
+      "word": "Med gun",
+      "also": [
+        "ParaMed",
+        "medical device"
+      ],
+      "means": "A hand device that heals you or someone close to you. Its name in shops is ParaMed Medical Device.",
+      "matters": null,
+      "related": [
+        "help-downed-friend"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "medical-bed",
+      "word": "Medical bed",
+      "also": [
+        "medbed"
+      ],
+      "means": "A bed that heals injuries. Tier 3 treats minor, tier 2 moderate and tier 1 severe ones.",
+      "matters": "It also resets how much medicine is in your blood.",
+      "related": [
+        "injury-wont-heal",
+        "heal-myself",
+        "choose-wake-up-place"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "imprint",
+      "word": "Imprint",
+      "also": [
+        "wake-up place",
+        "respawn point"
+      ],
+      "means": "A copy of you, stored at a hospital or clinic. You wake up there after you die.",
+      "matters": "It only works up to a certain distance, so set a new one when you go far from home.",
+      "related": [
+        "choose-wake-up-place",
+        "where-you-wake-up",
+        "regen"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "regen",
+      "word": "Regen",
+      "also": [
+        "regeneration",
+        "respawn"
+      ],
+      "means": "Waking up in a new body after you died.",
+      "matters": "You keep what you wore, but the rest stays with your old body.",
+      "related": [
+        "choose-wake-up-place",
+        "where-you-wake-up",
+        "lost-on-death",
+        "imprint"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Pledge Items Lost on Death",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: Personal Inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "undersuit",
+      "word": "Undersuit",
+      "also": [],
+      "means": "The thin suit under your armor. With a helmet it lets you go out into space.",
+      "matters": "You can't wear armor over normal clothes.",
+      "related": [
+        "use-inventory"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "crimestat",
+      "word": "CrimeStat",
+      "also": [
+        "CS",
+        "wanted level"
+      ],
+      "means": "Your wanted level from 1 to 5. You get it for crimes in monitored space.",
+      "matters": "Guards turn on you and some jobs are closed. Pay small fines at once at a Fines & Citations terminal, because repeated ones can lead to prison.",
+      "related": [
+        "wanted-by-law",
+        "clear-name",
+        "pay-fine",
+        "what-is-a-crime"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: CrimeStat",
+          "url": "https://starcitizen.tools/CrimeStat",
+          "date": "2026-04-21",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "klescher",
+      "word": "Klescher",
+      "also": [
+        "prison"
+      ],
+      "means": "The prison. You wake up there if you die with a serious CrimeStat, and work there shortens your time.",
+      "matters": "Your time also runs while you're offline. In 5.0, stay away until it's over: dying there or coming back early can start it again.",
+      "related": [
+        "in-prison",
+        "clear-name"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Klescher Rehabilitation Facilities",
+          "url": "https://starcitizen.tools/Klescher_Rehabilitation_Facilities",
+          "date": "2026-06-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "pvp",
+      "word": "PvP and PvE",
+      "also": [
+        "player versus player",
+        "player versus environment"
+      ],
+      "means": "PvP means fighting other players, PvE means fighting the computer.",
+      "matters": "Other players can attack you almost anywhere outside safe zones.",
+      "related": [
+        "where-players-attack",
+        "attacked-by-players",
+        "npc"
+      ],
+      "sources": [
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fps",
+      "word": "FPS",
+      "also": [
+        "first-person shooter",
+        "frames per second"
+      ],
+      "means": "Fighting on foot with a gun in your hands. It can also mean frames per second, which is how smoothly the game runs.",
+      "matters": null,
+      "related": [
+        "fight-on-foot",
+        "low-frame-rate"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "griefing",
+      "word": "Griefing",
+      "also": [],
+      "means": "Ruining the game for others on purpose.",
+      "matters": "You can block and report such players.",
+      "related": [
+        "report-bug-or-player",
+        "block-a-player",
+        "attacked-by-players"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Rules of Conduct",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409491235351-Rules-of-Conduct",
+          "date": "2026-02-03",
+          "patch": null
+        },
+        {
+          "title": "Official help: Reporting Player Misconduct",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008048994-Reporting-Player-Misconduct",
+          "date": "2025-12-18",
+          "patch": null
+        },
+        {
+          "title": "Official help: In-Game Block Tool",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36924856909079-In-Game-Block-Tool",
+          "date": "2025-12-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "npc",
+      "word": "NPC",
+      "also": [
+        "AI"
+      ],
+      "means": "A character that the computer plays, not a person.",
+      "matters": null,
+      "related": [
+        "pvp"
+      ],
+      "sources": [
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "shard",
+      "word": "Shard",
+      "also": [
+        "server"
+      ],
+      "means": "One copy of the game world with hundreds of players. Several run side by side.",
+      "matters": "You only meet friends who are on the same one.",
+      "related": [
+        "same-server",
+        "instance"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Shard",
+          "url": "https://starcitizen.tools/Shard",
+          "date": "2026-08-28",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: parties",
+          "url": "https://dayonecitizen.com/beyond-the-basics/party-management",
+          "date": "2026-12-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "instance",
+      "word": "Instance",
+      "also": [],
+      "means": "A private copy of a place, such as a hangar or a big mission, only for you and your party.",
+      "matters": null,
+      "related": [
+        "visit-hangar",
+        "shard"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.10.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "30k",
+      "word": "30k",
+      "also": [
+        "error 30000"
+      ],
+      "means": "The error that appears when the server crashed or you lost the connection.",
+      "matters": "Close the launcher, start it again and go back in.",
+      "related": [
+        "disconnected-30k",
+        "login-error",
+        "no-refunds-for-bugs"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Error Code 30000",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360053608633-Error-Code-30000",
+          "date": "2026-07-29",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "pu",
+      "word": "PU",
+      "also": [
+        "Persistent Universe",
+        "the Verse"
+      ],
+      "means": "The main online world of the game, where everyone plays together.",
+      "matters": null,
+      "related": [
+        "shard",
+        "live"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Persistent Universe",
+          "url": "https://starcitizen.tools/Persistent_Universe",
+          "date": "2026-11-27",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "live",
+      "word": "LIVE",
+      "also": [
+        "HOTFIX"
+      ],
+      "means": "The normal version of the game, where your progress counts. You choose it in the launcher.",
+      "matters": "HOTFIX is the same game with the newest repairs, but PTU is only a test version.",
+      "related": [
+        "ptu"
+      ],
+      "sources": [
+        {
+          "title": "Alpha 5.0 LIVE: Hotfix Central (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Public Test Universe (PTU) FAQ",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ",
+          "date": "2026-12-21",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ptu",
+      "word": "PTU",
+      "also": [
+        "Public Test Universe",
+        "EPTU"
+      ],
+      "means": "A test version where invited players try the next patch.",
+      "matters": "It has more bugs, and nothing you earn there counts in the normal game.",
+      "related": [
+        "live"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Public Test Universe (PTU) FAQ",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ",
+          "date": "2026-12-21",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "arena-commander",
+      "word": "Arena Commander",
+      "also": [
+        "AC"
+      ],
+      "means": "A simulator with quick fights and races, outside the main world.",
+      "matters": "You lose nothing there, so it's good for practice.",
+      "related": [
+        "practise-arena",
+        "rec"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Arena Commander",
+          "url": "https://starcitizen.tools/Arena_Commander",
+          "date": "2026-09-19",
+          "patch": null
+        },
+        {
+          "title": "Official help: Arena Commander",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360003091714-Arena-Commander",
+          "date": "2025-06-10",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "squadron-42",
+      "word": "Squadron 42",
+      "also": [
+        "SQ42",
+        "S42"
+      ],
+      "means": "A separate story game for one player in the same world. Its release date is 30 June 2027.",
+      "matters": null,
+      "related": [],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Squadron 42",
+          "url": "https://starcitizen.tools/Squadron_42",
+          "date": "2026-12-18",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "spectrum",
+      "word": "Spectrum",
+      "also": [],
+      "means": "The official chat and forum on the game's website.",
+      "matters": "You can also add friends there.",
+      "related": [
+        "add-a-friend",
+        "ask-a-guide",
+        "org"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Playing with Friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "cig-rsi",
+      "word": "CIG and RSI",
+      "also": [
+        "Cloud Imperium Games",
+        "Roberts Space Industries"
+      ],
+      "means": "CIG is the company that makes the game. RSI is the name of its website and of a ship maker in the game.",
+      "matters": null,
+      "related": [],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Cloud Imperium Games",
+          "url": "https://starcitizen.tools/Cloud_Imperium_Games",
+          "date": "2026-10-07",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Roberts Space Industries",
+          "url": "https://starcitizen.tools/Roberts_Space_Industries",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "org",
+      "word": "Org",
+      "also": [
+        "organization"
+      ],
+      "means": "A club of players, what other games call a guild.",
+      "matters": "You can join up to ten of them.",
+      "related": [
+        "party"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Organizations",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115010675447-Organizations",
+          "date": "2026-02-10",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "issue-council",
+      "word": "Issue Council",
+      "also": [
+        "IC"
+      ],
+      "means": "The official website for reporting bugs.",
+      "matters": "Search first: your bug may already be listed.",
+      "related": [
+        "report-bug-or-player",
+        "known-bugs-5-0"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Bug Reports: Using the Issue Council",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115009643527-Bug-Reports-Using-the-Issue-Council",
+          "date": "2026-05-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "o7",
+      "word": "o7",
+      "also": [
+        "07"
+      ],
+      "means": "A salute in chat. The o is the head, the 7 is the arm.",
+      "matters": "It means hello, respect or goodbye.",
+      "related": [
+        "talk-to-players"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "wts-wtb",
+      "word": "WTS and WTB",
+      "also": [
+        "want to sell",
+        "want to buy"
+      ],
+      "means": "Short in chat for: want to sell, and want to buy.",
+      "matters": "The game has no safe way to trade between players, so a stranger can cheat you.",
+      "related": [
+        "talk-to-players",
+        "give-things",
+        "send-money"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Acronyms",
+          "url": "https://starcitizen.tools/Acronyms",
+          "date": "2026-12-05",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "global-chat",
+      "word": "Global chat",
+      "also": [],
+      "means": "The chat that everyone on your server can read.",
+      "matters": "It's the quickest place to ask for help, and F12 opens it.",
+      "related": [
+        "talk-to-players",
+        "block-a-player"
+      ],
+      "sources": [
+        {
+          "title": "Day One Citizen: glossary",
+          "url": "https://dayonecitizen.com/glossary",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "party",
+      "word": "Party",
+      "also": [
+        "group"
+      ],
+      "means": "A team of players who see each other's markers and share a chat and jobs.",
+      "matters": "Don't accept invites from strangers: party members can get into your hangar.",
+      "related": [
+        "play-with-friends",
+        "friends-cant-join",
+        "share-job",
+        "travel-together"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Playing with Friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: parties",
+          "url": "https://dayonecitizen.com/beyond-the-basics/party-management",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Free Fly Guide: beginner's guide",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "voip",
+      "word": "VOIP",
+      "also": [
+        "voice chat",
+        "FOIP"
+      ],
+      "means": "Talking to other players with your microphone inside the game. FOIP also moves your character's face with your webcam.",
+      "matters": "Hold + on the number pad while you speak.",
+      "related": [
+        "voice-chat",
+        "talk-to-players"
+      ],
+      "sources": [
+        {
+          "title": "Official help: FOIP, VOIP, and Freelook Guide",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360009579674-FOIP-VOIP-and-Freelook-Guide",
+          "date": "2025-02-11",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "wallet",
+      "word": "Wallet",
+      "also": [
+        "mo.Trader"
+      ],
+      "means": "The mobiGlas app that shows your money and sends aUEC to other players.",
+      "matters": "To send money, both of you have to be online, and the other player has to accept.",
+      "related": [
+        "send-money",
+        "money-missing",
+        "auec"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player-to-Player Trade Update (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/player-to-player-trade-update",
+          "date": "2026-06-06",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.10.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: your first day",
+          "url": "https://dayonecitizen.com/day-one-citizen/first-day",
+          "date": "2026-12-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "free-fly",
+      "word": "Free Fly and IAE",
+      "also": [
+        "FF",
+        "Intergalactic Aerospace Expo"
+      ],
+      "means": "A time when anyone can play for free with lent ships.",
+      "matters": "The last one ran from 13 to 27 November 2026, during the big ship show called IAE.",
+      "related": [
+        "free-fly-events"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Does Star Citizen offer a free trial?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412777637271-Does-Star-Citizen-offer-a-free-trial",
+          "date": "2026-05-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Intergalactic Aerospace Expo",
+          "url": "https://starcitizen.tools/Intergalactic_Aerospace_Expo",
+          "date": "2026-11-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Free Fly: dates of the events",
+          "url": "https://starcitizenfreefly.com/",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "luminalia",
+      "word": "Luminalia",
+      "also": [
+        "Luminalia Gift",
+        "gift box",
+        "Christmas event"
+      ],
+      "means": "The gift festival in December. While it runs, small wrapped gifts lie around cities and stations, and trade kiosks buy them.",
+      "matters": "A full SCU of gifts sells for about 5,000,000 aUEC. One gift is 0.001 SCU in the game files, so it should bring about 5,000 aUEC. That is worked out, not confirmed.",
+      "related": [],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Luminalia",
+          "url": "https://starcitizen.tools/Luminalia",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Luminalia Gift",
+          "url": "https://uexcorp.space/commodities/info?name=luminalia-gift",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "wipe",
+      "word": "Wipe",
+      "also": [
+        "reset"
+      ],
+      "means": "The makers delete what players earned in the game, to start fresh.",
+      "matters": "Things you bought with real money stay, and the last full wipe was in May 2026.",
+      "related": [
+        "after-a-wipe"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 4.8 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-8-live-release-notes",
+          "date": "2026-05-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Wipe",
+          "url": "https://starcitizen.tools/Wipe",
+          "date": "2026-04-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ltp",
+      "word": "LTP",
+      "also": [
+        "Long Term Persistence"
+      ],
+      "means": "The system that keeps your things from one patch to the next.",
+      "matters": "With 5.0 everyone's progress was kept.",
+      "related": [
+        "after-a-wipe"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    }
+  ],
+  "friends": [
+    {
+      "id": "add-a-friend",
+      "title": "Add a friend",
+      "how": [
+        "Enter the game world once, because the friends list needs that.",
+        "In the main menu, find the friends list on the right side.",
+        "Choose Add Friends.",
+        "Type your friend's exact player name.",
+        "Wait until your friend accepts.",
+        "Already in the game? Press F11 to pick a player from your server.",
+        "No luck? Search for the name on Spectrum, the forum on the game's website."
+      ],
+      "related": [
+        "make-a-party",
+        "friends-cant-join",
+        "same-server"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Playing with Friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Day One Citizen: adding friends",
+          "url": "https://starcitizenhelp.com/game-guides/adding-friends-contacts",
+          "date": "2026-07-22",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "make-a-party",
+      "title": "Make a party",
+      "how": [
+        "Press F11 to open CommLink (Comms), the app for friends and chat.",
+        "Open the Friends tab.",
+        "Right-click your friend's name.",
+        "Choose Invite to Party.",
+        "Ask your friend to press [ to accept.",
+        "Look for the markers of your party on your screen."
+      ],
+      "related": [
+        "friends-cant-join",
+        "same-server",
+        "share-a-job",
+        "travel-together"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Playing with Friends",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008166874-Playing-with-Friends",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: parties",
+          "url": "https://dayonecitizen.com/beyond-the-basics/party-management",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "same-server",
+      "title": "Join a friend on the same server",
+      "how": [
+        "Make your party while everyone is in the main menu.",
+        "Let the party leader enter the game first.",
+        "Wait in the menu: the game puts you on the same server.",
+        "Press [ if a message asks you to join the leader.",
+        "Still apart? Form the party again in the main menu.",
+        "Without a party, right-click your friend and choose Join Friend.",
+        "If the server is full, try again later."
+      ],
+      "related": [
+        "friends-cant-join",
+        "make-a-party",
+        "travel-together"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Guide:New Player Guide",
+          "url": "https://starcitizen.tools/Guide:New_Player_Guide",
+          "date": "2026-06-06",
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: parties",
+          "url": "https://dayonecitizen.com/beyond-the-basics/party-management",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "travel-together",
+      "title": "Fly to a friend or jump together",
+      "how": [
+        "Make a party first.",
+        "To meet up, pick your friend on the map (F2) and set the route.",
+        "To jump together, fly close to each other.",
+        "Aim at the same target in NAV mode (hold B).",
+        "Wait until every quantum drive has charged up.",
+        "Press [ if a message asks you to link.",
+        "Let the party leader start the jump for everyone."
+      ],
+      "related": [
+        "quantum-travel",
+        "make-a-party",
+        "crew-a-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: How to Quantum Travel",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360019449994-How-to-Quantum-Travel",
+          "date": "2025-06-12",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Day One Citizen: parties",
+          "url": "https://dayonecitizen.com/beyond-the-basics/party-management",
+          "date": "2026-12-16",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "visit-hangar",
+      "title": "Invite a friend into your hangar",
+      "how": [
+        "Make a party first.",
+        "Press F11 to open CommLink.",
+        "Right-click your friend's name.",
+        "Choose Invite to Hangar.",
+        "Let your friend take the hangar elevator to reach it.",
+        "At Levski, send your guests out before you leave."
+      ],
+      "related": [
+        "make-a-party",
+        "friends-cant-join",
+        "let-someone-in"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Hangar",
+          "url": "https://starcitizen.tools/Hangar",
+          "date": "2026-11-17",
+          "patch": null
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "share-a-job",
+      "title": "Share a job and its pay",
+      "how": [
+        "Make a party first.",
+        "Press F1 and open Contracts.",
+        "Accept a job.",
+        "Select it in the Accepted tab.",
+        "Press Share.",
+        "Ask every friend to accept it too.",
+        "Finish the job together: everyone gets an equal part of the pay."
+      ],
+      "related": [
+        "take-job",
+        "make-a-party",
+        "friends-send-money"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Missions and Contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "crew-a-ship",
+      "title": "Crew a ship together",
+      "how": [
+        "Take a ship with more than one seat.",
+        "Make a party before you board.",
+        "Choose who flies from the pilot seat.",
+        "Put the next person in a turret to shoot what the pilot can't reach.",
+        "On bigger ships, let someone watch power, damage and fires.",
+        "Hold Y to leave a seat or a turret.",
+        "Pilots: don't use a remote turret while you fly, or you lose the controls."
+      ],
+      "related": [
+        "use-turret",
+        "let-someone-in",
+        "visit-hangar",
+        "make-a-party"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Engineering",
+          "url": "https://starcitizen.tools/Engineering",
+          "date": "2026-11-30",
+          "patch": null
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "let-someone-in",
+      "title": "Let someone into your ship",
+      "how": [
+        "Sit in the pilot seat.",
+        "Press Left Alt + F to open the wheel of actions.",
+        "Choose Actions, then Vehicle.",
+        "Choose Doors (Unlock All).",
+        "Let your friend use F at the door, ramp or lift.",
+        "Choose Doors (Lock All) afterwards, so strangers can't get in."
+      ],
+      "related": [
+        "crew-a-ship",
+        "visit-hangar"
+      ],
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Getting Started in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-24",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "voice-chat",
+      "title": "Talk to each other by voice",
+      "how": [
+        "Press F11 to open CommLink.",
+        "Choose your party's chat channel.",
+        "Click the microphone icon to turn on voice there.",
+        "Hold + on the number pad while you speak.",
+        "Hold Left Alt and + on the number pad to reach only people near you.",
+        "For a private call, click the call button next to your friend's name."
+      ],
+      "related": [
+        "talk-to-players",
+        "make-a-party",
+        "voip"
+      ],
+      "sources": [
+        {
+          "title": "Official help: FOIP, VOIP, and Freelook Guide",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360009579674-FOIP-VOIP-and-Freelook-Guide",
+          "date": "2025-02-11",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Alpha 5.0.0 patch notes (wiki copy)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-20",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "send-money",
+      "title": "Send aUEC to a friend",
+      "how": [
+        "Make sure your friend is online.",
+        "Press F1 and open the Wallet app.",
+        "Pick your friend or search for the name.",
+        "Type the amount you want to send.",
+        "Check the total with the fee.",
+        "Press Send.",
+        "Ask your friend to accept before the request runs out."
+      ],
+      "related": [
+        "share-a-job",
+        "give-things",
+        "wallet"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Player-to-Player Trade Update (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/player-to-player-trade-update",
+          "date": "2026-06-06",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.10.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "give-things",
+      "title": "Give an item to a friend",
+      "how": [
+        "Stand next to your friend.",
+        "Press I to open your inventory.",
+        "Drag the item to the drop hand icon.",
+        "Let your friend pick it up with F.",
+        "Keep loose weapon attachments: in 5.0 nobody can pick them up from the ground.",
+        "Move big cargo boxes with a tractor beam."
+      ],
+      "related": [
+        "use-inventory",
+        "use-tractor-beam",
+        "friends-send-money"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "help-downed-friend",
+      "title": "Save a friend who is down",
+      "how": [
+        "Go to your friend before the timer runs out.",
+        "Hold 4 and pick a MedPen.",
+        "Stand close and point at your friend.",
+        "Press the right mouse button to use the pen on your friend.",
+        "No effect, as in armistice zones? Drag your friend to a medical bed.",
+        "Put your friend in the bed to heal the injuries."
+      ],
+      "related": [
+        "unconscious",
+        "medpen",
+        "medical-bed"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: MedPen (Hemozal)",
+          "url": "https://starcitizen.tools/MedPen_(Hemozal)",
+          "date": "2026-09-19",
+          "patch": null
+        },
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    }
+  ],
+  "know": [
+    {
+      "id": "no-wipe-in-5-0",
+      "title": "Version 5.0 kept your progress",
+      "text": "The official notes say that saved progress stays, so nobody had to start over. New accounts start with 20,000 aUEC. The last full reset came with version 4.8 in May 2026.",
+      "related": [
+        "after-a-wipe",
+        "known-bugs-5-0"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-release-notes",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 4.8 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-8-live-release-notes",
+          "date": "2026-05-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "after-a-wipe",
+      "title": "What stays after a reset",
+      "text": "Ships and items you bought with real money come back. Money, ships and gear from inside the game can be gone. In May 2026 blueprints that players had earned stayed.",
+      "related": [
+        "no-wipe-in-5-0"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 4.8 LIVE release notes (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-4-8-live-release-notes",
+          "date": "2026-05-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Wipe",
+          "url": "https://starcitizen.tools/Wipe",
+          "date": "2026-04-14",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Alpha UEC",
+          "url": "https://starcitizen.tools/Alpha_UEC",
+          "date": "2026-05-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Pledge Items Lost on Death",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ships-for-auec",
+      "title": "You can earn ships in the game",
+      "text": "You don't need real money for ships: the makers say that every ship can be bought in the game with aUEC, now or later. Rent one for a few days before you buy, because shops don't take ships back. The rental clock also runs while you're offline.",
+      "related": [
+        "buy-ship",
+        "rent-ship"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Daily Life in the 'Verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Buying Ships with aUEC",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360011409454-Buying-Ships-with-aUEC",
+          "date": "2025-06-25",
+          "patch": null
+        },
+        {
+          "title": "Official help: Renting Ships & Equipment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "free-fly-events",
+      "title": "Free Fly: play for free for a while",
+      "text": "There's no permanent free trial. Now and then everyone can play for about a week or a bit longer with a lent ship. The last one ran from 13 to 27 November 2026.",
+      "related": [
+        "referral-bonus"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Does Star Citizen offer a free trial?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412777637271-Does-Star-Citizen-offer-a-free-trial",
+          "date": "2026-05-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Free Fly: dates of the events",
+          "url": "https://starcitizenfreefly.com/",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "where-players-attack",
+      "title": "Where other players can attack you",
+      "text": "Almost everywhere outside armistice zones. In monitored space the attacker becomes a criminal, but in Pyro, in most of Nyx and in contested zones nobody protects you. Carry only what you can lose.",
+      "related": [
+        "attacked-by-players"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        },
+        {
+          "title": "Official help: Locations in Star Citizen",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008085873-Locations-in-Star-Citizen",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Contested Zones",
+          "url": "https://starcitizen.tools/Contested_Zones",
+          "date": "2026-06-12",
+          "patch": null
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "what-is-a-crime",
+      "title": "What counts as a crime",
+      "text": "Attacking people or ships, using weapons in a safe zone, stealing, smuggling, trespassing, hacking, ramming and parking too long on a pad. Small things cost a fine, big ones can mean prison. If a friend hits you by accident, forgive it when the game asks.",
+      "related": [
+        "wanted-by-law",
+        "got-a-fine",
+        "clear-name"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Crime Rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "how-insurance-works",
+      "title": "How ship insurance works now",
+      "text": "Every ship has basic insurance that doesn't run out. At a ship kiosk, Claim Default Loadout is free and brings factory parts, while Claim Insured Loadout costs aUEC and brings the parts you saved. Expensive ships take longer, but you can pay to speed it up.",
+      "related": [
+        "claim-ship",
+        "ship-destroyed"
+      ],
+      "sources": [
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Ship Insurance FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.8.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.8.0",
+          "date": "2026-12-06",
+          "patch": null
+        },
+        {
+          "title": "Vehicle insurance and item bricking update (official)",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/1/thread/alpha-4-8-vehicle-insurance-and-item-bricking-upda",
+          "date": "2026-07-16",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Update:Star Citizen Alpha 4.10.0",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_4.10.0",
+          "date": "2026-09-24",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Free Fly Guide: beginner's guide",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "lost-on-death",
+      "title": "What you lose when you die",
+      "text": "You wake up with the things you wore. What was in your backpack and pockets stays with your old body, and a marker shows where. Things in storage are safe.",
+      "related": [
+        "lost-things-after-dying",
+        "choose-wake-up-place"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Pledge Items Lost on Death",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: Personal Inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "where-you-wake-up",
+      "title": "Where you wake up after you die",
+      "text": "You wake up in your home city unless you set an imprint at a medical bed. Small beds work up to 50 km away, better ones much farther, and beyond that you wake up at home. On the planet Nyx I you can't set one.",
+      "related": [
+        "choose-wake-up-place",
+        "lost-on-death"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Healing and Medical Treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Q&A: Alpha 5.0 new features and content (official)",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "referral-bonus",
+      "title": "A referral code brings 50,000 UEC",
+      "text": "Enter another player's code when you create your account or within 24 hours after that, not later. You get 50,000 UEC, which is added to the money you start with in the game. The other player earns a reward point if you buy a game package for 40 US dollars or more.",
+      "related": [],
+      "sources": [
+        {
+          "title": "Official help: Referral Program FAQ",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013102847-Referral-Program-FAQ",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Currencies of Star Citizen (UEC/aUEC/REC/Store Credit)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360006492734-Currencies-of-Star-Citizen-UEC-aUEC-REC-Store-Credit",
+          "date": "2026-08-06",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "account-safety",
+      "title": "Keep your account safe",
+      "text": "Never buy ships, aUEC or accounts from strangers: it breaks the rules, and nobody helps you if you get cheated. The makers never ask for your password. An authenticator app on your phone protects your account best.",
+      "related": [
+        "mistake-party-with-strangers"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Gifting FAQs",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013325608-Gifting-FAQs",
+          "date": "2026-11-04",
+          "patch": null
+        },
+        {
+          "title": "Official help: Protect Your Account With An Authenticator",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115009965628-Protect-Your-Account-With-An-Authenticator",
+          "date": "2026-07-31",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Free Fly Guide: beginner's guide",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "ask-a-guide",
+      "title": "Experienced players can teach you",
+      "text": "Some players sign up as Guides to help newcomers. Choose what you want to learn and pick a Guide on Spectrum, or in the launcher at the top right near your account icon.",
+      "related": [
+        "talk-to-players"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Guide System",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360038526034-Guide-System",
+          "date": "2026-07-31",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "no-refunds-for-bugs",
+      "title": "Lost cargo and money don't come back",
+      "text": "If a crash or a bug costs you cargo or aUEC, the support team can't give it back. So never put all your money into one load.",
+      "related": [
+        "mistake-all-money-in-one-load",
+        "money-missing"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Can I recover aUEC lost due to a crash or bug?",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042279414-Can-I-recover-aUEC-lost-due-to-a-crash-or-bug",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo Missing After Crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-04-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "known-bugs-5-0",
+      "title": "Bugs to watch out for in 5.0",
+      "text": "Check that a jump route doesn't lead through the star. Don't quit the game during a tutorial, and put away what you hold before you log out. Before you give a ship a name, take off the parts you added, because they can be deleted.",
+      "related": [
+        "report-bug-or-player",
+        "job-wont-finish"
+      ],
+      "sources": [
+        {
+          "title": "Official help: Star Citizen Alpha 5.0 Known Issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "block-a-player",
+      "title": "You can block a player",
+      "text": "Press F11, right-click the name and choose Block Player. That stops messages, invites and voice. It doesn't stop attacks.",
+      "related": [
+        "report-bug-or-player",
+        "attacked-by-players"
+      ],
+      "sources": [
+        {
+          "title": "Official help: In-Game Block Tool",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/36924856909079-In-Game-Block-Tool",
+          "date": "2025-12-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    }
+  ]
+}

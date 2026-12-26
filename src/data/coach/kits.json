@@ -1,0 +1,3816 @@
+{
+  "kits": [
+    {
+      "id": "kit-first-hours",
+      "name": "First hours on foot",
+      "for": "Your first deliveries and errands, when nobody expects you to fight.",
+      "kinds": [
+        "jobs",
+        "other"
+      ],
+      "items": [
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "Seals your body, everything else goes on top",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air where there is none",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 2,
+          "why": "Stops bleeding and brings health back",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "One tool that takes different heads",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "TruHold Tractor Beam Attachment",
+          "count": 1,
+          "why": "Head for the multi-tool, it moves crates",
+          "must": false,
+          "instead": [
+            "MaxLift Tractor Beam"
+          ]
+        },
+        {
+          "name": "CRUZ Lux",
+          "count": 2,
+          "why": "Helps against thirst and hunger at once",
+          "must": false,
+          "instead": [
+            "Vestal Water"
+          ]
+        }
+      ],
+      "note": "You already own an undersuit and a helmet, so look in the storage kiosk in your room before you buy any.",
+      "sources": [
+        {
+          "title": "New player guide (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Personal inventory (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Equipping your character (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Tutorial guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-tutorial-guide/",
+          "date": "2026-12-10",
+          "patch": null
+        },
+        {
+          "title": "CRUZ Lux, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/cruz-lux",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-hauling",
+      "name": "Hauling cargo",
+      "for": "Moving crates by hand between a freight elevator and your ship.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "items": [
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the tractor beam",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "TruHold Tractor Beam Attachment",
+          "count": 1,
+          "why": "Lifts crates and sets them down",
+          "must": true,
+          "instead": [
+            "MaxLift Tractor Beam"
+          ]
+        },
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "At outposts you load outdoors",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air where there is none",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 1,
+          "why": "In case you fall",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "CRUZ Lux",
+          "count": 1,
+          "why": "Helps against thirst and hunger at once",
+          "must": false,
+          "instead": [
+            "Vestal Water"
+          ]
+        }
+      ],
+      "note": "The multi-tool moves nothing without the TruHold, while the MaxLift works alone and lifts bigger crates but costs far more.",
+      "sources": [
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Contract hauling (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-transport-contrats/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Hauling (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Hauling",
+          "date": "2026-12-06",
+          "patch": null
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-bunkers",
+      "name": "Bunkers",
+      "for": "Jobs that send you into a bunker to clear out armed enemies.",
+      "kinds": [
+        "on foot",
+        "looting"
+      ],
+      "items": [
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "Goes on first, under the armor",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "G-2 Helmet Red",
+          "count": 1,
+          "why": "Medium helmet that also gives you air",
+          "must": true,
+          "instead": [
+            "G-2 Helmet Tan",
+            "Horizon Helmet"
+          ]
+        },
+        {
+          "name": "ORC-mkV Core Grey",
+          "count": 1,
+          "why": "Medium armor for your chest",
+          "must": true,
+          "instead": [
+            "PAB-1 Core"
+          ]
+        },
+        {
+          "name": "ORC-mkV Arms Grey",
+          "count": 1,
+          "why": "Medium armor for your arms",
+          "must": true,
+          "instead": [
+            "PAB-1 Arms"
+          ]
+        },
+        {
+          "name": "ORC-mkV Legs Grey",
+          "count": 1,
+          "why": "Medium armor for your legs, with a tool slot",
+          "must": true,
+          "instead": [
+            "PAB-1 Legs"
+          ]
+        },
+        {
+          "name": "P4-AR Rifle",
+          "count": 1,
+          "why": "Many shops sell it, and its magazines too",
+          "must": true,
+          "instead": [
+            "C54 SMG",
+            "P8-SC SMG"
+          ]
+        },
+        {
+          "name": "P4-AR Magazine (40 Cap)",
+          "count": 6,
+          "why": "Made for exactly this rifle",
+          "must": true,
+          "instead": [
+            "C54 SMG Magazine (50 Cap)",
+            "P8-SC SMG Magazine (45 Cap)"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 4,
+          "why": "Heal yourself between two rooms",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "CSP-68M Backpack",
+          "count": 1,
+          "why": "Room for spare magazines and loot",
+          "must": false,
+          "instead": [
+            "CSP-68L Backpack"
+          ]
+        },
+        {
+          "name": "S-38 Pistol",
+          "count": 1,
+          "why": "For the moment your rifle is empty",
+          "must": false,
+          "instead": [
+            "LH86 Pistol"
+          ]
+        },
+        {
+          "name": "S-38 Magazine (20 Cap)",
+          "count": 2,
+          "why": "Fits only the S-38",
+          "must": false,
+          "instead": [
+            "LH86 Pistol Magazine (25 Cap)"
+          ]
+        },
+        {
+          "name": "FieldLite Flashlight",
+          "count": 1,
+          "why": "Lamp under the rifle for dark rooms",
+          "must": false,
+          "instead": []
+        }
+      ],
+      "note": "Another gun needs its own magazines, and the light PAB-1 needs the CSP-68L Backpack, because the medium one won't go on it.",
+      "sources": [
+        {
+          "title": "Bunker missions (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-missions-bunker/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Combat on foot (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Weapons and loadouts (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/weapons/",
+          "date": "2026-11-14",
+          "patch": null
+        },
+        {
+          "title": "Backpack (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Backpack",
+          "date": "2026-11-17",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-hand-mining",
+      "name": "Caves and mining by hand",
+      "for": "Breaking small gem rocks with a hand tool, mostly in and around caves.",
+      "kinds": [
+        "mining",
+        "on foot"
+      ],
+      "items": [
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the mining head",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "OreBit Mining Attachment",
+          "count": 1,
+          "why": "The mining laser for the multi-tool",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "Goes on first, under the armor",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air, and has lamps for the dark",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Core",
+          "count": 1,
+          "why": "Light chest armor that holds the backpack",
+          "must": true,
+          "instead": [
+            "Lynx Core",
+            "Venture Core"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Has the slot for the multi-tool",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MacFlex Backpack Grey",
+          "count": 1,
+          "why": "Your gems go in here",
+          "must": true,
+          "instead": [
+            "MacFlex Backpack White",
+            "CSP-68L Backpack"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 3,
+          "why": "For falls and rocks that burst",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "P4-AR Rifle",
+          "count": 1,
+          "why": "Some caves have packs of wild animals",
+          "must": false,
+          "instead": [
+            "C54 SMG",
+            "P8-SC SMG"
+          ]
+        },
+        {
+          "name": "P4-AR Magazine (40 Cap)",
+          "count": 3,
+          "why": "Made for exactly this rifle",
+          "must": false,
+          "instead": [
+            "C54 SMG Magazine (50 Cap)",
+            "P8-SC SMG Magazine (45 Cap)"
+          ]
+        },
+        {
+          "name": "CRUZ Lux",
+          "count": 1,
+          "why": "Helps against thirst and hunger at once",
+          "must": false,
+          "instead": [
+            "Vestal Water"
+          ]
+        }
+      ],
+      "note": "Leave with an almost empty backpack, because every gem you pick up needs room in it.",
+      "sources": [
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Mining (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Mining",
+          "date": "2026-11-28",
+          "patch": null
+        },
+        {
+          "title": "Commodities (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Equipping your character (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Kopion (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Kopion",
+          "date": "2026-06-16",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-vehicle-mining",
+      "name": "Mining with a vehicle",
+      "for": "Bigger gem rocks on the ground that a hand tool can't break.",
+      "kinds": [
+        "mining"
+      ],
+      "items": [
+        {
+          "name": "ROC",
+          "count": 1,
+          "why": "Small mining car for one person",
+          "must": true,
+          "instead": [
+            "ATLS GEO"
+          ]
+        },
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "You step out now and then",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air when you step out",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 2,
+          "why": "In case a rock blows up",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "For the small rocks in between",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "OreBit Mining Attachment",
+          "count": 1,
+          "why": "Mining head for the multi-tool",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "CRUZ Lux",
+          "count": 1,
+          "why": "Helps against thirst and hunger at once",
+          "must": false,
+          "instead": [
+            "Vestal Water"
+          ]
+        }
+      ],
+      "note": "You can rent a ROC before you buy one, and it fits in a Nomad, a Cutlass Black or a Freelancer MAX.",
+      "sources": [
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "ROC or ATLS GEO (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/roc-vs-geo/",
+          "date": "2026-11-16",
+          "patch": null
+        },
+        {
+          "title": "Mining (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Mining",
+          "date": "2026-11-28",
+          "patch": null
+        },
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-ship-mining",
+      "name": "Mining with a ship",
+      "for": "Cracking big rocks from the pilot seat of a Golem or a Prospector.",
+      "kinds": [
+        "mining"
+      ],
+      "items": [
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "In case you have to leave the ship",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air outside",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 2,
+          "why": "Mining accidents happen",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Focus Module",
+          "count": 1,
+          "why": "Makes the green zone, where rocks break safely, wider",
+          "must": false,
+          "instead": [
+            "Focus II Module",
+            "Focus III Module"
+          ]
+        },
+        {
+          "name": "Hofstede-S1 Mining Laser",
+          "count": 1,
+          "why": "Prospector only: wider green zone than its own laser head",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "Sabir",
+          "count": 1,
+          "why": "Gadget you stick on stubborn rocks, but not while floating",
+          "must": false,
+          "instead": []
+        }
+      ],
+      "note": "The laser head is for a Prospector, because a Golem keeps its own and only takes modules.",
+      "sources": [
+        {
+          "title": "Mining loadouts (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/mining-loadouts/",
+          "date": "2026-11-16",
+          "patch": null
+        },
+        {
+          "title": "Ship mining (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-minage-vaisseau/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Focus Module, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/focus-module",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Hofstede-S1 Mining Laser, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/hofstede-s1-mining-laser",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-salvage",
+      "name": "Salvaging wrecks",
+      "for": "Stripping wrecks with a salvage ship and selling what comes off.",
+      "kinds": [
+        "salvage"
+      ],
+      "items": [
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the tractor beam",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "TruHold Tractor Beam Attachment",
+          "count": 1,
+          "why": "Moves boxes and parts into your ship",
+          "must": true,
+          "instead": [
+            "MaxLift Tractor Beam"
+          ]
+        },
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "You often work outside the ship",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air outside",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 2,
+          "why": "For accidents far from a clinic",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Cambio-Lite SRT Attachment",
+          "count": 1,
+          "why": "Head that patches holes in your hull",
+          "must": false,
+          "instead": [
+            "Cambio SRT"
+          ]
+        },
+        {
+          "name": "Cambio-Lite SRT Canister",
+          "count": 2,
+          "why": "Comes empty, scraping a hull fills it",
+          "must": false,
+          "instead": [
+            "Cambio SRT Canister"
+          ]
+        }
+      ],
+      "note": "Plain hand canisters come empty and are only for repairs, while the money is in the boxes that your ship makes.",
+      "sources": [
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Salvage (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/salvage/",
+          "date": "2026-11-14",
+          "patch": null
+        },
+        {
+          "title": "Hull salvage (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-recuperation-coques/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Guide to salvaging (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Guide:Salvaging",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Engineering (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/engineering/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-bounties",
+      "name": "Bounty hunting with a ship",
+      "for": "Hunting wanted pilots in space for pay.",
+      "kinds": [
+        "ship combat"
+      ],
+      "items": [
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "You may have to leave a broken ship",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "Horizon Helmet",
+          "count": 1,
+          "why": "Gives you air if you have to get out",
+          "must": true,
+          "instead": [
+            "Argus Helmet",
+            "J-5 Helmet"
+          ]
+        },
+        {
+          "name": "MacFlex Legs",
+          "count": 1,
+          "why": "Slots for pens and a tool, plus pockets",
+          "must": true,
+          "instead": [
+            "Venture Legs",
+            "Lynx Legs"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 3,
+          "why": "For you and anyone flying with you",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the repair head",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "Cambio-Lite SRT Attachment",
+          "count": 1,
+          "why": "Fixes a broken part so you can fly home",
+          "must": false,
+          "instead": [
+            "Cambio SRT"
+          ]
+        },
+        {
+          "name": "Cambio-Lite SRT Canister",
+          "count": 2,
+          "why": "Look for the filled kind, plain ones are empty",
+          "must": false,
+          "instead": [
+            "Cambio SRT Canister"
+          ]
+        },
+        {
+          "name": "Fuse",
+          "count": 2,
+          "why": "Replaces a blown one when systems go dark",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "P4-AR Rifle",
+          "count": 1,
+          "why": "For targets you have to catch on foot",
+          "must": false,
+          "instead": [
+            "C54 SMG",
+            "P8-SC SMG"
+          ]
+        },
+        {
+          "name": "P4-AR Magazine (40 Cap)",
+          "count": 3,
+          "why": "Made for exactly this rifle",
+          "must": false,
+          "instead": [
+            "C54 SMG Magazine (50 Cap)",
+            "P8-SC SMG Magazine (45 Cap)"
+          ]
+        }
+      ],
+      "note": "Fill up on missiles in the Landing app of your mobiGlas before you start, because a ship from insurance comes without them.",
+      "sources": [
+        {
+          "title": "Ship combat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Engineering (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/engineering/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Insurance (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Bounty hunting (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-chasse-primes/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "MacFlex Legs, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/macflex-legs",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-rescue",
+      "name": "Medical rescue",
+      "for": "Answering calls from hurt players and getting them to a medical bed.",
+      "kinds": [
+        "rescue"
+      ],
+      "items": [
+        {
+          "name": "ParaMed Medical Device",
+          "count": 1,
+          "why": "Shows injuries and treats them",
+          "must": true,
+          "instead": [
+            "LifeGuard Medical Attachment"
+          ]
+        },
+        {
+          "name": "ParaMed Refill",
+          "count": 2,
+          "why": "For when the device runs empty",
+          "must": true,
+          "instead": [
+            "LifeGuard Refill"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 6,
+          "why": "Gets a downed player back up",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "Goes on first, under the armor",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "G-2 Helmet Red",
+          "count": 1,
+          "why": "Medium helmet that also gives you air",
+          "must": true,
+          "instead": [
+            "G-2 Helmet Tan",
+            "Horizon Helmet"
+          ]
+        },
+        {
+          "name": "ORC-mkV Core Grey",
+          "count": 1,
+          "why": "Patients often lie where people shoot",
+          "must": true,
+          "instead": [
+            "PAB-1 Core"
+          ]
+        },
+        {
+          "name": "ORC-mkV Legs Grey",
+          "count": 1,
+          "why": "Holds two pens and covers your legs",
+          "must": true,
+          "instead": [
+            "PAB-1 Legs"
+          ]
+        },
+        {
+          "name": "CSP-68M Backpack",
+          "count": 1,
+          "why": "Room for pens and refills",
+          "must": true,
+          "instead": [
+            "CSP-68L Backpack"
+          ]
+        },
+        {
+          "name": "OpioPen (Roxaphen)",
+          "count": 2,
+          "why": "Eases injured arms and legs",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "CorticoPen (Sterogen)",
+          "count": 2,
+          "why": "Eases an injured chest",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "AdrenaPen (Demexatrine)",
+          "count": 2,
+          "why": "Eases head injuries",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "DetoxPen (Resurgera)",
+          "count": 2,
+          "why": "Clears medicine out of the blood",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "DeconPen (Canoiodide)",
+          "count": 1,
+          "why": "For patients hit by radiation",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "P4-AR Rifle",
+          "count": 1,
+          "why": "Some calls for help are traps",
+          "must": false,
+          "instead": [
+            "C54 SMG",
+            "P8-SC SMG"
+          ]
+        },
+        {
+          "name": "P4-AR Magazine (40 Cap)",
+          "count": 3,
+          "why": "Made for exactly this rifle",
+          "must": false,
+          "instead": [
+            "C54 SMG Magazine (50 Cap)",
+            "P8-SC SMG Magazine (45 Cap)"
+          ]
+        },
+        {
+          "name": "Pancea MedGel Canister",
+          "count": 1,
+          "why": "Refills the bed in your ship, but is expensive",
+          "must": false,
+          "instead": []
+        }
+      ],
+      "note": "The LifeGuard needs a Pyro RYT Multi-Tool and gives only the healing medicine, while the ParaMed lets you choose the medicine.",
+      "sources": [
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Healing and medical treatment (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Medical rescue (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-sauvetage-medical/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-cold-and-hot",
+      "name": "Very cold or very hot worlds",
+      "for": "Walking on worlds too cold or too hot for normal armor, such as the arctic parts of Nyx I or the boiling moon Arial.",
+      "kinds": [
+        "on foot",
+        "other"
+      ],
+      "items": [
+        {
+          "name": "Novikov Exploration Suit",
+          "count": 1,
+          "why": "For cold worlds. Take the Pembroke for hot ones",
+          "must": true,
+          "instead": [
+            "Pembroke Exploration Suit"
+          ]
+        },
+        {
+          "name": "Novikov Helmet",
+          "count": 1,
+          "why": "Take the helmet that belongs to your suit",
+          "must": true,
+          "instead": [
+            "Pembroke Helmet"
+          ]
+        },
+        {
+          "name": "Novikov Backpack",
+          "count": 1,
+          "why": "Big backpack that belongs to the suit",
+          "must": false,
+          "instead": [
+            "Pembroke Backpack"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 3,
+          "why": "Help is far away out there",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "CRUZ Lux",
+          "count": 2,
+          "why": "Helps against thirst and hunger at once",
+          "must": false,
+          "instead": [
+            "Vestal Water"
+          ]
+        }
+      ],
+      "note": "Wear one full set instead of your undersuit, the Novikov for cold down to minus 225 degrees Celsius or the Pembroke for heat up to 225, and stay off the moon Aberdeen by day, because it gets even hotter.",
+      "sources": [
+        {
+          "title": "Novikov Exploration Suit, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/novikov-exploration-suit",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Pembroke Exploration Suit, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/pembroke-exploration-suit",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Arial (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Arial",
+          "date": "2026-09-27",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Aberdeen (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Aberdeen",
+          "date": "2026-09-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "kit-contested-zones",
+      "name": "Contested zones in Pyro",
+      "for": "Searching the locked parts of three Pyro stations for rare loot, against guards and other players.",
+      "kinds": [
+        "on foot",
+        "looting"
+      ],
+      "items": [
+        {
+          "name": "TCS-4 Undersuit",
+          "count": 1,
+          "why": "Goes on first, under the armor",
+          "must": true,
+          "instead": [
+            "Beacon Undersuit",
+            "Stoneskin Undersuit"
+          ]
+        },
+        {
+          "name": "G-2 Helmet Red",
+          "count": 1,
+          "why": "Medium helmet that also gives you air",
+          "must": true,
+          "instead": [
+            "G-2 Helmet Tan",
+            "Horizon Helmet"
+          ]
+        },
+        {
+          "name": "ORC-mkV Core Grey",
+          "count": 1,
+          "why": "Medium armor for your chest",
+          "must": true,
+          "instead": [
+            "PAB-1 Core"
+          ]
+        },
+        {
+          "name": "ORC-mkV Arms Grey",
+          "count": 1,
+          "why": "Medium armor for your arms",
+          "must": true,
+          "instead": [
+            "PAB-1 Arms"
+          ]
+        },
+        {
+          "name": "ORC-mkV Legs Grey",
+          "count": 1,
+          "why": "Medium armor for your legs, with a tool slot",
+          "must": true,
+          "instead": [
+            "PAB-1 Legs"
+          ]
+        },
+        {
+          "name": "P4-AR Rifle",
+          "count": 1,
+          "why": "Good in rooms, and easy to replace",
+          "must": true,
+          "instead": [
+            "C54 SMG",
+            "P8-SC SMG"
+          ]
+        },
+        {
+          "name": "P4-AR Magazine (40 Cap)",
+          "count": 8,
+          "why": "Made for exactly this rifle",
+          "must": true,
+          "instead": [
+            "C54 SMG Magazine (50 Cap)",
+            "P8-SC SMG Magazine (45 Cap)"
+          ]
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 6,
+          "why": "You will need more than one",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Fuse",
+          "count": 3,
+          "why": "Opens the fuse doors inside",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "CSP-68M Backpack",
+          "count": 1,
+          "why": "Room for key cards and loot",
+          "must": true,
+          "instead": [
+            "CSP-68L Backpack"
+          ]
+        },
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the tractor beam",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "TruHold Tractor Beam Attachment",
+          "count": 1,
+          "why": "Turns a fuse that won't go in",
+          "must": false,
+          "instead": [
+            "MaxLift Tractor Beam"
+          ]
+        }
+      ],
+      "note": "Other players hunt here, so bring only gear you can buy again, set your respawn at a Pyro station and plan your way out first.",
+      "sources": [
+        {
+          "title": "Pyro contested zones (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-zones-contestees/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Contested zones (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Contested_Zones",
+          "date": "2026-06-12",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "kit-worm",
+      "name": "Light kit for the giant worm",
+      "for": "The Storm Breaker activity in Pyro, best done with friends, where you call a giant worm with an egg and bring it down.",
+      "kinds": [
+        "on foot",
+        "looting"
+      ],
+      "items": [
+        {
+          "name": "Stirling Exploration Suit",
+          "count": 1,
+          "why": "Holds off radiation, the egg room demands it",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Stirling Exploration Helmet",
+          "count": 1,
+          "why": "Protects you only together with the suit",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "Stirling Exploration Backpack",
+          "count": 1,
+          "why": "Big backpack made for this suit",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "DeconPen (Canoiodide)",
+          "count": 4,
+          "why": "Treats the effects of radiation",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "MedPen (Hemozal)",
+          "count": 6,
+          "why": "Guards and worms both hurt you",
+          "must": true,
+          "instead": []
+        },
+        {
+          "name": "FS-9 LMG",
+          "count": 1,
+          "why": "Many shots before you have to reload",
+          "must": true,
+          "instead": [
+            "P4-AR Rifle"
+          ]
+        },
+        {
+          "name": "FS-9 Magazine (75 Cap)",
+          "count": 6,
+          "why": "Made for the FS-9",
+          "must": true,
+          "instead": [
+            "P4-AR Magazine (40 Cap)"
+          ]
+        },
+        {
+          "name": "Pyro RYT Multi-Tool",
+          "count": 1,
+          "why": "Carries the tractor beam or the mining head",
+          "must": false,
+          "instead": []
+        },
+        {
+          "name": "TruHold Tractor Beam Attachment",
+          "count": 1,
+          "why": "Pulls out the fangs afterwards",
+          "must": false,
+          "instead": [
+            "MaxLift Tractor Beam"
+          ]
+        },
+        {
+          "name": "OreBit Mining Attachment",
+          "count": 1,
+          "why": "Breaks off the pearls",
+          "must": false,
+          "instead": []
+        }
+      ],
+      "note": "Carry the egg in your hands, never with a tractor beam, and aim at the glowing green spots or the open mouth of the worm.",
+      "sources": [
+        {
+          "title": "Lazarus and Storm Breaker (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/activities/lazarus/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Storm Breaker (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-storm-breaker/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Stirling Exploration Suit, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/stirling-exploration-suit",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    }
+  ],
+  "checks": [
+    {
+      "id": "check-job",
+      "text": "Read the whole job before you accept it.",
+      "why": "It tells you where to go, how long you have and whether someone will shoot at you.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "New player guide (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "First credits (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/first-credits/",
+          "date": "2026-11-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-respawn",
+      "text": "Set your respawn at a clinic near your work.",
+      "why": "If you die, you wake up there instead of on the other side of the system.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "Personal inventory (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-suit",
+      "text": "Wear your undersuit and helmet, don't just pack them.",
+      "why": "In your backpack they give you no air when you step outside.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "New player guide (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Equipping your character (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-06-10",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-medpens",
+      "text": "Carry at least two MedPens.",
+      "why": "A MedPen stops bleeding, heals you and gets a downed friend back up.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Healing and medical treatment (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-insure",
+      "text": "Changed ship parts? Press Insure Loadout at the ship terminal.",
+      "why": "The loadout is everything fitted to your ship, and without this step insurance gives the ship back with factory parts only.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Ship insurance (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Insurance (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-rental",
+      "text": "Check that your rented ship shows up with time left.",
+      "why": "The clock runs even while you are offline, and in 5.0 some rented ships are missing from the terminal.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Renting ships (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        },
+        {
+          "title": "Field tricks (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/field-tricks/",
+          "date": "2026-11-16",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-power",
+      "text": "Check that engines, shields, weapons and radar have power.",
+      "why": "In 5.0 a ship can forget its power settings when you switch it off, and often the radar stays dark.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Ship combat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-service",
+      "text": "Press F1, open the Landing app, then repair, refuel and restock.",
+      "why": "Stay in the pilot seat for this, and if the list is empty in 5.0, wait a few minutes and open the app again.",
+      "when": "always",
+      "sources": [
+        {
+          "title": "Vehicle maintenance services (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007981814-Vehicle-Maintenance-Services",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-route",
+      "text": "Make sure the route does not cross the star.",
+      "why": "In 5.0 the map sometimes plans a jump right through it.",
+      "when": "long trip",
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Getting to Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/arrival/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-quantum-fuel",
+      "text": "Check quantum fuel for the way there and back.",
+      "why": "Long jumps run on quantum fuel, and without it you are stranded.",
+      "when": "long trip",
+      "sources": [
+        {
+          "title": "Refuelling (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/refuelling/",
+          "date": "2026-11-14",
+          "patch": null
+        },
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-food",
+      "text": "Pack something to eat and drink.",
+      "why": "A bottle of CRUZ Lux helps against hunger and thirst, but take your helmet off only where there is air.",
+      "when": "long trip",
+      "sources": [
+        {
+          "title": "Getting to Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/arrival/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Tutorial guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-tutorial-guide/",
+          "date": "2026-12-10",
+          "patch": null
+        },
+        {
+          "title": "CRUZ Lux, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/cruz-lux",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-fire",
+      "text": "Find the fire extinguisher, if your ship has one.",
+      "why": "Damaged parts can catch fire, and in 5.0 some burn when they should not.",
+      "when": "long trip",
+      "sources": [
+        {
+          "title": "Engineering (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/engineering/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-magazines",
+      "text": "Check that your magazines match your gun's exact name.",
+      "why": "A magazine of the same kind made for another gun does not fit.",
+      "when": "fight on foot",
+      "sources": [
+        {
+          "title": "Combat on foot (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/fps/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Weapons and loadouts (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/weapons/",
+          "date": "2026-11-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-backpack",
+      "text": "Leave valuables in storage and empty your backpack.",
+      "why": "What you wear comes back with you after death, but loose things stay on your body.",
+      "when": "on foot",
+      "sources": [
+        {
+          "title": "Items lost on death (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        },
+        {
+          "title": "Personal inventory (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Armor set (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Armor_set",
+          "date": "2026-09-26",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-climate",
+      "text": "Compare the temperature outside with what your suit can take.",
+      "why": "Normal armor is not enough on very cold or very hot worlds.",
+      "when": "on foot",
+      "sources": [
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Novikov Exploration Suit, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/novikov-exploration-suit",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Pembroke Exploration Suit, item data (Star Citizen Wiki)",
+          "url": "https://api.star-citizen.wiki/items/pembroke-exploration-suit",
+          "date": "2026-12-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-landing-spot",
+      "text": "Plan to land where the turrets can't see you.",
+      "why": "Hostile sites shoot at ships that come close, so walk or drive the last stretch.",
+      "when": "fight on foot",
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Bunker missions (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-missions-bunker/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-target",
+      "text": "Check if the target is a player or computer pilot.",
+      "why": "Bounty jobs exist for both, so know who you are about to fight.",
+      "when": "fighting",
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-missiles",
+      "text": "Count your missiles and decoys.",
+      "why": "A ship back from insurance has no missiles, and decoys help you against enemy ones.",
+      "when": "fighting",
+      "sources": [
+        {
+          "title": "Insurance (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Ship combat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-crate-size",
+      "text": "Check that the biggest crate fits into your ship.",
+      "why": "Cargo space alone says little, because a small ship like the Aurora Mk II takes only the smallest crates.",
+      "when": "hauling",
+      "sources": [
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Hauling (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Hauling",
+          "date": "2026-12-06",
+          "patch": null
+        },
+        {
+          "title": "Aurora Mk II (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Aurora_Mk_II",
+          "date": "2026-12-15",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-buyer",
+      "text": "Check that the place you fly to buys your goods.",
+      "why": "If you trade for yourself, not every terminal takes every good, so know a second buyer as well.",
+      "when": "hauling",
+      "sources": [
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Commodity trading (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-commerce-marchandises/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-grid",
+      "text": "See that every crate has snapped to the cargo grid.",
+      "why": "A box that only lies on the floor is not secured.",
+      "when": "hauling",
+      "sources": [
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Contract hauling (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-transport-contrats/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-refinery",
+      "text": "Choose the refinery before you fill up.",
+      "why": "Normal trade terminals don't take raw ore, and not every station has a refinery.",
+      "when": "refinery",
+      "sources": [
+        {
+          "title": "Commodities (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-mining-vehicle",
+      "text": "Drive your mining vehicle in and out once.",
+      "why": "Not every ship has room for it, and not every hangar has a way out to the ground.",
+      "when": "vehicle",
+      "sources": [
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "ROC or ATLS GEO (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/roc-vs-geo/",
+          "date": "2026-11-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-wreck-size",
+      "text": "Check that your ship can break this wreck.",
+      "why": "Most salvage ships break hulls only up to a certain size, but you can still scrape bigger ones.",
+      "when": "salvage",
+      "sources": [
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Salvage (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/salvage/",
+          "date": "2026-11-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "check-wreck-rights",
+      "text": "Make sure you are allowed to salvage this wreck.",
+      "why": "An empty ship can still have an owner, and breaking it up can bring you a fine, so stick to salvage jobs and wrecks that are already destroyed.",
+      "when": "salvage",
+      "sources": [
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Salvage (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    }
+  ],
+  "ships": [
+    {
+      "id": "aurora-mk-ii",
+      "name": "Aurora Mk II",
+      "opens": "Small deliveries, easy first fights and the trip to jobs on foot.",
+      "kinds": [
+        "jobs",
+        "on foot",
+        "ship combat"
+      ],
+      "why": "It comes with the beginner package and is enough to start earning, but only the smallest crates fit inside.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [],
+      "sources": [
+        {
+          "title": "Best starter ship (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/best-star-citizen-starter-ship/",
+          "date": "2026-12-10",
+          "patch": null
+        },
+        {
+          "title": "Best starter pack (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/best-starter-pack/",
+          "date": "2026-11-22",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-beginners-guide-tutorial-new-player/",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Aurora Mk II (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Aurora_Mk_II",
+          "date": "2026-12-15",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mustang-gamma",
+      "name": "Mustang Gamma",
+      "opens": "Racing through marked courses.",
+      "kinds": [
+        "other"
+      ],
+      "why": "It turns very sharply and costs less than most race ships, which helps, because you will hit things.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [],
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "avenger-titan",
+      "name": "Avenger Titan",
+      "opens": "First bounties and small cargo jobs in one ship.",
+      "kinds": [
+        "ship combat",
+        "hauling",
+        "jobs"
+      ],
+      "why": "It turns well in a fight, and a few crates fit inside.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "Best starter ship (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/best-star-citizen-starter-ship/",
+          "date": "2026-12-10",
+          "patch": null
+        },
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "nomad",
+      "name": "Nomad",
+      "opens": "Hauling jobs and small trading runs on your own.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "You load its open deck with the tractor beam on board, and there is a bed for the night.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Best starter ship (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/best-star-citizen-starter-ship/",
+          "date": "2026-12-10",
+          "patch": null
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "cutlass-black",
+      "name": "Cutlass Black",
+      "opens": "Bounties, cargo, and bringing friends or a small vehicle along.",
+      "kinds": [
+        "ship combat",
+        "hauling",
+        "trading",
+        "on foot"
+      ],
+      "why": "It can try nearly every kind of work, so it suits you if you want only one ship.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "avenger-titan",
+        "nomad"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Mining (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Mining",
+          "date": "2026-11-28",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "stv",
+      "name": "STV",
+      "opens": "Driving the last stretch, so your ship can stay out of danger.",
+      "kinds": [
+        "on foot",
+        "other"
+      ],
+      "why": "It seats two and copes with open ground, but check first that it fits in your ship.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "cutlass-black"
+      ],
+      "sources": [
+        {
+          "title": "Terrain on Nyx I (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/nyx/terrain/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "STV (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/STV",
+          "date": "2026-11-04",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "roc",
+      "name": "ROC",
+      "opens": "Mining bigger gem rocks on planets and moons.",
+      "kinds": [
+        "mining"
+      ],
+      "why": "It costs far less than a mining ship, and gems sell without a refinery. You also need a ship that carries it, such as a Nomad.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "nomad",
+        "cutlass-black"
+      ],
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "ROC or ATLS GEO (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/roc-vs-geo/",
+          "date": "2026-11-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "golem",
+      "name": "Golem",
+      "opens": "Your first ore mining with a ship, on your own.",
+      "kinds": [
+        "mining"
+      ],
+      "why": "It is the cheap way into ship mining and does this one job only.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Golem (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Golem",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "prospector",
+      "name": "MISC Prospector",
+      "opens": "Steady ore mining alone, with a laser you can improve.",
+      "kinds": [
+        "mining"
+      ],
+      "why": "You can swap its laser head, which the Golem does not allow.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "golem"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Mining loadouts (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/mining-loadouts/",
+          "date": "2026-11-16",
+          "patch": null
+        },
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mole",
+      "name": "MOLE",
+      "opens": "Cracking very big rocks with up to three lasers at once.",
+      "kinds": [
+        "mining"
+      ],
+      "why": "Every laser needs its own person, so bring friends.",
+      "rentFirst": true,
+      "crew": "friends",
+      "after": [
+        "prospector"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Mining loadouts (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/mining-loadouts/",
+          "date": "2026-11-16",
+          "patch": null
+        },
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "salvation",
+      "name": "Salvation",
+      "opens": "Scraping wrecks alone and selling the material.",
+      "kinds": [
+        "salvage"
+      ],
+      "why": "It was made for beginners and handles its boxes by itself.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "Salvation (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Salvation",
+          "date": "2026-12-14",
+          "patch": null
+        },
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "fortune",
+      "name": "MISC Fortune",
+      "opens": "Longer salvage trips alone.",
+      "kinds": [
+        "salvage"
+      ],
+      "why": "It holds more than the Salvation and stows its boxes outside by itself.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "salvation"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Fortune (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Fortune",
+          "date": "2026-11-23",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "vulture",
+      "name": "Vulture",
+      "opens": "Taking apart bigger wrecks alone.",
+      "kinds": [
+        "salvage"
+      ],
+      "why": "It is the classic salvage ship for one pilot, but you stack the boxes by hand.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "salvation"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Hull salvage (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-recuperation-coques/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "moth",
+      "name": "MOTH",
+      "opens": "Taking apart large wrecks with a small crew.",
+      "kinds": [
+        "salvage"
+      ],
+      "why": "It breaks hulls that are too big for the Vulture, and friends share the work.",
+      "rentFirst": true,
+      "crew": "friends",
+      "after": [
+        "vulture"
+      ],
+      "sources": [
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Guide to salvaging (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Guide:Salvaging",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "reclaimer",
+      "name": "Reclaimer",
+      "opens": "Taking apart wrecks of any size.",
+      "kinds": [
+        "salvage"
+      ],
+      "why": "No wreck is too big for it, but it needs a crew.",
+      "rentFirst": false,
+      "crew": "friends",
+      "after": [
+        "moth"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Guide to salvaging (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Guide:Salvaging",
+          "date": "2026-11-25",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hull-a",
+      "name": "MISC Hull A",
+      "opens": "Bigger loads for simple hauling jobs.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "It carries much more than a Nomad and is still a simple ship for one.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "nomad"
+      ],
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Contract hauling (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-transport-contrats/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "c1-spirit",
+      "name": "C1 Spirit",
+      "opens": "Quick cargo runs with a vehicle in the back.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "It hauls as much as the Hull A, flies faster and has its own tractor beam.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "nomad"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "raft",
+      "name": "RAFT",
+      "opens": "Hauling a few big containers instead of many small crates.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "Big containers save you most of the loading by hand.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "hull-a"
+      ],
+      "sources": [
+        {
+          "title": "RAFT (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/RAFT",
+          "date": "2026-11-23",
+          "patch": null
+        },
+        {
+          "title": "How to make money (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/how-to-make-money-star-citizen/",
+          "date": "2026-12-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "freelancer-max",
+      "name": "MISC Freelancer MAX",
+      "opens": "Larger trading runs and hauling jobs.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "Players call it good value for its cargo space.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "hull-a"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Commodity trading (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-commerce-marchandises/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "taurus",
+      "name": "Constellation Mk IV Taurus",
+      "opens": "Big cargo loads, also alone and through risky space.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "It holds a lot and has real guns to defend it.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "freelancer-max"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hull-c",
+      "name": "MISC Hull C",
+      "opens": "Huge trading loads between stations.",
+      "kinds": [
+        "hauling",
+        "trading"
+      ],
+      "why": "It can't land while loaded, so you need stations where it can dock.",
+      "rentFirst": false,
+      "crew": "friends",
+      "after": [
+        "taurus"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Hauling (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "How to make money (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/how-to-make-money-star-citizen/",
+          "date": "2026-12-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "gladius",
+      "name": "Gladius",
+      "opens": "Learning to win fights in space.",
+      "kinds": [
+        "ship combat"
+      ],
+      "why": "It reacts fast and predictably, so even a lost fight teaches you something.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [
+        "avenger-titan"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Bounty hunting (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-chasse-primes/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "arrow",
+      "name": "Arrow",
+      "opens": "Fights where you are very hard to hit.",
+      "kinds": [
+        "ship combat"
+      ],
+      "why": "It is smaller and more agile than the Gladius, but it forgives fewer mistakes.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [
+        "gladius"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Bounty hunting (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-chasse-primes/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "hornet",
+      "name": "F7C Hornet Mk II",
+      "opens": "Tougher bounties as a single pilot.",
+      "kinds": [
+        "ship combat"
+      ],
+      "why": "It is the next step up from a light fighter, and you still fly it alone.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [
+        "gladius"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Bounty hunting (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-chasse-primes/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "opens": "Heavy fights on your own.",
+      "kinds": [
+        "ship combat"
+      ],
+      "why": "One pilot gets very big guns and thick armor, but it turns slower than a light fighter.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [
+        "hornet"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "scorpius",
+      "name": "Scorpius",
+      "opens": "Heavy fights with a friend in the turret.",
+      "kinds": [
+        "ship combat"
+      ],
+      "why": "It is strong with two people, but alone you carry the turret for nothing.",
+      "rentFirst": false,
+      "crew": "friends",
+      "after": [
+        "hornet"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "c8r-pisces",
+      "name": "C8R Pisces Rescue",
+      "opens": "Rescuing hurt players with a medical bed on board.",
+      "kinds": [
+        "rescue"
+      ],
+      "why": "It is small and fast, and its bed heals minor injuries and can be your respawn point within 50 km.",
+      "rentFirst": true,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Medical rescue (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-sauvetage-medical/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "cutlass-red",
+      "name": "Cutlass Red",
+      "opens": "Rescues with more than one patient.",
+      "kinds": [
+        "rescue"
+      ],
+      "why": "It has two medical beds where the Pisces has one.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "c8r-pisces"
+      ],
+      "sources": [
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Medical rescue (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-sauvetage-medical/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "apollo-triage",
+      "name": "Apollo Triage",
+      "opens": "Treating a whole group of patients far from any hospital.",
+      "kinds": [
+        "rescue"
+      ],
+      "why": "It has two medical rooms, and you can swap in better beds for worse injuries.",
+      "rentFirst": true,
+      "crew": "either",
+      "after": [
+        "cutlass-red"
+      ],
+      "sources": [
+        {
+          "title": "Apollo Triage (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Apollo_Triage",
+          "date": "2026-12-03",
+          "patch": null
+        },
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "starlite",
+      "name": "Starlite",
+      "opens": "Refueling stranded ships for pay.",
+      "kinds": [
+        "other"
+      ],
+      "why": "A club called United Wayfarers pays for this in all three star systems, but fill your own fuel pods before you leave.",
+      "rentFirst": false,
+      "crew": "alone",
+      "after": [
+        "aurora-mk-ii"
+      ],
+      "sources": [
+        {
+          "title": "How to make money (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/how-to-make-money-star-citizen/",
+          "date": "2026-12-14",
+          "patch": null
+        },
+        {
+          "title": "Starlite (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Starlite",
+          "date": "2026-11-26",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Refuelling (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/refuelling/",
+          "date": "2026-11-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "mistake-quit-the-tutorial",
+      "wrong": "You close the game in the middle of the tutorial.",
+      "right": "Play the tutorial to its end before you log out.",
+      "costs": "In 5.0 this can leave you with an error every time you try to get back in.",
+      "related": [
+        "tutorial-stuck",
+        "log-out-safely"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-gun-in-hand",
+      "wrong": "You press F at a screen or a ladder with a gun in your hand.",
+      "right": "Hold R to put the gun away, then try again.",
+      "costs": "Nothing happens, and you think the game is broken.",
+      "related": [
+        "ship-doors-wont-open"
+      ],
+      "sources": [
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-land-without-asking",
+      "wrong": "You fly into a station or city without asking.",
+      "right": "Press Left Alt and N when you are close, then go to the hangar or pad they give you.",
+      "costs": "Your ship can be impounded, so it is taken away until you pay a fine. That can also happen if you leave it on an open pad for too long.",
+      "related": [
+        "land",
+        "no-landing-clearance"
+      ],
+      "sources": [
+        {
+          "title": "How to land your ship (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "CrimeStat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/crimestat/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-ignore-no-fly-zone",
+      "wrong": "You keep flying when your screen warns of a no-fly zone.",
+      "right": "Turn around at once. After take-off, climb away from the city before you go anywhere.",
+      "costs": "If you stay in the zone, your ship is impounded, and you pay a fine to get it back.",
+      "related": [
+        "take-off",
+        "ship-impounded"
+      ],
+      "sources": [
+        {
+          "title": "How to land your ship (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360020925254-How-to-Land-Your-Ship",
+          "date": "2025-06-22",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Flight (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/flight/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-nav-near-danger",
+      "wrong": "You stay in NAV, the fast travel mode, while enemies are near.",
+      "right": "Hold B to switch to SCM, the fight mode, before you get close to danger.",
+      "costs": "Shields and guns are off in NAV, so you can lose the ship before you shoot back.",
+      "related": [
+        "fight-with-ship",
+        "quantum-travel"
+      ],
+      "sources": [
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "Ship combat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-respawn-far-away",
+      "wrong": "You leave your respawn point at home and work far away.",
+      "right": "Set it at a clinic close to where you work today.",
+      "costs": "After a death you cross the whole system to get back to your things.",
+      "related": [
+        "choose-wake-up-place",
+        "where-you-wake-up"
+      ],
+      "sources": [
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "Healing and medical treatment (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-best-gear-in-backpack",
+      "wrong": "You carry your best things in your backpack on every trip.",
+      "right": "Take what the job needs. Leave the rest in storage at a station or city.",
+      "costs": "When you die, loose things stay on your body, and others can take them.",
+      "related": [
+        "lost-on-death",
+        "store-and-move-things"
+      ],
+      "sources": [
+        {
+          "title": "Items lost on death (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4412072301463-Pledge-Items-Lost-on-Death",
+          "date": "2026-05-04",
+          "patch": null
+        },
+        {
+          "title": "Personal inventory (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-06-10",
+          "patch": null
+        },
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-pen-after-pen",
+      "wrong": "You use one medical pen after another.",
+      "right": "One MedPen takes you more than halfway to an overdose, so wait before the next. Let a medical bed heal real injuries.",
+      "costs": "Too much gives you an overdose, so you see badly and move badly.",
+      "related": [
+        "injury-wont-heal",
+        "heal-myself"
+      ],
+      "sources": [
+        {
+          "title": "Healing and medical treatment (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2025-09-18",
+          "patch": null
+        },
+        {
+          "title": "Medical (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-stand-at-the-tram-doors",
+      "wrong": "You stand at the doors of the tram to the spaceport in Lorville.",
+      "right": "Get in and walk well away from the doors.",
+      "costs": "In 5.0 the doors can spin on this ride and throw you out, and that can kill you.",
+      "related": [
+        "stuck-in-elevator-or-train",
+        "find-way-in-city"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-party-with-strangers",
+      "wrong": "You join a stranger's party because they offer help.",
+      "right": "Ask in the chat instead, or find a volunteer teacher through the Guide System on the game's website. Keep strangers out of your ship and hangar.",
+      "costs": "Party members can enter your hangar, and some lure new players into an ambush.",
+      "related": [
+        "ask-a-guide",
+        "account-safety"
+      ],
+      "sources": [
+        {
+          "title": "Hangars (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013325128-Hangar-FAQs",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Daily life in the 'verse (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "mistake-start-in-pyro",
+      "wrong": "You move to Pyro, the lawless star system, in your first days.",
+      "right": "Learn to fly and fight in Stanton, the system with police, and visit Pyro later.",
+      "costs": "No law protects you there, and far more players attack.",
+      "related": [
+        "where-players-attack",
+        "fly-to-another-system"
+      ],
+      "sources": [
+        {
+          "title": "Beginner guide (Citizen Starter Guide)",
+          "url": "https://citizen-starter-guide.com/star-citizen-beginner-guide/",
+          "date": "2026-12-09",
+          "patch": null
+        },
+        {
+          "title": "New player guide (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/new-player/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beginner's guide (Star Citizen Free Fly)",
+          "url": "https://starcitizenfreefly.com/beginners-guide/",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-rent-for-too-long",
+      "wrong": "You rent a ship for many days, or shortly before you stop playing.",
+      "right": "Rent for one day, right before you take off. Check at once that the ship shows up at the ship terminal.",
+      "costs": "Your paid time keeps counting after you log out. In 5.0 some rented ships don't show up, and restarting the router has helped only some players.",
+      "related": [
+        "rent-ship"
+      ],
+      "sources": [
+        {
+          "title": "Renting ships (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-04-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Field tricks (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/field-tricks/",
+          "date": "2026-11-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-buy-before-trying",
+      "wrong": "You buy an expensive ship you have never flown.",
+      "right": "Rent it for a day first, if a shop offers that, and do one whole job with it.",
+      "costs": "No shop takes a ship back, so a bad choice costs you everything you saved.",
+      "related": [
+        "rent-ship",
+        "buy-ship"
+      ],
+      "sources": [
+        {
+          "title": "Buying ships with aUEC (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360011409454-Buying-Ships-with-aUEC",
+          "date": "2025-06-25",
+          "patch": null
+        },
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Buying ships (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/buying-ships/",
+          "date": "2026-11-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-crew-ship-alone",
+      "wrong": "You buy a ship with many seats and fly it alone.",
+      "right": "Count the friends who really play with you, and buy for that number.",
+      "costs": "The turrets stay empty, while repairs, fuel and waiting times grow.",
+      "related": [
+        "crew-a-ship",
+        "buy-ship"
+      ],
+      "sources": [
+        {
+          "title": "Best ships by role (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-best-ships-by-role/",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Field tricks (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/field-tricks/",
+          "date": "2026-11-16",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-uninsured-parts",
+      "wrong": "You fit new parts and fly off.",
+      "right": "Choose Insure Loadout at the ship terminal after every change. If you want to name your ship, do it before you fit parts.",
+      "costs": "If you lose the ship, it comes back with factory parts. In 5.0, giving it a name can also delete the parts you added.",
+      "related": [
+        "change-ship-parts",
+        "how-insurance-works"
+      ],
+      "sources": [
+        {
+          "title": "Ship insurance (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360000093467-Ship-Insurance-FAQs",
+          "date": "2026-06-02",
+          "patch": null
+        },
+        {
+          "title": "Insurance (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-claim-a-loaded-ship",
+      "wrong": "You claim a ship from insurance while your cargo is still in the old one.",
+      "right": "Get the cargo out first if you can reach it. If the ship is only stored, choose Retrieve.",
+      "costs": "The new ship comes empty, and the parts in the old one stop working.",
+      "related": [
+        "claim-ship",
+        "call-ship"
+      ],
+      "sources": [
+        {
+          "title": "Bricked items and ships (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/40641434791959-Bricked-Items-and-Ships",
+          "date": "2026-11-19",
+          "patch": null
+        },
+        {
+          "title": "Insurance (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/insurance/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-all-money-in-one-load",
+      "wrong": "You put all your money into one load of cargo.",
+      "right": "Buy only a load you can afford to lose, and keep money for the next one.",
+      "costs": "If the ship or the game crashes, the cargo is gone, and support does not replace it.",
+      "related": [
+        "buy-and-load-cargo",
+        "no-refunds-for-bugs"
+      ],
+      "sources": [
+        {
+          "title": "Cargo missing after a crash (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-04-14",
+          "patch": null
+        },
+        {
+          "title": "Lost aUEC after a crash or bug (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360042279414-Can-I-recover-aUEC-lost-due-to-a-crash-or-bug",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Beginner's guide (Gamers By Night)",
+          "url": "https://www.gamersbynight.com/star-citizen-beginners-guide-tutorial-new-player/",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-shoot-the-guards",
+      "wrong": "You shoot everyone you meet in a bunker.",
+      "right": "Fire only at people marked in red. The guards may be on your side.",
+      "costs": "Hitting a guard gives you a CrimeStat, the wanted level, and that means a fine or even prison.",
+      "related": [
+        "fight-on-foot",
+        "guards-shoot-at-me"
+      ],
+      "sources": [
+        {
+          "title": "Bunker missions (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-missions-bunker/",
+          "date": "2026-11-01",
+          "patch": null
+        },
+        {
+          "title": "Crime rating (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-03-31",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-stay-in-the-bunker",
+      "wrong": "You hang around in a bunker after your job is done.",
+      "right": "Walk out soon. You have about 15 minutes.",
+      "costs": "After that the guards attack you, and in 5.0 no warning comes first.",
+      "related": [
+        "fight-on-foot"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-swap-armor-with-a-full-backpack",
+      "wrong": "You swap your armor for armor you found while your backpack is full.",
+      "right": "Make room first, or leave the armor there.",
+      "costs": "In 5.0 everything that no longer fits is gone. It does not even drop to the floor.",
+      "related": [
+        "use-inventory",
+        "sell-found-gear"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 known issues (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-attack-a-big-ship",
+      "wrong": "You attack a big ship with a small fighter.",
+      "right": "Pick targets your own size, or bring friends.",
+      "costs": "Since 5.0 big ships are far tougher and hit much harder, so you lose yours first.",
+      "related": [
+        "fight-with-ship",
+        "play-with-friends"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-fight-without-shields",
+      "wrong": "You keep fighting when your shields are down.",
+      "right": "Break off early and gain distance until they are back.",
+      "costs": "Since 5.0 weapons hit much harder, and shields wait longer before they recover.",
+      "related": [
+        "fight-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "Star Citizen Alpha 5.0 patch notes (Star Citizen Wiki)",
+          "url": "https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Ship combat (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/combat/ship/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-full-laser-power",
+      "wrong": "You blast a rock with full laser power.",
+      "right": "Start low, raise the power slowly and keep the bar in the green zone. Stop the beam if it climbs higher.",
+      "costs": "The rock can explode and damage or destroy your ship.",
+      "related": [
+        "mine-with-ship"
+      ],
+      "sources": [
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Ship mining (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-minage-vaisseau/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-sell-raw-ore",
+      "wrong": "You bring raw ore from your ship to a normal trade terminal.",
+      "right": "Take it to a refinery. It buys raw ore for quick money, or refines it so you can sell the result for more. Gems from hand mining sell as they are.",
+      "costs": "The terminal does not take raw ore, so you made the trip for nothing.",
+      "related": [
+        "refine-ore"
+      ],
+      "sources": [
+        {
+          "title": "Commodities (official help)",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-24",
+          "patch": null
+        },
+        {
+          "title": "Mining (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Ship mining (Beacon Mag)",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-minage-vaisseau/",
+          "date": "2026-11-01",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "mistake-break-the-wreck-first",
+      "wrong": "You break a wreck into pieces right away.",
+      "right": "Take out cargo and parts, scrape the hull, and break it up last.",
+      "costs": "Breaking it destroys what is still inside and can kill people in there.",
+      "related": [
+        "scrape-hull"
+      ],
+      "sources": [
+        {
+          "title": "Salvaging (SC Quick Guides)",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Salvage (MSI player handbook)",
+          "url": "https://mavericksabreindustries.com/guides/salvage/",
+          "date": "2026-11-14",
+          "patch": null
+        }
+      ],
+      "sure": "high"
+    }
+  ]
+}

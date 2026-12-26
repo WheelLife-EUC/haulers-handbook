@@ -1,0 +1,2903 @@
+{
+  "ways": [
+    {
+      "id": "tutorial-jobs",
+      "name": "Finish the tutorial jobs",
+      "kind": "jobs",
+      "what": "Lessons in your first city teach you to walk, shop and fly. According to the game's files, the last one pays 40,000 aUEC, the money of the game. A guide from December says 45,000.",
+      "needs": {
+        "money": 0,
+        "ship": "none",
+        "shipNames": [],
+        "rentable": null,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 40,
+      "pays": {
+        "low": 40000,
+        "high": 45000,
+        "per": "round",
+        "from": "player reports",
+        "date": "2026-12-10",
+        "patch": null
+      },
+      "risk": 1,
+      "riskWhy": "You learn in and around your first city, and the ship for the flight is lent to you.",
+      "steps": [
+        "Choose one of the four big cities in the Stanton system as your home.",
+        "Choose Play the Tutorial when the game asks.",
+        "Follow the marker and the hints on your screen until the first lesson ends.",
+        "Carry on with Tutorial - Your First Outing, which takes you to a shop.",
+        "Finish with \"Tutorial - Your First Flight\" in the ship you are lent."
+      ],
+      "mistakes": [
+        "Quitting the game in the middle of a lesson: official help warns that you may then be thrown out with an error again and again.",
+        "Giving up a lesson: according to the game's files, you cannot take the same one again.",
+        "Choosing Skip and regretting it: according to the game's files, Tutorial - Your First Steps is also in Contracts (F1), the list of jobs."
+      ],
+      "next": "Carry a small box in Stanton: the first courier job needs no money and no tools.",
+      "opens": [
+        "join-a-crew",
+        "small-deliveries-stanton",
+        "covalex-hauls-stanton"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Tutorial"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Getting started",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360025028633-Getting-Started-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Alpha 5.0 known issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Citizen Starter Guide: the tutorial",
+          "url": "https://citizen-starter-guide.com/star-citizen-tutorial-guide/",
+          "date": "2026-12-10",
+          "patch": "4.10"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "join-a-crew",
+      "name": "Earn a share of someone else's job",
+      "kind": "other",
+      "what": "When a player shares a job with the group, everyone gets an equal part of the pay, so you need no ship and no money.",
+      "needs": {
+        "money": 0,
+        "ship": "none",
+        "shipNames": [],
+        "rentable": null,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "friends",
+      "minutes": 30,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "What is in your backpack stays with your body if you die, and you depend on people you may not know.",
+      "steps": [
+        "Press F12 to open the chat window.",
+        "Press Enter and write that you are new and want to help.",
+        "Ask what the job is and where to meet.",
+        "Press the [ key to accept the group invite.",
+        "Ask the job owner to press Share in the Accepted tab.",
+        "Accept the job when the game asks you.",
+        "Press F1, open Contracts and check that the job is there.",
+        "Stay with the group until the job is finished."
+      ],
+      "mistakes": [
+        "Starting before the job is shared with you: then you get no part of the pay.",
+        "Filling your backpack with things you would miss."
+      ],
+      "next": "Take small jobs alone once you have seen how a job runs from start to pay.",
+      "opens": [
+        "small-deliveries-stanton",
+        "first-fights-on-foot",
+        "crew-salvage",
+        "group-bounties"
+      ],
+      "go": null,
+      "sources": [
+        {
+          "title": "Official help: Missions and contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Contract",
+          "url": "https://starcitizen.tools/Contract",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: contracts on Nyx I",
+          "url": "https://scquickguides.com/guides/nyx/contracts/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Personal inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high"
+    },
+    {
+      "id": "small-deliveries-stanton",
+      "name": "Carry small boxes in Stanton",
+      "kind": "jobs",
+      "what": "Delivery companies pay you to carry small boxes from place to place, and the first box is light enough for your hands.",
+      "needs": {
+        "money": 0,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan",
+          "Nomad"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 15,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "The game rates these runs as hardly dangerous, and no enemies belong to the job.",
+      "steps": [
+        "Press F1, open Contracts and accept \"ENTRY LVL. COURIER NEEDED IN STANTON\".",
+        "Fly to the pickup and carry the box into your ship by hand.",
+        "Fly to the next marker and hand the box in there.",
+        "Do a second courier job: after that, Covalex offers you deliveries too.",
+        "Buy a multi-tool and a tractor beam attachment.",
+        "Press I and drag the attachment onto the tool.",
+        "Accept \"Med. Distance Covalex Delivery Stanton\" and read the box size.",
+        "Lift the boxes from the freight elevator into your ship with the tool (5).",
+        "At the drop-off, send them down on the freight elevator and hand in the job."
+      ],
+      "mistakes": [
+        "Giving up the very first job: according to the game's files, you may not get it again.",
+        "Taking boxes that do not fit: Covalex uses boxes of 1 SCU, the game's unit of cargo size.",
+        "Taking two cargo jobs to the same place: right now the freight elevator can refuse the boxes. A fix has been in testing since 21 December.",
+        "Being late: after the time limit, Covalex counts boxes you still have as stolen."
+      ],
+      "next": "After about four courier jobs, look for JR. LVL. COURIER NEEDED IN STANTON: it pays about 45,500 aUEC.",
+      "opens": [
+        "covalex-hauls-stanton",
+        "plants-for-rayari",
+        "small-trading"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Entry Lvl. Courier"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Hauling",
+          "url": "https://starcitizen.tools/Hauling",
+          "date": "2026-12-06",
+          "patch": null
+        },
+        {
+          "title": "UEX shop price reports for items",
+          "url": "https://uexcorp.space/items",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Equipping your character",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "high",
+      "jobs": [
+        {
+          "title": "ENTRY LVL. COURIER NEEDED IN STANTON",
+          "from": "FTL Courier",
+          "system": "Stanton"
+        },
+        {
+          "title": "Med. Distance Covalex Delivery Stanton",
+          "from": "Covalex",
+          "system": "Stanton"
+        }
+      ]
+    },
+    {
+      "id": "plants-for-rayari",
+      "name": "Pick wild plants for Rayari",
+      "kind": "on foot",
+      "what": "The company Rayari pays for wild plants that you pick by hand: about 103,500 aUEC in Stanton or 86,000 in Nyx for its first job, which you can do once.",
+      "needs": {
+        "money": 0,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 30,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "The game rates the job as easy, but wild animals may attack you far from help.",
+      "steps": [
+        "Press F1, open Contracts and find \"Interested in Building a Better Future?\"",
+        "Read which plant it wants and how many, then accept.",
+        "Press F1, open the Journal and read \"A Forager's Guide\" to see where it grows.",
+        "Fly there and land beside plants of that kind.",
+        "Look at a plant and press F to pick it.",
+        "Pick a few more than the job asks for.",
+        "Bring the plants to the place the job names and hand them in."
+      ],
+      "mistakes": [
+        "Letting the job fail: according to the game's files, it does not come back. You may give it up and take it again.",
+        "Eating your harvest: Sunset Berries are poisonous to people.",
+        "Looking for Sunset Berries in warm places: they grow where it is cold.",
+        "Selling plants to a shop before you look at the job list: jobs pay far more for a handful."
+      ],
+      "next": "On Nyx I, a planet in the Nyx system, take plant jobs from the notice boards: they pay about 72,000 to 127,000 aUEC each.",
+      "opens": [
+        "hand-mined-gems",
+        "nyx-local-jobs",
+        "rented-salvage-ship"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Interested in Building"
+        }
+      },
+      "sources": [
+        {
+          "title": "Star Citizen Wiki: Sunset Berries",
+          "url": "https://starcitizen.tools/Sunset_Berries",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Sunset Berries",
+          "url": "https://uexcorp.space/commodities/info?name=sunset-berries",
+          "date": "2026-12-21",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "high",
+      "jobs": [
+        {
+          "title": "Interested in Building a Better Future?",
+          "from": "Rayari Incorporated",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "hand-mined-gems",
+      "onOwn": true,
+      "name": "Mine gems by hand",
+      "kind": "mining",
+      "what": "With a cheap hand tool you break small rocks in caves and rock fields, then hand the gems to the mining company Shubin or sell them.",
+      "needs": {
+        "money": 1520,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "OreBit Mining Attachment",
+          "MacFlex \"Rucksack\" Backpack"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 20,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "An overheated rock explodes, and some of these jobs warn of kopions, wild animals that attack.",
+      "steps": [
+        "Buy a multi-tool, an OreBit Mining Attachment and a backpack.",
+        "Press I, drag the attachment onto the tool and put on the backpack.",
+        "Press F1, open Contracts and accept \"Small Purchase Order: Hand Mined Materials\".",
+        "Read which gems it wants and where they must go.",
+        "Press F1, open the Journal and read \"Mining Fundamentals #2: Where to Mine\".",
+        "Land near a cave or a field of loose rocks.",
+        "Press 5 for the tool, aim at a rock and hold the left mouse button.",
+        "Hold Left Alt and turn the mouse wheel to keep the bar in the green zone.",
+        "Press F on each gem, then put them in the freight elevator the job names."
+      ],
+      "mistakes": [
+        "Heating on after the bar has passed the green zone: the rock explodes.",
+        "Selling the gems of the first job in a shop: only the freight elevator counts them.",
+        "Dying with a full backpack: what you carry stays with your body.",
+        "Searching under trees on Nyx I: there, these rocks lie on open rock fields."
+      ],
+      "next": "The first order pays about 45,000 to 103,000 aUEC, and it opens more from Shubin. Or sell on your own: Ita, a moon of Hurston, has such gems and two outposts that buy them. A full CSP-68H Backpack brings about 22,500 aUEC for Dolivine or 90,000 for Hadanite.",
+      "opens": [
+        "roc-mining",
+        "ship-mining-rented",
+        "craft-focus-lenses"
+      ],
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "areas"
+        }
+      },
+      "sources": [
+        {
+          "title": "Official patch notes for Star Citizen Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Mining basics",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007611573-Mining-Basics",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official guide: Mining and salvage",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Equipping your character",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "UEX shop price reports for items",
+          "url": "https://uexcorp.space/items",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Dolivine",
+          "url": "https://uexcorp.space/commodities/info?name=dolivine",
+          "date": "2026-12-20",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Hadanite",
+          "url": "https://uexcorp.space/commodities/info?name=hadanite",
+          "date": "2026-12-20",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Hadanite",
+          "url": "https://starcitizen.tools/Hadanite",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "Game data: CSP-68H Backpack",
+          "url": "https://api.star-citizen.wiki/api/items/csp-68h-backpack",
+          "date": null,
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "high",
+      "jobs": [
+        {
+          "title": "Small Purchase Order: Hand Mined Materials",
+          "from": "Shubin Interstellar",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "covalex-hauls-stanton",
+      "name": "Haul your first freight for Covalex",
+      "kind": "hauling",
+      "what": "Covalex tests new haulers with six small boxes inside Stanton. According to the game's files, the test pays 50,250 aUEC, and the cargo costs you nothing.",
+      "needs": {
+        "money": 28100,
+        "ship": "cargo",
+        "shipNames": [
+          "Avenger Titan",
+          "Nomad",
+          "MISC Hull A",
+          "Intrepid"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 30,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "You stay in Stanton, where police protect you, and none of the cargo is your own money.",
+      "steps": [
+        "Rent an Avenger Titan or Nomad. Bought the First Flight Pack? Borrow its Intrepid instead.",
+        "Buy a multi-tool and a tractor beam attachment.",
+        "Press I and drag the attachment onto the tool.",
+        "Press F1, open Contracts and accept \"Opportunity for Independent Cargo Hauler\".",
+        "At the pickup, call up the boxes at the screen beside the freight elevator.",
+        "Press 5 for the tool and set each box on your cargo floor.",
+        "Fly to the drop-off and put all six boxes on its freight elevator.",
+        "Send the elevator down and wait until the screen counts every box.",
+        "Repeat with \"Covalex Cargo Hauling Re-evaluation\" until the company ranks you as a Rookie."
+      ],
+      "mistakes": [
+        "Leaving boxes behind: two to five of the six bring about three quarters of the pay, and one alone brings nothing.",
+        "Being late: after the time limit, boxes you still have count as stolen.",
+        "Taking two cargo jobs to the same place: right now the freight elevator can refuse the boxes. A fix has been in testing since 21 December.",
+        "Using an Aurora Mk II: without its cargo module it holds only two of these boxes, so you must fly three times."
+      ],
+      "next": "Four such jobs make you a Rookie: Rookie runs of up to 32 SCU (cargo units) pay about 33,000 to 63,500 aUEC, according to the game's files. Red Wind Seeking New Haulers is the next test here and pays about 52,500.",
+      "opens": [
+        "trial-hauls-pyro",
+        "red-wind-first-ranks",
+        "small-trading"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Independent Cargo Hauler"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: hauling",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official guide: Cargo",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Beacon Mag guide: hauling cargo",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-tutos/tuto-star-citizen-15-transport-de-marchandises/",
+          "date": "2026-10-18",
+          "patch": "4.10.2"
+        },
+        {
+          "title": "Star Citizen Wiki: Aurora Mk II",
+          "url": "https://starcitizen.tools/Aurora_Mk_II",
+          "date": "2026-12-15",
+          "patch": null
+        },
+        {
+          "title": "Store page: First Flight Pack",
+          "url": "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
+          "date": null,
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: starter package",
+          "url": "https://dayonecitizen.com/day-one-citizen/starter-package",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Equipping your character",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007262334-Equipping-Your-Character",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "high",
+      "jobs": [
+        {
+          "title": "Opportunity for Independent Cargo Hauler",
+          "from": "Covalex Independent Contractors",
+          "system": "Stanton"
+        },
+        {
+          "title": "Covalex Cargo Hauling Re-evaluation",
+          "from": "Covalex Independent Contractors",
+          "system": "Stanton"
+        }
+      ]
+    },
+    {
+      "id": "nyx-local-jobs",
+      "name": "Small jobs for people on Nyx I",
+      "kind": "jobs",
+      "what": "Notice boards on the new planet Nyx I offer deliveries and gathering with no rank needed. They pay about 11,000 to 127,000 aUEC each.",
+      "needs": {
+        "money": 870,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 15,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "The errands are rated safe, but no police protects you from other players in Nyx, and players say that bodies can vanish there with all they carried.",
+      "steps": [
+        "Fill your tanks and find Nyx Gateway (Stanton) on the map (F2).",
+        "Fly there and through the jump point beside it, a tunnel to Nyx.",
+        "Refuel at People's Service Station Delta and set your wake-up place at its clinic.",
+        "Fly down to a settlement and look for the board Find Local Work Here.",
+        "Read the pay and the full text of a job.",
+        "Accept one delivery or one gathering job.",
+        "Bring the goods to the place the job names.",
+        "Take your next job from the board where you are now."
+      ],
+      "mistakes": [
+        "Landing on the pads of hostile sites: their turrets shoot at you.",
+        "Expecting fuel or repairs on the planet: fly back up to a station. Players say that refueling at Delta can get stuck right now, and the next stations are far away, so come with full tanks.",
+        "Doing these jobs for rank: they pay money but give no standing.",
+        "Judging a job by its funny title instead of its pay."
+      ],
+      "next": "At a Guild Hall, try the repair jobs of Cornerstone Developments: they pay about 22,000 to 44,000 aUEC. The antenna job needs a Fuse, which costs about 50 aUEC at Nyx Gateway (Stanton) or Levski.",
+      "opens": [
+        "nyx-guild-hauling"
+      ],
+      "go": {
+        "screen": "places",
+        "params": {
+          "q": "Nyx I"
+        }
+      },
+      "sources": [
+        {
+          "title": "Official patch notes for Star Citizen Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official questions and answers on Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: the way to Nyx I",
+          "url": "https://scquickguides.com/guides/nyx/arrival/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: Guild Halls",
+          "url": "https://scquickguides.com/guides/nyx/guild-halls/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by RidgeSix: outpost repairs on Nyx I",
+          "url": "https://www.youtube.com/watch?v=CRpngR1_vyA",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Housewarming Fiasco",
+          "from": "Notice board on Nyx I",
+          "system": "Nyx"
+        },
+        {
+          "title": "Clinic Supplies",
+          "from": "Notice board on Nyx I",
+          "system": "Nyx"
+        },
+        {
+          "title": "Delivery Mix-Up",
+          "from": "Notice board on Nyx I",
+          "system": "Nyx"
+        },
+        {
+          "title": "Calm My Nerves",
+          "from": "Notice board on Nyx I",
+          "system": "Nyx"
+        }
+      ]
+    },
+    {
+      "id": "first-fights-on-foot",
+      "name": "Take your first fights on foot",
+      "kind": "on foot",
+      "what": "Security companies and guilds pay you to defeat armed outlaws at a site, and their first jobs need no rank.",
+      "needs": {
+        "money": 7600,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [
+          "P4-AR Rifle",
+          "P4-AR Magazine (40 Cap)",
+          "MedPen (Hemozal)"
+        ],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 15,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "The enemies shoot back. When you die you keep what you wear, but what is in your backpack stays with your body.",
+      "steps": [
+        "Buy light armor and a helmet if you have none: about 2,200 aUEC together.",
+        "Carry a rifle with three spare magazines.",
+        "Pack at least three MedPens, which heal you and stop bleeding.",
+        "Press F1, open Contracts and accept \"Exciting New Opportunities with Foxwell Enforcement\".",
+        "Land a little away from the site and help the guards there.",
+        "Move from cover to cover and aim with the right mouse button.",
+        "Use a MedPen on yourself as soon as you bleed.",
+        "Afterwards, stand by a body and hold I to look for weapons and MedPens.",
+        "Then accept a Preliminary Bounty: one target to defeat."
+      ],
+      "mistakes": [
+        "Going in without MedPens: you can bleed to death after you have won.",
+        "Taking Evict Illegal Occupants if it comes up: its targets do not appear right now, and players say this of some bounties in bunkers too.",
+        "Shooting guards or other players: a crime can bring a fine or prison.",
+        "Letting the Preliminary Bounty fail: according to the game's files, you get only one try."
+      ],
+      "next": "Then try Yellow Level Contract: Merc Work, which pays about 36,000 aUEC. Later, with friends, Foxwell's Red Level Contract: Retrieve Cargo Haul pays about 312,000: you fetch cargo from a platform that outlaws hold.",
+      "opens": [
+        "loot-and-sell",
+        "rescue-beacons",
+        "space-bounties"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Exciting New Opportunities"
+        }
+      },
+      "sources": [
+        {
+          "title": "Official help: Alpha 5.0 known issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Healing and medical treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Personal inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Crime rating",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008162913-Crime-Rating",
+          "date": "2026-04-02",
+          "patch": null
+        },
+        {
+          "title": "UEX shop price reports for items",
+          "url": "https://uexcorp.space/items",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Exciting New Opportunities with Foxwell Enforcement",
+          "from": "Foxwell Enforcement",
+          "system": "Stanton"
+        },
+        {
+          "title": "Preliminary Bounty: (target)",
+          "from": "Bounty Hunters Guild",
+          "system": "Stanton"
+        }
+      ]
+    },
+    {
+      "id": "loot-and-sell",
+      "name": "Sell what you find",
+      "kind": "looting",
+      "what": "Shops buy weapons and ship parts that you find: recent reports show 2,534 aUEC for a Gallant Rifle and 21,779 for a StarBurn power plant.",
+      "needs": {
+        "money": 660,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [
+          "MacFlex \"Rucksack\" Backpack"
+        ],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 30,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "The best loot lies where people fight, and what is in your backpack stays with your body if you die.",
+      "steps": [
+        "Finish a fight on foot, so that the site is quiet.",
+        "Stand by a body or a box and hold I to see what it holds.",
+        "Take ship parts and rifles first: they bring the most.",
+        "Carry the loot to your ship.",
+        "Store everything at a city or station before you fight again.",
+        "Look up each item in the helper to see which shop buys it.",
+        "Go to that shop and choose Sell at its screen."
+      ],
+      "mistakes": [
+        "Collecting armor for money: for most kinds, players have reported no shop that buys them.",
+        "Swapping armor in the loot window with a full inventory: a known fault makes items vanish.",
+        "Carrying old loot into the next fight."
+      ],
+      "next": "In strongholds on Nyx I, a player found ship parts and very good materials behind keycard doors. Go there with friends.",
+      "opens": [
+        "salvage-claims"
+      ],
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "rifle"
+        }
+      },
+      "sources": [
+        {
+          "title": "UEX shop price reports for items",
+          "url": "https://uexcorp.space/items",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "Official help: Personal inventory",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996738327-Personal-Inventory",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Alpha 5.0 known issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Mrfotog: loot in the strongholds of Nyx I (test server)",
+          "url": "https://www.youtube.com/watch?v=cWM7k1zNWno",
+          "date": "2026-12-15",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "small-trading",
+      "name": "Trade with a small ship",
+      "kind": "trading",
+      "what": "You buy goods where they are cheap and sell them where they cost more. At December prices, 13,400 aUEC of goods earned about 8,600, and 46,000 earned about 31,500.",
+      "needs": {
+        "money": 23300,
+        "ship": "cargo",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Avenger Titan",
+          "Nomad"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 30,
+      "pays": {
+        "low": 8600,
+        "high": 31500,
+        "per": "round",
+        "from": "worked out from prices",
+        "date": "2026-12-23",
+        "patch": "5.0.0"
+      },
+      "risk": 3,
+      "riskWhy": "The goods are your own money, and a crash or a pirate takes all of it.",
+      "steps": [
+        "Open Trade runs in the helper and enter your cargo space and money.",
+        "Pick a run inside Stanton with fresh prices.",
+        "Fly to the first place and buy the goods at its trade screen.",
+        "Load the boxes with your tractor beam: outposts do not do it for you.",
+        "Fly straight to the second place.",
+        "Press Left Alt + N to ask for a landing place, and land there.",
+        "Sell everything at the trade screen.",
+        "Keep part of your money back when you buy the next load."
+      ],
+      "mistakes": [
+        "Landing just anywhere: then the trade screen does not find your ship.",
+        "Trusting an old price: check it on the screen before you buy.",
+        "Putting all your money into one load: cargo lost in a crash is gone."
+      ],
+      "next": "With about 270,000 aUEC, rent a ship with 64 SCU (cargo units) of space and earn several times more per run.",
+      "opens": [
+        "trading-250k"
+      ],
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "sources": [
+        {
+          "title": "UEX price reports: Medical Supplies",
+          "url": "https://uexcorp.space/commodities/info?name=medical-supplies",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Diamond",
+          "url": "https://uexcorp.space/commodities/info?name=diamond",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Commodities",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360034785754-Commodities",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo missing after a crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Trading",
+          "url": "https://starcitizen.tools/Trading",
+          "date": "2026-09-16",
+          "patch": null
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "rescue-beacons",
+      "name": "Rescue hurt players",
+      "kind": "rescue",
+      "what": "Players who are down can call for help, and the official help page names 15,000 aUEC as the normal reward for bringing them to a medical bed.",
+      "needs": {
+        "money": 1500,
+        "ship": "any",
+        "shipNames": [
+          "C8R Pisces Rescue",
+          "Cutlass Red"
+        ],
+        "rentable": true,
+        "gear": [
+          "MedPen (Hemozal)",
+          "ParaMed Medical Device"
+        ],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 30,
+      "pays": {
+        "low": 15000,
+        "high": 15000,
+        "per": "round",
+        "from": "official help",
+        "date": "2026-07-28",
+        "patch": null
+      },
+      "risk": 4,
+      "riskWhy": "Whatever brought the player down may still be waiting at the spot, and some calls are a trap.",
+      "steps": [
+        "Carry MedPens and a ParaMed Medical Device.",
+        "Press F1, open Contracts and look for a call for medical help.",
+        "Check the distance and the pay, then accept quickly.",
+        "Fly there and look around from above before you land.",
+        "Aim a MedPen at the player and press the right mouse button.",
+        "Treat the other wounds with the ParaMed Medical Device.",
+        "Bring the player aboard. If your ship has a medical bed, choose Place In Bed.",
+        "No bed? Fly to a hospital's Emergency Medical Drop-Off."
+      ],
+      "mistakes": [
+        "Stopping after the healing: the pay comes when you deliver the player.",
+        "Landing next to the enemies who shot the player.",
+        "Setting off slowly: a player who is down can die before you arrive."
+      ],
+      "next": "Rent a C8R Pisces Rescue in Orison for about 13,900 aUEC a day: it is built for medical work.",
+      "opens": [
+        "join-a-crew"
+      ],
+      "go": {
+        "screen": "search",
+        "params": {
+          "q": "ParaMed Medical Device"
+        }
+      },
+      "sources": [
+        {
+          "title": "Official help: Healing and medical treatment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/4409996816535-Healing-and-Medical-Treatment",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Daily life in the verse",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/16444523494423-Daily-Life-in-the-Verse",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: medical care",
+          "url": "https://scquickguides.com/guides/medical/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Beacon Mag guide: medical rescue",
+          "url": "https://beacon-mag.com/en/forum/star-citizen-activites/activite-star-citizen-sauvetage-medical/",
+          "date": "2026-11-01",
+          "patch": "4.10"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "ship-mining-rented",
+      "name": "Mine ore with a rented ship",
+      "kind": "mining",
+      "what": "You crack rocks with a mining ship, have the ore refined at a station, and sell it or fill an order for the company Shubin.",
+      "needs": {
+        "money": 15100,
+        "ship": "mining",
+        "shipNames": [
+          "Golem",
+          "MISC Prospector"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 60,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "Overheated rocks explode, and Quantainium can blow up your ship on the way home.",
+      "steps": [
+        "Rent a Golem. Bought the First Flight Pack? Borrow its Golem instead.",
+        "Fly to a nearby moon with ore: Cellin, Daymar or Yela.",
+        "Hold Tab and let go: a radar pulse shows you where rocks are.",
+        "Press M for mining mode and start the laser with the left mouse button.",
+        "Turn the mouse wheel to keep the bar in the green zone.",
+        "Press Left Alt + left mouse button to switch the laser to collecting.",
+        "Collect the purple pieces, and break the yellow ones again first.",
+        "Start a refining order at CRU-L1 or another station with a refinery.",
+        "Come back when it is done and sell the refined goods."
+      ],
+      "mistakes": [
+        "Starting with Quantainium: it becomes unstable and can explode in your hold.",
+        "Pressing Stop & Collect too early: the rest of your ore stays unrefined.",
+        "Selling ore raw without a look at refining: refined goods usually bring more, even after losses.",
+        "Giving up when a rock shows no data: players say it helps to look at it in mining mode and switch the radar off and on."
+      ],
+      "next": "Shubin's first order for hand-mined gems also opens its orders for refined ore: XS Purchase Order: Ship Mined Ore in Nyx and, once you are a Jr. Contractor, Small Purchase Order: Ship Mined Ore for about 101,000 aUEC in Stanton.",
+      "opens": [
+        "crew-mining"
+      ],
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "ores"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official help: Mining basics",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360007611573-Mining-Basics",
+          "date": "2026-06-08",
+          "patch": null
+        },
+        {
+          "title": "Official guide: Mining and salvage",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20050-Industrial-Gameplay-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Refining",
+          "url": "https://starcitizen.tools/Refining",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Store page: First Flight Pack",
+          "url": "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
+          "date": null,
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: starter package",
+          "url": "https://dayonecitizen.com/day-one-citizen/starter-package",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "space-bounties",
+      "name": "Hunt wanted pilots",
+      "kind": "ship combat",
+      "what": "The Bounty Hunters Guild pays you to destroy the ships of wanted pilots, and very low-risk targets are the place to start.",
+      "needs": {
+        "money": 27700,
+        "ship": "fighter",
+        "shipNames": [
+          "Avenger Titan",
+          "Buccaneer"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 10,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "The targets shoot back and may bring friends, so you can lose your ship.",
+      "steps": [
+        "Press F1, open Contracts and take \"Tracker Training Permit Certification\".",
+        "Pay its 500 aUEC fee and win the test fight.",
+        "Take a Verified Bounty marked Very Low-Risk Target.",
+        "Set the route and fly to the target.",
+        "Hold Tab and let go: a radar pulse shows you ships nearby.",
+        "Attack the ship that is marked as your target.",
+        "Fly away when your shields are down, and return when they are full.",
+        "Repair and reload at a station before the next bounty."
+      ],
+      "mistakes": [
+        "Going for high-risk targets in a small ship.",
+        "Shooting ships that are not marked: that can make you the criminal.",
+        "Trusting older fight advice: 5.0 made guns and missiles far stronger, also against you."
+      ],
+      "next": "The Tracker Beginner's Permit for 1,000 aUEC opens Low-Risk Targets for about 26,000 aUEC in Stanton. A moderate-risk target pays about 33,000. For a calmer start, try Foxwell's Yellow Level Contract: Routine Patrol.",
+      "opens": [
+        "combat-gauntlet",
+        "group-bounties"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Verified Bounty"
+        }
+      },
+      "sources": [
+        {
+          "title": "Official patch notes for Star Citizen Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Rugo Gaming: ships for bounty hunting",
+          "url": "https://www.youtube.com/watch?v=9uOyr6wUcGg",
+          "date": "2026-10-10",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Verified Bounty: (target) | Very Low-Risk Target",
+          "from": "Bounty Hunters Guild",
+          "system": null
+        },
+        {
+          "title": "Verified Bounty: (target) | Low-Risk Target",
+          "from": "Bounty Hunters Guild",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "combat-gauntlet",
+      "name": "Fly Gilly's Combat Gauntlet",
+      "kind": "ship combat",
+      "what": "Eight practice fights in space get harder step by step, and so does the pay: about 23,000 aUEC for the first and 349,000 for the last.",
+      "needs": {
+        "money": 27200,
+        "ship": "fighter",
+        "shipNames": [
+          "Avenger Titan",
+          "Buccaneer"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 25,
+      "pays": null,
+      "risk": 4,
+      "riskWhy": "The first three fights are mild, but from the fourth on the game warns that your ship can explode.",
+      "steps": [
+        "Press F1, open Contracts and take \"Combat Gauntlet - Scenario #1\".",
+        "Read the tips in the text: each fight teaches one thing.",
+        "Fly to the marked place with full shields and ammunition.",
+        "Destroy every ship that attacks you.",
+        "Hold Tab and let go often: the radar pulse can show hidden ships.",
+        "Repair and reload at a station.",
+        "Take the next number, which opens after the one before."
+      ],
+      "mistakes": [
+        "Going on to number 4 in a small ship: hidden ships hunt you there.",
+        "Flying number 8 alone: a very large warship with escorts waits for you.",
+        "Losing heart after a lost fight: you can take the same number again."
+      ],
+      "next": "Repeat the highest number you win safely: a fight comes back after about 5 minutes, and the last two after an hour.",
+      "opens": [
+        "group-bounties"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Combat Gauntlet"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Combat Gauntlet - Scenario #1",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #2",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #3",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #4",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #5",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #6",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #7",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        },
+        {
+          "title": "Combat Gauntlet - Scenario #8",
+          "from": "Gilly's Flight School",
+          "system": "Stanton"
+        }
+      ]
+    },
+    {
+      "id": "rented-salvage-ship",
+      "name": "Scrape wrecks with a rented ship",
+      "kind": "salvage",
+      "what": "A salvage ship scrapes the hull off wrecks and turns it into RMC, a building material that Adagio Holdings and traders buy.",
+      "needs": {
+        "money": 29300,
+        "ship": "salvage",
+        "shipNames": [
+          "MISC Fortune",
+          "Salvation",
+          "Vulture"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 15,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "The wrecks do not fight back, but other players may pass by.",
+      "steps": [
+        "Rent a MISC Fortune or a Salvation.",
+        "Bought the First Flight Pack? Borrow its MISC Fortune instead, free for 30 days.",
+        "Press F1, open Contracts and take \"Adagio Holdings in Need of Salvagers\".",
+        "Fly to the wreck that the job marks.",
+        "Press M to switch on salvage mode.",
+        "Start the beam with the left mouse button and move it over the hull.",
+        "Stop when you have as much RMC as the job wants.",
+        "Put the box in the freight elevator at the place the job names."
+      ],
+      "mistakes": [
+        "Scraping ships that belong to someone: take only wrecks from a job or a claim.",
+        "Renting without a spare plan: right now, rented ships sometimes do not show at the ship terminal.",
+        "Selling all your spare RMC at once: the next Adagio order asks for some.",
+        "Wondering why Adagio sends you to the same spot again: this fault is known, and a fix has been in testing since 22 December."
+      ],
+      "next": "Salvager Needed (Small Supply of RMC) comes next: it pays about 50,000 aUEC, and you can repeat it every 30 minutes. It marks no wreck for you, so buy a cheap salvage claim to get one.",
+      "opens": [
+        "salvage-claims",
+        "crew-salvage"
+      ],
+      "go": {
+        "screen": "salvage",
+        "params": {
+          "tab": "jobs"
+        }
+      },
+      "sources": [
+        {
+          "title": "SC Quick Guides: salvaging",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "Official help: Renting ships and equipment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Official help: Alpha 5.0 known issues",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360056254754-Star-Citizen-Alpha-5-0-Known-Issues",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Store page: First Flight Pack",
+          "url": "https://robertsspaceindustries.com/en/pledge/Packages/Star-Citizen-First-Flight-Pack",
+          "date": null,
+          "patch": null
+        },
+        {
+          "title": "Day One Citizen: starter package",
+          "url": "https://dayonecitizen.com/day-one-citizen/starter-package",
+          "date": "2026-12-01",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "high",
+      "jobs": [
+        {
+          "title": "Adagio Holdings in Need of Salvagers",
+          "from": "Adagio Holdings",
+          "system": null
+        },
+        {
+          "title": "Salvager Needed (Small Supply of RMC)",
+          "from": "Adagio Holdings",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "trial-hauls-pyro",
+      "name": "Do the one-time trial hauls in Pyro",
+      "kind": "hauling",
+      "what": "Covalex and Ling Family Hauling each give new haulers one well-paid trial run in Pyro, and the cargo costs you nothing.",
+      "needs": {
+        "money": 29600,
+        "ship": "cargo",
+        "shipNames": [
+          "Nomad",
+          "MISC Hull A",
+          "Cutlass Black"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 25,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "Pyro has no police, so other players can attack your ship and its cargo.",
+      "steps": [
+        "Rent a Nomad.",
+        "With full tanks, fly through the jump point, a tunnel to the Pyro system.",
+        "Fly to Monox or Pyro I, the planets where Covalex offers its trial.",
+        "Press F1, open Contracts and find \"Opportunity for Independent Cargo Hauler\".",
+        "Check the route and the box size, then accept.",
+        "Load the boxes from the freight elevator with your tractor beam.",
+        "Put every box on the freight elevator that the job names.",
+        "Then take \"Cargo Hauling Opportunity with Ling Hauling\": boxes of 2 SCU (cargo units)."
+      ],
+      "mistakes": [
+        "Delivering only part of a load: both companies then pay only part of the money.",
+        "Giving up or failing the Covalex trial: according to the game's files, you cannot take it again. Ling's trial does come back.",
+        "Being late: after the time limit, boxes you still have count as stolen."
+      ],
+      "next": "After that, both companies offer you regular work. In Pyro, look at Red Wind Linehaul as well.",
+      "opens": [
+        "red-wind-first-ranks",
+        "nyx-guild-hauling"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Independent Cargo Hauler"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official guide: Cargo",
+          "url": "https://robertsspaceindustries.com/en/comm-link/transmission/20040-Cargo-Guide",
+          "date": "2026-05-25",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Hauling",
+          "url": "https://starcitizen.tools/Hauling",
+          "date": "2026-12-06",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Opportunity for Independent Cargo Hauler",
+          "from": "Covalex",
+          "system": "Pyro"
+        },
+        {
+          "title": "Cargo Hauling Opportunity with Ling Hauling",
+          "from": "Ling Family Hauling",
+          "system": "Pyro"
+        }
+      ]
+    },
+    {
+      "id": "nyx-guild-hauling",
+      "name": "Haul cargo between Guild Halls on Nyx I",
+      "kind": "hauling",
+      "what": "Boards in the Guild Halls of Nyx I offer short cargo runs without rank or money of your own; one player made about 400,000 aUEC in under two hours.",
+      "needs": {
+        "money": 29600,
+        "ship": "cargo",
+        "shipNames": [
+          "Nomad",
+          "MISC Hull A",
+          "Cutlass Black"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 15,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "Nyx has no police, and the turrets of a Guild Hall destroyed that same player's ship.",
+      "steps": [
+        "Travel to the Nyx system and fuel up at People's Service Station Delta, right above Nyx I.",
+        "Fly down to a Guild Hall and find the Interstellar Transport Guild's board.",
+        "Take \"Ling Cargo Relocation\" first: it is only a small batch of boxes.",
+        "Load the boxes from the freight elevator with your tractor beam.",
+        "Fly to the other hall and put them on its freight elevator.",
+        "Wait until the screen shows that it accepted every box.",
+        "Look for a job on the board there that leads back.",
+        "Leave the off-world jobs from Covalex for later, and read the amount of cargo before you take one."
+      ],
+      "mistakes": [
+        "Taking two cargo jobs to the same place: right now the freight elevator can refuse the boxes. A fix has been in testing since 21 December.",
+        "Staying when the turrets of a hall fire at you: players report this fault, so leave and use another hall.",
+        "Blaming yourself when Red Wind cargo is missing at the pickup: this fault on Nyx I is known, and a fix is in testing."
+      ],
+      "next": "Keep working for one guild: its better jobs ask for a high rank with that guild.",
+      "opens": [
+        "red-wind-to-master"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Ling Cargo Relocation"
+        }
+      },
+      "sources": [
+        {
+          "title": "Video by Hot Ziti: hauling between Guild Halls for 400,000 aUEC",
+          "url": "https://www.youtube.com/watch?v=hNLqiAGuVYw",
+          "date": "2026-12-21",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: Guild Halls",
+          "url": "https://scquickguides.com/guides/nyx/guild-halls/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "SC Quick Guides: hauling",
+          "url": "https://scquickguides.com/guides/hauling/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official patch notes for Star Citizen Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official questions and answers on Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/engineering/21483-Q-A-Alpha-50-New-Features-Content",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Ling Cargo Relocation",
+          "from": "Ling Family Hauling",
+          "system": "Nyx"
+        },
+        {
+          "title": "Ling Cargo Relocation (Medium)",
+          "from": "Ling Family Hauling",
+          "system": "Nyx"
+        },
+        {
+          "title": "Ling Cargo Relocation (Large)",
+          "from": "Ling Family Hauling",
+          "system": "Nyx"
+        }
+      ]
+    },
+    {
+      "id": "red-wind-first-ranks",
+      "name": "Start with Red Wind",
+      "kind": "hauling",
+      "what": "Red Wind Linehaul gives beginners short runs with boxes of up to 4 SCU (cargo units), and the cargo costs nothing. The first run pays about 52,500 aUEC and a Trainee run about 105,000.",
+      "needs": {
+        "money": 29600,
+        "ship": "cargo",
+        "shipNames": [
+          "Nomad",
+          "MISC Hull A",
+          "Cutlass Black"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 15,
+      "pays": null,
+      "risk": 4,
+      "riskWhy": "The first run stays in Stanton, but the next ones are in Pyro, where no police helps you and your ship could explode.",
+      "steps": [
+        "Press F1, open Contracts in Stanton and accept \"Red Wind Seeking New Haulers\".",
+        "Load the boxes from the freight elevator with your tractor beam.",
+        "Fly to the place the job names and put them on the freight elevator there.",
+        "With full tanks, fly through the jump point, a tunnel to the Pyro system.",
+        "Near Bloom, Monox or Terminus, find \"Trainee Hauler Needed for Direct Small Shipment\".",
+        "Check the amount, the pickup and the drop-off, then accept.",
+        "Deliver the boxes without stopping on the way.",
+        "Do about two of these: then jobs for a Rookie Hauler open.",
+        "Take Rookie jobs in Pyro, or back in Stanton at Hurston and microTech."
+      ],
+      "mistakes": [
+        "Giving up the first run in Stanton: according to the game's files, you cannot take it again.",
+        "Taking more than your ship holds: read the amount before you accept.",
+        "Leaving boxes behind: count them before you take off."
+      ],
+      "next": "Bought a MaxLift Tractor Beam? Then take Red Wind Easy Cargo Recovery in Stanton for about 35,000 aUEC. At the next rank, Junior, a medium shipment pays about 302,000.",
+      "opens": [
+        "red-wind-to-master"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Trainee Hauler"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Loud Guns: Red Wind from Rookie to Master",
+          "url": "https://www.youtube.com/watch?v=geHbvnBptXA",
+          "date": "2026-10-26",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Trainee Hauler Needed for Direct Small Shipment",
+          "from": "Red Wind Linehaul",
+          "system": "Pyro"
+        },
+        {
+          "title": "Rookie Hauler Needed for Small Shipment",
+          "from": "Red Wind Linehaul",
+          "system": "Pyro"
+        }
+      ]
+    },
+    {
+      "id": "roc-mining",
+      "name": "Mine gems with a ROC",
+      "kind": "mining",
+      "what": "The ROC is a small mining vehicle that you carry in your ship. At December prices, a full one holds 132,000 aUEC of Glacosite or 468,000 of Feynmaline.",
+      "needs": {
+        "money": 31200,
+        "ship": "cargo",
+        "shipNames": [
+          "ROC",
+          "Nomad",
+          "Cutlass Black",
+          "MISC Freelancer MAX"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 45,
+      "pays": {
+        "low": 132000,
+        "high": 468000,
+        "per": "round",
+        "from": "worked out from prices",
+        "date": "2026-12-23",
+        "patch": "5.0.0"
+      },
+      "risk": 2,
+      "riskWhy": "A rock that gets too hot explodes, but Stanton has police, unlike Pyro and Nyx.",
+      "steps": [
+        "Rent a ROC and a Nomad.",
+        "Drive the ROC onto the cargo deck of the Nomad.",
+        "Fly to Ita, a cold moon of Hurston, with your helmet on.",
+        "Hold Tab and let go: a radar pulse shows you where rocks are.",
+        "Land beside them, drive out and press M for mining mode.",
+        "Heat a rock with the left mouse button; the mouse wheel sets the power.",
+        "Press Left Alt + left mouse button and collect the gems.",
+        "Sell the gems at HDMS-Woodruff or HDMS-Ryder on Ita: choose the storage that holds them at the trade screen."
+      ],
+      "mistakes": [
+        "Letting the bar pass the green zone: the rock explodes.",
+        "Staying out too long: a ROC holds only 1.2 SCU (cargo units), so sell often.",
+        "Going to Aberdeen or Arial for their Feynmaline without heat gear: both moons are boiling hot.",
+        "Believing old reports that rocks shatter at once: 5.0 fixed that."
+      ],
+      "next": "On Nyx I, notice boards ask for such gems too: Re-Stock Needed pays about 127,000 aUEC.",
+      "opens": [
+        "ship-mining-rented"
+      ],
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "areas"
+        }
+      },
+      "sources": [
+        {
+          "title": "UEX price reports: Feynmaline",
+          "url": "https://uexcorp.space/commodities/info?name=feynmaline",
+          "date": "2026-12-21",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Glacosite",
+          "url": "https://uexcorp.space/commodities/info?name=glacosite",
+          "date": "2026-12-21",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Feynmaline",
+          "url": "https://starcitizen.tools/Feynmaline",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Glacosite",
+          "url": "https://starcitizen.tools/Glacosite",
+          "date": "2026-05-30",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Ita",
+          "url": "https://starcitizen.tools/Ita",
+          "date": "2026-09-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Aberdeen",
+          "url": "https://starcitizen.tools/Aberdeen",
+          "date": "2026-09-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Mining",
+          "url": "https://starcitizen.tools/Mining",
+          "date": "2026-11-28",
+          "patch": null
+        },
+        {
+          "title": "Official patch notes for Star Citizen Alpha 5.0",
+          "url": "https://robertsspaceindustries.com/en/comm-link/Patch-Notes/21486-Star-Citizen-Alpha-50",
+          "date": "2026-12-18",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "craft-focus-lenses",
+      "name": "Make mining lenses for Shubin",
+      "kind": "crafting",
+      "what": "The mining company Shubin orders two Sadaryx Focus Lenses, which you make in a machine on the spot. The job pays about 65,500 aUEC.",
+      "needs": {
+        "money": 750,
+        "ship": "any",
+        "shipNames": [
+          "Cutter",
+          "Mustang Alpha",
+          "C8 Pisces",
+          "Aurora Mk II",
+          "Avenger Titan"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "OreBit Mining Attachment"
+        ],
+        "rank": {
+          "with": "Shubin Interstellar",
+          "name": "Jr. Contractor"
+        }
+      },
+      "crew": "either",
+      "minutes": 20,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "The job text warns that outlaws may have taken over the station.",
+      "steps": [
+        "Do Shubin's first order for hand-mined gems and about three more.",
+        "Once you rank as a Jr. Contractor, find \"Supply Order: Sadaryx Focus Lenses\" in Contracts (F1).",
+        "Fly to a QV Breaker Station, such as BRK-127, in the Keeger Belt in Nyx.",
+        "Clear out any outlaws before you start to work.",
+        "Search the station's storage for finished lenses.",
+        "Take the elevator to the laser and mine Sadaryx crystals there: four per lens.",
+        "Make the missing lenses in the station's RediMake Item Fabricator.",
+        "Bring them to the freight elevator the job names."
+      ],
+      "mistakes": [
+        "Buying an Item Fabricator for about 100,000 aUEC to get rich: no report shows that selling crafted goods pays.",
+        "Going there without a weapon.",
+        "Giving the order up: according to the game's files, you may not get it again."
+      ],
+      "next": "Sell spare Sadaryx in a big city in Stanton: shops there paid 500,000 aUEC for 1 SCU (cargo unit) in December.",
+      "opens": [],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Sadaryx"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: QV Breaker stations",
+          "url": "https://starcitizen.tools/QV_Breaker_stations",
+          "date": "2026-11-06",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: Rock Breaker",
+          "url": "https://scquickguides.com/guides/activities/rock-breaker/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "UEX price reports: Sadaryx",
+          "url": "https://uexcorp.space/commodities/info?name=sadaryx",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RediMake Item Fabricator",
+          "url": "https://starcitizen.tools/RediMake_Item_Fabricator",
+          "date": null,
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Supply Order: Sadaryx Focus Lenses",
+          "from": "Shubin Interstellar",
+          "system": "Nyx"
+        }
+      ]
+    },
+    {
+      "id": "salvage-claims",
+      "name": "Buy a wreck and empty it",
+      "kind": "salvage",
+      "what": "For a fee, a salvage claim gives you a wreck of your own. In December, 16 SCU (cargo units) of RMC, the material scraped off hulls, sold for 80,000 to 121,600 aUEC in Stanton.",
+      "needs": {
+        "money": 39300,
+        "ship": "salvage",
+        "shipNames": [
+          "MISC Fortune",
+          "Salvation",
+          "Vulture"
+        ],
+        "rentable": true,
+        "gear": [
+          "Pyro RYT Multi-Tool",
+          "TruHold Tractor Beam Attachment"
+        ],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 40,
+      "pays": {
+        "low": 80000,
+        "high": 121600,
+        "per": "round",
+        "from": "worked out from prices",
+        "date": "2026-12-23",
+        "patch": "5.0.0"
+      },
+      "risk": 3,
+      "riskWhy": "You pay the fee first, and a crash or a pirate can cost you the whole load.",
+      "steps": [
+        "Press F1, open Contracts and look for a Claim with Salvage Rights from Adagio.",
+        "Start with the cheap ones: 500 aUEC for the first, then 300 each.",
+        "Fly your salvage ship to the marked wreck.",
+        "Take out cargo boxes and ship parts with a tractor beam.",
+        "Press M and scrape the hull until nothing is left.",
+        "Take another claim if your hold is not full yet.",
+        "Sell the RMC where the helper shows the best price.",
+        "Sell the parts at a shop that buys them."
+      ],
+      "mistakes": [
+        "Breaking up the wreck before its cargo and parts are safe in your hold.",
+        "Selling RMC at the next best shop: prices in Stanton ran from 5,000 to 7,600 aUEC for 1 SCU in December, and in Pyro up to 8,500.",
+        "Moving up too fast: an easy claim costs 10,000 aUEC, a medium or hard one 20,000."
+      ],
+      "next": "At the rank of Contractor, Adagio gives you large orders: about 395,000 aUEC for one that also wants ship parts.",
+      "opens": [
+        "crew-salvage"
+      ],
+      "go": {
+        "screen": "salvage",
+        "params": {
+          "tab": "claims"
+        }
+      },
+      "sources": [
+        {
+          "title": "UEX price reports: Recycled Material Composite",
+          "url": "https://uexcorp.space/commodities/info?name=recycled-material-composite",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: salvaging",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "Video by zirHaze Gaming: what changed for salvage in 4.10",
+          "url": "https://www.youtube.com/watch?v=K3Z3pLXTGQQ",
+          "date": "2026-09-10",
+          "patch": "4.10"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "red-wind-to-master",
+      "name": "Climb to Red Wind's big shipments",
+      "kind": "hauling",
+      "what": "Players count this among the best money right now: Red Wind's pay grows with your rank, from about 315,000 aUEC for a job as a Member to about 2.1 million as a Master.",
+      "needs": {
+        "money": 85400,
+        "ship": "cargo",
+        "shipNames": [
+          "RAFT",
+          "MISC Freelancer MAX",
+          "MISC Hull B",
+          "MISC Starlancer MAX",
+          "C2 Hercules Starlifter",
+          "Ironclad"
+        ],
+        "rentable": true,
+        "gear": [
+          "MaxLift Tractor Beam"
+        ],
+        "rank": {
+          "with": "Red Wind Linehaul",
+          "name": "Member"
+        }
+      },
+      "crew": "either",
+      "minutes": 50,
+      "pays": null,
+      "risk": 4,
+      "riskWhy": "Pyro has no police, and a full freighter is what pirates look for.",
+      "steps": [
+        "Do Trainee, Rookie and Junior jobs until you are a Member.",
+        "Switch to a ship with over 100 SCU (cargo units) of space.",
+        "Carry a MaxLift Tractor Beam: it moves the big boxes.",
+        "Press F1, open Contracts and take a job for a Member Hauler.",
+        "Write down every pickup and drop-off before you start.",
+        "Collect the boxes from all pickups first.",
+        "Change course once on the way, so pirates cannot wait on your route.",
+        "Deliver every box and hand in the job."
+      ],
+      "mistakes": [
+        "Buying the biggest ship first: your rank decides how big the jobs are.",
+        "Taking a shipment without reading the amounts: a Member often has several pickups, and all of it must fit.",
+        "Relying on automatic loading of a MISC Hull C: a player still met stalled pickups on 22 December.",
+        "Leaving boxes behind: count them before you take off."
+      ],
+      "next": "As a Master you collect boxes of up to 32 SCU at several places, so save for a very large freighter. One player describes 4 to 5 million aUEC an hour at that level.",
+      "opens": [
+        "bulk-trading"
+      ],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Red Wind"
+        }
+      },
+      "sources": [
+        {
+          "title": "Video by Loud Guns: Red Wind from Rookie to Master",
+          "url": "https://www.youtube.com/watch?v=geHbvnBptXA",
+          "date": "2026-10-26",
+          "patch": null
+        },
+        {
+          "title": "Video by Captain Deadwake: hauling and trading with a Hull C",
+          "url": "https://www.youtube.com/watch?v=t5QzBPS51xo",
+          "date": "2026-12-10",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by CheckPoint-Z Gaming: 11 cargo jobs with a Hull C in 5.0",
+          "url": "https://www.youtube.com/watch?v=er8nQa2TW8E",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Member Hauler Needed for Medium Shipment",
+          "from": "Red Wind Linehaul",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "trading-250k",
+      "name": "Trade with a bigger hold",
+      "kind": "trading",
+      "what": "With 64 SCU (cargo units) of space and about 220,000 aUEC of goods, one run inside Stanton can earn more than 100,000.",
+      "needs": {
+        "money": 270000,
+        "ship": "cargo",
+        "shipNames": [
+          "MISC Hull A",
+          "C1 Spirit",
+          "RAFT"
+        ],
+        "rentable": true,
+        "gear": [
+          "MaxLift Tractor Beam"
+        ],
+        "rank": null
+      },
+      "crew": "alone",
+      "minutes": 45,
+      "pays": {
+        "low": 101900,
+        "high": 133800,
+        "per": "round",
+        "from": "worked out from prices",
+        "date": "2026-12-23",
+        "patch": "5.0.0"
+      },
+      "risk": 3,
+      "riskWhy": "One crash or one pirate costs you the full price of the goods.",
+      "steps": [
+        "Rent a MISC Hull A or a C1 Spirit for a day.",
+        "Open Trade runs in the helper and enter 64 SCU and your money.",
+        "Choose a run inside Stanton with prices from the last days.",
+        "Buy no more than the other place still wants.",
+        "Load the boxes and count them.",
+        "Fly there without a stop in open space.",
+        "Check the total on the screen, then sell."
+      ],
+      "mistakes": [
+        "Putting every aUEC into one load: the game does not pay lost money back.",
+        "Carrying expensive goods through Pyro in a slow, weak ship.",
+        "Renting for a single run: the rental time also runs while you are offline."
+      ],
+      "next": "With about 1 million aUEC you can go bigger: 114 SCU of Agricium, a metal, from Calliope, a moon of microTech, to the station ARC-L4 would earn some 370,000 at December prices.",
+      "opens": [
+        "bulk-trading"
+      ],
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "sources": [
+        {
+          "title": "UEX price reports: Medical Supplies",
+          "url": "https://uexcorp.space/commodities/info?name=medical-supplies",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Corundum",
+          "url": "https://uexcorp.space/commodities/info?name=corundum",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Agricium",
+          "url": "https://uexcorp.space/commodities/info?name=agricium",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo missing after a crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Official help: Renting ships and equipment",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/115013172187-Renting-Ships-Equipment",
+          "date": "2026-07-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Trading",
+          "url": "https://starcitizen.tools/Trading",
+          "date": "2026-09-16",
+          "patch": null
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "crew-mining",
+      "name": "Mine rich ore with a MOLE",
+      "kind": "mining",
+      "what": "A MOLE is a mining ship for a small crew, and one player reported about 8 million aUEC from one full run of Stileron, a very valuable ore.",
+      "needs": {
+        "money": 223300,
+        "ship": "mining",
+        "shipNames": [
+          "MOLE"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 90,
+      "pays": null,
+      "risk": 4,
+      "riskWhy": "Rich ore lies in Pyro and Nyx, where no police protects a slow ship with a full hold.",
+      "steps": [
+        "Practice with a small mining ship until you rarely lose a rock.",
+        "Rent a MOLE.",
+        "Give each friend a laser seat.",
+        "Look up Stileron or Riccite in the helper, under Mining and salvage.",
+        "Hold Tab and let go: a radar pulse shows you where rocks are.",
+        "Heat a good rock together and stay in the green zone.",
+        "Collect the good pieces and leave the worthless stone.",
+        "Have the ore refined at a station, then sell it."
+      ],
+      "mistakes": [
+        "Expecting 8 million every time: that was a very good run with top equipment.",
+        "Firing all lasers at full power: the rock can explode.",
+        "Keeping Quantainium in the hold for long: it can explode."
+      ],
+      "next": "Keep the best materials: strong lasers that you craft yourself make big rocks easier.",
+      "opens": [],
+      "go": {
+        "screen": "mining",
+        "params": {
+          "tab": "areas"
+        }
+      },
+      "sources": [
+        {
+          "title": "Video by Besides MetaSC: ways to mine for profit",
+          "url": "https://www.youtube.com/watch?v=KwB56O43BLQ",
+          "date": "2026-12-04",
+          "patch": "4.10.3"
+        },
+        {
+          "title": "UEX price reports: Stileron",
+          "url": "https://uexcorp.space/commodities/info?name=stileron",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Mining",
+          "url": "https://starcitizen.tools/Mining",
+          "date": "2026-11-28",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Refining",
+          "url": "https://starcitizen.tools/Refining",
+          "date": "2026-12-22",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: mining",
+          "url": "https://scquickguides.com/guides/mining/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    },
+    {
+      "id": "crew-salvage",
+      "onOwn": true,
+      "name": "Salvage large wrecks",
+      "kind": "salvage",
+      "what": "A MOTH or Reclaimer scrapes big wrecks and cuts them into building material that you refine and sell. Large orders pay about 393,000 to 584,000 aUEC and the longest one, in Pyro, about 980,000; one video from September claims 5 million an hour.",
+      "needs": {
+        "money": 241400,
+        "ship": "salvage",
+        "shipNames": [
+          "MOTH",
+          "Reclaimer"
+        ],
+        "rentable": true,
+        "gear": [
+          "MaxLift Tractor Beam"
+        ],
+        "rank": {
+          "with": "Adagio Holdings",
+          "name": "Contractor"
+        }
+      },
+      "crew": "either",
+      "minutes": 60,
+      "pays": null,
+      "risk": 3,
+      "riskWhy": "You sit still for a long time in a slow ship, and pirates look for such ships.",
+      "steps": [
+        "Rent a MOTH for a day.",
+        "Take a large order from Adagio, or buy a claim for a big wreck.",
+        "Remove cargo and ship parts from the wreck first.",
+        "Press M and scrape the whole hull.",
+        "Press Right Alt + W to break the bare wreck apart.",
+        "Press Right Alt + S to dissolve the pieces into boxes.",
+        "Have these boxes refined at a station with a refinery.",
+        "Hand in what the order wants, and sell the rest where prices are best."
+      ],
+      "mistakes": [
+        "Choosing a wreck that is too large: a MOTH breaks ships up to the size of a 600i.",
+        "Giving up when a refinery hands you empty boxes: look in the station's storage for the goods.",
+        "Forgetting to watch for other ships while you work."
+      ],
+      "next": "With a Reclaimer you can break wrecks of any size. It costs about 30 million aUEC, so test it with friends first.",
+      "opens": [],
+      "go": {
+        "screen": "salvage",
+        "params": {
+          "tab": "goods"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Kabutopz: salvage with a rented MOTH",
+          "url": "https://www.youtube.com/watch?v=6nJ9LawYbaU",
+          "date": "2026-09-17",
+          "patch": "4.10.1"
+        },
+        {
+          "title": "Video by Fabio Ponta: Reclaimer and MOTH compared",
+          "url": "https://www.youtube.com/watch?v=DDxUM9v89co",
+          "date": "2026-09-18",
+          "patch": "4.10"
+        },
+        {
+          "title": "Star Citizen Wiki: Salvage",
+          "url": "https://starcitizen.tools/Salvage",
+          "date": "2026-11-25",
+          "patch": null
+        },
+        {
+          "title": "SC Quick Guides: salvaging",
+          "url": "https://scquickguides.com/guides/salvaging/",
+          "date": null,
+          "patch": "5.0.0"
+        },
+        {
+          "title": "UEX price reports: Construction Materials",
+          "url": "https://uexcorp.space/commodities/info?name=construction-materials",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Salvager Needed (Lrg. Supply of RMC / UCM / Components)",
+          "from": "Adagio Holdings",
+          "system": null
+        },
+        {
+          "title": "Salvager Needed (Lrg. Special Order of RMC / UCM / Components)",
+          "from": "Adagio Holdings",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "refuel-ships",
+      "name": "Refuel stranded ships",
+      "kind": "other",
+      "what": "The United Wayfarers Club sends you to ships without fuel. They pay for the fuel on top of the fee, which is about 24,000 aUEC for the first job.",
+      "needs": {
+        "money": 1010200,
+        "ship": "special",
+        "shipNames": [
+          "Starlite",
+          "MISC Starfarer"
+        ],
+        "rentable": false,
+        "gear": [],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 15,
+      "pays": null,
+      "risk": 2,
+      "riskWhy": "Players found the first jobs easy, but the club's guide in your Journal warns that a call can, very rarely, be a trap.",
+      "steps": [
+        "Buy a Starlite: one person can fly it.",
+        "At a station, press F1 and open the Landing app, also called Vehicle Maintenance Services.",
+        "Choose Manual and fill the fuel pods with hydrogen, which the first jobs need.",
+        "Open Contracts and accept \"UWC'S HIRING REFUELERS\".",
+        "Fly to the marked ship and press M for refuel mode.",
+        "Press Right Alt + N to ask the ship to dock with you.",
+        "Open Pod Management, choose a pod and set a slow flow.",
+        "Open the nozzle, and close it when the tank is full."
+      ],
+      "mistakes": [
+        "Buying a MISC Starfarer for this first: it costs 12.6 million aUEC.",
+        "Mixing up the fuels: each pod holds only one kind, hydrogen or quantum fuel.",
+        "Pumping too fast: fuel spills into space, and the nozzle breaks.",
+        "Looking for a Starlite in every ship shop: players found it only in Lorville and at Levski, a base in the Nyx system."
+      ],
+      "next": "Whole convoys follow: about 26,000 aUEC for URGENT CONVOY REFUEL and, at a high rank, 111,500 for CRITICAL FLEET REFUEL. Do not count on videos that promise 5 million an hour: they are from May.",
+      "opens": [],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "refuel"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Star Citizen Wiki: Refueling",
+          "url": "https://starcitizen.tools/Refueling",
+          "date": "2026-06-07",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: Starlite",
+          "url": "https://starcitizen.tools/Starlite",
+          "date": "2026-11-26",
+          "patch": null
+        },
+        {
+          "title": "Cornerstone item finder: where the Starlite is sold",
+          "url": "https://finder.cstone.space/ShipShops1/6c44bcd6-d4c4-41c7-8939-a576e3aa9482",
+          "date": "2026-11-13",
+          "patch": null
+        },
+        {
+          "title": "The game's own English texts, 5.0",
+          "url": "https://github.com/Azharran/sc-unpacked-data",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "MSI player handbook: refuelling",
+          "url": "https://mavericksabreindustries.com/guides/refuelling/",
+          "date": "2026-11-14",
+          "patch": null
+        },
+        {
+          "title": "Citizen Starter Guide: refueling contract finder",
+          "url": "https://citizen-starter-guide.com/star-citizen-refueling-contract-finder/",
+          "date": "2026-12-19",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Citizen Starter Guide: how to make money",
+          "url": "https://citizen-starter-guide.com/how-to-make-money-star-citizen/",
+          "date": "2026-12-14",
+          "patch": null
+        },
+        {
+          "title": "Video by Kabutopz: refuelling for money in 4.8",
+          "url": "https://www.youtube.com/watch?v=Ao62DW0b-WE",
+          "date": "2026-05-31",
+          "patch": "4.8"
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "UWC'S HIRING REFUELERS",
+          "from": "United Wayfarers Club",
+          "system": null
+        },
+        {
+          "title": "URGENT CONVOY REFUEL",
+          "from": "United Wayfarers Club",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "group-bounties",
+      "name": "Hunt big targets as a group",
+      "kind": "ship combat",
+      "what": "Extreme bounties end with a fight against a very large warship and pay about 448,000 aUEC, which the group shares.",
+      "needs": {
+        "money": 43600,
+        "ship": "fighter",
+        "shipNames": [
+          "Buccaneer",
+          "Avenger Stalker",
+          "Arrow",
+          "Gladius"
+        ],
+        "rentable": true,
+        "gear": [],
+        "rank": {
+          "with": "Bounty Hunters Guild",
+          "name": "Probationary Guild Member"
+        }
+      },
+      "crew": "friends",
+      "minutes": 50,
+      "pays": null,
+      "risk": 5,
+      "riskWhy": "The game itself warns that you and your ship will not survive this without help.",
+      "steps": [
+        "Earn the first three tracker permits of the Bounty Hunters Guild: 500, 1,000 and 2,500 aUEC.",
+        "Gather friends with fighting ships before you accept.",
+        "Press F1, open Contracts and find Reclusive Bounty, Extreme Risk.",
+        "Share the job with everyone in the group.",
+        "Fly to the marked place and stay together.",
+        "Destroy the smaller ships that attack in waves.",
+        "Wait until the large ship appears and attack it together.",
+        "Repair and reload before the next bounty."
+      ],
+      "mistakes": [
+        "Going alone because an October video did it: that pilot walked in through an open lift.",
+        "Forgetting to share the job: only those who have it are paid.",
+        "Arriving one by one instead of together."
+      ],
+      "next": "Tactical Strike Group Needed pays about 2,865,000 aUEC, but the game's files plan more than five hours for it.",
+      "opens": [],
+      "go": {
+        "screen": "missions",
+        "params": {
+          "q": "Reclusive Bounty"
+        }
+      },
+      "sources": [
+        {
+          "title": "Lists taken from the game's files, 5.0",
+          "url": "https://github.com/voidput/sc-gamedata-dumps",
+          "date": "2026-12-23",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Manni Plays: an extreme bounty alone",
+          "url": "https://www.youtube.com/watch?v=8iwYB3tRJCc",
+          "date": "2026-10-24",
+          "patch": null
+        },
+        {
+          "title": "Official help: Missions and contracts",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360008918933-Missions-and-Contracts",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Star Citizen Wiki: RSI Discovery Month (29 known payments, before 5.0)",
+          "url": "https://starcitizen.tools/RSI_Discovery_Month",
+          "date": "2026-11-15",
+          "patch": null
+        }
+      ],
+      "sure": "medium",
+      "jobs": [
+        {
+          "title": "Reclusive Bounty: (target) | Extreme Risk",
+          "from": "Bounty Hunters Guild",
+          "system": null
+        }
+      ]
+    },
+    {
+      "id": "bulk-trading",
+      "name": "Trade with a giant freighter",
+      "kind": "trading",
+      "what": "With this much space, small gains per box add up: at December prices, about 400 SCU (cargo units) of Iodine would earn 1.3 million aUEC, and 20 million worth of Titanium 3.3 million.",
+      "needs": {
+        "money": 11420000,
+        "ship": "cargo",
+        "shipNames": [
+          "MISC Hull B",
+          "Caterpillar",
+          "MISC Hull C",
+          "C2 Hercules Starlifter",
+          "Ironclad"
+        ],
+        "rentable": false,
+        "gear": [
+          "MaxLift Tractor Beam"
+        ],
+        "rank": null
+      },
+      "crew": "either",
+      "minutes": 90,
+      "pays": {
+        "low": 1329900,
+        "high": 3314900,
+        "per": "round",
+        "from": "worked out from prices",
+        "date": "2026-12-23",
+        "patch": "5.0.0"
+      },
+      "risk": 4,
+      "riskWhy": "The goods are your own money, so one accident can wipe out millions.",
+      "steps": [
+        "Save enough to lose a full load and still go on.",
+        "Buy a MISC Hull B first and a bigger ship later.",
+        "Enter your cargo space and money under Trade runs in the helper.",
+        "Check the stock at the start and the demand at the end.",
+        "Buy the goods and load them.",
+        "Stay in Stanton, or travel to Pyro only with guards.",
+        "Sell, and keep the rest for another place if the price drops."
+      ],
+      "mistakes": [
+        "Trusting automatic loading on a MISC Hull C: a player still met trouble with it on 22 December.",
+        "Buying more than the other place wants: the rest stays in your hold.",
+        "Carrying all your money in one ship."
+      ],
+      "next": "Compare with Red Wind's jobs for a Master: they pay similar sums, and the cargo is not your money.",
+      "opens": [
+        "red-wind-to-master"
+      ],
+      "go": {
+        "screen": "trade",
+        "params": {}
+      },
+      "sources": [
+        {
+          "title": "UEX price reports: Iodine",
+          "url": "https://uexcorp.space/commodities/info?name=iodine",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "UEX price reports: Titanium",
+          "url": "https://uexcorp.space/commodities/info?name=titanium",
+          "date": "2026-12-23",
+          "patch": null
+        },
+        {
+          "title": "Official help: Cargo missing after a crash",
+          "url": "https://support.robertsspaceindustries.com/hc/en-us/articles/360021254614-Cargo-Missing-After-Crash",
+          "date": "2026-07-27",
+          "patch": null
+        },
+        {
+          "title": "Video by CheckPoint-Z Gaming: 11 cargo jobs with a Hull C in 5.0",
+          "url": "https://www.youtube.com/watch?v=er8nQa2TW8E",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Video by Captain Deadwake: hauling and trading with a Hull C",
+          "url": "https://www.youtube.com/watch?v=t5QzBPS51xo",
+          "date": "2026-12-10",
+          "patch": "5.0.0"
+        },
+        {
+          "title": "Official list of hotfixes for Alpha 5.0, with player comments",
+          "url": "https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/star-citizen-alpha-5-0-live-hotfix-central",
+          "date": "2026-12-22",
+          "patch": "5.0.0"
+        }
+      ],
+      "sure": "medium"
+    }
+  ]
+}

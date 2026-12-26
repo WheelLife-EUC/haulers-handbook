@@ -1,0 +1,99 @@
+{
+  "keys": {
+    "mobiglas": { "action": "Open or close the mobiGlas", "keys": ["F1"] },
+    "inventory": { "action": "Open or close the inventory", "keys": ["I"] },
+    "ping": { "action": "Radar ping", "keys": ["Tab"] },
+    "mode": { "action": "Next industrial mode, such as mining or salvage", "keys": ["M"] },
+    "fire": { "action": "Fire the mining laser", "keys": ["Left Mouse"] },
+    "power": { "action": "More or less laser power", "keys": ["Mouse Wheel"] },
+    "collect": { "action": "Switch mining laser", "keys": ["Left Alt", "Left Mouse"] },
+    "tool": { "action": "Take out the gadget", "keys": ["5"] },
+    "turn": { "action": "Hand mining: more or less laser power", "keys": ["Left Alt", "Mouse Wheel"] },
+    "take": { "action": "Use what you look at", "keys": ["F"] },
+    "scrape": { "action": "Fire the chosen salvage tools", "keys": ["Left Mouse"] },
+    "break": { "action": "Fire the fracturing tool", "keys": ["Right Alt", "W"] },
+    "dissolve": { "action": "Fire the disintegration tool", "keys": ["Right Alt", "S"] }
+  },
+  "ship": {
+    "roc-mining": [1], "ship-mining-rented": [1], "crew-mining": [2], "rented-salvage-ship": [1, 2], "salvage-claims": [], "crew-salvage": [1], "covalex-hauls-stanton": [1], "trial-hauls-pyro": [1], "red-wind-to-master": [2],
+    "trading-250k": [1], "bulk-trading": [2], "refuel-ships": [1]
+  },
+  "carried": { "roc-mining": { "1": "Rent a ROC.", "2": "Drive the ROC onto the cargo deck of your {ship}." } },
+  "ways": {
+    "roc-mining": {
+      "round": "for a full one", "line": "ROC: a small mining vehicle",
+      "steps": [
+        { "draw": "fly", "big": "Rent a ROC", "get": true, "of": [1] },
+        { "draw": "crate", "way": "up", "big": "Drive it aboard", "small": "into the hold", "of": [2] },
+        { "draw": "fly", "big": "Fly to Ita", "to": { "place": "Ita", "system": "Stanton" }, "of": [3], "also": ["Ita is cold, so you need no heat gear, and its outposts buy the gems."] },
+        { "draw": "find", "big": "Find the rocks", "small": "hold {ping}, let go", "keys": ["ping"], "of": [4] },
+        { "draw": "beam", "big": "Heat, then collect", "small": "{mode}, {power}, {collect}", "keys": ["mode", "fire", "power", "collect"], "of": [5, 6, 7] },
+        { "draw": "crate", "way": "down", "big": "Sell the gems", "small": "HDMS-Ryder, Ita", "to": { "place": "HDMS-Ryder, Ita", "system": "Stanton" }, "of": [8] }
+      ]
+    },
+    "hand-mined-gems": {
+      "round": "for one order", "line": "With a cheap hand tool, in caves",
+      "steps": [
+        { "draw": "crate", "way": "up", "big": "Buy the tools", "get": true, "keys": ["inventory"], "of": [1, 2] },
+        { "draw": "take", "big": "Take the order", "small": "{mobiglas}, Contracts, Collection", "keys": ["mobiglas"], "of": [3, 4] },
+        { "draw": "fly", "big": "Fly to a cave", "small": "the journal says where", "keys": ["mobiglas"], "of": [5, 6] },
+        { "draw": "beam", "big": "Heat, then collect", "small": "{tool}, {turn}, {take}", "keys": ["tool", "fire", "turn", "take"], "of": [7, 8] },
+        { "draw": "crate", "way": "down", "big": "Hand them in", "small": "the elevator the job names", "keys": ["take"], "of": [9] }
+      ]
+    },
+    "rented-salvage-ship": {
+      "round": "for one job", "line": "The hull becomes RMC, a building material",
+      "steps": [
+        { "draw": "fly", "big": "Rent a Fortune", "get": true, "of": [1, 2] },
+        { "draw": "take", "big": "Take the job", "small": "{mobiglas}, Contracts, Salvage", "keys": ["mobiglas"], "of": [3] },
+        { "draw": "fly", "big": "Fly to the wreck", "small": "it is marked", "of": [4] },
+        { "draw": "beam", "big": "Scrape the hull", "small": "{mode}, {scrape}", "keys": ["mode", "scrape"], "of": [5, 6, 7] },
+        { "draw": "crate", "way": "down", "big": "Hand in the RMC", "small": "the elevator the job names", "of": [8] }
+      ]
+    },
+    "salvage-claims": {
+      "round": "for 16 SCU of RMC", "line": "A claim: the right to strip one wreck",
+      "steps": [
+        { "draw": "fly", "big": "Rent a Fortune", "get": true, "of": [], "also": ["Rent a MISC Fortune, or take your own salvage ship."] },
+        { "draw": "take", "big": "Buy a claim", "small": "{mobiglas}, Contracts, Salvage", "keys": ["mobiglas"], "of": [1, 2] },
+        { "draw": "fly", "big": "Fly to the wreck", "small": "it is marked", "of": [3] },
+        { "draw": "crate", "way": "up", "big": "Take cargo and parts", "small": "with a tractor beam", "of": [4] },
+        { "draw": "beam", "big": "Scrape the hull", "small": "{mode}, {scrape}", "keys": ["mode", "scrape"], "of": [5, 6] },
+        { "draw": "crate", "way": "down", "big": "Sell the RMC", "small": "tab Sell", "tab": "sell", "of": [7, 8], "instead": { "7": "Sell the RMC where the tab Sell shows the best price." } }
+      ]
+    },
+    "ship-mining-rented": {
+      "round": null, "line": "Golem: a small mining ship",
+      "steps": [
+        { "draw": "fly", "big": "Rent a Golem", "get": true, "of": [1] },
+        { "draw": "fly", "big": "Fly to Cellin", "to": { "place": "Cellin", "system": "Stanton" }, "of": [2] },
+        { "draw": "find", "big": "Find the rocks", "small": "hold {ping}, let go", "keys": ["ping"], "of": [3] },
+        { "draw": "beam", "big": "Crack, then collect", "small": "{mode}, {power}, {collect}", "keys": ["mode", "fire", "power", "collect"], "of": [4, 5, 6, 7] },
+        { "draw": "refinery", "big": "Have it refined", "small": "tab Refine", "tab": "refine", "of": [8] },
+        { "draw": "crate", "way": "down", "big": "Sell it", "small": "tab Refine, who buys it", "tab": "refine", "of": [9] }
+      ]
+    },
+    "crew-salvage": {
+      "round": "for one large order", "line": "MOTH: a salvage ship for big wrecks",
+      "steps": [
+        { "draw": "fly", "big": "Rent a MOTH", "get": true, "of": [1] },
+        { "draw": "take", "big": "Take a large order", "small": "{mobiglas}, Contracts, Collection", "keys": ["mobiglas"], "of": [2] },
+        { "draw": "crate", "way": "up", "big": "Take cargo and parts", "small": "with a tractor beam", "of": [3] },
+        { "draw": "beam", "big": "Scrape, then break it", "small": "{mode}, {break}, then {dissolve}", "keys": ["mode", "scrape", "break", "dissolve"], "of": [4, 5, 6] },
+        { "draw": "refinery", "big": "Have the boxes refined", "small": "tab Refine", "tab": "refine", "of": [7] },
+        { "draw": "crate", "way": "down", "big": "Hand in and sell", "small": "tab Sell", "tab": "sell", "of": [8] }
+      ]
+    },
+    "crew-mining": {
+      "round": null, "line": "MOLE: a mining ship for a crew",
+      "steps": [
+        { "draw": "fly", "big": "Rent a MOLE", "get": true, "of": [1, 2] },
+        { "draw": "fly", "big": "Give friends a seat", "small": "one laser each", "of": [3] },
+        { "draw": "find", "big": "Find the rocks", "small": "hold {ping}, let go", "keys": ["ping"], "of": [4, 5], "instead": { "4": "Look up Stileron or Riccite on the tab Ores." } },
+        { "draw": "beam", "big": "Crack it together", "small": "stay in the green zone", "keys": ["mode", "fire", "power", "collect"], "of": [6, 7] },
+        { "draw": "refinery", "big": "Have it refined", "small": "tab Refine", "tab": "refine", "of": [8] },
+        { "draw": "crate", "way": "down", "big": "Sell it", "small": "tab Refine, who buys it", "tab": "refine", "of": [8] }
+      ]
+    }
+  }
+}
