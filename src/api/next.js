@@ -7,7 +7,8 @@ const { repPlan, waysUp } = require('../data/rep');
 const { HOME } = require('../data/worth');
 const { first: firstOf, settle, taskOf } = require('../data/first');
 const { take, give } = require('../data/sold');
-const { keyOf, headlineOf } = require('../data/travel');
+const { keyOf, headlineOf, LED } = require('../data/travel');
+const { wayOfJob } = require('../data/inside');
 const { options, DAY } = require('./shape');
 const { autoLoad } = require('../data/trade');
 
@@ -288,7 +289,7 @@ module.exports = (ctx) => {
       const go = w ? { screen: ['mining', 'salvage'].includes(w.kind) ? 'mine' : 'jobs', params: { tab: ['mining', 'salvage'].includes(w.kind) ? 'start' : 'ways', way: w.id } } : { screen: 'progress', params: { tab: 'goal', id: g.id } };
       const short = new Map((w ? ctx.coach.list(w.id) : []).filter((s) => s.big).map((s) => [s.text, s]));
       const extra = (s) => ({ keys: [], ...(s && { small: s.small, keys: s.keys, sign: signOf(s), go: s.go }) });
-      return { title: g.title, goal: g.id, steps: g.steps.map((s) => ({ id: s.id, title: s.head, how: s.tips ?? [], ...extra(short.get(s.text)), done: s.done, optional: !!s.optional })), go };
+      return { title: g.title, goal: g.id, steps: g.steps.map((s) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 ? s.finds[0].how : [])], ...extra(short.get(s.text)), done: s.done, optional: !!s.optional })), go };
     },
     /** Whoever changes the star system gets a flight more or less, so a tick belongs to what the step is and not to its number. */
     job({ id, way }) {
@@ -302,6 +303,7 @@ module.exports = (ctx) => {
       const steps = inOrder(drawn.map((s, i) => ({ title: s.big, how: s.small ? [s.small] : [], keys: [], sign: signOf(s), key: keyOfStep(s, i) })), way?.done ?? []).map((s, i) => ({ ...s, done: s.done || i <= behind }));
       const now = steps.findIndex((s) => !s.done);
       if (job && now >= 0) Object.assign(steps[now], inGame(job, drawn[now]));
+      if (now >= 0) steps[now] = onFoot(steps[now], job?.todo ?? null, drawn[now]);
       return { title: m.title, steps, ...(job && { tracked: true }), go: { screen: 'jobs', params: { tab: 'job', id } } };
     },
   };
@@ -309,6 +311,11 @@ module.exports = (ctx) => {
   function inGame({ step, todo }, { draw, way }) {
     if (todo?.left > 0 && HANDS_OVER.test(todo.verb) && draw === 'crate' && way === 'down') return { title: `${todo.verb} ${todo.left}${todo.have ? ' more' : ''} ${todo.unit} of ${todo.what} ${todo.how} ${todo.place}`, how: todo.have ? [`${todo.have} of ${todo.all} delivered`] : [] };
     return step ? { how: [step] } : {};
+  }
+  /** The step where goods change hands, with the way on foot to that spot: of the place the game names, or else of the one in the briefing. */
+  function onFoot(s, todo, { draw, way, small }) {
+    const walk = todo ? todo.left > 0 && ctx.shop.foot(todo) : draw === 'crate' && way === 'down' && wayOfJob({ place: small, unit: 'SCU' });
+    return walk ? { ...s, how: [...s.how, ...walk.how, LED.words], keys: [...s.keys, ...LED.keys] } : s;
   }
   /** What a note says today: its steps and the one that is next. Null when none is left, or when nobody knows the thing any more. */
   function seen(note) {

@@ -6,7 +6,7 @@ const HOSTS = new Set([
   'saltscommand.com', 'scquickguides.com', 'scanz.space', 'star-compendium.com',
   'creativecommons.org', // the licence of the wiki's texts
   // Guides by players that the texts of "Guide me" name as sources. Sites that sell help in the game, or things for it, stay out.
-  'starcitizenfreefly.com', 'starcitizenhelp.com', 'citizen-starter-guide.com', 'dayonecitizen.com', 'beacon-mag.com', 'gamersbynight.com', 'mavericksabreindustries.com', 'atlasreeve.com',
+  'docs.sc', 'jumpguide.space', 'everark-sc.com', 'citadelsc.com', 'thexboxhub.com', 'starcitizenfreefly.com', 'starcitizenhelp.com', 'citizen-starter-guide.com', 'dayonecitizen.com', 'beacon-mag.com', 'gamersbynight.com', 'mavericksabreindustries.com', 'atlasreeve.com',
 ]);
 // On GitHub anybody can put up anything, so there it is these two projects and this helper's own page, and no more.
 const OWN = require('../package.json').homepage ?? null; // where this helper itself is given away, and where its makers can be told what is wrong

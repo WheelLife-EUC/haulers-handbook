@@ -324,3 +324,7 @@ test('the list lights the first job that can be taken, not one that cannot', { s
   }
   assert.ok(met.has('later') && met.has('none'), [...met].join()); const first = (await open('jobs?tab=all', PLAY)).data.rows[0].uuid; assert.equal((await open(`jobs?tab=all&id=${first}`, PLAY)).data.id, first, 'one that was picked stays');
 });
+test('the job one is on leads from the ship to the cargo area of the place it names', { skip }, async () => {
+  const page = await open('jobs?tab=job', PLAY); assert.match(page.text, /Cargo area at Area 18/); assert.doesNotMatch(page.text, /big platform with a screen/, 'folded until somebody wants it');
+  await page.press('Cargo area at Area 18'); assert.match(page.text, /inside the hangar you land in.*big platform with a screen beside it/);
+});

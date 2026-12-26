@@ -1,4 +1,5 @@
 // One goal: what one has to do now, how it is done, what to bring. A goal nobody has begun says first what it is.
+import { findFold } from './shared-foot.mjs';
 import { answer, block, button, buttons, card, empty, facts, h, kept, link, links, main, num, numberField, pick, picture, plural, rows, shop, small, steps, stones, texts, textField, tiles, way, wayTo } from '../parts/index.mjs';
 import { drawn } from './shared-gear.mjs';
 import { doneOf, fiveOf, goalBy, hangarNow, headOf, isOver, isOwn, looksOf, needs, nthOf, pathOf, sizeOf, sourceOf, tickOff, tooLong, wantsOf } from './shared-progress-2.mjs';
@@ -47,11 +48,11 @@ const warned = (all) => all.map((words) => ({ sign: 'warn', tone: 'care', words 
 const dangers = (goal, step) => step.warnings ?? goal.warnings?.filter((w) => DEADLY.test(w) && !goal.steps.some((s) => s.warnings?.includes(w))) ?? [];
 /** How a step is done: its whole text without the words that are the headline, and its hints. A rank shows its ladder instead. */
 function how(view, goal, step, track, title = null) {
-  const more = step.text.startsWith(step.head) ? step.text.slice(step.head.length).replace(/^[\s.,:;]+/, '') : step.text; const says = more ? more[0].toUpperCase() + more.slice(1) : null; const hints = step.tips ?? []; const danger = goal.begun ? dangers(goal, step) : [];
+  const more = step.text.startsWith(step.head) ? step.text.slice(step.head.length).replace(/^[\s.,:;]+/, '') : step.text; const says = more ? more[0].toUpperCase() + more.slice(1) : null; const hints = step.tips ?? []; const finds = step.finds ?? []; const danger = goal.begun ? dangers(goal, step) : [];
   if (track) { const have = track.rep ?? null; const at = have == null ? null : track.ranks.findLast((r) => have >= r.min)?.min ?? null; return card({ title: title ?? 'How far you are', size: 'l', number: have == null ? null : num(have), unit: have == null ? null : `of ${num(step.need)} points`, says: have == null ? 'Not known yet' : null, line: have == null ? 'This ticks itself off once the helper knows your rank.' : have < step.need ? `${num(step.need - have)} points to go` : 'Your rank says so. You can change it under Ranks.', parts: texts(hints, { kind: 'dots' }),
     sideTitle: have == null ? 'Press the rank you have' : 'Your rank', side: pick({ about: `Your rank with ${track.faction}`, look: 'rows', value: at, rows: track.ranks.map((r) => ({ value: r.min, words: r.name, count: r.min })), onpick: (min) => view.call('setRep', track.id, min) }) }); }
-  if (!says && !hints.length && !danger.length && !title) return null;
-  return card({ title: title ?? 'How to do it', size: 'l', line: says, parts: [texts(hints, { kind: 'dots' }), danger.length > 0 && (step.warnings ? facts(warned(danger)) : block({ title: 'In this goal', level: 3, parts: facts(warned(danger)) }))], side: picture({ name: looksOf(goal).photo, dim: true }) });
+  if (!says && !hints.length && !finds.length && !danger.length && !title) return null;
+  return card({ title: title ?? 'How to do it', size: 'l', line: says, parts: [texts(hints, { kind: 'dots' }), ...finds.map((f) => findFold(f, step)), danger.length > 0 && (step.warnings ? facts(warned(danger)) : block({ title: 'In this goal', level: 3, parts: facts(warned(danger)) }))], side: picture({ name: looksOf(goal).photo, dim: true }) });
 }
 const gets = (goal, { size = 'l', title = 'What you get' } = {}) => goal.rewards?.length > 0 && card({ title, size, parts: texts(goal.rewards, { kind: 'dots' }), side: picture({ name: looksOf(goal).photo, dim: true }) });
 

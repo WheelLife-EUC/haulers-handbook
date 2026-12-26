@@ -8,6 +8,7 @@ const { norm } = require('../data/text');
 const { question } = require('../data/search');
 const { GUIDES, guideUrl, pieces, CREDIT, LICENCE } = require('../data/guides');
 const { reason } = require('../data/sources');
+const { planOf } = require('../data/inside');
 const { row, options, DAY, canBuy, canSell } = require('./shape');
 
 const STATUS_FRESH = 2 * 60000;
@@ -85,6 +86,12 @@ module.exports = (ctx) => {
       ...lists, guided, gearShops: shopsOf(lists), step: stepAt(p, now?.job, { spell: known().spell, system: now?.place?.system }), goals: goalsAt(p),
     };
   }
+  /** The way on foot to where the job on hand wants its goods, `todo` as first() has it: { place, name, how, plan }. Null where nobody described it. */
+  function footOf(todo) {
+    const { place = null, unit = null } = options(todo);
+    const walk = ctx.shop.foot({ place, unit });
+    return walk && { place, name: walk.name, how: walk.how, plan: planOf(place) };
+  }
   /** Each pair of linked systems once. */
   function jumps() {
     const seen = new Set();
@@ -134,5 +141,5 @@ module.exports = (ctx) => {
     return age >= 0 && age < STATUS_FRESH ? status : (asking ??= askStatus());
   }
 
-  return { api: { places, place, jumps, guides, guide, reading, setReading, serverStatus } };
+  return { api: { places, place, footOf, jumps, guides, guide, reading, setReading, serverStatus } };
 };

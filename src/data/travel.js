@@ -143,6 +143,7 @@ function createMap({ places, drives }, listed = []) {
 const { answers } = require('./coach/howto.json');
 const keysFor = (help, ...actions) => { const { keys } = answers.find((a) => a.id === help); return actions.map((action) => keys.find((k) => k.action === action)); };
 const [MAP, ROUTE, INSIDE] = keysFor('use-the-map', 'Map', 'Plan a route', 'Map of the place I am in');
+const LED = { words: `Press ${MAP.keys}, then ${INSIDE.keys}, for the map of the place. It can guide you there.`, keys: [MAP, INSIDE] };
 const [NAV, START] = keysFor('quantum-travel', 'Switch travel mode on or off', 'Start the jump');
 const [OPEN] = keysFor('fly-to-another-system', 'Open the jump point');
 const [ASK, GEAR, SINK] = keysFor('land', 'Ask for a landing spot', 'Landing gear', 'Land by itself');
@@ -241,26 +242,27 @@ function dealStep(does, lines, { kind = null, here = false, walk = null, photo =
   const led = lines.length > 0 && (here || kind === 'Station' || kind === 'City');
   const where = [...Map.groupBy(lines, (l) => l.counter)].map(([counter, l]) => `${counter ? `${counter}: ` : ''}${l.map(thingWords).join(', ')}`).join('. ');
   return step(does, `${{ sell: 'Sell', buy: 'Buy', rent: 'Rent' }[does]} ${IN[kind]?.[0] ?? 'there'}`, [
-    ...(walk?.how ?? [building && !other && `It is in ${building}.`]), led && `Press ${MAP.keys}, then ${INSIDE.keys}, for the map of the place. It can guide you there.`, ...(gone ? [gone] : how),
-  ], help, [...(led ? [MAP, INSIDE] : []), ...keys.filter((k) => /^Use /.test(k.action))], { way: where || null, lines, photo, plan });
+    ...(walk?.how ?? [building && !other && `It is in ${building}.`]), led && LED.words, ...(gone ? [gone] : how),
+  ], help, [...(led ? LED.keys : []), ...keys.filter((k) => /^Use /.test(k.action))], { way: where || null, lines, photo, plan });
 }
 /** Bought cargo on board: by itself where the station does that (`loading`), else by hand. */
-function loadStep({ kind = null, boxes = null, loading = null }) {
+function loadStep({ kind = null, boxes = null, loading = null, walk = null }) {
   if (loading) return step('load', 'The station loads it', [`It takes ~${minutesOf(loading.seconds)} and costs ${about(loading.fee)} aUEC.`], 'buy-and-load-cargo', [], { loading });
   const beam = kind === 'Outpost';
-  return step('load', boxes === 1 ? 'Load the box by hand' : `Load ${boxes ?? 'the'} boxes by hand`, [beam ? 'Load the boxes with your tractor beam: outposts do not do it for you.' : 'Bring the boxes up with the freight elevator and load them.'],
+  return step('load', boxes === 1 ? 'Load the box by hand' : `Load ${boxes ?? 'the'} boxes by hand`, [...(walk?.how ?? []), beam ? 'Load the boxes with your tractor beam: outposts do not do it for you.' : 'Bring the boxes up with the freight elevator and load them.'],
     beam ? 'use-tractor-beam' : 'use-freight-elevator', beam ? keysFor('use-tractor-beam', 'Grab', 'Closer or further away') : keysFor('use-freight-elevator', 'Use the screen'), { loading: null });
 }
 /** Something that the player left in another place comes along first. */
-function fetchStep({ short, kind, flight }, lines) {
+function fetchStep({ short, kind, flight, walk = null }, lines) {
   const cargo = lines.some((l) => l.cargo);
   const far = flight?.here ? 'right here' : flight?.seconds == null ? null : `${minutesOf(flight.seconds)}${flight.jumps ? ' and one jump' : ''} from here`;
   return step('load', `Fetch ${lines.length > 1 ? 'them' : 'it'} ${IN[kind]?.[1] ?? 'at'} ${short}`, [
-    `${[lines.filter((l) => l.name).map(thingWords).join(', '), far].filter(Boolean).join(', ')}.`.replace(/^\.$/, '').replace(/^./, (c) => c.toUpperCase()), cargo ? 'Bring the boxes up with the freight elevator and load them.' : 'Press F at a Storage Access kiosk in your room, a hangar or a station.',
+    `${[lines.filter((l) => l.name).map(thingWords).join(', '), far].filter(Boolean).join(', ')}.`.replace(/^\.$/, '').replace(/^./, (c) => c.toUpperCase()), ...(cargo && walk ? walk.how : []), cargo ? 'Bring the boxes up with the freight elevator and load them.' : 'Press F at a Storage Access kiosk in your room, a hangar or a station.',
   ], cargo ? 'use-freight-elevator' : 'store-and-move-things', cargo ? keysFor('use-freight-elevator', 'Use the screen') : keysFor('store-and-move-things', 'Use the kiosk'), { flight, lines });
 }
 /** Raw ore into the refinery. `sell` is the short name of the place that buys what comes back. */
-const refineStep = ({ method = null, back = null, sum = null, sell = null, ...ore }) => step('refine', 'Hand in the ore', [
+const refineStep = ({ method = null, back = null, sum = null, sell = null, ...ore }, walk = null) => step('refine', 'Hand in the ore', [
+  ...(walk?.how ?? []),
   `${method ? `At the refinery choose ${method}. ` : ''}Fee and time stand on the screen.`, 'Add a timer, so the helper tells you when it is done.', back && sell && `Then sell ${say(back)} SCU at ${sell.short}${sum ? `: ${about(sum)} aUEC` : ''}.`,
 ], 'refine-ore', keysFor('refine-ore', 'Use the terminal'), { refine: { ...ore, method, back, sum, sell } });
 /** The steps of a job as its page draws them. The flight to where it is offered stands before them already, and whoever takes it there has to know which one. */
@@ -299,7 +301,7 @@ function headlineOf(steps, stops) {
 const oreWords = ({ scu }) => `${scu ? `${say(scu)} SCU of` : 'your'} raw ore`;
 
 module.exports = {
-  several, thingOf, unsold, headlineOf, oreWords,
+  LED, several, thingOf, unsold, headlineOf, oreWords,
   source, readMap, createMap, driveTime, keyOf,
   counterOf, goSteps, landStep, beStep, rockStep, dealStep, loadStep, fetchStep, refineStep, jobSteps, headline, say, about, thingWords, minutesOf,
 };

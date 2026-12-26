@@ -593,3 +593,18 @@ test('the setting that was called follow means something else and keeps its valu
   const { a } = start({ settings: { follow: true } });
   assert.deepEqual([a.settings().hoverFollow, a.settings().follow, a.followed()], [true, undefined, null]);
 });
+
+test('the step where a job hands its goods over says where the cargo area is, when the briefing names the place', () => {
+  const { waySpot } = require('../src/data/inside');
+  const at = (small) => {
+    const { a, s } = start(); const { mission: about } = s.api;
+    s.api.mission = (id) => { const m = about(id); return m && { ...m, steps: DRAWN.with(2, { ...DRAWN[2], small }) }; };
+    a.follow({ kind: 'job', id: HAUL }); a.stepDone(); a.stepDone();
+    return a.followed().step;
+  };
+  const known = at('Port Tressler');
+  const walk = waySpot('Port Tressler', 'cargo').how;
+  assert.equal(known.title, 'Hand it over');
+  assert.deepEqual(known.how, ['Port Tressler', ...walk, 'Press F2, then 1, for the map of the place. It can guide you there.']);
+  assert.deepEqual(at('where the contract says').how, ['where the contract says'], 'an unnamed place is not guessed at');
+});

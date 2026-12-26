@@ -4,7 +4,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { ENDS, NEARLY, above, autoLoad, howMany, asOne, loadFor, waysOf, better, topWay, thinkTwice } = require('../data/trade');
 const stops = require('../data/stops');
-const { wayInside, photoOf, planOf } = require('../data/inside');
+const { wayInside, waySpot, photoOf, planOf } = require('../data/inside');
 const { counterOf, goSteps, landStep, beStep, rockStep, dealStep, loadStep, fetchStep, refineStep, jobSteps, headline, headlineOf, unsold, thingOf, oreWords, say, about, thingWords } = require('../data/travel');
 const { wayWords } = require('../data/steps');
 const { LISTS, stood, pricesOf, average, movedSince, againSince, whatCame, createHistory } = require('../data/history');
@@ -622,7 +622,7 @@ module.exports = (ctx) => {
     const loads = bought.filter((b) => b.line.cargo).map(({ g, x, line: { amount } }) => {
       const { box = null } = shipOf(shipId) ?? {};
       const boxes = x.boxes?.filter((n) => n <= (box ?? Infinity)) ?? null;
-      return loadStep({ kind, boxes: g.boxes ?? howMany(amount, boxes), loading: data().loads.has(x.terminalId) ? g.loading ?? autoLoad(amount, boxes, box) : null });
+      return loadStep({ kind, walk: waySpot(p ?? to.place, 'cargo'), boxes: g.boxes ?? howMany(amount, boxes), loading: data().loads.has(x.terminalId) ? g.loading ?? autoLoad(amount, boxes, box) : null });
     });
     const ore = s.refine ? refineryOf(s.refine, to) : null;
     const job = typeof s.job === 'string' ? ctx.api.mission?.(s.job) ?? null : null;
@@ -650,7 +650,7 @@ module.exports = (ctx) => {
       steps: [
         ...(isHere ? [] : goSteps(legsTo(to, area ? ctx.shop.short(to.place) : short, here, shipId).map((l, i, { length }) => (own && i === length - 1 ? { ...l, area: area.name } : l)))), ...(lands ? [landStep(kind, { stored: cargo, open: !!by })] : []),
         ...deals.flatMap((does) => [dealStep(does, lines[does], { kind, here: isHere, ...onFoot(lines[does]), why: lines[does].length || waiting() ? null : left[0]?.why ?? 'no', least: left[0]?.least }), ...(does === 'buy' ? loads : [])]),
-        ...(ore ? [refineStep(ore)] : []), ...jobs, ...(by ? [rockStep(by)] : busy || jobs.length || lands ? [] : [beStep(!isHere && !!p)]),
+        ...(ore ? [refineStep(ore, waySpot(p ?? to.place, 'refinery'))] : []), ...jobs, ...(by ? [rockStep(by)] : busy || jobs.length || lands ? [] : [beStep(!isHere && !!p)]),
       ],
       stop: {
         ...point(spot), placeId: spot.placeId ?? null, short, kind: p?.kind ?? null, title, here: isHere, flight, sum: sumOf('sell'), cost: sumOf('buy') + sumOf('rent'), oldest: oldestOf(goods.map((l) => l.updatedAt)), tight: !ctx.shop.lands(to, shipId), left,
@@ -679,7 +679,7 @@ module.exports = (ctx) => {
       const flight = ctx.shop.flight(spot, { from: end, shipId });
       end = spot;
       const kind = ctx.shop.place(spot)?.kind ?? null;
-      return { kind, flight, step: fetchStep({ short: ctx.shop.short(spot.place), kind, flight }, goods.map(({ e, amount, stash = null, at = null }) => ({ kind: 'load', id: e.id, name: e.name, cargo: isCargo(e), amount, stash, at }))) };
+      return { kind, flight, step: fetchStep({ short: ctx.shop.short(spot.place), kind, flight, walk: waySpot(ctx.shop.place(spot) ?? spot.place, 'cargo') }, goods.map(({ e, amount, stash = null, at = null }) => ({ kind: 'load', id: e.id, name: e.name, cargo: isCargo(e), amount, stash, at }))) };
     });
     const [{ kind, flight, step: { title } }] = trips;
     return {

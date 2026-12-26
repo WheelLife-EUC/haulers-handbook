@@ -317,3 +317,9 @@ test('what is left of a name never says it wrong, and nearly everything is calle
   const { nearest, forWhat, much } = await import('../src/ui/pages/shared-places.mjs'); const view = { params: {}, me: { place: { system: 'Stanton' } }, settings: {} }; const best = { name: 'Shubin Mining Facility SCD-1', short: 'SCD-1', kind: 'Outpost', type: 'Outpost', system: 'Stanton', planet: 'Crusader', moon: 'Daymar', safe: true, minutes: 3, jumps: 0 }; assert.equal(nearest(view, { chosen: ['clinic'], all: 1, here: 1, best, systems: [{ name: 'Stanton', count: 1 }] }).say.lines[0], 'Outpost on Daymar, a moon of Crusader. Safe zone.');
   assert.equal(forWhat(['refinery', 'trade', 'shops', 'clinic', 'refuel', 'repair', 'habs', 'food']), 'Almost everything you need'); assert.equal(much({ amount: 3, name: 'CR-60' }), '3 CR-60'); assert.equal(much({ amount: 2, name: 'Combat Knife' }), '2 Combat Knives');
 });
+test('where things are: a few spots to pick from, the rest on a press, and the way to the picked one below', { skip }, async () => {
+  const page = await open('places?tab=place&id=id_city:1', { game: 'playing' }); const card = () => page.part('Where things are'); const chips = () => [...page.root.querySelectorAll('.spots .chip')].map((c) => c.textContent.trim());
+  assert.equal(chips().length, 4); assert.ok(chips().includes('Cargo area')); await page.press('Cargo area'); assert.match(card(), /The freight elevator is inside the hangar you land in/);
+  const more = Number(/Show (\d+) more/.exec(card())[1]); await page.press(`Show ${more} more`); assert.equal(chips().length, 4 + more); assert.doesNotMatch(card(), /Show \d+ more/);
+  await page.press('Hospital'); assert.match(card(), /Empire Health Services/); assert.doesNotMatch(card(), /freight elevator/); await page.again(); assert.match(card(), /Empire Health Services/, 'it stays on the way back');
+});

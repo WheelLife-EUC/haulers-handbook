@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { counterOf, several, thingWords } = require('../src/data/travel');
-const { wayInside } = require('../src/data/inside');
+const { wayInside, waySpot } = require('../src/data/inside');
 const howto = require('../src/data/coach/howto.json');
 const { createService } = require('../src/service');
 const { market, price, gear, AT, idOf, TERMINALS, NOW, DAY } = require('./market.cjs');
@@ -14,6 +14,8 @@ const kinds = (w) => w.steps.map((s) => s.kind);
 const texts = (w, kind) => w.lines.filter((l) => l.kind === kind).map((l) => l.text);
 /** From the hangar to a counter, as the steps of a way begin with it. */
 const walk = (place, counter) => [...wayInside({ place, counter }).how, 'Press F2, then 1, for the map of the place. It can guide you there.'];
+/** To the freight elevator of a place, which loading and fetching begin with. */
+const lift = (place) => waySpot(place, 'cargo').how;
 const step = (w, kind, n = 0) => w.steps.filter((s) => s.kind === kind)[n];
 /** Metal is cargo that four places buy, and Gun is gear that two shops buy. */
 const trade = (more = {}) => market({
@@ -201,7 +203,7 @@ test('things that lie elsewhere are fetched first', () => {
   const got = w.api.way({ stops: [{ place: AT.arc, system: S, sell: { [metal]: 12 } }], from: w.here });
   assert.deepEqual([kinds(got), got.stops.map((x) => x.short), got.seconds], [['load', 'route', 'fly', 'land', 'sell'], ['HUR-L1', 'ARC-L1'], 184 + 180]);
   const [fetch] = got.steps;
-  assert.deepEqual([fetch.title, fetch.how, fetch.help, fetch.flight.seconds, fetch.way], ['Fetch it at HUR-L1', ['12 SCU Metal, 3 min from here.', 'Bring the boxes up with the freight elevator and load them.'], 'use-freight-elevator', 184, null]);
+  assert.deepEqual([fetch.title, fetch.how, fetch.help, fetch.flight.seconds, fetch.way], ['Fetch it at HUR-L1', ['12 SCU Metal, 3 min from here.', ...lift('HUR-L1 Green Glade Station'), 'Bring the boxes up with the freight elevator and load them.'], 'use-freight-elevator', 184, null]);
   assert.deepEqual(fetch.lines.map((l) => [l.kind, l.name, l.amount, l.at, l.stash]), [['load', 'Metal', 12, NOW, w.api.stash()[0].id]]);
   assert.deepEqual([got.title, got.stops[1].title], ['Fetch 12 SCU Metal at HUR-L1', 'Fly to ARC-L1 and sell for 1,200 aUEC'], 'whoever follows the largest words has the goods with them');
   assert.deepEqual(kinds(w.api.way({ stops: [{ place: AT.arc, system: S, sell: { [metal]: 12 } }], from: w.here, fetch: false })), ['route', 'fly', 'land', 'sell'], 'the player has it already');
@@ -440,9 +442,10 @@ test('a refinery trip says the method, and where the ore is sold afterwards', ()
   assert.deepEqual([kinds(got), got.title], [['route', 'fly', 'land', 'refine'], 'Fly to ARC-L1 and hand in 20 SCU of raw ore']);
   const last = step(got, 'refine');
   assert.deepEqual([last.title, last.help], ['Hand in the ore', 'refine-ore']);
-  assert.deepEqual(last.how, ['At the refinery choose Dinyx Solventation. Fee and time stand on the screen.', 'Add a timer, so the helper tells you when it is done.', 'Then sell 9.27 SCU at Orison: ~1,576,000 aUEC.']);
+  const deck = waySpot('ARC-L1', 'refinery').how;
+  assert.deepEqual(last.how, [...deck, 'At the refinery choose Dinyx Solventation. Fee and time stand on the screen.', 'Add a timer, so the helper tells you when it is done.', 'Then sell 9.27 SCU at Orison: ~1,576,000 aUEC.']);
   assert.deepEqual([last.refine.method, last.refine.back, last.refine.sum, last.refine.sell.place, step(got, 'land').how.length], ['Dinyx Solventation', 9.27, 1575900, AT.cru, 2], 'the ship is stored, or the refinery does not find the ore');
-  assert.match(step(to({ id: idIn(w, 'Quantainium (Raw)'), amount: 20, method: 'Cormack' }), 'refine').how[0], /^At the refinery choose Cormack\./, 'the method that was chosen goes along');
+  assert.match(step(to({ id: idIn(w, 'Quantainium (Raw)'), amount: 20, method: 'Cormack' }), 'refine').how[deck.length], /^At the refinery choose Cormack\./, 'the method that was chosen goes along');
   assert.equal(w.api.way({ stops: [{ place: AT.arc, system: S, refine: { key: 'quantainium', scu: 20 } }], from: { place: AT.arc, system: S } }).title, 'Go to the refinery and hand in 20 SCU of raw ore');
 });
 
@@ -639,7 +642,7 @@ test('before the data is in there is a way, but nothing about it is known', () =
   const got = api.way({ stops: [{ place: AT.arc, system: S, sell: { metal: 5 } }], from: { place: AT.tdd, system: S } });
   assert.deepEqual([kinds(got), got.seconds, got.title, got.lines], [['route', 'fly', 'land', 'sell'], null, 'Fly to ARC-L1 and sell', []]);
   const load = (id) => step(api.way({ stops: [{ place: AT.arc, system: S, load: [{ id, count: 5, place: 'Orison', system: S }] }], from: { place: AT.tdd, system: S } }), 'load');
-  assert.deepEqual([load('commodity|metal').how, load('gun').how.length], [['Bring the boxes up with the freight elevator and load them.'], 1], 'no name, so no line that would say "5 null"');
+  assert.deepEqual([load('commodity|metal').how, load('gun').how.length], [[...lift('Orison'), 'Bring the boxes up with the freight elevator and load them.'], 1], 'no name, so no line that would say "5 null"');
   assert.equal(api.way({ stops: [{ place: AT.arc, system: S, buy: { metal: 5 } }], from: { place: AT.tdd, system: S } }).title, 'Fly to ARC-L1 and buy it', 'its name comes with the data');
   assert.deepEqual([step(got, 'sell').title, step(got, 'sell').how, step(got, 'sell').lines, got.stops[0].left], ['Sell there', [], [], []], 'that nobody buys it would be a guess');
 });

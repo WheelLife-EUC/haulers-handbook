@@ -3,6 +3,7 @@ const { isDeepStrictEqual } = require('node:util');
 const { findRoutes } = require('../data/trade');
 const { goalFrom, standOf, hangarClock, nextHangarWindows, hangarSync } = require('../data/goals');
 const { BUILT_IN } = require('../data/goals-builtin');
+const { findsOf } = require('../data/inside');
 const { titleFor, missionTips, rankJobs } = require('../data/missions');
 const { repPlan } = require('../data/rep');
 const { amount } = require('../data/worth');
@@ -78,7 +79,8 @@ module.exports = (ctx) => {
   /** Where one of them stands. The built-in ones keep their ticks in the notebook. */
   function standing(g) {
     const { ticks, started, touched } = book.get();
-    return standOf(g, { ticks: BUILT_IN.includes(g) ? ticks[g.id] ?? [] : null, ladder, started: started[g.id], touched: touched[g.id] });
+    const steps = g.steps.map((s) => { const finds = findsOf(g.id, s.id); return finds.length ? { ...s, finds } : s; });
+    return standOf({ ...g, steps }, { ticks: BUILT_IN.includes(g) ? ticks[g.id] ?? [] : null, ladder, started: started[g.id], touched: touched[g.id] });
   }
   const kitOf = ({ kit = [], pack }) => (pack ? ctx.coach.pack(pack).map(({ name, count, must }) => ({ ...ctx.thing(name, count), count, must })) : kit.map((name) => ctx.thing(name)));
   function goals() {

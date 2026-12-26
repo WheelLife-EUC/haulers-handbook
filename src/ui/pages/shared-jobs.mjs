@@ -1,6 +1,7 @@
 // What the two pages about jobs have in common: the few words by which a list tells one job from the next, the list "Open to you", and one job with everything about it, drawn on the right side the same way wherever it is opened.
 import { a, amount, and, answer, block, button, buttons, canDo, card, conditions, countedFrom, crates, empty, facts, few, fold, gauge, gauges, h, howOld, info, kept, left, link, links, main, minutes, note, now, num, pick, plural, rough, rows, sceneFor, OPEN_JOB, shortTitle, small, start, steps, system, tabs, tag, texts, thingOf, toggle, verdict } from '../parts/index.mjs';
 import { follow, overGame } from './shared-earn.mjs';
+import { footOf } from './shared-foot.mjs';
 import { drawingOf, given, luckOf, needOf } from './shared-progress-2.mjs';
 
 // --- Words ---
@@ -37,7 +38,7 @@ const slim = (m) => ({ uuid: m.uuid, title: m.title, from: m.from, net: m.net, r
 const isOn = (job, m) => !!job && (job.id === m.uuid || (job.title === m.title && job.from === m.from)); // the versions of a job stand in the lists as one
 const DECIDES = (c) => !['note', 'mind'].includes(c.state);
 /** What the game says about the job one is on, small enough to compare. */
-const nowOn = async (view, job) => { const next = await view.call('first'); return { step: job.step, done: job.done, total: job.total, endsAt: job.endsAt, todo: [next, ...next.more].find((x) => x.kind === 'job')?.job.todo ?? null }; };
+const nowOn = async (view, job) => { const next = await view.call('first'); const todo = [next, ...next.more].find((x) => x.kind === 'job')?.job.todo ?? null; return { step: job.step, done: job.done, total: job.total, endsAt: job.endsAt, todo, foot: todo?.left > 0 ? await view.call('footOf', todo) : null }; };
 
 /** Everything the right side says about one job. ask: the player opened it himself, so what only the web knows of it is looked up as well. */
 export async function jobOf(view, id, { ask = false } = {}) {
@@ -242,7 +243,7 @@ const part = ({ verb, have, all }) => `${num(have)} of ${num(all)} ${DONE[verb] 
 /** The job the player is on: what the game says of it, and the way to where its step happens. m is null for one that stands in no list. */
 export function onIt(view, { m, on, shown }) {
   const { todo } = on; const here = view.me.place?.place.split(',')[0]; const step = todo ? `${todo.verb} ${num(todo.left)} more ${todo.unit ? `${todo.unit} of ` : ''}${todo.what}${todo.place ? ` ${todo.how} ${todo.place}` : ''}` : on.step; const time = on.endsAt && (on.endsAt > now() ? `${left(on.endsAt - now())} left` : 'Its time is up.');
-  return { state: 'yes', words: 'You are on this job', lines: [step && `${step}.`, !todo && time], parts: [todo ? () => crates({ have: todo.have, of: todo.all, unit: todo.unit || 'pieces', lines: [part(todo), time].filter(Boolean) }) : on.total > 0 && (() => gauge({ key: 'done', name: 'So far', have: on.done, of: on.total, words: `${num(on.done)} of ${num(on.total)} done` }))].filter(Boolean),
+  return { state: 'yes', words: 'You are on this job', lines: [step && `${step}.`, !todo && time], parts: [todo ? () => crates({ have: todo.have, of: todo.all, unit: todo.unit || 'pieces', lines: [part(todo), time].filter(Boolean) }) : on.total > 0 && (() => gauge({ key: 'done', name: 'So far', have: on.done, of: on.total, words: `${num(on.done)} of ${num(on.total)} done` })), on.foot && (() => footOf(view, on.foot))].filter(Boolean),
     main: todo?.place && todo.place !== here ? { sign: 'route', words: `Show the way to ${todo.place}`, go: ['way', { place: todo.place, job: m?.uuid }] } : m && over(view, m, shown) };
 }
 

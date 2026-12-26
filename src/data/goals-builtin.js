@@ -166,7 +166,7 @@ const BUILT_IN = [
     summary: 'Point a giant laser at a sealed cave, then mine the rare gems inside before it collapses.', where: 'Attritus and Lamina on Daymar, Ruptura and Vivere on Aberdeen', crew: 'Small group',
     rewards: ['Carinite and Carinite (Pure)', 'Saldynium, Jaclium, Aphorite, Dolivine, Hadanite, Janalite'], gives: ['Carinite', 'Saldynium (Ore)', 'Jaclium (Ore)'], kit: ['Pyro RYT Multi-Tool', 'OreBit Mining Attachment', 'CSP-68H Backpack'], bring: ['Guns and ammo for young Valakkar and rivals', 'Mining tool and a big backpack'], warnings: [CAVE, 'Other players may be after the same cave.'],
     steps: [
-      step('card', 'At an alignment facility, print a security keycard from the red printer.', { tips: ['Each site has three facilities. This step and the next two are done at each one.'], go: { screen: 'places', q: 'paf' } }),
+      step('card', 'At an alignment facility, print a security keycard from the red printer.', { tips: ['A blue maintenance card comes first: it opens the garage with the red printer.', 'Each site has three facilities. This step and the next two are done at each one.'], go: { screen: 'places', q: 'paf' } }),
       step('blades', 'Collect three Alignment Blades and put them in one at a time. Let the dish stop turning before the next.', { tips: ['Young Valakkar show up each time.'] }),
       step('battery', 'Take the GP-XP battery from the garage.', { need: 3, unit: 'batteries' }),
       step('platform', 'At the laser platform, fit all three batteries, press the priming button and print the Laser Activation Keycard.', { head: 'Prime the laser and print the activation keycard', go: { screen: 'places', q: 'olp' } }),
@@ -206,7 +206,7 @@ const BUILT_IN = [
     clock: true,
     steps: [
       step('fuses', 'Stock up on fuses. Many doors need one.', { tips: ['They sit in red sparking boxes on the walls, some outposts sell them, and salvage ships can make them.', 'If Insert Fuse doesn\'t show, place it with the tractor beam.', 'The door stays open for under a minute. Shut it behind you.', 'Since 5.0 the fuse box near Contested Access 02 at Checkmate holds a fuse again, the one for the first powered door on that way in.'] }),
-      step('red', 'Get red keycards at PYAM-SUPVISR-3-4 or 3-5, near PYR3 L4 and L5.', { tips: ['Find them by moving the map. Search doesn\'t list them.', 'The way up is over boxes and through a gap in the ceiling.', 'Every card printer needs 30 minutes between cards.', 'Since 5.0 you can\'t attach cards to your suit. Leave room for them in your backpack.'] }),
+      step('red', 'Get red keycards at PYAM-SUPVISR-3-4 or 3-5, near PYR3 L4 and L5.', { tips: ['Find them by moving the map. Search doesn\'t list them.', 'The way up is over boxes and through a gap in the ceiling.', 'A red card printer needs 30 minutes between cards. By the maps, a blue one and those at Ruin Station need 15.', 'Since 5.0 you can\'t attach cards to your suit. Leave room for them in your backpack.'] }),
       step('blue', 'Get blue keycards. Checkmate is easiest: four printers behind two fuse doors.', { tips: ['Orbituary has two more behind a red door.'] }),
       step('b1', 'Board 1, Checkmate: one fuse, one red card.', { tips: ['Since 5.0 the private clinic rooms at Checkmate have a gear store and an item bank.'] }),
       step('b23', 'Boards 2 and 3, Checkmate hangar: fuse, red card, blue card. Or two fuses and two blue cards.'),
@@ -453,7 +453,7 @@ const BUILT_IN = [
       step('code', 'Or climb: on the way to the mine, read the passcode off the monitor behind the window.', { optional: true, tips: ['Past the plastic curtain, on the right. Zoom in to read it.'] }),
       step('fan', 'Type it in at the broken fan near block 1 in the cafeteria, then follow the tunnels.', { optional: true, tips: ['Blue plants mark the way, yellow paint marks ledges you can climb.', 'Since 5.0 there is no second fan in the way.'] }),
       step('rover', 'Near the end, read the two codes behind the office window. They open containers outside. One holds an Ursa rover.', { optional: true, tips: ['Drive to a safe place such as Barton Flats Aid Shelter and have a friend pick you up.'] }),
-      step('clear', 'After an escape, fly to a security outpost and clear your CrimeStat with a cryptokey.', { optional: true, tips: ['You get your own things back after that.'] }),
+      step('clear', 'After an escape, fly to Security Post Kareah and clear your CrimeStat with a cryptokey.', { optional: true, tips: ['The smaller security outposts are out of date by a guide for 4.10.', 'You get your own things back after that.'] }),
     ],
     sources: [wiki('Klescher Rehabilitation Facility (Aberdeen)', 'September 2026', 'Klescher Rehabilitation Facility'), PATCH_50, GAME_DATA],
   },

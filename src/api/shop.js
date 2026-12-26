@@ -35,6 +35,7 @@
 //          from(f)        → { place, system, around, placeId } | null. No f: where the game sees the player, else what they said. `around`: only a planet or moon is known
 //          flight(to, { from, shipId })   → { seconds, minutes, jumps, here } | null, kept. ctx.travel.flight() has the legs
 //          home()         the star system that counts while the place is not known
+//          foot({ place, unit })  the way on foot to where a job there wants its goods: { spot, name, how } | null
 //          place(offer)   the place in ctx.m.places (pads, monitored, armistice, services) | null. Also of { place, system } alone, however the name is written: "ARC-L4", "Area18"
 //          lands(offer, shipId), watched(offer)   true or false
 //          kindOf(thing)  raw, refined, gem, cargo, part, weapon, tool, armor, supply, other
@@ -46,6 +47,7 @@ const { above } = require('../data/trade');
 const { whatIs } = require('../data/labels');
 const { norm } = require('../data/text');
 const { question } = require('../data/search');
+const { wayOfJob } = require('../data/inside');
 const { createFinder, inFull } = require('../data/places');
 const { options } = require('./shape');
 
@@ -74,6 +76,8 @@ module.exports = (ctx) => {
   }
   /** The same for any name, however it is written: "ARC-L4", "Area18". Only what the mining areas call a point stays that point: "ARC L4" are the rocks around the station, and nobody lands there to mine. */
   const place = (o) => listed(o) ?? (o?.place && typeof o.place === 'string' && !data().rocks.has(o.place) ? data().find({ place: o.place, system: o.system ?? null }, home()) : null);
+  /** The way on foot to where a job in this place wants its goods (inside.js). By the name the game says first, then by the place that is meant. */
+  const foot = ({ place: name, unit }) => wayOfJob({ place: name, unit }) ?? (name ? wayOfJob({ place: place({ place: name }), unit }) : null);
   function spot({ place: text, system = null, placeId = null, around = false }) {
     const p = around ? null : place({ place: text, system, placeId });
     if (p) return { place: text.startsWith(`${p.name}, `) ? text : inFull(p), system: system ?? p.system, around: false, placeId: p.id };
@@ -156,7 +160,7 @@ module.exports = (ctx) => {
     counted: (x, o) => { const { side = 'sell', keep = null } = options(o); return rule.counted(reports(x, side), { side, keep, now: ctx.now() }); },
     nearby, guide, answers,
     tie: (o) => rule.tie(ctx.now(), options(o).illegal ? watched : undefined, from()?.system ?? home()),
-    from, flight, home, place, lands, watched, legalOnly, allowed: (e, v) => !e?.illegal || !legalOnly(v),
+    from, flight, home, place, foot, lands, watched, legalOnly, allowed: (e, v) => !e?.illegal || !legalOnly(v),
     kindOf: (e) => rule.kindOf(e, whatIs(e), data().refined),
     R, short, usual, hot, band, verdict, sells, wayCost, landsOn,
   };

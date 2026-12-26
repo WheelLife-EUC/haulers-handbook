@@ -88,7 +88,8 @@ const SHAPES = {
     friends: list(shape({ id, title: text, how: list(text, 1), related, ...base }), 1),
     know: list(shape({ id, title: text, text, related, ...base }), 1),
   }),
-  inside: shape({ ways: list(shape({ id, places: list(name, 1), counter: maybe(name), how: list(text, 1), ...base }, { inside: name }), 1), plans: (v, at, say) => { for (const [place, map] of Object.entries(v ?? {})) { name(place, at, say); id(map, `${at}.${place}`, say); } } }),
+  inside: shape({ ways: list(shape({ id, places: list(name, 1), counter: maybe(name), how: list(text, 1), ...base }, { inside: name }), 1), spots: list(shape({ id, spot: id, places: list(name), how: list(text, 1), ...base }, { name, every: shape({ kind: name, service: id }) }), 1), plans: (v, at, say) => { for (const [place, map] of Object.entries(v ?? {})) { name(place, at, say); id(map, `${at}.${place}`, say); } } }),
+  finds: shape({ finds: list(shape({ id, steps: list((v, at, say) => { const [g, s] = String(v).split('/'); if (!BUILT_IN.some((x) => x.id === g && x.steps.some((y) => y.id === s))) say(at, `there is no step ${v}`); }, 1), name, how: list(text, 1), ...base }), 1) }),
 };
 const complaints = (file, data) => { const bad = []; SHAPES[file](data, file, (at, what) => bad.push(`${at} ${what}`)); return bad; };
 /** Every entry with an id, wherever it stands in the file. */

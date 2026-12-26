@@ -87,7 +87,7 @@ test('the pages export only what the frame asks of them', { skip }, async () => 
   const known = new Set(['title', 'lists', 'load', 'draw', 'find', 'live', 'every', 'old']); const { VIEWS } = await ui('frame/doors.mjs'); const mine = [...new Set(VIEWS.map((v) => v.page))].filter((p) => p.startsWith('help')); assert.equal(mine.length, 8); for (const p of mine) assert.deepEqual(Object.keys(await ui(`pages/${p}.mjs`)).filter((k) => !known.has(k)), [], p);
 });
 test('every answer fits on one page', { skip }, async () => {
-  const page = await open('help?tab=answer&id=hurt-or-bleeding', playing); const draw = await drawer(page); const { rows } = await page.api.coachHelp({}); assert.equal(rows.length, 288);
+  const page = await open('help?tab=answer&id=hurt-or-bleeding', playing); const draw = await drawer(page); const { rows } = await page.api.coachHelp({}); assert.equal(rows.length, 289);
   for (const { id } of rows) { const { el, text } = await draw({ tab: 'answer', id }); sane(text, id); const { steps, short } = await page.api.coachAnswer(id); const listed = steps[0] === short ? steps.slice(1) : steps; const shown = listed.filter((t) => t.split(/(?<=\?) /).every((piece) => text.toLowerCase().includes(piece.toLowerCase()))).length; assert.ok(shown >= Math.min(5, listed.length), `${id} shows ${shown} of ${listed.length} steps`); assert.equal(el.querySelectorAll('h1').length, 1, id); }
 });
 test('the first step is the large line, without a number before its key, and is not said twice', { skip }, async () => {
