@@ -69,8 +69,10 @@ module.exports = (ctx) => {
     const { where } = facts.get();
     return where === 'here' ? 'playing' : where || 'menu'; // a game in its main menu may say nothing at all
   }
+  /** With the module it has: from its class, else as the player said. */
+  const shipOf = (ship) => ctx.coach.asSaid(names.shipOf(ship));
   function shipNow(ship) {
-    const e = names.shipOf(ship);
+    const e = shipOf(ship);
     return { id: e?.id ?? null, name: e?.name ?? (ship.name || ship.model), cargo: e && !isCopy(ship) ? ctx.coach.holdOf(e) : null, pilot: isTheirs(ship) };
   }
   /** Its places written as on every page: the game says "Area18". */
@@ -177,7 +179,7 @@ module.exports = (ctx) => {
       heard.crime = at;
       if (crime !== said.crime || law !== said.law) due.push(['CrimeStat', () => { Object.assign(said, { crime, law }); ctx.you.told.crime(crime, law, at); }]);
     }
-    const e = isTheirs(ship) && !isCopy(ship) ? safely('ship', () => names.shipOf(ship)) : null;
+    const e = isTheirs(ship) && !isCopy(ship) ? safely('ship', () => shipOf(ship)) : null;
     if (e) {
       heard.ship = at;
       if (e.id !== book.get().told.shipId) due.push(['ship', () => ctx.coach.told.ship(e.id, at)]); // so one they pick to plan with stays until they fly another

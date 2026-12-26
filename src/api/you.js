@@ -139,7 +139,7 @@ module.exports = (ctx) => {
     const ladders = gone.length ? ctx.api.unknowns?.().ladders ?? [] : [];
     const moved = gone.map((t) => ({ id: t.id, name: called(t), was: book.get().repIn[t.id]?.name ?? null, jobs: ladders.find((x) => x.id === t.id)?.jobs ?? 0 }));
     return {
-      ranks: { known: known.length, of: tracks.length, at, all: repAll, old: at != null && ctx.now() - at > MONTH * 86400000, ...(moved.length && { moved }) }, crime, money, crew, ship: ship && { id: ship.id ?? null, name: ship.name }, told: heard(),
+      ranks: { known: known.length, of: tracks.length, at, all: repAll, old: at != null && ctx.now() - at > MONTH * 86400000, ...(moved.length && { moved }) }, crime, money, crew, ship: ship && { id: ship.id ?? null, name: ship.name, ...ctx.coach.modulesOf(ship.id) }, told: heard(),
       did: Object.entries(did).filter(([id]) => missions.has(id)).map(([uuid, when]) => { const m = missions.get(uuid); return { uuid, title: titleFor(m), from: m.faction ?? m.giver ?? null, at: when }; }).sort((a, b) => b.at - a.at || a.title.localeCompare(b.title)),
       alsoDid: alsoDid(Object.keys(did)), reads: reads.map(({ at: when, page, title, undone, lines }) => ({ at: when, page, title: typeof title === 'string' ? title : null, undone: !!undone, lines })), open: open(),
     };

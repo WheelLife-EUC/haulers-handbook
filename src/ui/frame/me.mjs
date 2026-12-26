@@ -4,7 +4,7 @@ import { howOld, now, num, span } from '../parts/say.mjs';
 import { sign } from '../parts/signs.mjs';
 
 /**
- * me({ place: { short: 'Area 18', near, to or away: true (on the way, nobody knows where to), arrives, at, hint }, money: { sum, at, hint }, ship: { name, scu, free, at, hint } or { none: true } or { waits: true }, crime: { level: 0 to 5, at, hint } or the number, open(fact, el) }).
+ * me({ place: { short: 'Area 18', near, to or away: true (on the way, nobody knows where to), arrives, at, hint }, money: { sum, at, hint }, ship: { name, scu, free, asks: nobody has said its module, at, hint } or { none: true } or { waits: true }, crime: { level: 0 to 5, at, hint } or the number, open(fact, el) }).
  * What is null is asked for in its place: "Where are you?", "Your money?", "Pick your ship", "CrimeStat not known"; none: they said they have no ship yet. waits: they have one, but its name is not there yet, so nothing stands there.
  * at: when the game said it, for what it no longer says: "Area 18, 10 h ago", or once at the end when all of it is equally old: "from 10 h ago". hint: where it comes from.
  */
@@ -20,7 +20,7 @@ export function me({ place = null, money = null, ship: own = null, crime = null,
       item('place', place, !place ? { sign: 'pin', words: 'Where are you?', asks: true } : place.to || place.away ? { sign: 'pin', words: place.to ? ['To ', name(place.to)] : 'On the way', more: left > 0 ? `, ${span(left)}` : null } : { sign: 'pin', words: [place.near && 'Near ', name(place.short)] }),
       item('money', money, money ? { words: [h('b', num(money.sum)), ' ', h('span.of-money', 'aUEC')] } : { words: 'Your money?', asks: true })),
     h('span.pair',
-      !own?.waits && item('ship', ship, ship ? { sign: 'ship', words: name(ship.name), more: ship.free != null ? `, ${num(ship.free)} SCU free` : ship.scu ? `, ${num(ship.scu)} SCU` : ship.scu === 0 ? ', no cargo space' : ', cargo space not known' } : own ? { words: 'Pick your ship', tone: 'none' } : { sign: 'ship', words: 'Pick your ship', asks: true }),
+      !own?.waits && item('ship', ship, ship ? { sign: 'ship', words: name(ship.name), asks: ship.asks, more: ship.asks ? ', which module?' : ship.free != null ? `, ${num(ship.free)} SCU free` : ship.scu ? `, ${num(ship.scu)} SCU` : ship.scu === 0 ? ', no cargo space' : ', cargo space not known' } : own ? { words: 'Pick your ship', tone: 'none' } : { sign: 'ship', words: 'Pick your ship', asks: true }),
       item('crime', wanted, wanted == null ? { sign: 'question', words: 'CrimeStat not known', asks: true } : wanted.level ? { sign: 'warn', words: `CrimeStat ${wanted.level}`, tone: 'care' } : { sign: 'check', words: 'No CrimeStat', tone: 'good' })),
     together && h('small.since.quiet', together === 'just now' ? together : `from ${together}`)));
 }

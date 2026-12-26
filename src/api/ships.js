@@ -33,7 +33,7 @@ module.exports = (ctx) => {
       facts = new Map();
       for (const v of ctx.m.raw.uexVehicles ?? []) { const hit = from.byId.get(v.uuid) ?? from.find('ship', v.name); if (hit && !facts.has(hit.id)) facts.set(hit.id, v); }
     }
-    return facts.get(e.id) ?? null;
+    return facts.get(e.id) ?? facts.get(e.moduleOf) ?? null;
   };
   const all = () => ctx.m.catalog.list.filter((e) => e.kind === 'ship' && (e.ship || uexOf(e)));
   const get = (id) => { const e = ctx.m.catalog.byId.get(id); return e?.kind === 'ship' ? e : null; };
@@ -55,6 +55,7 @@ module.exports = (ctx) => {
 
   let plain = { of: null }; // the ships by their name, to find the one an edition is a version of
   function versionOf(e) {
+    if (e.moduleOf) return { edition: e.name.slice(e.name.indexOf(' with ') + 6), foldInto: e.moduleOf };
     const is = editionOf(e.name);
     if (!is) return { edition: null, foldInto: null };
     if (plain.of !== ctx.m.catalog) plain = { of: ctx.m.catalog, ids: new Map(all().map((s) => [s.name, s.id])) };
@@ -173,7 +174,7 @@ module.exports = (ctx) => {
   /** The ship as { id, name } while there is a page of it that nobody has asked for yet: what a "Look it up" is for, shipPlan() asks. */
   const unasked = (id) => { const e = get(id); return e?.ship && !slotsOf(id) ? { id: e.id, name: e.name } : null; };
   /** What the player noted for a ship, { slotId: partId }, as far as the parts are still in the lists. */
-  const fittedIn = (id) => Object.fromEntries(Object.entries(ctx.book.get().fitted?.[id] ?? {}).filter(([, part]) => ctx.m.catalog.byId.has(part)));
+  const fittedIn = (id) => Object.fromEntries(Object.entries(ctx.book.get().fitted?.[get(id)?.moduleOf ?? id] ?? {}).filter(([, part]) => ctx.m.catalog.byId.has(part)));
 
   /** Mining lasers and modules do more than the numbers that are compared here: does the part take something away compared with what is there, or with nothing? */
   function takes(part, { part: there, empty }) {

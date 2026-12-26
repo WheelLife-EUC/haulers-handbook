@@ -11,13 +11,13 @@ function ship({ game, you, settings: s }) {
 /**
  * In one form for every page (view.me) and for the line at the top. null means not known, never zero.
  * hold: the cargo space of the ship in the settings, ship(id).cargo. bodies: the names of planets and moons: whoever is there is only near something, as the game says it.
- * ship { id, name, scu: what the player counts with, hold: what fits in }, money, place { place, short, system, at: when the game said it, near }, crime, live: the game tells it now.
+ * ship { id, name, scu: what the player counts with, hold: what fits in, and only if it takes modules: modules, module: the id of the one in it, null until somebody says it }, money, place { place, short, system, at: when the game said it, near }, crime, live: the game tells it now.
  */
 export function known(state) {
   const { game = null, you = {}, settings: s = {}, hold = null, bodies = null } = state; const now = game?.now ?? null; const { own, live } = ship(state);
   const room = live ? own.cargo ?? null : hold; const said = now?.place ? now.place.at ?? now.place.name : s.at?.place; const place = said && spelled(said);
   return {
-    ship: own && { id: own.id, name: own.name, scu: room > 0 && own.id === s.shipId && s.scu > 0 ? Math.min(s.scu, room) : room, hold: room },
+    ship: own && { id: own.id, name: own.name, scu: room > 0 && own.id === s.shipId && s.scu > 0 ? Math.min(s.scu, room) : room, hold: room, ...(you?.ship?.modules && you.ship.id === own.id && { modules: you.ship.modules, module: you.ship.module }) },
     money: now?.money ?? you?.money ?? null,
     place: place ? { place, short: short(place), system: (now?.place ?? s.at).system ?? null, ...(!now?.place && s.at.by === 'game' && { at: s.at.seen }), ...((now?.place ? now.place.around : bodies?.has(place)) && { near: true }) } : null,
     crime: now?.crime ?? you?.crime ?? null, live: !!now,
@@ -35,7 +35,7 @@ export function line(state, { none = false } = {}) {
   return {
     place: k.place && { short: k.place.short, near: !!k.place.near, ...more('place'), hint: `${k.place.place}. ${more('place').hint}`, ...(trip && { ...(trip.at ?? trip.to ? { to: short(trip.at ?? trip.to) } : { away: true }), arrives: trip.arrives ?? null, near: false, hint: `${trip.at ?? trip.to ?? 'On the way'}. The game says so, now.` }) },
     money: k.money == null ? null : { sum: k.money, ...more('money') },
-    ship: k.ship ? { name: k.ship.name, scu: k.ship.hold, free: k.ship.scu < k.ship.hold ? k.ship.scu : null, ...more('ship') } : state.settings?.shipId ? { waits: true } : none ? { none: true } : null, // one is picked, and its name comes with the list of ships
+    ship: k.ship ? { name: k.ship.name, scu: k.ship.hold, free: k.ship.scu < k.ship.hold ? k.ship.scu : null, ...(k.ship.modules && !k.ship.module && { asks: true }), ...more('ship') } : state.settings?.shipId ? { waits: true } : none ? { none: true } : null, // one is picked, and its name comes with the list of ships
     crime: k.crime == null ? null : { level: k.crime, ...more('crime') },
   };
 }

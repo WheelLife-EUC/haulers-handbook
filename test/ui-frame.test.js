@@ -73,6 +73,16 @@ test('what the game tells goes before what was typed, and what nobody knows stay
 });
 
 // --- What the game brings while the window is open ---
+test('a ship that takes modules asks for its module until somebody says it', async () => {
+  const { known, line } = await ui('frame/known.mjs'); const modules = [{ id: 'g', name: 'No module', cargo: 64 }, { id: 'g-cargo', name: 'Cargo module', cargo: 720 }];
+  const at = (id, module, now = null) => ({ game: now && { on: true, now }, you: { ship: { id, name: 'Galaxy', modules, module } }, settings: { shipId: id, scu: 64 }, hold: 64 });
+  const flown = { ship: { id: 'g', name: 'Galaxy', cargo: 64, pilot: true } };
+  for (const now of [null, flown]) {
+    assert.deepEqual([known(at('g', null, now)).ship.modules, known(at('g', null, now)).ship.module, line(at('g', null, now)).ship.asks], [modules, null, true]);
+    assert.equal(line(at('g', 'g', now)).ship.asks, undefined, 'none is an answer');
+  }
+  assert.equal(line({ ...at('t', null), you: { ship: { id: 't', name: 'Avenger Titan', modules: null, module: null } } }).ship.asks, undefined);
+});
 test('a job is news once, and what happened before the helper came up is none', async () => {
   const { watch, accident, ticked, pointed } = await ui('frame/news.mjs'); const { setNow } = await ui('parts/say.mjs'); const playing = states(NOW).playing.now; const say = (more) => ({ now: { ...playing, ...more } }); const job = (id, title = 'Carry it') => ({ job: { ...playing.job, id, title } });
   setNow(NOW); const w = watch(NOW); assert.equal(w(say(job('a'))).job, null, 'it was tracked before'); setNow(NOW + 11000); assert.equal(w(say(job('a'))).job, null); assert.equal(w(say(job('b'))).job.id, 'b'); assert.equal(w(say(job('b'))).job, null, 'its next step is no news'); assert.equal(w(say(job(null, 'Not in the lists'))).job, null, 'it has no page');

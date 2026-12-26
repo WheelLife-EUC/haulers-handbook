@@ -685,6 +685,43 @@ test('the ship they fly becomes theirs in the whole helper, once', async (t) => 
   play(SEC, { vehicle: CUTLASS_SEEN, ...PILOT });
   assert.deepEqual(flies(), [CUTLASS, 46, 'Cutlass Black']);
 });
+/** The small world with a ship that takes modules. */
+const modular = () => { const r = lists(); const { wikiVehicles } = r; for (const [uuid, slug, cargo, medical = null] of [['g', 'rsi-galaxy', 64], ['g-cargo', 'rsi-galaxy-temp-cargo', 720], ['g-med', 'rsi-galaxy-temp-medical', 68, 'T3']]) wikiVehicles.push({ ...wikiVehicles.at(-1), uuid, name: 'Galaxy', slug, cargo, medical }); return r; };
+const GALAXY_SEEN = ship('RSI Galaxy', 'RSI_Galaxy');
+test('a class that names the module of the ship is enough: nobody is asked', async (t) => {
+  const { s, play, now } = await setup(t, { data: modular() });
+  play(3 * SEC, { vehicle: ship('RSI Galaxy', 'RSI_Galaxy_Temp_Cargo'), ...PILOT });
+  assert.deepEqual([now().ship.id, now().ship.cargo, s.api.settings().shipId, s.api.settings().scu, s.api.you().ship.module], ['g-cargo', 720, 'g-cargo', 720, 'g-cargo']);
+});
+test('a module the game does not name is said once, counts at once, and stays through other ships and a new start', async (t) => {
+  const { s, dir, play, now } = await setup(t, { data: modular() });
+  const flies = () => [now().ship.id, now().ship.cargo, s.api.settings().shipId, s.api.settings().scu, s.api.you().ship.module];
+  play(3 * SEC, { vehicle: GALAXY_SEEN, ...PILOT });
+  assert.deepEqual(flies(), ['g', 64, 'g', 64, null], 'nobody has said it yet');
+  assert.deepEqual(s.api.you().ship.modules.map((m) => m.name), ['No module', 'Cargo module', 'Medical module']);
+  s.api.setModule('g-cargo');
+  assert.deepEqual(flies(), ['g-cargo', 720, 'g-cargo', 720, 'g-cargo'], 'before the next word of the game');
+  assert.ok(s.api.you().told.ship, 'it is still the ship the game named');
+  play(5 * SEC, { vehicle: GALAXY_SEEN, ...PILOT });
+  play(SEC, { vehicle: TITAN_SEEN, ...PILOT });
+  assert.deepEqual([s.api.settings().shipId, s.api.settings().scu, s.api.you().ship.modules], [TITAN, 8, null]);
+  play(SEC, { vehicle: GALAXY_SEEN, ...PILOT });
+  assert.deepEqual(flies(), ['g-cargo', 720, 'g-cargo', 720, 'g-cargo']);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, 'book.json'), 'utf8')).modules, { g: 'g-cargo' });
+  s.api.setModule('g');
+  assert.deepEqual(flies(), ['g', 64, 'g', 64, 'g'], 'without one is an answer too');
+  const again = await setup(t, { data: modular(), book: { modules: { g: 'g-med', x: 5 } } });
+  again.play(3 * SEC, { vehicle: GALAXY_SEEN, ...PILOT });
+  assert.deepEqual([again.s.api.settings().shipId, again.s.api.settings().scu], ['g-med', 68]);
+});
+test('a ship with a module that somebody picks to plan with is remembered, and what is no such ship says nothing', async (t) => {
+  const { s, play } = await setup(t, { data: modular() });
+  s.api.coachSet({ shipId: 'g-cargo' });
+  play(3 * SEC, { vehicle: GALAXY_SEEN, ...PILOT });
+  assert.deepEqual([s.api.settings().shipId, s.api.settings().scu], ['g-cargo', 720]);
+  for (const odd of [TITAN, 'nothing', null, undefined, {}]) s.api.setModule(odd);
+  assert.deepEqual([s.api.settings().shipId, s.api.settings().scu], ['g-cargo', 720]);
+});
 test('a ship that somebody else flies, a car, or one nobody knows changes nothing', async (t) => {
   const { s, events, play } = await setup(t);
   play(3 * SEC);

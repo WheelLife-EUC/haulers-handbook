@@ -62,11 +62,13 @@ const from = (fact, s, w) => { const { live, words } = source(fact, s); return [
   h('div.said-by', h('i', { class: live ? 'good' : '' }), h('span', words), live && !w.wrong && link({ words: 'This is wrong', sign: null, go: () => { w.wrong = true; w.renew(true); } })),
   live && w.wrong && h('div.said-wrong', fact === 'ship' && h('p', 'You only want to plan with another ship? Pick it below.'), h('p', 'The game sent this value a moment ago. If you are on a test server (PTU), it tells the money and ship you have there. Switch listening off while you play there.'), button({ words: 'Stop listening', kind: 'small', go: () => call('setSettings', { game: false }) })),
 ]; };
+const MODULE = 'Which module is in it?';
 const DRAW = {
   ship(s, k, w) {
     const pickIt = (words) => field({ words, key: 'the ship', what: 'ship', find: ships, onpick: (r) => { none = false; w.tell('coachSet', { shipId: r.id }); } }); const { ship } = k;
     if (!ship) return [large(ASK.ship.words, true), pickIt(null), link({ words: 'None yet', sign: null, go: () => { none = true; w.shut(); } })];
     return [large(ship.name), h('p', ship.hold ? `Room for ${num(ship.hold)} SCU of cargo. One SCU is a box about 1.25 meters wide.` : ship.hold === 0 ? 'It has no cargo space.' : 'How much cargo it holds is not known.'), from('ship', s, w),
+      ship.modules && h('div.typed-in', h('span', MODULE), pick({ about: MODULE, key: 'the module', value: ship.module, rows: ship.modules.map((m) => ({ value: m.id, words: `${m.name}${m.cargo > 0 ? `, ${num(m.cargo)} SCU` : ''}` })), onpick: (id) => w.tell('setModule', id) }), h('small.quiet', "The game doesn't tell the helper, so say it again when you swap it.")),
       h('div.typed-in', pickIt('Plan with another ship'), h('small.quiet', 'It stays until you fly another one.')),
       ship.hold > 0 && ship.id === s.settings.shipId && h('div.typed-in', numberField({ words: 'Count with', key: 'count with', value: ship.scu, unit: 'SCU', min: 1, max: ship.hold, onvalue: (n) => n && call('setSettings', { scu: n }) }), h('small.quiet', 'Less, if something is in the hold already.')),
       ship.id && button({ words: 'Open my ship', go: () => w.shut(['myship', {}]) })];

@@ -73,6 +73,8 @@ The flag at the top right. Switch it on, answer a few questions, and it always s
 
 Every way to earn and every goal has its own steps like that, on its own page. The step can stand in a corner of the game's screen while you play, and can be read aloud. Turn that on under **Settings**, **Step over the game**. You tick off what you have done, and the helper remembers. If it is connected to the game (see below), the steps about getting into your ship, taking off, the first jump and landing tick themselves off.
 
+A ship that takes modules, like the Galaxy, holds much more with its cargo module. The game's data service doesn't say which module is in it, so press the ship in the line at the top and pick it once. The helper remembers it until you pick another.
+
 A trade run you follow goes on by itself once you have bought the cargo, if the helper is connected to the game. It goes by the money you pay. If the shop had less than you wanted, it works out how much you got, counts your profit with that, and leaves that shop out of your runs for two hours. Buy more while you are there and it is added. Shops can ask another price than reported, so look at the amount and put it right on the page of the run. When a shop has nothing at all, press **They have none** there.
 
 ## Can I take this job?

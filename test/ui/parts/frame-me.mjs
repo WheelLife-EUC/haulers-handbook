@@ -10,6 +10,7 @@ export const LINES = [
   ['on the way, with cargo, wanted', { place: { to: 'Port Tressler', arrives: T + 2.4 * MIN }, money: { sum: 950 }, ship: { name: 'Cutlass Black', free: 30, scu: 46 }, crime: { level: 2 } }],
   ['near a moon, a ship without cargo space', { place: { near: true, short: 'Daymar' }, money: { sum: 1234567 }, ship: { name: 'Gladius', scu: 0 }, crime: { level: 0 } }],
   ['a ship nobody has measured', { place: { short: 'Orison' }, money: { sum: 0 }, ship: { name: 'Prototype X' }, crime: { level: 5 } }],
+  ['a ship whose module nobody has said', { place: { short: 'Area 18' }, money: { sum: 214500 }, ship: { name: 'Galaxy', scu: 64, asks: true }, crime: { level: 0 } }],
   ['no ship yet', { place: { short: 'Lorville' }, money: { sum: 20000 }, ship: { none: true }, crime: { level: 0 } }],
   ['the game is gone, all of it equally old', { place: { short: 'Area 18', at: T - 10 * HOUR }, money: { sum: 214500, at: T - 10 * HOUR }, ship: { name: 'Cutlass Black', scu: 46, at: T - 10 * HOUR }, crime: { level: 0, at: T - 10 * HOUR } }],
   ['the game is gone, the ages differ', { place: { short: 'Area 18', at: T - 10 * HOUR }, money: { sum: 214500 }, ship: { name: 'Cutlass Black', scu: 46 }, crime: { level: 1, at: T - 3 * 24 * HOUR } }],

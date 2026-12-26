@@ -155,10 +155,17 @@ test('what the game leaves out is left out, and the wreck it names is not a plac
 /** One of them alone, with what the frame would know. */
 async function telling(fact, now, more = {}) {
   const page = await open('settings'); const ask = await ui('frame/ask.mjs'); let state = { game: { ...states(page.now()).playing, now: { ...states(page.now()).playing.now, trip: null, ...now } }, you: page.api.you(), settings: page.api.settings(), ...more };
-  ask.hears(() => state); const seat = document.createElement('button'); seat.setAttribute('data-key', `me ${fact}`); document.body.append(seat); ask.ask(fact, seat); await page.settled(); return { words: () => page.small, async set(now2) { state = { ...state, game: { ...state.game, now: { ...state.game.now, ...now2 } } }; ask.news(); await page.settled(); } };
+  ask.hears(() => state); const seat = document.createElement('button'); seat.setAttribute('data-key', `me ${fact}`); document.body.append(seat); ask.ask(fact, seat); await page.settled(); return { page, words: () => page.small, async set(now2) { state = { ...state, game: { ...state.game, now: { ...state.game.now, ...now2 } } }; ask.news(); await page.settled(); } };
 }
 test('what was earned counts from the start of the session to this moment, also what came since it was written down', { skip }, async () => {
   const log = { money: 210000, gained: 8000, since: Date.now() - 20 * 60000, perHour: null, list: [] }; const at = await telling('money', { money: 214500 }, { coach: { log } }); assert.match(at.words(), /12,500 more since/); await at.set({ money: 150000 }); assert.match(at.words(), /52,000 less since/); await at.set({ money: 202000 }); assert.doesNotMatch(at.words(), /more since|less since/);
+});
+test('the window of the ship asks which module is in a Galaxy, and counts with the answer at once', { skip }, async () => {
+  const page = await open('settings'); const all = page.api.ships({ q: 'galaxy' }).rows; const [plain, cargo] = ['Galaxy', 'Galaxy with cargo module'].map((name) => all.find((s) => s.name === name)); assert.deepEqual([plain.cargo, cargo.cargo, cargo.foldInto], [64, 720, plain.id]);
+  const seen = (s) => ({ ship: { id: s.id, name: s.name, cargo: s.cargo, pilot: true } }); page.api.coachSet({ shipId: plain.id });
+  const at = await telling('ship', seen(plain), { you: page.api.you(), settings: page.api.settings() }); assert.match(at.words(), /Which module is in it\?.*No module, 64 SCU.*Cargo module, 720 SCU.*Medical module, 68 SCU/);
+  at.page.api.coachSet({ shipId: plain.id }); await at.page.press('Cargo module'); assert.deepEqual([at.page.api.settings().shipId, at.page.api.settings().scu, at.page.api.you().ship.module], [cargo.id, 720, cargo.id]);
+  assert.match((await telling('ship', seen(cargo), { you: at.page.api.you(), settings: at.page.api.settings() })).words(), /^Galaxy with cargo module.*Room for 720 SCU/);
 });
 test('the small window of the place says of a way without a name that they are on the way', { skip }, async () => {
   const at = await telling('place', { trip: { to: null, at: null, arrives: null } }); assert.doesNotMatch(at.words(), /^To (You|The)|null/); assert.match(at.words(), /[Oo]n the way/);

@@ -271,7 +271,7 @@ module.exports = (ctx) => {
     const { shipId } = ctx.coach.player();
     const { owned, stash, fabricator, fitted, rented } = ctx.book.get();
     const slots = shipId ? ctx.hangar.slotsOf(shipId) : null;
-    const key = JSON.stringify([Math.floor(ctx.now() / HOUR), ctx.shop.from(), ctx.shop.home(), shipId, money(), owned, stash, fabricator, fitted[shipId], rented]);
+    const key = JSON.stringify([Math.floor(ctx.now() / HOUR), ctx.shop.from(), ctx.shop.home(), shipId, money(), owned, stash, fabricator, fitted[thing(shipId)?.moduleOf ?? shipId], rented]);
     if (bench.of !== ctx.m || bench.slots !== slots || bench.key !== key) bench = { of: ctx.m, slots, key, by: new Map() };
     return bench.by.get(only) ?? bench.by.set(only, setUp(only, { slots, shipId: rented.includes(shipId) ? null : shipId, mine: new Set(owned), stash: stash.filter((s) => s.entryId), fabricator })).get(only);
   }
@@ -628,7 +628,7 @@ module.exports = (ctx) => {
     const slots = [slotIds].flat().map((id) => has?.find((s) => s.id === id));
     const part = thing(partId);
     if (!slots.length || !slots.every(Boolean) || (partId != null && !slots.every((s) => ctx.hangar.fits(part, s)))) return null;
-    ctx.book.once(() => { for (const s of slots) ctx.book.setFitted(e.id, [s.id], part && part.id !== s.stockUuid && part.name !== s.stockName ? part.id : null); });
+    ctx.book.once(() => { for (const s of slots) ctx.book.setFitted(e.moduleOf ?? e.id, [s.id], part && part.id !== s.stockUuid && part.name !== s.stockName ? part.id : null); });
     return changed({ ...ctx.hangar.fittedIn(e.id) });
   }
   function setRented(shipId, on) {

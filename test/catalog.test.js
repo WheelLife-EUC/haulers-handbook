@@ -349,6 +349,18 @@ test('a price with the id of another thing goes to the thing it names', () => {
   assert.deepEqual(named(c, 'Coda Pistol').map((e) => [e.id, e.uuid, e.cstoneId, e.buy.length]), [['coda', 'coda', 'coda', 1]]);
   assert.equal(c.byId.get('buzz').name, 'SW16BR1', 'a name that nothing else has is only another spelling');
 });
+test('a ship with modules is there once for each of them, with the cargo space it has then, and other copies of its name are not', () => {
+  const r = raw();
+  const ship = (uuid, slug, cargo, medical = null) => ({ uuid, name: 'Galaxy', slug, maker: 'Roberts Space Industries', cargo, medical, status: 'flight-ready' });
+  r.wikiVehicles.push(ship('g-med', 'rsi-galaxy-temp-medical', 68, 'T3'), ship('g', 'rsi-galaxy', 64), ship('g-cargo', 'rsi-galaxy-temp-cargo', 720), ship('g-show', 'rsi-galaxy-display', 64));
+  r.uexVehicles.push({ id: 90, name: 'Galaxy', name_full: 'RSI Galaxy', uuid: '', scu: 468, pad_type: 'XL', container_sizes: '1,2,4,8,16,24,32' }, { id: 213, name: 'Galaxy Cargo Module', name_full: 'RSI Galaxy Cargo Module', uuid: null, scu: 0, is_addon: 1 });
+  r.uexVehicleBuy.push({ id_vehicle: 90, id_terminal: 107, price_buy: 40000000, date_modified: 5 });
+  const c = buildCatalog(r, NOW);
+  assert.deepEqual(c.list.filter((e) => e.kind === 'ship' && /Galaxy/.test(e.name)).map((e) => [e.id, e.name, e.cargo, e.box, e.pad, e.moduleOf ?? null, e.buy.length]).sort(), [
+    ['g', 'Galaxy', 64, 32, 'XL', null, 1], ['g-cargo', 'Galaxy with cargo module', 720, 32, 'XL', 'g', 0], ['g-med', 'Galaxy with medical module', 68, 32, 'XL', 'g', 0]]);
+  assert.deepEqual(c.byId.get('g').modules, [{ id: 'g', name: 'No module', cargo: 64 }, { id: 'g-cargo', name: 'Cargo module', cargo: 720 }, { id: 'g-med', name: 'Medical module', cargo: 68 }]);
+  assert.equal(c.find('ship', 'Galaxy').id, 'g');
+});
 test('two ships that UEX lists under one id stay two ships, each with its own prices', () => {
   const r = raw();
   const ship = (uuid, name, cargo) => ({ uuid, name, slug: name.toLowerCase().replace(/ /g, '-'), maker: 'Esperia', cargo });

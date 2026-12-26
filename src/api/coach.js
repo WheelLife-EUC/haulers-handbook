@@ -76,16 +76,16 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
   /** What decides which work a ship can do. `name` is what the texts call it. */
   function factsOf(e, name = e.name) {
     current();
-    const u = uex.get(e.id) ?? {};
+    const u = uex.get(e.id) ?? uex.get(e.moduleOf) ?? {};
     const like = plain(e);
     const role = like?.role ?? '';
     const ground = !!u.is_ground_vehicle;
     const mining = !!u.is_mining || e.ship?.ore > 0;
     const hold = (mining ? e.ship?.cargo : e.cargo ?? e.ship?.cargo) ?? null; // UEX counts the room for ore as a hold
     return {
-      id: e.id, name, model: norm(e.name), concept: !e.isNew && (uex.has(e.id) ? !!u.is_concept : e.ship?.status === 'in-concept'), ground, starter: !!u.is_starter || /starter/i.test(role),
+      id: e.id, name, model: norm(e.name), concept: !e.isNew && (uex.has(bare(e).id) ? !!u.is_concept : e.ship?.status === 'in-concept'), ground, starter: !!u.is_starter || /starter/i.test(role),
       cargo: hold ?? 0, hold, ore: e.ship?.ore ?? 0, mining,
-      salvage: !!u.is_salvage || /salvage/i.test(role), medical: !!u.is_medical || /medical/i.test(role), refuel: uex.has(e.id) ? !!u.is_refuel : null, box: e.box ?? null, fighter: !ground && (role ? FIGHTS.test(role) : !!u.is_military), armed: !ground && like?.guns >= ARMED.guns && like.turn >= ARMED.turn,
+      salvage: !!u.is_salvage || /salvage/i.test(role), medical: bare(e).modules ? !!e.ship.medical : !!u.is_medical || /medical/i.test(role), refuel: uex.has(e.id) ? !!u.is_refuel : null, box: e.box ?? null, fighter: !ground && (role ? FIGHTS.test(role) : !!u.is_military), armed: !ground && like?.guns >= ARMED.guns && like.turn >= ARMED.turn,
     };
   }
   /** Where to go for a thing: the shop of the one rule, the one the pages about ships and gear name. */
@@ -267,6 +267,10 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
   const changed = () => { ctx.emit('book', null); return coach(); };
   /** The rest of the app works with the same ship and money. */
   const share = (patch) => { if (Object.keys(patch).length) ctx.emit('settings', ctx.settings.set(patch)); };
+  /** The ship without its module. */
+  const bare = (e) => shipBy(e?.moduleOf) ?? e;
+  /** The game names a ship that takes modules mostly without the one it has. Then it is the one the player said last. */
+  const asSaid = (e) => (e?.modules ? shipBy(ctx.book.get().modules[e.id]) ?? e : e);
   const withHold = (e) => { const { hold: scu } = factsOf(e); return { shipId: e.id, ...(scu > 0 && { scu }) }; }; // runs() knows by itself when a ship has none
   /** The same for a ship by its id. With none the cargo space goes that came with the one before: what they typed themselves stays. */
   function withShip(shipId) {
@@ -276,6 +280,8 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
   /** Another ship is theirs. `scu`: the cargo space that came with it, so that both can go together. */
   function noteShip(shipId, scu) {
     ctx.you.typed.ship(shipId);
+    const e = shipBy(shipId);
+    if (e?.moduleOf) ctx.book.setModule(e.moduleOf, e.id);
     ctx.book.setCoach({ shipId });
     if (shipId && scu !== undefined) ctx.book.setTold({ scu });
   }
@@ -337,6 +343,24 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     ctx.you.told.ship(e.id, at, both.scu);
     ctx.book.setCoach({ shipId: e.id });
     share(both);
+  }
+
+  /** Which module is in the ship: the id of the ship with it, or of the plain one for none. It counts at once if they fly that ship or plan with it. */
+  function setModule(id) {
+    const e = shipBy(id);
+    const base = bare(e);
+    if (!base?.modules) return coach();
+    const is = (other) => bare(shipBy(other))?.id === base.id;
+    const { told } = ctx.book.get();
+    const both = withHold(e);
+    ctx.book.once(() => {
+      ctx.book.setModule(base.id, e.id);
+      if (is(told.shipId)) ctx.you.told.ship(e.id, told.ship, both.scu);
+      if (!is(ctx.settings.get().shipId)) return;
+      ctx.book.setCoach({ shipId: e.id });
+      share(both);
+    });
+    return changed();
   }
 
   // --- The path ---
@@ -487,7 +511,9 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     },
     /** SCU, null when no list says it. */
     holdOf: (e) => factsOf(e).hold,
-    withShip, noteShip,
+    withShip, noteShip, asSaid,
+    /** The modules a ship takes, as { id, name, cargo }, and the id of the one that is in it. Both null for a ship that takes none, and `module` until somebody says it. */
+    modulesOf(id) { const e = shipBy(id); const base = bare(e); return { modules: base?.modules ?? null, module: e?.moduleOf ? e.id : (base?.modules && ctx.book.get().modules[base.id]) || null }; },
     summary,
   };
 
@@ -688,5 +714,5 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     return { minutes, items, spare: minutes - items.reduce((sum, i) => sum + i.minutes, 0) };
   }
 
-  return { api: { coach, coachSet, coachStep, coachJump, coachMoney, coachPath, coachWays, coachWay, coachShips, coachKits, coachHelp, coachAnswer, coachPlan } };
+  return { api: { coach, coachSet, setModule, coachStep, coachJump, coachMoney, coachPath, coachWays, coachWay, coachShips, coachKits, coachHelp, coachAnswer, coachPlan } };
 };
