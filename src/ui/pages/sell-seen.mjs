@@ -67,7 +67,7 @@ export function draw(view, d) {
   const [large, rest] = !all ? ['You saw no prices yet', off ? 'The helper is not looking for them.' : 'Open a cargo kiosk in the game, or the screen of a shop for gear, and rest the mouse on a price.'] : [`${plural(all, 'price')} you saw`, asked ? `${asked > 1 ? `${num(asked)} ${visits.some(isGear) ? 'places' : 'kiosks'} have` : `One ${visits.some(isGear) ? 'place' : 'kiosk'} has`} no shop yet` : `They count for ${cargo ? 'your runs' : 'you'} until a newer report comes`];
   return {
     scene: 'city-night', low: view.form === 'tall', head: [() => answer({ words: large, rest })],
-    left: [all > 0 && press, all > 0 && count, answered, !all && !off && (() => main({ words: 'Trade runs', sign: 'trade', go: ['sell', { tab: 'runs' }] })), off && (() => note({ sign: 'info', key: 'off', words: d.on ? 'The hover panel is off, so nothing is read.' : 'Noting prices is switched off.', buttons: [{ words: 'Open the switch', go: ['settings', { tab: 'panel' }] }] })),
+    left: [all > 0 && press, all > 0 && count, answered, !all && !off && (() => main({ words: 'Trade runs', sign: 'trade', go: ['sell', { tab: 'routes' }] })), off && (() => note({ sign: 'info', key: 'off', words: d.on ? 'The hover panel is off, so nothing is read.' : 'Noting prices is switched off.', buttons: [{ words: 'Open the switch', go: ['settings', { tab: 'panel' }] }] })),
       () => !all && link({ words: 'Share prices with UEX', sign: 'globe', go: goes.key.go })].filter(Boolean),
     cards: visits.map(kiosk),
   };

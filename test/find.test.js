@@ -408,7 +408,7 @@ test('all parts of one size stand under their card, with what they cost', async 
 
 // --- Pages, settings, facts, keys, help ---
 test('a page says what it is for, or what is on it right now', async () => {
-  assert.deepEqual((await cardFor('trade')).lines, ['Buy here, sell there: the best run for your ship, your money and your place.']);
+  assert.deepEqual((await cardFor('trade')).lines, ['Buy here, sell there: every good run for your ship and your money, with profit and stock.']);
   assert.match((await cardFor('money')).lines[0], /^\d+ ways to make money/);
   const { api: a } = start();
   assert.equal((await a.find('notes')).card.lines[0], 'What you want to remember for next time.');

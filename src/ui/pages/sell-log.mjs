@@ -6,7 +6,7 @@ export const every = 60;
 export async function load(view) { return { log: await view.call('tradeLog') }; }
 export const find = (text, view, { log }) => { const words = text.toLowerCase().split(/\s+/).filter(Boolean); return words.length ? log.goods.filter((g) => words.every((w) => g.name.toLowerCase().includes(w))).map((g) => ({ name: g.name, sign: 'crate', line: brought(g), address: ['sell', { tab: 'worth', id: g.id }] })) : null; };
 
-const FIRST = 3; const TRADES = 4; const RUNS = ['sell', { tab: 'runs' }]; const GAME = ['settings', { tab: 'game' }];
+const FIRST = 3; const TRADES = 4; const RUNS = ['sell', { tab: 'routes' }]; const GAME = ['settings', { tab: 'game' }];
 const brought = (x) => (x.made === null ? 'cost not known' : x.made < 0 ? `lost ${num(-x.made)} aUEC` : `made ${num(x.made)} aUEC`);
 const sign = (n) => (n === null ? null : n > 0 ? `+${num(n)}` : num(n));
 

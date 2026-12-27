@@ -368,6 +368,30 @@ module.exports = (ctx) => {
   }
   ctx.runs = runs;
 
+  const EACH = 2; // shops to buy a cargo at, for each pair of star systems: more of them are the same run once again
+  const pair = (w) => `${w.from.system}>${w.to.system}`;
+  const WORTH = 0.1; // of the best run between the same two star systems: what brings less is not worth the flight
+  /**
+   * The good runs side by side: for each cargo the best ways inside every star system and between every two of them, the most profit first. Whoever plays with "Guide me" keeps a fifth of the money,
+   * but nothing is held back for its star system here: `from.system` and `to.system` say where a run goes. `with` says what was counted with.
+   */
+  function allRuns(o) {
+    const me = means({ ...options(o), system: null, guided: false });
+    delete me.with.by; // each number has its column here, and the player sorts by any of them
+    if (ctx.coach.guides() && me.with.money != null) me.with.spend = me.with.money * NEARLY;
+    if (me.ask) return { rows: [], ask: me.ask, with: me.with, pace: null };
+    const { id = null, start = null } = options(o);
+    const by = order(me); const first = better(by);
+    const good = gather(me, { id, from: startsAt(start) }).flatMap((all) => [...Map.groupBy(all, pair).values()].flatMap((ways) => {
+      const shops = [...Map.groupBy(ways, (w) => w.from.place).values()].map((same) => topWay(same, by)).sort(first);
+      return [...shops.filter(lands), ...shops.filter((w) => !lands(w))].slice(0, EACH);
+    })).sort(first);
+    const best = new Map(); // the pair of star systems → its best profit. The first one may be to a pad that is too small, so all are looked at
+    for (const w of good) best.set(pair(w), Math.max(best.get(pair(w)) ?? 0, w.profit));
+    const [inside, between] = [true, false].map((one) => good.filter((w) => w.profit >= WORTH * best.get(pair(w)) &&  (w.from.system === w.to.system) === one));
+    return { rows: [...inside, ...between].sort(first).map((w) => dress(w, me)), ask: null, with: me.with, pace: ctx.travel.pace(me.shipId) };
+  }
+
   /** Why a run can't be had any more, and the report that says so. Of what is `held` already only the report of the buyer counts. */
   function goneOf(e, from, to, me, held) {
     const say = (why, o, less = null) => ({ why, offer: o ? seen(o, { at: me.with.from, shipId: me.shipId }) : null, less });
@@ -880,5 +904,5 @@ module.exports = (ctx) => {
     }).sort((a, b) => b.own - a.own || Math.abs(b.share) - Math.abs(a.share) || b.at - a.at);
   }
 
-  return { api: { shelf, worth, worthOf, offers, runs, run, sellAll, way, priceDays, moved }, hover: {} };
+  return { api: { shelf, worth, worthOf, offers, runs, allRuns, run, sellAll, way, priceDays, moved }, hover: {} };
 };

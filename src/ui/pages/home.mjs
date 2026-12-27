@@ -128,7 +128,7 @@ function ready(view, d, { timer: t }) {
   return { head: [() => answer({ words: `${t.text}: time is up`, rest: `Since ${when(t.until)}.${d.way ? ` ${place} is ${d.way.here ? 'where you are' : way(d.way)}.` : ''}` })], main: { words: 'Done, remove it', sign: 'check', key: `gone ${t.id}`, go: () => gone(view, t) }, under: [() => link({ words: 'What can I sell there?', sign: 'trade', go: HAVE })], beside: [() => onTheWay(d)] };
 }
 
-const toRun = (run) => ['sell', { tab: 'runs', run: run.key }]; const RUNS = ['sell', { tab: 'runs', side: 'any' }]; /* the best anywhere is the run Home names, so that page begins with it */ const CAN = ['jobs', { tab: 'can' }];
+const toRun = (run) => ['sell', { tab: 'runs', run: run.key }]; const RUNS = ['sell', { tab: 'routes' }]; const CAN = ['jobs', { tab: 'can' }];
 /** Where the helper counts from while the game does not say where one is. */
 const from = (view, run = null) => { const { place, live } = view.me; const words = live && place ? null : countedFrom({ place, live }) || (run && `Starts at ${run.from.place}.`); return words && note({ sign: 'pin', key: 'from', words, buttons: [{ words: place ? 'Somewhere else?' : 'Say where you are', key: 'where', go: (e) => view.ask('place', e.currentTarget) }] }); };
 const HAVE = ['sell', { tab: 'have' }];

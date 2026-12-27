@@ -56,6 +56,9 @@ test('trade runs: at a place that no list knows nothing is "from here"', { skip 
 test('trade runs: new money and another ship from the game show at once', { skip }, async () => {
   const page = await live(RUNS); assert.match(page.region('left'), /You pay 55,292 of 214,500/); await page.plays({ money: 99000, vehicle: FREELANCER }); assert.match(page.big, /^19,668 aUEC profit 66 SCU/); assert.match(page.region('left'), /You pay 79,332 of 99,000/); assert.ok(page.presses.includes('144,000 Best anywhere'));
 });
+test('trade runs: the list of all of them follows money and ship, and keeps the star system the player picked', { skip }, async () => {
+  const page = await live('sell?tab=routes'); assert.match(page.big, /In your Cutlass Black: 46 SCU and 214,500 aUEC/); await page.press('Pyro'); await page.plays({ money: 99000, vehicle: FREELANCER }); assert.match(page.big, /66 SCU and 99,000 aUEC/); assert.match(page.text, /Inside Pyro: \d+/);
+});
 test('trade runs: a smaller amount of the own money stays, and one press takes all the game says', { skip }, async () => {
   const page = await live(RUNS); await page.press('Any cargo, most profit'); await page.type('Use how much money', '1000'); await page.key('Escape'); assert.match(page.big, /^840 /);
   await page.plays({ money: 99000 }); assert.match(page.big, /^840 /, 'new money is no reason to use more'); await page.press('With 1,000 aUEC'); await page.press('Use all I have'); assert.equal(page.went.money, undefined); assert.match(page.big, /^13,708/); assert.match(page.region('left'), /of 99,000/); assert.doesNotMatch(page.small, /Use all I have/);
