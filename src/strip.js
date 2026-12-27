@@ -11,6 +11,7 @@ const BYE_MS = 8000; // how long the line after the last step stays, once it is 
 const LEAVE_MS = 300; // between our own window and the game neither of them is in front for a moment
 const BACK_MS = 400; // a window that was closed by another program is back after this
 const AGAIN_MS = 10000; // and only once in this time
+const SETTLES_MS = 500; // while a window takes the keyboard Windows may take it away again for a moment
 const TRIES = 9; // a page that does not come is given up after so many in a row, about a minute
 
 /**
@@ -25,6 +26,11 @@ function placeStrip(corner, size, area, whole = area, step = null) {
   if (!step || !overlap({ ...at, ...size }, step)) return at;
   return { x: at.x, y: Math.max(area.y, /^bottom/.test(corner) ? step.y - APART - size.height : step.y + step.height + APART) };
 }
+const between = (n) => Math.round(Math.max(0, Math.min(n, 1)) * 10000) / 10000;
+/** Where a box stands on the screen `whole`, as two numbers from 0 to 1: 0 at the left or the top edge, 1 at the right or the lower one. So a card that grows stays on the screen, and it is right on another screen too. */
+const shareOf = (box, whole) => ({ x: between((box.x - whole.x) / Math.max(1, whole.width - box.width)), y: between((box.y - whole.y) / Math.max(1, whole.height - box.height)) });
+/** And the way back: where a card of this size stands then. */
+const placeAt = (at, size, whole) => ({ x: Math.round(whole.x + at.x * Math.max(0, whole.width - size.width)), y: Math.round(whole.y + at.y * Math.max(0, whole.height - size.height)) });
 /** As large as it may get: a third of the height, so the game stays in view. For a long step on a small screen it is half of it, and then `wide`. `scale` makes the letters larger where the screen is large and Windows makes nothing bigger. */
 function roomFor(area) {
   const scale = Math.max(1, Math.min(area.width / USUAL.width, area.height / USUAL.height));
@@ -34,11 +40,12 @@ function roomFor(area) {
 const overlap = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
 /**
- * The guide's current step, over the game and only there. Like the hover panel it never takes the mouse or the keyboard, and is left out of the reader's picture.
+ * The guide's current step, over the game and only there. Like the hover panel it never takes the mouse or the keyboard, except while the player moves it. `veiled` says whether pictures of the screen leave it out, and `onOpen` hears of each new window.
+ * `onPlaced` hears that the player has let go of it, and where, or null if it stayed where it was.
  * `quiet` runs everything, shows nothing and makes no sound. A check that has to show it for a moment sets `volume` to 0.
  * `onView` hears each time it comes into view or is drawn anew, so that another card in this corner can make room.
  */
-function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = () => {} }) {
+function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = () => {}, veiled = () => true, onOpen = () => {}, onPlaced = () => {} }) {
   let win = null;
   let ready = null;
   let now = null; // what is in it, or null while it shows nothing
@@ -56,6 +63,7 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
   let going = null; // the moment before it goes because of another program
   let lost = 0; // when somebody else closed the window
   let once = null; // while somebody looks at it from Settings it lies over everything, also over our own window
+  let moving = null; // while the player moves it: the window that has the mouse, since when, and where they have put it
   let torn = 0; // how often in a row the page did not come
   let leaving = false;
   const tell = (name, data) => win?.webContents.send('news', name, data);
@@ -74,9 +82,17 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
       webPreferences: { preload, sandbox: true, contextIsolation: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
     });
     win.setIgnoreMouseEvents(true);
-    win.setContentProtection(true);
+    win.setContentProtection(veiled());
     lock(win.webContents);
     win.on('closed', gone);
+    win.on('moved', () => { // maybe onto another screen, from the one with our window to the one with the game
+      if (!moving) return;
+      const { id, bounds } = screen.getDisplayMatching(win.getBounds());
+      Object.assign(moving, { display: id, at: shareOf(win.getBounds(), bounds) });
+    });
+    win.on('blur', () => { if (moving?.win && Date.now() - moving.since > SETTLES_MS) settle(); }); // they have clicked into the game or into another window
+    win.webContents.on('before-input-event', (_, { type, key }) => { if (moving && type === 'keyDown' && ['Enter', 'Escape'].includes(key)) settle(); });
+    onOpen(win);
     win.webContents.on('render-process-gone', () => win?.destroy());
     ready = load(win, 'strip.html');
     return ready;
@@ -101,12 +117,40 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     for (const w of [win, ...others]) w.setAlwaysOnTop(true, 'screen-saver');
   }
 
+  const where = () => screen.getAllDisplays().find((d) => d.id === (moving?.display ?? now?.display)) ?? screen.getPrimaryDisplay();
+  /** The card takes the mouse and the keyboard. The game would hide the mouse otherwise, and hear every click. */
+  function grab() {
+    if (moving.win === win) return;
+    Object.assign(moving, { win, since: Date.now() });
+    win.setFocusable(true);
+    win.setSkipTaskbar(true);
+    win.setMovable(true);
+    win.setIgnoreMouseEvents(false);
+    if (!quiet) { win.show(); win.focus(); }
+  }
+  /** It gives both back. A hidden window can't keep the keyboard, so that goes to what lies below: the game. */
+  function release() {
+    const taken = moving?.win;
+    moving = null;
+    if (!taken || taken !== win) return;
+    exit();
+    win.setMovable(false);
+    win.setIgnoreMouseEvents(true);
+    win.setFocusable(false);
+  }
+  function settle() {
+    if (!moving) return;
+    const { at = null } = moving;
+    release();
+    onPlaced(at);
+  }
+
   const atOurs = () => !!ours && !ours.isDestroyed();
   const away = () => playing === false && !atOurs();
   /** The step belongs to the game. Over another program it goes, and our own window shows it itself, so there it only keeps out of the way. */
   function appear() {
     if (!now || !win) return;
-    if (once) enter();
+    if (once || moving) enter();
     else if (away()) going ??= setTimeout(leave, LEAVE_MS);
     else if (atOurs() && overlap(ours.getBounds(), win.getBounds())) exit();
     else enter();
@@ -140,8 +184,8 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     ours = w;
     appear();
   }
-  app.on('browser-window-focus', (_, w) => inFront(w));
-  app.on('browser-window-blur', () => inFront(null));
+  app.on('browser-window-focus', (_, w) => { if (w !== win) inFront(w); });
+  app.on('browser-window-blur', (_, w) => { if (!w || w !== win) inFront(null); });
 
   /** Draws what is in it now, learns how large that is, and puts the window in its corner. */
   async function draw() {
@@ -150,10 +194,11 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     await open().catch((err) => { if (mine !== turn) return; if (leaving) return drop(); torn++; win?.destroy(); throw err; }); // the next try opens a new one, but while the helper ends nothing is wrong
     if (mine !== turn) return;
     torn = 0;
-    const { workArea, bounds } = screen.getAllDisplays().find((d) => d.id === now.display) ?? screen.getPrimaryDisplay();
+    const { workArea, bounds } = where();
     const size = await new Promise((resolve) => { measured = resolve; tell('strip', { ...now, turn, fresh: last !== now.id, room: roomFor(workArea) }); });
     if (mine !== turn) return;
-    const place = { ...placeStrip(now.corner, size, workArea, bounds), ...size };
+    const at = moving?.at ?? now.at;
+    const place = { ...(at ? placeAt(at, size, bounds) : placeStrip(now.corner, size, workArea, bounds)), ...size };
     win.setBounds(place);
     const { width, height } = win.getBounds();
     if (width !== size.width || height !== size.height) win.setBounds(place); // on the way to a screen with another scale Windows stretches it
@@ -161,6 +206,7 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     drawn = turn;
     last = now.id;
     appear();
+    if (moving) grab();
   }
   const redraw = () => draw().catch((err) => console.error('strip:', err));
   for (const event of ['display-metrics-changed', 'display-added', 'display-removed']) screen.on(event, () => { if (now) redraw(); });
@@ -179,6 +225,7 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
   }
 
   function hide() {
+    release();
     clearTimeout(once);
     once = null;
     drop();
@@ -192,12 +239,13 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     /**
      * Shows a step, or with null the line for whoever has just finished the last one. Asking again for what is there changes nothing.
      * `doneKey` and `hideKey` are left out when they don't work, `display` is the id of a screen (the main one if missing).
-     * An answer of Help is `lent` and has no number, and `back` when a step waits under it. `ticks` says when the game sees that a step is done.
+     * `at` is where the player has put it, and then the corner doesn't count. `moveKey` is named until they have, and `moves` while they do.
+     * `job` names the job that the game tracks, and `then` says what comes after this. An answer of Help is `lent` and has no number, and `back` when a step waits under it. `ticks` says when the game sees that a step is done.
      */
-    async show(step, { corner = 'top-right', display = null, doneKey = '', hideKey = '', speak = false } = {}) {
+    async show(step, { corner = 'top-right', display = null, doneKey = '', hideKey = '', moveKey = '', at = null, moves = false, speak = false } = {}) {
       if (!step && !now) return; // everything was done before it came up
       const before = JSON.stringify(now);
-      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey };
+      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, job: step.job ?? null, then: step.then ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey, moveKey, at, moves };
       aloud = speak;
       if (win && JSON.stringify(now) === before) return appear(); // a drawing under way comes to that by itself
       clearTimeout(bye);
@@ -212,6 +260,18 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
       once = setTimeout(() => { once = null; exit(); after(); }, ms);
       await this.show(step, how);
     },
+    /** The player wants to move it: it comes up with this step wherever they are, takes the mouse, and keeps it until settle(), Enter, or a click somewhere else. */
+    async move(step, how) {
+      clearTimeout(once);
+      once = null;
+      moving ??= {};
+      await this.show(step, { ...how, moves: true });
+      if (moving && drawn) grab(); // the same step as before is not drawn again
+    },
+    settle,
+    moves: () => !!moving,
+    /** `veiled` says something else now. */
+    veil() { win?.setContentProtection(veiled()); },
     /** What is in front, as the reader sees it: the game, another program, or null while nobody looks. A game may put itself on top when it comes to the front. */
     game(front) { playing = front && front.game; appear(); if (playing && inView) raise(); },
     /** Is the step out of the player's sight? It doesn't follow into another program, and our own window can lie over it, with any of its pages. A key has to answer in another way there. */
@@ -223,4 +283,4 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
   };
 }
 
-module.exports = { createStrip, placeStrip, roomFor };
+module.exports = { createStrip, placeStrip, placeAt, shareOf, roomFor };

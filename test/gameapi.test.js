@@ -1327,3 +1327,37 @@ test('from the first call to the numbers on the screen, over a real line', async
   for (const end = Date.now() + 5000; game.lines(); await sleep(5)) assert.ok(Date.now() < end, 'the line stays open');
   assert.ok(game.asked.every((a) => a.length === 0), 'it only ever asks to listen');
 });
+
+// --- The card of the job they track ---
+const DRAWN = [{ draw: 'take', big: 'Take the job', small: 'F1, Contracts' }, { draw: 'crate', way: 'up', big: 'Load the boxes', small: null }, { draw: 'ships', big: 'Beat them in your ship', small: '3 ships' }, { draw: 'crate', way: 'down', big: 'Hand it over', small: 'where the contract says' }];
+async function tracking(t) {
+  const data = lists(); data.uexCities = [{ id: 1, name: 'Area 18', planet_name: 'ArcCorp', star_system_name: 'Stanton', is_available_live: 1, is_visible: 1 }];
+  const made = await setup(t, { data }); const { s, play } = made; const about = s.api.mission; s.api.mission = (id) => { const m = about(id); return m && { ...m, steps: DRAWN }; }; let revision = 100;
+  const plays = (step, more = {}, frame = {}) => { revision++; const now = { revision, details: { id: HAUL, title: 'Small haul', from: 'Covalex', step, done: 0, total: 0, endsAt: null, ...more } }; play(3 * SEC, () => ({ job: now, ...frame })); return s.api.tracked()?.step; };
+  return { ...made, plays };
+}
+test('the job they track is on the card without a press, with where to go, how to do it and what comes next', async (t) => {
+  const { s, plays, play, of } = await tracking(t); assert.equal(s.api.tracked(), null);
+  const there = plays('Deliver 1/3 SCU of Agricium to Area18', { done: 1, total: 3 });
+  assert.deepEqual([there.title, there.job, there.then], ['Deliver 2 more SCU of Agricium to Area 18', 'Small haul, 1 of 3 done', null]); assert.match(there.way, /you are here$/);
+  assert.match(there.how.join(' '), /map of the place.*Freight Manager screen/, 'they stand there: the way on foot, then what to do'); assert.ok(of('followed').length, 'the card hears of it');
+  const far = plays('Deliver 1/3 SCU of Agricium to Area18', { done: 1, total: 3 }, { place: at('Stanton', 'Crusader', 'Daymar') });
+  assert.match(far.how.join(' '), /Press F2, click Area ?18 and press R\..*NAV/, 'they are far away: the flight comes first'); assert.equal(far.then, 'When you are there, this card shows how it goes on.'); assert.notEqual(far.id, there.id, 'a new step moves in');
+  const fight = plays('Eliminate all hostiles'); assert.match(fight.how.join(' '), /marker of the job.*SCM.*lock the ship/); assert.equal(fight.then, 'Hand it over, where the contract says');
+  const load = plays('Pick up the boxes'); assert.match(load.how.join(' '), /Hold left mouse to grab the box/); assert.equal(load.then, 'Beat them in your ship, 3 ships');
+  const none = plays(null); assert.equal(none.title, 'Load the boxes'); assert.equal(none.then, 'Beat them in your ship, 3 ships');
+  play(6 * SEC); assert.equal(s.api.tracked(), null, 'no job is tracked');
+});
+test('a job that no list has is on the card too, and in a ship one fights another way than on foot', async (t) => {
+  const { plays } = await tracking(t); const other = { id: 'x', title: 'Never heard of' };
+  const foot = plays('Eliminate all hostiles', other); assert.deepEqual([foot.title, foot.job], ['Eliminate all hostiles', 'Never heard of']); assert.match(foot.how.join(' '), /cover/);
+  assert.match(plays('Eliminate all hostiles', other, { vehicle: CUTLASS_SEEN, ...PILOT }).how.join(' '), /SCM/);
+  assert.deepEqual(plays('Calibrate the array', other).how, ['Follow the marker of the job in the game.'], 'nothing is made up'); assert.deepEqual(plays(null, other).how, ['Press F1 and open Contracts. The job says there what to do.']);
+});
+test('what they start to follow after it takes the card until the next job, and a run goes on under it', async (t) => {
+  const { s, plays } = await tracking(t); s.api.way = legs; s.api.follow({ kind: 'way', stops: [TRESSLER] }); const was = s.api.followed().step.title;
+  assert.equal(plays('Pick up the boxes').title, 'Pick up the boxes'); assert.equal(s.api.followed().step.title, was);
+  s.api.follow({ kind: 'path' }); s.api.follow({ kind: 'way', stops: [{ place: 'Area 18, ArcCorp', system: 'Stanton' }] }); assert.equal(s.api.tracked(), null);
+  assert.ok(plays('Go there', { id: 'x', title: 'Another' })); s.api.follow({ kind: 'job', id: HAUL }); assert.equal(s.api.tracked(), null); assert.ok(plays('Pick up the boxes'), 'the one they follow on purpose is there as well');
+  s.api.setSettings({ jobCard: false }); assert.equal(s.api.tracked(), null);
+});

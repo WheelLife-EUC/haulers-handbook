@@ -219,3 +219,9 @@ test('there is no room for a passphrase in the settings', () => {
   assert.deepEqual(s.get(), DEFAULTS);
   assert.ok(!fs.readFileSync(f, 'utf8').includes('made-up'));
 });
+test('where the card was put by hand is kept, until a corner is picked again', () => {
+  const f = file(); const s = createSettings(f); assert.equal(s.get().stripAt, null);
+  s.set({ stripAt: { x: 0.25, y: 1, more: 'no' } }); assert.deepEqual(createSettings(f).get().stripAt, { x: 0.25, y: 1 });
+  for (const wrong of [{ x: 2, y: 0 }, { x: 0.5 }, 'left', [0, 0], { x: NaN, y: 0 }]) assert.deepEqual(s.set({ stripAt: wrong }).stripAt, { x: 0.25, y: 1 });
+  assert.equal(s.set({ speak: true }).stripAt.x, 0.25); assert.equal(s.set({ stripCorner: 'middle' }).stripAt.x, 0.25); assert.equal(s.set({ stripCorner: 'top-left' }).stripAt, null);
+});

@@ -204,3 +204,8 @@ test('a card that came by itself can stand in a corner as well, and still goes w
   panel.hide();
   assert.equal(win().shown, false);
 });
+test('pictures of the screen show it or not, as the player wants', async (t) => {
+  let veiled = false; const opened = []; const { panel, win } = paper(t, { veiled: () => veiled, onOpen: (w) => opened.push(w) });
+  panel.veil(); await panel.show(CARGO, MOUSE); const seen = () => win().told.filter(([n]) => n === 'picture').map(([, on]) => on);
+  assert.deepEqual([seen(), opened.length], [[false], 1]); veiled = true; panel.veil(); assert.deepEqual(seen(), [false, true]);
+});

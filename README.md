@@ -30,6 +30,7 @@ These work while you are in the game. You can change them under **Settings**, **
 | Ctrl + Alt + R | Read your ranks, finished jobs or money off the page that is open in the game |
 | Ctrl + Alt + N | Guide me: this step is done, show the next one |
 | Ctrl + Alt + G | Guide me: show the step over the game, or hide it |
+| Ctrl + Alt + M | Move the step over the game: drag it where you want it, then press the keys again |
 
 These work while you are in the window of the helper:
 
@@ -105,6 +106,7 @@ From then on:
 - The line at the top shows where you are, your money, your CrimeStat and your ship. **Home** begins with the job you track, and **Places** with what you can do and sell where you are.
 - The checklist of every job counts with your money, your CrimeStat and your ship.
 - **Trade runs** start where you are, the hover panel says what this place pays, and the way to a place goes on by itself when you arrive.
+- What to do next in the job you track stands over the game by itself: where to go, how to do it with which keys, and what comes after. Ctrl + Alt + G hides it for that job.
 - The page of a job opens when you start to track it, and ten minutes before it runs out the helper says so over the game.
 - If you go down, die, or run low on food, water or fuel, the helper says what to do.
 
@@ -148,10 +150,10 @@ There you also choose how large its letters are, whether it shows the main thing
 - In a shop, at a terminal for cargo, in the loadout of a ship and where things are made you can point anywhere on the card of a thing, not just at its name.
 - While you walk around, the game hides the mouse. Then look straight at an item until its name shows.
 - **Run the game in borderless window mode.** In full screen mode Windows draws nothing over the game.
-- It only looks at the picture on your screen, with the text reader that is built into Windows. It never touches the game's memory or files, and never presses a key or moves the mouse for you. While the game is in front it also looks whether one of its own six keys is down, because the game can keep those from other programs. It looks at no other key. When the helper is connected to the game, the place you are in comes from the game.
+- It only looks at the picture on your screen, with the text reader that is built into Windows. It never touches the game's memory or files, and never presses a key or moves the mouse for you. While the game is in front it also looks whether one of its own seven keys is down, because the game can keep those from other programs. It looks at no other key. When the helper is connected to the game, the place you are in comes from the game.
 - By itself it looks only while the game is in front and your mouse rests. What it sees stays on your PC. For a thing it recognizes it may get more facts from the sites below, as if you had opened that thing in the helper.
 - When it isn't sure about a name, it shows nothing by itself. The key always gets an answer, if only that no name was found.
-- It doesn't appear in your own screenshots and recordings.
+- It doesn't appear in your screenshots, streams and recordings unless you want it to. To let others see it, turn on **Show it in streams and recordings** under **Settings**, **Step over the game**, and share the whole screen, not only the window of the game.
 - One key turns it off, and it stays off until you turn it on again. Then the helper looks at the screen only when you tell it to: with Ctrl + Alt + K, with Ctrl + Alt + R, or with a button in its window that says so.
 
 For the hover panel we know of no official word from the makers of the game on whether tools like this are allowed. Using it is your own choice.

@@ -48,3 +48,10 @@ test('a step of a goal that leads into a quest site has the way inside with it',
   assert.ok(!g || g.steps.includes(g.next), 'the step in hand is one of the steps, not a copy of it');
   fs.rmSync(dir, { recursive: true, force: true });
 });
+test('a box for Green Imperial Medical goes to Grim HEX, and the marker says to which elevator', () => {
+  const { createSpell } = require('../src/data/spell');
+  const { taskOf } = require('../src/data/first');
+  const todo = taskOf('Deliver 0/3 SCU of Medical Supplies to Green Imperial Medical', createSpell([{ name: 'Grim HEX' }]));
+  assert.deepEqual([todo.place, todo.left], ['Grim HEX', 3]);
+  assert.match(wayOfJob(todo).how.join(' '), /Follow the marker.*has refused job boxes/, 'a player tried the hangar and was turned away (2026-12-26), so nobody is told to stay there');
+});

@@ -9,6 +9,8 @@ const { first: firstOf, settle, taskOf } = require('../data/first');
 const { take, give } = require('../data/sold');
 const { keyOf, headlineOf, LED } = require('../data/travel');
 const { wayOfJob } = require('../data/inside');
+const { saidOf, drawnOf, showHow } = require('../data/showhow');
+const { wayWords } = require('../data/steps');
 const { options, DAY } = require('./shape');
 const { autoLoad } = require('../data/trade');
 
@@ -304,12 +306,14 @@ module.exports = (ctx) => {
       const now = steps.findIndex((s) => !s.done);
       if (job && now >= 0) Object.assign(steps[now], inGame(job, drawn[now]));
       if (now >= 0) steps[now] = onFoot(steps[now], job?.todo ?? null, drawn[now]);
+      if (m.trouble) steps.forEach((s, i) => { if (!i || (drawn[i].draw === 'crate' && drawn[i].way === 'down')) steps[i] = { ...s, how: [m.trouble, ...s.how] }; }); // before it is taken, and where it goes wrong
       return { title: m.title, steps, ...(job && { tracked: true }), go: { screen: 'jobs', params: { tab: 'job', id } } };
     },
   };
+  const wordsOf = (todo) => `${todo.verb} ${todo.left}${todo.have ? ' more' : ''} ${todo.unit} of ${todo.what} ${todo.how} ${todo.place}`;
   /** The step in the words of the game: "Deliver 2 more SCU of Agricium to Area 18", "3 of 5 delivered". Where it says something else than the drawn step, its sentence stands below that. */
   function inGame({ step, todo }, { draw, way }) {
-    if (todo?.left > 0 && HANDS_OVER.test(todo.verb) && draw === 'crate' && way === 'down') return { title: `${todo.verb} ${todo.left}${todo.have ? ' more' : ''} ${todo.unit} of ${todo.what} ${todo.how} ${todo.place}`, how: todo.have ? [`${todo.have} of ${todo.all} delivered`] : [] };
+    if (todo?.left > 0 && HANDS_OVER.test(todo.verb) && draw === 'crate' && way === 'down') return { title: wordsOf(todo), how: todo.have ? [`${todo.have} of ${todo.all} delivered`] : [] };
     return step ? { how: [step] } : {};
   }
   /** The step where goods change hands, with the way on foot to that spot: of the place the game names, or else of the one in the briefing. */
@@ -343,6 +347,56 @@ module.exports = (ctx) => {
       kind: f.kind, id: f.id, title: f.title, headline: f.headline ?? f.title, to: f.to ?? null, flight: f.flight ?? null, sold: f.sold ?? null, money: LEADS.includes(f.kind) ? moneyOn(f) : null, ...(f.kind === 'run' && { plan: f.plan }), ...(f.goal && { goal: f.goal }), ...(f.tracked && { tracked: true }),
       step: plain(f.step), n: f.step.n, of: f.step.of, steps: f.kind === 'path' ? null : f.steps.map(plain), go: f.go,
       since, ask: since !== null && ctx.now() - since >= DAY, waits: waits ? { kind: waits.kind, id: waits.id, title: waits.title } : null,
+    };
+  }
+
+  const nowTracked = () => { const j = ctx.api.game?.().now?.job; return j ? { ...j, key: j.id ?? j.title } : null; };
+  const MARKER = 'Follow the marker of the job in the game.';
+  const MOST = 8; // sentences on a small card
+  let gave = null; // the tracked job that made room on the card for what they started to follow after it
+  /** Where the game's sentence sends them, as { place, system }: only a place the lists know under that name. */
+  function goesTo(step, todo) {
+    const name = todo?.place ?? /\b(?:to|at|from|near) (?:the )?([^,.]+)/.exec(step ?? '')?.[1];
+    const p = name && ctx.shop.place({ place: name });
+    const bareName = (text) => keyOf(text).replace(/ /g, '');
+    return p && bareName(name).length > 3 && bareName(p.name).startsWith(bareName(name)) ? { place: [p.name, p.around].filter((x) => typeof x === 'string' && x).join(', '), system: p.system } : null;
+  }
+  /**
+   * The job that the game tracks, for the card, without anybody having pressed for it: what the game asks for now, where that is, how one gets there and how it is done, and what comes after it. What is followed goes on under it and is not touched.
+   * Null when no job is tracked, when they switched it off, and when they started to follow something else after it.
+   */
+  function tracked() {
+    const j = ctx.settings.get().jobCard ? nowTracked() : null;
+    if (!j || j.key === gave) return null;
+    const m = j.id ? ctx.api.mission(j.id) : null;
+    const drawn = m?.steps ?? [];
+    const open = drawn.slice(behindThem(drawn, j) + 1);
+    const todo = taskOf(j.step, ctx.m.spell);
+    const kind = j.step ? saidOf(j.step) : open[0] ? drawnOf(open[0]) : null;
+    const at = kind ? open.findIndex((s) => drawnOf(s) === kind) : -1;
+    const line = ({ big, small }) => (small ? `${big}, ${small}` : big);
+    const title = todo?.left > 0 ? wordsOf(todo) : j.step ?? (open[0] ? line(open[0]) : j.title);
+    const to = goesTo(j.step, todo);
+    const here = ctx.game?.here?.();
+    const near = to && here?.live && here.system ? isAt(to, here) : null; // null when nobody can say
+    const walk = to && near !== false && ['up', 'down'].includes(kind) && ctx.shop.foot({ place: to.place, unit: todo?.unit ?? 'SCU' });
+    const trip = to && !near && !walk ? ctx.api.way({ stops: [{ place: to.place, system: to.system }] })?.steps.filter((s) => ['route', 'jump', 'fly', 'land'].includes(s.kind)) ?? [] : [];
+    const jump = trip.findIndex((s) => s.kind === 'jump');
+    const flight = jump < 0 ? trip : trip.slice(0, jump + 1); // into the next star system first. What comes then is told there
+    const act = showHow(walk && kind === 'up' ? 'fetch' : kind, { answer: ctx.api.coachAnswer, drawn: open[at] ?? null, flies: !!ctx.api.game().now.ship?.pilot });
+    const [ways, keys] = flight.length ? [flight.flatMap((s) => s.how), flight.flatMap((s) => s.keys)]
+      : [[...(walk ? [...walk.how, LED.words] : j.step ? [MARKER] : []), ...(kind === 'fly' && near ? [] : act.how)], [...(walk ? LED.keys : []), ...act.keys]];
+    const known = kind || flight.length;
+    const then = open[(at >= 0 ? at : j.step ? -1 : 0) + 1];
+    const wait = flight.length && (kind !== 'fly' || jump >= 0) ? 'When you are there, this card shows how it goes on.' : null;
+    return {
+      key: j.key, id: j.id, title: j.title, go: j.id ? { screen: 'jobs', params: { tab: 'job', id: j.id } } : null,
+      step: {
+        id: `job:${j.key}:${title}:${flight.length ? (jump < 0 ? 'away' : 'jump') : 'there'}`, title, job: title === j.title ? null : `${j.title}${j.total > 0 ? `, ${j.done} of ${j.total} done` : ''}`,
+        how: [m?.trouble, ...(title === j.title ? ['Press F1 and open Contracts. The job says there what to do.'] : known ? ways : [MARKER])].filter(Boolean).slice(0, MOST),
+        keys, way: to ? [to.place, near ? 'you are here' : wayWords(ctx.shop.flight(to))].filter(Boolean).join(': ') : null, then: wait ?? (then ? line(then) : null),
+        sign: null, doneBy: null, ticks: 'Goes on by itself with the job', n: null, of: null, done: false,
+      },
     };
   }
 
@@ -405,6 +459,8 @@ module.exports = (ctx) => {
     undos.length = 0;
     if (!next.way?.done.length) purses.delete(next.id);
     lending = null; // what was started last stands on the card
+    const j = nowTracked();
+    gave = j && !(want.kind === 'job' && trackedJob(want.id)) ? j.key : null;
     if (old === stopped) stopped = null; // it is in hand again
     book.once(() => { if (want.kind === 'earn') begin(want.id); note(next, before); keepPassed(); });
     return changed();
@@ -416,6 +472,7 @@ module.exports = (ctx) => {
     if (!f || (f.kind === 'path' && !waits)) return followed();
     if (f.kind !== 'path') stopped = f;
     undos.length = 0;
+    gave = null;
     book.once(() => note(waits && waits.kind !== 'path' ? waits : null));
     return changed();
   }
@@ -582,7 +639,7 @@ module.exports = (ctx) => {
   /** Whoever shows the step hears of each change, wherever it was made: on a page, by a key, or by the game. */
   function tell() {
     const f = followed();
-    const text = JSON.stringify([lending, f], (key, x) => (['since', 'from'].includes(key) ? undefined : x)); // where a way began is no news on any page
+    const text = JSON.stringify([lending, f, tracked()], (key, x) => (['since', 'from'].includes(key) ? undefined : x)); // where a way began is no news on any page
     if (text === told) return;
     told = text;
     ctx.emit('followed', f);
@@ -595,13 +652,16 @@ module.exports = (ctx) => {
     const done = now?.tracked ? now.steps.filter((s) => s.done).map((s) => s.key) : [];
     if (done.length > (way?.done?.length ?? 0)) book.setWay({ kind: 'job', stops: [], amounts: null, run: null, ...way, done });
   }
-  let asks = ''; // what the game asked for last in the job they follow
+  let asks = ''; // what the game asked for last in the job it tracks
   ctx.on('game', ({ now }) => {
     const f = book.get().follow;
-    const is = f?.kind === 'job' ? JSON.stringify([f.id, now?.job?.id ?? null, now?.job?.step ?? null]) : '';
+    const j = now?.job;
+    if (now && gave !== null && (j ? j.id ?? j.title : null) !== gave) gave = null;
+    const is = JSON.stringify([f?.kind === 'job' ? f.id : null, j?.id ?? null, j?.title ?? null, j?.step ?? null, j?.done ?? null, ...(j ? [now.place?.path ?? null, !!now.ship?.pilot] : [])]);
     if (is === asks) return;
     asks = is;
-    if (is) { keepPassed(); tell(); }
+    keepPassed();
+    tell();
   });
 
   // --- What Home says first ---
@@ -631,5 +691,5 @@ module.exports = (ctx) => {
     /** A function that tells for one job after the other what an hour of it brings from where the player is, and the way to it: { perHour, start, own, way }. */
     hours: () => { const where = whereabouts(); return (m) => { const { rank, ...hour } = hourOf(m, where); return hour; }; },
   };
-  return { api: { first, followed, lent, follow, unfollow, stepDone, bestJobs, openers, unknowns, events, setEvent, nextRanks, opens }, hover: {} };
+  return { api: { first, followed, tracked, lent, follow, unfollow, stepDone, bestJobs, openers, unknowns, events, setEvent, nextRanks, opens }, hover: {} };
 };

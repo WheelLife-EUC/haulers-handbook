@@ -92,7 +92,7 @@ const PAGES = [
   ['set-thanks', 'Settings', 'Thanks to', ['settings', { tab: 'data' }], 'The sites and people the lists come from.', 'thanks|thanks to'],
   ...[
     ['scan', 'Show the panel now, for what you point at or look at', 'panel key|scan key'], ['hover', 'Turn the panel on or off', 'panel on off'], ['window', 'Bring this window to the front, or put it away again', 'window key|bring window to front'],
-    ['page', 'Read ranks, finished jobs and money off the page open in the game', 'read page key'], ['step', 'Tick off the step of Guide me', 'tick off step|step done key'], ['strip', 'Show that step over the game, or hide it', 'hide the step|step key'],
+    ['page', 'Read ranks, finished jobs and money off the page open in the game', 'read page key'], ['step', 'Tick off the step of Guide me', 'tick off step|step done key'], ['strip', 'Show that step over the game, or hide it', 'hide the step|step key'], ['move', 'Move that step to another place', 'move the step|move the card|move the box|move overlay|drag'],
   ].map(([key, name, words]) => [`key-${key}`, 'Settings', name, ['settings', { tab: 'keys' }], 'One of the keys that work while you are in the game.', words]),
 ];
 
@@ -112,8 +112,10 @@ const SWITCHES = [
   ]],
   ['set-card', 'Step over the game', 'step', [
     ['strip', 'Show the step over the game', 'Shows the step of Guide me in a corner of the game.', 'step over the game|card|strip|step card'],
+    ['jobCard', 'Show what to do in each job I track', 'By itself, as soon as you track one in the game.', 'job over the game|tracked job|tracked mission|mission overlay|contract over the game'],
     ['speak', 'Read each new step aloud', null, 'read aloud|voice|reader'],
     ['showHelp', 'Show help over the game when I am down', 'The first two steps of help, when you are down or lost something.', 'help over the game|show help'],
+    ['inStream', 'Show it in streams and recordings', 'The panel and the step. Share your whole screen, not only the window of the game.', 'stream|streaming|streams|recording|obs|discord|twitch|screen share|friends see it'],
     ['stripCorner', 'Corner for the step', 'Bottom left hides the least.', 'corner'],
   ]],
   ['set-window', 'This window', 'window', [

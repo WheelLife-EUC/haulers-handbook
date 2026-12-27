@@ -287,3 +287,7 @@ test('the real reader looks at the corner with the money again, in three other s
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });
+test("a reader that is started again hears of the helper's own windows too", async () => {
+  const { h, made } = setup(); h.start(); h.setOwn([12, 34]); await wait(5); assert.ok(made[0].sent.includes('own 12 34'));
+  made[0].emit('exit'); await wait(30); assert.ok(made[1].sent.includes('own 12 34')); h.stop();
+});

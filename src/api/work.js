@@ -4,7 +4,7 @@ const { wordsIn } = require('../data/search');
 const { findOre, lookupSignature, nearNumbers, wrecks } = require('../data/deposits');
 const { miningGear, gearFor, byHelp, refineEstimate, refineRating, refineryFor, spotsOf, oreName, rockWorth, rockValue, rockSpots } = require('../data/mining');
 const { inFull } = require('../data/places');
-const { comesOnce, rankJobs, claimBoard, gainsOf, titleFor, earnings, payText, missionTips, briefingOf, hardText, kindOf, marksOf, waitOf, canTake } = require('../data/missions');
+const { comesOnce, rankJobs, claimBoard, gainsOf, titleFor, earnings, payText, missionTips, troubleOf, briefingOf, hardText, kindOf, marksOf, waitOf, canTake } = require('../data/missions');
 const { stepsOf, wayWords } = require('../data/steps');
 const { eventOf, spotOf } = require('../data/eligible');
 const { fitOf } = require('../data/jobs');
@@ -264,7 +264,7 @@ module.exports = (ctx) => {
     return {
       uuid, title: titleFor(m), description: briefingOf(m), from: m.faction ?? m.giver ?? null, type: kindOf(m), group: m.board ? null : m.group ?? null, at: atOf(m), pay: payText(m), net, about, rough, minutes: m.minutes ?? null, ...hour,
       again: comesOnce(m) || m.off || m.older ? null : waitOf(m), systems: m.systems, also: alsoIn(m), variants: versionsOf(m).length, illegal: m.illegal, cost: m.cost || null,
-      rep: gainsOf(m).map((r) => ({ faction: r.faction, label: labelFor(r.scope ?? ''), amount: r.amount, track: trackBy(`${r.faction}|${r.scope}`)?.id ?? null })), tips: missionTips(m), url: m.url ?? null, isTrade: ctx.m.trades.some((t) => t.uuid === uuid),
+      rep: gainsOf(m).map((r) => ({ faction: r.faction, label: labelFor(r.scope ?? ''), amount: r.amount, track: trackBy(`${r.faction}|${r.scope}`)?.id ?? null })), tips: missionTips(m), trouble: troubleOf(m), url: m.url ?? null, isTrade: ctx.m.trades.some((t) => t.uuid === uuid),
       ...marks, event: m.event ? eventOf(m).name : null, hard: hardText(m.hard), check, steps, box, why, unknownBox, unknownKit, opens: { count: ctx.you.opens(uuid).count, rows: jobs(), asks, now }, did: ctx.you.me().did.has(uuid),
     };
   }

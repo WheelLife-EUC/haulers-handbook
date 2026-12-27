@@ -14,7 +14,7 @@ const child = require('node:child_process');
 const net = require('node:net');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FREE = { window: 'Control+Alt+Shift+F9', hover: 'Control+Alt+Shift+F10', scan: 'Control+Alt+Shift+F11', page: 'Control+Alt+Shift+F6', step: 'Control+Alt+Shift+F7', strip: 'Control+Alt+Shift+F8' };
+const FREE = { window: 'Control+Alt+Shift+F9', hover: 'Control+Alt+Shift+F10', scan: 'Control+Alt+Shift+F11', page: 'Control+Alt+Shift+F6', step: 'Control+Alt+Shift+F7', strip: 'Control+Alt+Shift+F8', move: 'Control+Alt+Shift+F5' };
 const EXPECTED = /handler for 'call': Error: (There is no function called constructor|Not one of the helper's own pages)/; // refusals that are tried on purpose
 const PLACE = { x: 201, y: 103, width: 1001, height: 701 }; // odd numbers, which a scaled screen has to round
 // The game's page about one organization, as the text reader hands it over: two ranks are full, the third is partly filled.
@@ -283,7 +283,7 @@ function inside(part) {
       await ask('pickKeys', true);
       check('while a box in Settings waits for keys the helper holds none, so all of them reach the box', holdsKeys() === 0, holdsKeys());
       main().emit('blur');
-      check('and it has them again at the latest when the player goes back to the game', holdsKeys() === 5 && Object.values((await ask('hoverStatus')).keys).filter(Boolean).length === 5, holdsKeys());
+      check('and it has them again at the latest when the player goes back to the game', holdsKeys() === 6 && Object.values((await ask('hoverStatus')).keys).filter(Boolean).length === 6, holdsKeys());
       check('no errors in the window', !errors.length, errors);
 
       // A reading, as the text reader sends it, up to the price in the panel
@@ -358,7 +358,9 @@ function inside(part) {
         return Math.abs(x + width / 2 - (full.x + full.width / 2)) <= 2 && Math.abs(y - (full.y + full.height * 0.12)) <= 2;
       }, 4000), panel().getBounds());
       tells({ type: 'front', game: false });
-      check('the panel takes no clicks and no keyboard, stays on top, and asks to be left out of pictures of the screen', clickThrough.has(panel().id) && !panel().isFocusable() && panel().isAlwaysOnTop() && !panel().isFocused() && panel().isContentProtected());
+      check('the panel takes no clicks and no keyboard, stays on top, and is left out of streams', clickThrough.has(panel().id) && !panel().isFocusable() && panel().isAlwaysOnTop() && !panel().isFocused() && panel().isContentProtected());
+      await ask('setSettings', { inStream: true });
+      check('unless the player wants it in there', !panel().isContentProtected());
       check('whoever has used the key a few times is not told about it any more', await until(async () => { reading('rest', 'Agricium'); return shows(price, 500); }, 9000) && !KEY.test(await words()) && (await ask('settings')).scanPressed === 3, await words());
 
       await ask('setSettings', { look: 'price' });
@@ -388,15 +390,18 @@ function inside(part) {
       check('the key asks for a reading', asked.includes('scan'), asked);
 
       pressed[FREE.page]();
-      check('the page key has the whole screen read, and says so', asked.includes('page') && await shows('Reading the page'), asked);
+      check('the page key has the whole screen read, and says so', await shows('Reading the page') && await until(() => asked.includes('page'), 2000) && panel().isContentProtected(), asked);
       tells(PAGE);
+      check('and only while it is read streams leave the panel out', await until(() => !panel().isContentProtected(), 2000));
       check('the rank on that page is shown', await shows('1 rank read') && /Covalex, hauling\W+Member/.test(await words()), await words());
       const { ranks, reads } = await ask('you');
       check('and written down', ranks.known === 1 && reads[0]?.page === 'reputation', { ranks, reads });
       await ask('undoRead', reads[0]?.at);
       check('and can be taken back', (await ask('you')).ranks.known === 0);
       await wait(700); // or it would count as the same press
+      asked.length = 0;
       pressed[FREE.page]();
+      await until(() => asked.includes('page'), 2000);
       tells({ type: 'page', problem: 'closed' });
       check('without the game it says that', await shows("The game isn't open"), await words());
 
@@ -489,6 +494,23 @@ function inside(part) {
       for (const name of ['settings', 'you', 'coach', 'sources']) await ask(name);
       check('and the passphrase stands nowhere on the page, or in an answer to it', !given && !(await run(main(), 'document.documentElement.outerHTML + [...document.querySelectorAll("input")].map((x) => x.value).join()')).includes(key));
       check('a job that runs out soon is called out over the game, in the corner', await shows('minutes left for "Small cargo haul to Area 18"') && inCorner(), await words());
+      const card = () => BrowserWindow.getAllWindows().find((w) => w.getTitle() === "Hauler's Handbook step"); const onCard = async () => (card() ? run(card(), 'document.getElementById("strip").textContent') : '');
+      await ask('setSettings', { strip: false });
+      check('the job they track stands over the game by itself, also with the card switched off', await until(async () => /Deliver 2 more SCU of Agricium to Area 18.*Small cargo haul to Area 18.*you are here/.test(await onCard()), 4000), await onCard());
+      pressed['Control+Alt+G']();
+      check('the key puts it away for this job and leaves the switch alone', await shows('The job you track is hidden') && (await ask('settings')).strip === false, await words());
+      await new Promise((r) => setTimeout(r, 700)); pressed['Control+Alt+G']();
+      check('and brings it back', await shows('The job you track comes up in the game'), await words());
+      check('streams leave it out as long as nobody wants it in there', card().isContentProtected() && !(await ask('settings')).inStream);
+      await ask('setSettings', { inStream: true });
+      check('it can be seen in streams, and only its corner counts as long as nobody moved it', !card().isContentProtected() && (await ask('settings')).stripAt === null);
+      pressed['Control+Alt+M'](); await until(() => card().isMovable(), 4000);
+      check('the move key lets the player grab it', card().isMovable() && card().isFocusable() && /Drag me where you want me/.test(await onCard()), await onCard());
+      const { bounds: on } = screen.getDisplayMatching(card().getBounds()); const inPlace = () => { const b = card().getBounds(); const { bounds: now } = screen.getDisplayMatching(b); return Math.abs((b.x - now.x) / (now.width - b.width) - 0.25) < 0.01; }; // the PC that tests may have more than one screen
+      card().setBounds({ ...card().getBounds(), x: Math.round(on.x + (on.width - card().getBounds().width) / 4), y: on.y + 200 }); card().emit('moved'); await run(card(), 'document.querySelector("button").click()');
+      check('it stays where it was put', await until(async () => (await ask('settings')).stripAt && !card().isMovable() && !card().isFocusable() && !/Drag me/.test(await onCard()) && inPlace(), 4000), [await ask('settings').then((s) => s.stripAt), card().getBounds()]);
+      await ask('setSettings', { inStream: false }); check('and streams leave it out for whoever wants that', card().isContentProtected());
+      await ask('setSettings', { strip: true, inStream: true, stripAt: null });
       check('the steps of the guide that got them into the pilot seat tick themselves off', await until(() => run(main(), '/ is done, and the \\d steps before it/.test(document.querySelector(".toasts")?.textContent)'), 4000), await ask('coach').then((c) => c.step));
       await open('home');
       const home = await says('214,500 aUEC') ?? '';

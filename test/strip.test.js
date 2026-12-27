@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { EventEmitter } = require('node:events');
 const { pathToFileURL } = require('node:url');
-const { placeStrip, roomFor } = require('../src/strip');
+const { placeStrip, roomFor, placeAt, shareOf } = require('../src/strip');
 
 const main = { x: 0, y: 0, width: 2560, height: 1392 };
 const left = { x: -2560, y: 356, width: 2560, height: 1393 };
@@ -103,10 +103,15 @@ function paper(t, screens = [LARGE], options = {}) {
     setIgnoreMouseEvents(...how) { this.told.push(['mouse', ...how]); }
     setContentProtection(...how) { this.told.push(['picture', ...how]); }
     setAlwaysOnTop() { this.raised++; }
+    setFocusable(on) { this.takes = on; }
+    setMovable(on) { this.loose = on; }
+    setSkipTaskbar() {}
+    show() { this.showInactive(); }
+    focus() { this.focused = (this.focused ?? 0) + 1; }
     /** What it was told to draw and to read, in short. */
     log() { return this.news.map(([name, data]) => (name === 'strip' ? data.step?.title ?? 'bye' : name)).filter((x) => x !== 'quiet'); }
   }
-  Object.assign(screen, { getAllDisplays: () => screens, getPrimaryDisplay: () => screens[0] });
+  Object.assign(screen, { getAllDisplays: () => screens, getPrimaryDisplay: () => screens[0], getDisplayMatching: at });
   const [electron, file] = [require.resolve('electron'), require.resolve('../src/strip')];
   const before = [require.cache[electron], require.cache[file]];
   require.cache[electron] = { id: electron, filename: electron, loaded: true, exports: { app, screen, ipcMain, BrowserWindow } };
@@ -845,4 +850,54 @@ test('where there is no speech at all, nothing breaks', async () => {
   assert.equal(lib.canSpeak(), false);
   assert.equal(await lib.speak('Open the door.'), false);
   lib.quiet();
+});
+
+// --- Moved by hand ---
+test('where it was put is kept as a share of the screen, so it stays on the screen when it grows, and on another one', () => {
+  const whole = { x: 0, y: 0, width: 2560, height: 1440 }; const size = { width: 420, height: 440 };
+  assert.deepEqual(shareOf({ x: 2140, y: 1000, ...size }, whole), { x: 1, y: 1 });
+  assert.deepEqual(placeAt({ x: 1, y: 1 }, { width: 420, height: 640 }, whole), { x: 2140, y: 800 });
+  assert.deepEqual(placeAt({ x: 1, y: 1 }, size, { x: -1920, y: 0, width: 1920, height: 1080 }), { x: -420, y: 640 });
+  assert.deepEqual(shareOf({ x: -500, y: 5000, ...size }, whole), { x: 0, y: 1 }, 'half off the screen it comes back onto it');
+  assert.deepEqual(placeAt({ x: 0.5, y: 0.5 }, { width: 420, height: 2000 }, whole), { x: 1070, y: 0 }, 'what is too tall begins at the top');
+});
+/** With screens that have a taskbar and all of their height. */
+const FULL = { ...LARGE, bounds: { x: LARGE.workArea.x, y: LARGE.workArea.y, width: LARGE.workArea.width, height: LARGE.workArea.height + 48 } };
+test('while the player moves it the card takes the mouse, wherever they are, and gives it back afterwards', async (t) => {
+  const placed = []; const { strip } = paper(t, [FULL], { onPlaced: (at) => placed.push(at) });
+  strip.game({ game: false }); // from Settings, without the game
+  await strip.move(STEP, { corner: 'bottom-left' });
+  const w = strip.window(); const last = (name) => w.told.filter(([n]) => n === name).at(-1)[1];
+  assert.deepEqual([w.shown, w.takes, w.loose, last('mouse'), w.focused, strip.moves()], [true, true, true, false, 1, true]);
+  assert.equal(w.news.at(-1)[1].moves, true, 'the card says so');
+  w.setBounds({ ...w.getBounds(), x: 1000, y: 300 }); w.emit('moved');
+  await strip.move(NEXT, { corner: 'bottom-left' });
+  assert.deepEqual([w.getBounds().x, w.focused], [1000, 1], 'a new step meanwhile stays under the hand');
+  strip.settle();
+  assert.deepEqual([w.shown, w.takes, w.loose, last('mouse'), strip.moves(), placed.length], [false, false, false, true, false, 1]);
+  assert.deepEqual(placed[0], shareOf({ x: 1000, y: 300, width: 420, height: 240 }, FULL.bounds));
+  strip.game({ game: true });
+  await strip.show(STEP, { corner: 'bottom-left', at: placed[0] });
+  assert.deepEqual([w.shown, w.getBounds().x, w.focused], [true, 1000, 1]);
+  strip.settle(); assert.equal(placed.length, 1, 'and there is nothing left to let go of');
+});
+test('dragged onto another screen it stays there under the hand, and its place counts on that one', async (t) => {
+  const side = { ...FINE, bounds: FINE.workArea }; const placed = []; const { strip } = paper(t, [side, FULL], { onPlaced: (at) => placed.push(at) });
+  await strip.move(STEP, { corner: 'top-left', display: side.id });
+  const w = strip.window(); const x = FULL.bounds.x + 500; for (const _ of 'ab') w.setBounds({ x, y: FULL.bounds.y + 100, width: 420, height: 240 }); const box = w.getBounds(); w.emit('moved');
+  await strip.move(NEXT, { corner: 'top-left', display: side.id }); assert.ok(Math.abs(w.getBounds().x - x) < 2, String(w.getBounds().x));
+  strip.settle(); assert.deepEqual(placed, [shareOf(box, FULL.bounds)]);
+});
+test('Enter or a click elsewhere lets go of it, and a card nobody has moved stays in its corner', async (t) => {
+  const placed = []; const { strip } = paper(t, [FULL], { onPlaced: (at) => placed.push(at) });
+  await strip.move(STEP, { corner: 'top-left' });
+  const w = strip.window(); w.emit('blur'); assert.equal(strip.moves(), true, 'Windows takes the keyboard away for a moment');
+  w.webContents.emit('before-input-event', {}, { type: 'keyDown', key: 'Enter' }); assert.deepEqual([strip.moves(), placed], [false, [null]]);
+  await strip.move(STEP, { corner: 'top-left' }); await moment(520); w.emit('blur'); assert.deepEqual([strip.moves(), placed], [false, [null, null]]);
+});
+test('pictures of the screen show it or not, as the player wants', async (t) => {
+  let veiled = false; const opened = []; const { strip } = paper(t, [FULL], { veiled: () => veiled, onOpen: (w) => opened.push(w) });
+  await strip.show(STEP); const w = strip.window(); const seen = () => w.told.filter(([n]) => n === 'picture').map(([, on]) => on);
+  assert.deepEqual([seen(), opened], [[false], [w]]);
+  veiled = true; strip.veil(); assert.deepEqual(seen(), [false, true]);
 });

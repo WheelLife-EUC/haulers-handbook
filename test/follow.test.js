@@ -608,3 +608,11 @@ test('the step where a job hands its goods over says where the cargo area is, wh
   assert.deepEqual(known.how, ['Port Tressler', ...walk, 'Press F2, then 1, for the map of the place. It can guide you there.']);
   assert.deepEqual(at('where the contract says').how, ['where the contract says'], 'an unnamed place is not guessed at');
 });
+test('a job with trouble says so before it is taken and where it is handed over', () => {
+  const { a, s } = start(); const { mission: about } = s.api; const trouble = 'Nobody could hand this in.';
+  s.api.mission = (id) => { const m = about(id); return m && { ...m, steps: DRAWN, trouble }; };
+  a.follow({ kind: 'job', id: HAUL });
+  const how = () => a.followed().step.how.includes(trouble);
+  const seen = [how()]; a.stepDone(); seen.push(how()); a.stepDone(); seen.push(how());
+  assert.deepEqual(seen, [true, false, true]);
+});

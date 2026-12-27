@@ -41,9 +41,11 @@ function makerName(text) {
   return !name || /^(?:unknown|consumable)$/i.test(name) ? null : MAKERS[name] ?? name;
 }
 
-/** What the game's own map calls the two stations UEX lists by their long names. */
-const CALLED = { 'Green Imperial Housing Exchange': 'Grim HEX', 'Checkmate Station': 'Checkmate' };
+/** What the game's own map calls the two stations UEX lists by their long names, and the one whose clinic jobs name instead of it. */
+const CALLED = { 'Green Imperial Housing Exchange': 'Grim HEX', 'Green Imperial Medical': 'Grim HEX', 'Checkmate Station': 'Checkmate' };
 const called = (name) => CALLED[name] ?? name;
+/** The other names of a place. */
+const alsoCalled = (name) => Object.keys(CALLED).filter((long) => CALLED[long] === name);
 
 /** How many letters to change, add or take away to get from one word to the other. Past `max` the exact number doesn't matter. */
 function distance(a, b, max) {
@@ -83,4 +85,4 @@ function closeTo(query) {
   };
 }
 
-module.exports = { norm, decodeHtml, isPlaceholder, realName, makerName, called, distance, glue, closeTo, ROMAN };
+module.exports = { norm, decodeHtml, isPlaceholder, realName, makerName, called, alsoCalled, distance, glue, closeTo, ROMAN };

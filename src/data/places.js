@@ -1,5 +1,5 @@
 'use strict';
-const { norm, called, glue, closeTo, decodeHtml } = require('./text');
+const { norm, called, alsoCalled, glue, closeTo, decodeHtml } = require('./text');
 const { keyOf, counterOf, createMap } = require('./travel');
 const { wayInside, photoOf, planOf, spotsOf } = require('./inside');
 const { short } = require('./worth');
@@ -62,7 +62,7 @@ function buildPlaces(raw) {
         services: SERVICES.filter(([, , flag]) => r[flag]).map(([key]) => key), pads: r.pad_types || null, armistice: !!r.is_armistice, monitored: !!r.is_monitored, marker: !!r.has_quantum_marker,
         faction: RULERS[ruler] ?? (ruler || null), fuel: null, shops: [], desks: [], spots: [], plan: planOf(called(r.name)), wiki: r.wiki || null, hay: '',
       };
-      p.hay = norm([p.name, r.name, r.nickname, r.code, lies, p.system, kind, r.type, r.subtype, ruler, p.faction !== ruler && p.faction].filter(Boolean).join(' '));
+      p.hay = norm([p.name, r.name, ...alsoCalled(p.name), r.nickname, r.code, lies, p.system, kind, r.type, r.subtype, ruler, p.faction !== ruler && p.faction].filter(Boolean).join(' '));
       const key = [p.name, lies, p.system].join('|'); // as data/catalog.js does it for the offers
       const twin = known.get(key);
       if (twin) join(twin, p); else { places.push(p); known.set(key, p); }

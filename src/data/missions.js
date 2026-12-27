@@ -141,6 +141,10 @@ function fightOf(m) {
   return !most || (most === 1 && /Salvage|RecoverCargo/.test(name)) ? null : 'ships'; // a single ship there is the wreck
 }
 
+/** Jobs that somebody could not finish, by the name the game has for them inside. With the day, because a patch can mend it. */
+const TROUBLE = { __proto__: null, HH_OLP_AtoB_WTP_MedicalSupplies: "A player couldn't hand this in at Grim HEX on December 26, 2026. It may be broken." };
+const troubleOf = (m) => TROUBLE[m.debug] ?? null;
+
 /** Tips come only from the mission's own briefing and data. Nothing here is guessed strategy. What a job asks for is not among them: eligible.js says that. */
 function missionTips(m, detail = null) {
   const tips = [];
@@ -328,4 +332,4 @@ function waitOf({ cooldown }) {
   return parts.reduce((n, [, much, unit]) => n + much * LASTS[unit], 0) || null;
 }
 
-module.exports = { comesOnce, withRepeats, waitOf, cleanText, titleFor, briefingOf, payOf, payText, payAcross, earnings, missionTips, nameOf, searchMissions, rankJobs, claimOf, claimBoard, gainsOf, needsOf, asksFor, hardText, isSolo, kindOf, marksOf, canTake, CAN };
+module.exports = { troubleOf, comesOnce, withRepeats, waitOf, cleanText, titleFor, briefingOf, payOf, payText, payAcross, earnings, missionTips, nameOf, searchMissions, rankJobs, claimOf, claimBoard, gainsOf, needsOf, asksFor, hardText, isSolo, kindOf, marksOf, canTake, CAN };

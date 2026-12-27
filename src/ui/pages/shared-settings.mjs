@@ -82,10 +82,10 @@ export function getter(view, sources, words) {
 }
 
 // --- The step over the game ---
-/** What the card over the game has to show, as src/main.js picks it: { step } its title and `n` of `of` where it is counted, with `lent` an answer of Help that only borrows the card, with `own` a way, a run or a job that is followed, whatever Guide me says; else the step of Guide me, with `on` and `asked`. */
+/** What the card over the game has to show, as src/main.js picks it: { step } its title and `n` of `of` where it is counted, with `lent` an answer of Help that only borrows the card, with `job` what the game tracks, with `own` a way, a run or a job that is followed, whatever Guide me says; else the step of Guide me, with `on` and `asked`. */
 export async function inHand(view) {
-  const [{ on, asked, step }, follows, lent] = await Promise.all(['coach', 'followed', 'lent'].map((name) => view.call(name))); const own = lent ?? (follows?.kind === 'path' ? null : follows);
-  return own ? { own: true, lent: !!lent, step: own.step.title, n: lent ? null : own.n, of: own.of } : { own: false, lent: false, on, asked, step: step?.title ?? null, n: step?.n ?? null, of: step?.of ?? null };
+  const [{ on, asked, step }, follows, lent, job] = await Promise.all(['coach', 'followed', 'lent', 'tracked'].map((name) => view.call(name))); const own = lent ?? job ?? (follows?.kind === 'path' ? null : follows);
+  return own ? { own: true, lent: !!lent, job: !lent && !!job, step: own.step.title, n: lent || job ? null : own.n, of: own.of } : { own: false, lent: false, on, asked, step: step?.title ?? null, n: step?.n ?? null, of: step?.of ?? null };
 }
 /** Why the card over the game would stay empty, and the button that ends it. null when there is a step to show. */
 export function noStep(view, { own, on, asked, step }) {
@@ -115,10 +115,10 @@ export function shown(view, d, least = 0) {
 /** The keys in the order they stand in, and what each does. */
 export const KEYS = {
   scan: 'Show the panel now, for what you point at or look at', hover: 'Turn the panel on or off', window: 'Bring this window to the front, or put it away again',
-  page: 'Read ranks, finished jobs and money off the page open in the game', step: 'Tick off the step of Guide me', strip: 'Show that step over the game, or hide it',
+  page: 'Read ranks, finished jobs and money off the page open in the game', step: 'Tick off the step of Guide me', strip: 'Show that step over the game, or hide it', move: 'Move that step to another place',
 };
 /** The keys the helper comes with, as in src/settings.js. */
-export const CAME = { scan: 'Control+Alt+K', hover: 'Control+Alt+J', window: 'Control+Alt+H', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G' };
+export const CAME = { scan: 'Control+Alt+K', hover: 'Control+Alt+J', window: 'Control+Alt+H', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G', move: 'Control+Alt+M' };
 export const taken = ({ hover }) => Object.keys(KEYS).filter((k) => hover.keys[k] === false);
 /** One key with "Change". While it waits the helper lets go of its own keys, or they would never arrive here. Keys that another row has change places with these, or one of the two would stop working. */
 export function keyRow(view, d, name, more = {}) {
@@ -133,8 +133,8 @@ export function keyRow(view, d, name, more = {}) {
 const PARTS = [
   ['panel', 'Hover panel', 'over', (s, { hover }) => (hover.state === 'stopped' ? 'stopped' : !s.hover ? 'switched off' : hover.keys.scan === false ? 'on' : `${said(s.keys.scan)} shows it`)],
   ['game', 'Connect to the game', 'plug', (s, { game }) => lineOf(game).row],
-  ['step', 'Step over the game', 'step', (s) => `${CORNERS[s.stripCorner]}${s.strip ? '' : ', switched off'}`],
-  ['keys', 'Keys of the helper', 'keyboard', (s, d) => { const bad = taken(d); return bad.length > 1 ? `${few(bad.length)} don't work` : bad.length ? `${said(s.keys[bad[0]])} doesn't work` : 'all six work'; }],
+  ['step', 'Step over the game', 'step', (s) => `${s.stripAt ? 'where you put it' : CORNERS[s.stripCorner]}${s.strip ? '' : ', switched off'}`],
+  ['keys', 'Keys of the helper', 'keyboard', (s, d) => { const bad = taken(d); return bad.length > 1 ? `${few(bad.length)} don't work` : bad.length ? `${said(s.keys[bad[0]])} doesn't work` : 'all seven work'; }],
   ['window', 'This window', 'window', (s, d, view) => `letters ${percent(sizeOf(view))}`],
   ['data', 'Where the data comes from', 'globe', (s, { sources, versions }) => (here(sources) < sources.length ? `${num(here(sources))} of ${plural(sources.length, 'list')} are here` : `game data from ${patchOf(versions)}`)],
   ['saved', 'What is saved', 'folder', (s, { saved }) => `${bytes(saved.reduce((sum, r) => sum + (r.bytes ?? 0), 0))} in one folder`],

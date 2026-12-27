@@ -47,6 +47,23 @@ public static class Screenside {
   [StructLayout(LayoutKind.Sequential)] struct CURSORINFO { public int Size, Flags; public IntPtr Handle; public POINT At; }
   [DllImport("user32.dll")] static extern bool GetCursorInfo(ref CURSORINFO info);
 
+  // --- The helper's own windows over the game ---
+  // They can be seen in pictures of the screen, or nobody who watches a stream would see them. Here they are blackened, so the helper never reads itself.
+  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
+  [DllImport("user32.dll")] static extern bool GetWindowDisplayAffinity(IntPtr window, out uint affinity);
+  static IntPtr[] own = new IntPtr[0];
+  public static void Own(string list) { own = Array.ConvertAll(list.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries), one => new IntPtr(long.Parse(one))); }
+  public static List<RECT> OwnPlaces() {
+    var all = new List<RECT>();
+    foreach (var w in own) { uint veil; if (IsWindowVisible(w) && !(GetWindowDisplayAffinity(w, out veil) && veil != 0)) all.Add(PlaceOf(w)); } // one that Windows leaves out hides nothing
+    return all;
+  }
+  // `before` is where they stood just before the picture was taken. One can have come, gone or moved meanwhile.
+  public static void Blacken(Graphics g, int left, int top, List<RECT> before) {
+    before.AddRange(OwnPlaces());
+    foreach (var r in before) g.FillRectangle(Brushes.Black, r.Left - left, r.Top - top, r.Right - r.Left, r.Bottom - r.Top);
+  }
+
   public static void RealPixels() { SetThreadDpiAwarenessContext(new IntPtr(-4)); }
   public static POINT Cursor() { POINT p; GetCursorPos(out p); return p; }
   public static bool Apart(POINT a, POINT b, int pixels) { return Math.Abs(a.X - b.X) > pixels || Math.Abs(a.Y - b.Y) > pixels; }
@@ -299,7 +316,8 @@ function Read-Around($at, [string]$why, [bool]$box) {
   }
   $picture = New-Object System.Drawing.Bitmap $w, $h, ([System.Drawing.Imaging.PixelFormat]::Format32bppRgb)
   $g = [System.Drawing.Graphics]::FromImage($picture)
-  try { $g.CopyFromScreen($x, $y, 0, 0, $picture.Size) } finally { $g.Dispose() }
+  $own = [Screenside]::OwnPlaces()
+  try { $g.CopyFromScreen($x, $y, 0, 0, $picture.Size); [Screenside]::Blacken($g, $x, $y, $own) } finally { $g.Dispose() }
   $black = $whole -and [Screenside]::IsBlack($picture)
   $zoom = [Math]::Min((Get-Zoom $sh) * $(if ($whole) { 0.8 } else { $size }), [Windows.Media.Ocr.OcrEngine]::MaxImageDimension / [Math]::Max($w, $h))
   $picture = Resize-Picture $picture $zoom
@@ -336,7 +354,8 @@ function Read-Page {
     $w = $m.Right - $m.Left; $h = $m.Bottom - $m.Top
     $picture = New-Object System.Drawing.Bitmap $w, $h, ([System.Drawing.Imaging.PixelFormat]::Format32bppRgb)
     $g = [System.Drawing.Graphics]::FromImage($picture)
-    try { $g.CopyFromScreen($m.Left, $m.Top, 0, 0, $picture.Size) } finally { $g.Dispose() }
+    $own = [Screenside]::OwnPlaces()
+    try { $g.CopyFromScreen($m.Left, $m.Top, 0, 0, $picture.Size); [Screenside]::Blacken($g, $m.Left, $m.Top, $own) } finally { $g.Dispose() }
     if ([Screenside]::IsBlack($picture)) { $answer = '"problem":"black"'; return }
     # The game draws its pages as large as its window, so that says how small the text is.
     $place = [Screenside]::PlaceOf($window)
@@ -404,6 +423,7 @@ while ($true) {
       Read-Spot $at 'key'; $done = $true
     }
     elseif ($command -eq 'page') { Read-Page }
+    elseif ($command -match '^own((?: \d+)*)$') { [Screenside]::Own($Matches[1]) }
     elseif ($command -match '^keys((?: \w+:\d+:\d+)*)$') { [Screenside]::Keys($Matches[1]) }
   }
   # A hand is never quite still, and a head even less.

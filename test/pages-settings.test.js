@@ -23,7 +23,7 @@ async function open(address, { who = 'sample', game = 'off', lists = 'here', gui
 
 const PAGES = ['settings', ...['panel', 'step', 'game', 'keys', 'window', 'data', 'saved'].map((tab) => `settings?tab=${tab}`)];
 const SECRET = 'made-up violet harbor'; // no real one, and it goes nowhere
-const KEYS = { scan: true, hover: true, window: true, page: true, step: true, strip: true };
+const KEYS = { scan: true, hover: true, window: true, page: true, step: true, strip: true, move: true };
 /** hoverStatus() with something else in it than all is well. */
 const panel = (more = {}) => ({ hoverStatus: () => ({ state: 'watching', message: '', on: true, last: null, seen: [], ...more, keys: { ...KEYS, ...more.keys } }) });
 /** The lists of the service with something else on some of them. */
@@ -76,7 +76,7 @@ test("the first page says so when a key doesn't work", { skip }, async () => {
   const one = await open('settings', { answers: panel({ keys: { step: false } }) }); assert.match(one.big, /^Ctrl \+ Alt \+ N doesn't work Another program already uses these keys/); await one.press('Pick another key'); assert.deepEqual(one.went, { screen: 'settings', tab: 'keys' });
   assert.ok(one.rows('settings').some((r) => r === "Keys of the helper Ctrl + Alt + N doesn't work"));
   const two = await open('settings', { answers: panel({ keys: { step: false, page: false } }) }); assert.ok(two.rows('settings').includes("Keys of the helper two don't work"));
-  const fine = await open('settings'); assert.ok(fine.rows('settings').includes('Keys of the helper all six work'));
+  const fine = await open('settings'); assert.ok(fine.rows('settings').includes('Keys of the helper all seven work'));
 });
 
 // --- Hover panel ---
@@ -100,6 +100,12 @@ test('a panel that is off says which key still brings it', { skip }, async () =>
 });
 
 // --- Step over the game ---
+test('the step is moved by hand from here, and where it was put is said until a corner is picked', { skip }, async () => {
+  const page = await open('settings?tab=step', { guided: true, settings: { strip: true, stripAt: { x: 0.5, y: 0.1 } }, answers: { moveStrip: () => null } });
+  assert.equal(page.big, 'The step stands where you put it'); assert.doesNotMatch(page.text, /undefined|null/); await page.press('Move it by hand'); assert.equal(page.calls('moveStrip').length, 1);
+  page.reach('Top left'); await page.key('Enter'); assert.equal((await page.api.boot()).settings.stripAt, null);
+  assert.match((await open('settings', { settings: { stripAt: { x: 0, y: 0 } } })).text, /Step over the game ?where you put it/);
+});
 test('each reason why no step comes has a button that ends it', { skip }, async () => {
   const start = await (await open('settings')).api.coach(); const none = await open('settings?tab=step', { settings: { strip: true }, answers: { coach: () => ({ ...start, on: true, asked: false, step: null }) } }); assert.equal(none.big, 'There is no step yet'); assert.match(none.text, /Answer the questions under Guide me, and the first one comes\./); await none.press('Open Guide me'); assert.equal(none.went.screen, 'guide');
   const off = await open('settings?tab=step', { settings: { strip: true } }); assert.equal(off.big, 'The guide is off, so there is no step'); await off.press('Turn on Guide me'); await off.news('book'); assert.equal(off.big, 'The step stands at the bottom left of the game'); assert.match(off.text, /It says now: Set your graphics before you play/); assert.equal(off.main, 'Show it once');
@@ -183,7 +189,7 @@ test('the page names what is read, and nothing is read that it does not name', {
 
 // --- Keys of the helper ---
 test('a key can be changed with the keyboard alone, and Tab still leaves the field', { skip }, async () => {
-  const page = await open('settings?tab=keys'); assert.equal(page.big, 'All six keys work'); const row = () => page.root.querySelector('[data-key="key hover"]').closest('.key-field').textContent;
+  const page = await open('settings?tab=keys'); assert.equal(page.big, 'All seven keys work'); const row = () => page.root.querySelector('[data-key="key hover"]').closest('.key-field').textContent;
   page.reach('Change the keys: Turn the panel on or off'); await page.key('Enter'); assert.match(row(), /Press the keys…/); assert.deepEqual(page.calls('pickKeys'), [[true]]); // the helper lets go of its own
   await page.key('p', { code: 'KeyP' }); assert.match(row(), /Hold Ctrl or Alt too/); assert.equal(page.calls('setSettings').length, 0);
   await page.key('p', { code: 'KeyP', ctrlKey: true, altKey: true }); assert.deepEqual(page.calls('setSettings'), [[{ keys: { hover: 'Control+Alt+P' } }]]); assert.deepEqual(page.calls('pickKeys'), [[true], [false]]); assert.match(row(), /Ctrl.*Alt.*P/); assert.match(page.focus, /Turn the panel on or off/);
@@ -209,9 +215,9 @@ test('arrows and the signs of the number pad are saved as Electron calls them', 
 });
 test('two rows never have the same keys', { skip }, async () => {
   const page = await open('settings?tab=keys'); const keys = async () => Object.values((await page.api.boot()).settings.keys);
-  page.reach('Change the keys: Show the panel now, for what you point at or look at'); await page.key('Enter'); await page.key('j', { code: 'KeyJ', ctrlKey: true, altKey: true }); const { settings } = await page.api.boot(); assert.equal(settings.keys.scan, 'Control+Alt+J'); assert.equal(settings.keys.hover, 'Control+Alt+K'); assert.equal(new Set(await keys()).size, 6);
+  page.reach('Change the keys: Show the panel now, for what you point at or look at'); await page.key('Enter'); await page.key('j', { code: 'KeyJ', ctrlKey: true, altKey: true }); const { settings } = await page.api.boot(); assert.equal(settings.keys.scan, 'Control+Alt+J'); assert.equal(settings.keys.hover, 'Control+Alt+K'); assert.equal(new Set(await keys()).size, 7);
   assert.equal(page.said, '"Turn the panel on or off" had these keys. It has Ctrl + Alt + K now.');
-  await page.press('Back to the keys it came with'); assert.equal(page.said, 'The six keys are as they came.'); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+K'); assert.ok(!page.presses.includes('Back to the keys it came with')); await page.note.undo(); await page.settled(); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+J');
+  await page.press('Back to the keys it came with'); assert.equal(page.said, 'The seven keys are as they came.'); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+K'); assert.ok(!page.presses.includes('Back to the keys it came with')); await page.note.undo(); await page.settled(); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+J');
 });
 test('the key that does not work is the one that waits', { skip }, async () => {
   const page = await open('settings?tab=keys', { answers: panel({ keys: { window: false } }) }); assert.equal(page.big, "Ctrl + Alt + H doesn't work"); assert.match(page.text, /Bring this window to the front, or put it away again taken/); await page.press('Pick another key'); assert.match(page.focus, /Bring this window to the front/); assert.match(page.root.querySelector('[data-key="key window"]').closest('.key-field').textContent, /Press the keys…/);
@@ -316,7 +322,7 @@ test('every part of Settings is found by its name and by what a player calls it'
   const data = await open('settings?tab=data'); assert.equal(data.find('fuel')[0].name, 'Fuel prices'); assert.equal(data.find('zzz').none, 'No kind of data is called that.');
 });
 test('the seven names say what each part stands at, and lead there', { skip }, async () => {
-  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all six work', 'This window letters 100%', 'Where the data comes from game data from 5.0', 'What is saved 25 MB in one folder']);
+  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all seven work', 'This window letters 100%', 'Where the data comes from game data from 5.0', 'What is saved 25 MB in one folder']);
   for (const [words, tab] of [['Hover panel', 'panel'], ['Connect to the game', 'game'], ['Step over the game', 'step'], ['Keys of the helper', 'keys'], ['This window', 'window'], ['Where the data comes from', 'data'], ['What is saved', 'saved']]) {
     page.root.querySelectorAll('[data-key="settings"] .row').find((r) => r.textContent.startsWith(words)).querySelector('.go').click(); await page.settled(); assert.deepEqual(page.went, { screen: 'settings', tab }, words); assert.ok(page.big, words); await page.back(); assert.deepEqual(page.went, { screen: 'settings' });
   }

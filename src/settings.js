@@ -11,9 +11,11 @@ const DEFAULTS = {
   onTop: false,
   strip: false, // the step of "Guide me" over the game
   stripCorner: 'bottom-left', // the game needs the others: map, tracked contract, ammunition
+  stripAt: null, // where the player has put it by hand, { x, y } from 0 to 1 as in strip.js. Then the corner doesn't count, until one is picked again
+  inStream: false, // what the helper shows over the game can be seen in streams and recordings. Only whoever wants that turns it on: it tells where they are and what they do
   speak: false, // read each new step aloud
   showHelp: true, // the first two steps of help over the game, when the player is down or lost something
-  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G' },
+  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G', move: 'Control+Alt+M' },
   scu: 46, budget: 50000, system: '', legalOnly: true, shipId: '',
   at: null, // where the player was last: { place: 'Area 18, ArcCorp', name: 'Area 18', system, by: 'game' or 'you', seen }. The place carries its surroundings, since only then every flight from there is known
   selling: '', // the list under "Sell what I have", the way a link carries it
@@ -22,6 +24,7 @@ const DEFAULTS = {
   jobs: {}, // the filters set by hand on the page "Jobs", and `table` if its list stands as one. Only what is set
   game: false, // the line to the game
   gameJob: true, // open the page of a job when the player starts to track it
+  jobCard: true, // what to do next in the job the game tracks, over the game
   gameNotes: true, // say over the game that a job runs out
   gameAsked: false, // the offer on the start page was answered
   gamePort: 2942, // where the game listens, for whoever changed it there
@@ -44,7 +47,7 @@ const FILTERS = { type: 'string', minutes: 'number', system: 'string', solo: 'bo
 const isFilter = (x, kind) => typeof x === kind && (kind === 'number' ? x > 0 && x < Infinity : !!x && String(x).length <= LOAD);
 /** What belongs to a setting with more than one part. `scu` is null as long as nobody typed an amount. */
 const PARTS = {
-  at: ({ place, name, system, by, seen }) => ({ place, name, system, by, seen }), refining: ({ key, scu = null }) => ({ key, scu }),
+  stripAt: ({ x, y }) => ({ x, y }), at: ({ place, name, system, by, seen }) => ({ place, name, system, by, seen }), refining: ({ key, scu = null }) => ({ key, scu }),
   jobs: (all) => Object.fromEntries(Object.entries(FILTERS).filter(([name, kind]) => isFilter(all[name], kind)).map(([name]) => [name, all[name]])),
 };
 const copy = (x) => structuredClone(x);
@@ -54,6 +57,7 @@ function accept(key, value) {
   const base = DEFAULTS[key];
   if (Object.hasOwn(ONE_OF, key)) return ONE_OF[key].includes(value);
   if (key === 'bounds') return value === null || (typeof value === 'object' && ['x', 'y', 'width', 'height'].every((k) => Number.isFinite(value[k])));
+  if (key === 'stripAt') return value === null || (isList(value) && [value.x, value.y].every((n) => Number.isFinite(n) && n >= 0 && n <= 1));
   if (key === 'at') return value === null || (!!value?.place && !!value.name && [value.place, value.name, value.system].every((x) => typeof x === 'string') && ['game', 'you'].includes(value.by) && Number.isFinite(value.seen));
   if (key === 'refining') return value === null || (!!value?.key && typeof value.key === 'string' && (value.scu == null || (Number.isFinite(value.scu) && value.scu > 0)));
   if (key === 'jobs') return isList(value);
@@ -73,6 +77,7 @@ function createSettings(file) {
     for (const [k, v] of Object.entries(patch ?? {})) {
       if (!Object.hasOwn(DEFAULTS, k) || !accept(k, v)) continue;
       if (k === 'keys') { for (const [name, combo] of Object.entries(v)) if (Object.hasOwn(DEFAULTS.keys, name) && typeof combo === 'string') now.keys[name] = combo; } else now[k] = copy(v && PARTS[k] ? PARTS[k](v) : v);
+      if (k === 'stripCorner' && !patch.stripAt) now.stripAt = null;
     }
   };
   let held = false; // the file is there, but another program keeps it shut. Then it must not be written over with the defaults

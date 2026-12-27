@@ -57,6 +57,14 @@ footer span:first-child { color: #fff; }
 .bye header { padding-block: calc(2 * var(--pad)); }
 .bye header > p::before { content: ""; display: block; width: .55rem; height: 1rem; margin: 0 auto .3rem; border: solid var(--yes); border-width: 0 calc(3 * var(--px)) calc(3 * var(--px)) 0; rotate: 40deg; } /* a tick */
 
+/* While the player moves it */
+.moves .card { -webkit-app-region: drag; user-select: none; }
+.grip { border: 0; background: var(--bright); color: rgb(1 20 29); }
+.card .grip > b { color: inherit; }
+.grip p + p { margin-top: .35rem; }
+.grip button { -webkit-app-region: no-drag; padding: .3em 1.4em; border: 0; border-radius: calc(4 * var(--px)); background: rgb(1 20 29); font: inherit; font-weight: 600; color: #fff; cursor: pointer; }
+.grip button:hover { background: #fff; color: rgb(1 20 29); }
+
 /* A new step moves in from the side where it stands */
 .left { --from: -18px; }
 .fresh :is(header, section) > * { animation: arrive .24s cubic-bezier(.2, .7, .3, 1); }

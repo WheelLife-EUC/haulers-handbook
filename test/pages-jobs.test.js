@@ -328,3 +328,8 @@ test('the job one is on leads from the ship to the cargo area of the place it na
   const page = await open('jobs?tab=job', PLAY); assert.match(page.text, /Cargo area at Area 18/); assert.doesNotMatch(page.text, /big platform with a screen/, 'folded until somebody wants it');
   await page.press('Cargo area at Area 18'); assert.match(page.text, /inside the hangar you land in.*big platform with a screen beside it/);
 });
+test('a job that a player could not hand in says so on its page, and no other job does', { skip }, async () => {
+  const words = /A player couldn't hand this in at Grim HEX on December 26, 2026/;
+  const page = await open(at('f56b2ee1-1729-4374-a2d5-f6a5607f3a5d'), PLAY); assert.match(page.text, words);
+  assert.doesNotMatch((await open(at(ID.haul), PLAY)).text, words);
+});

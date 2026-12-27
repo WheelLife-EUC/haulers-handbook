@@ -8,6 +8,7 @@ const { codeOf, createEars } = require('./hover/keys');
 const { createPanel } = require('./hover/panel');
 const { createWatch } = require('./hover/watch');
 const { createStrip } = require('./strip');
+const { createJobCard } = require('./jobcard');
 const { connect, lock, page, UI } = require('./bridge');
 const { createBackdrop } = require('./backdrop');
 const { pickBounds, settle, least, fits, lettersOn, sizes, grown, overlay, SIZES } = require('./window');
@@ -21,6 +22,9 @@ const REFRESH_MS = 30 * 60000;
 const RETRY_MS = 60000; // the first time, then twice as long each time
 const RING_MS = 3000;
 const SAMPLE_MS = 7000;
+const VEIL_MS = 120; // until Windows has taken a window out of the pictures of the screen
+const after = (ms) => new Promise((r) => setTimeout(r, ms));
+const SAMPLE_STEP = { id: 'sample', title: 'Your next step stands here', how: ['It comes up by itself with the job you track.', 'Put it where it hides nothing you need.'] };
 const ONCE_MS = 12000; // "Show it once" in Settings
 const COPIED = 200; // letters: a name or an address, no more is ever put on the clipboard
 const LAST_MS = 1000; // so long the window waits at most for what was typed a moment before it is shut
@@ -73,8 +77,14 @@ function run() {
 
   // --- The panel over the game ---
   const inWords = (combo) => combo.replace('Control', 'Ctrl').replaceAll('+', ' + ');
+  /** Streams and recordings show what stands over the game, unless the player wants it otherwise. Only while a page is read it is out of every picture: it would lie over the money down there. */
+  const veiled = () => !settings.inStream || !!reading;
+  const veil = () => { panel.veil(); strip.veil(); };
+  /** The reader leaves these windows out itself, as long as pictures show them. */
+  const tellReader = () => hover.setOwn([panel, strip].map((p) => p.window()).filter((w) => w && !w.isDestroyed()).map((w) => w.getNativeWindowHandle().readUInt32LE()));
   const panel = createPanel({
     preload: PRELOAD, quiet: QUIET, onGone: () => watch.gone(settings.hover), look: () => settings.look, wears: () => ({ letters: { small: 14 / 16, large: 19 / 16 }[settings.panelLetters], full: settings.panelMore }),
+    veiled, onOpen: tellReader,
     hint: (again) => (settings.hover && keysOk.scan && service.nameKey(again) ? inWords(settings.keys.scan) : null), onNamed: () => service.namedKey(),
   });
   let playing = false; // is the game in front
@@ -118,7 +128,12 @@ function run() {
   }
   /** Reads the page that is open in the game and writes down what it says about the player. */
   let reading = null; // the key can be pressed twice while one page is being read: both get the same answer
-  const readPage = () => (reading ??= hover.readPage().then(service.readPage).catch((err) => ({ ok: false, title: err.message, lines: [], unsure: [] })).finally(() => { reading = null; }));
+  function readPage() {
+    if (reading) return reading;
+    reading = after(settings.inStream ? VEIL_MS : 0).then(() => hover.readPage()).then(service.readPage).catch((err) => ({ ok: false, title: err.message, lines: [], unsure: [] })).finally(() => { reading = null; veil(); });
+    veil();
+    return reading;
+  }
 
   /** Says over the game what is ready by now, and what the game itself has to say. A sound goes with it, because nobody watches a clock while they fly. Not beside the mouse: that is the middle of the view then. */
   function ring(...notes) {
@@ -129,16 +144,19 @@ function run() {
   }
 
   // --- The step of what the player follows, in a corner of the game's screen: of "Guide me", or of a way, a run, a way to earn or a job they pressed "Show it over the game" for ---
-  const strip = createStrip({ preload: PRELOAD, quiet: QUIET, onView: panel.clear });
+  const strip = createStrip({ preload: PRELOAD, quiet: QUIET, onView: panel.clear, veiled, onOpen: tellReader, onPlaced: placed });
   let gameScreen = null; // the one the game was on last
   let live = false; // does the game tell what goes on
+  const jobCard = createJobCard({ tracked: () => api.tracked(), again: () => showStep() });
   /**
-   * What belongs on the card: an answer of Help that was lent to it, else what is followed, with the step that is next, null when every step is done.
+   * What belongs on the card: an answer of Help that was lent to it, else the job the game tracks, whether the card is switched on or not, else what is followed, with the step that is next, null when every step is done.
    * Until its questions were answered the guide is only on offer, as on the start page. A step without a name of its own gets one, else nobody could tell a new one from the old.
    */
   function hand() {
     const l = api.lent();
     if (l) return { on: true, lent: true, step: { ...l.step, id: `answer:${l.id}`, lent: true, back: l.back !== null && settings.strip, how: l.step.how.slice(0, helped?.id === l.id ? 2 : undefined) } };
+    const j = jobCard.now();
+    if (j) return { on: !j.hidden, job: true, step: j.step };
     const f = api.followed();
     const { on, asked, step } = api.coach();
     const next = f && f.kind !== 'path' ? { on: true, step: { ...f.step, id: [f.kind, f.id, f.n].join(':') } } : { on: on && asked, step };
@@ -146,15 +164,31 @@ function run() {
     return sees ? { ...next, step: { ...next.step, ticks: `Done by itself ${sees}` } } : next;
   }
   /** A key that another program has is not promised. */
-  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '' });
-  let lent = false; // was it an answer of Help that stood there last
+  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', at: settings.stripAt });
+  let lent = false; // was it an answer of Help or a tracked job that stood there last
   /** Shows the step there is now, or nothing. Asking again when nothing changed does nothing. An answer comes whether the card is switched on or not. */
   function showStep() {
+    if (strip.moves()) return moveStrip();
     const now = hand();
-    const [on, over] = [now.lent || (now.on && settings.strip), lent && !now.step]; // whoever has done every step was told so before the answer came
-    lent = !!now.lent;
+    const [on, over] = [now.lent || (now.on && (now.job || settings.strip)), lent && !now.step]; // whoever has done every step was told so before the answer came
+    lent = !!(now.lent || now.job);
     if (!on || over) return strip.hide();
     strip.show(now.step, { corner: settings.stripCorner, display: gameScreen, ...stepKeys(), speak: settings.speak }).catch(complain('strip'));
+  }
+
+  let movesOn = null; // the screen on which the player moves the card, and whether they came from this window
+  /** The player takes the card and puts it where they want it. If nothing stands on it now, a sample does. */
+  function moveStrip() {
+    movesOn ??= { display: playing || !win ? gameScreen : screen.getDisplayMatching(win.getBounds()).id, here: !playing };
+    strip.move(hand().step ?? SAMPLE_STEP, { corner: settings.stripCorner, display: movesOn.display, ...stepKeys() }).catch(complain('strip'));
+  }
+  /** They have let go of it. Null: it stands where it stood. */
+  function placed(at) {
+    const here = movesOn?.here;
+    movesOn = null;
+    if (at) api.setSettings({ stripAt: at });
+    showStep();
+    if (here) front();
   }
 
   let helped = null; // the help an accident has put on the card: { id, at, end }
@@ -167,6 +201,7 @@ function run() {
   }
   /** The player is down or has died: the first two steps of what helps then come onto the card. They go when the player is up again, with either key, or after a while. */
   function trouble({ now }) {
+    jobCard.game(!!now);
     if (!!now !== live) { live = !!now; showStep(); }
     if (!now) return; // the line is often cut for a moment then
     const { happened: h } = now;
@@ -214,17 +249,21 @@ function run() {
     step() {
       const now = hand();
       if (now.lent) return giveBack();
+      if (now.job) return note('The game ticks off the job you track by itself');
       if (noStep(now)) return;
       const more = api.stepDone();
       if (!settings.strip || strip.away() || !(more ?? api.coach().asked)) note(`Done: ${now.step.title}`); // with the last step of a way the card goes, and would leave the press without an answer
     },
     strip() {
-      if (hand().lent) return giveBack();
+      const now = hand();
+      if (now.lent) return giveBack();
+      if (now.job) { jobCard.turn(); showStep(); return note(now.on ? 'The job you track is hidden. The next one comes up again.' : 'The job you track comes up in the game'); }
       const unseen = strip.away();
       api.setSettings({ strip: !settings.strip });
       if (!noStep(hand()) && unseen) note(settings.strip ? 'The step comes up in the game' : 'The step no longer comes up in the game');
     },
   };
+  actions.move = () => (strip.moves() ? strip.settle() : moveStrip());
   let picking = false; // a box in Settings waits for keys. Windows would hand those of the helper to the helper, and the box would never hear of them
   function pickKeys(on) { picking = on === true; bindKeys(); tell('hover', hoverStatus()); }
   const isNew = createEars();
@@ -247,6 +286,7 @@ function run() {
     settings = next;
     if (next.hover !== before.hover) { hover.setAuto(next.hover); if (!next.hover) watch.moved(); }
     if (next.onTop !== before.onTop) win?.setAlwaysOnTop(next.onTop, ABOVE);
+    if (next.inStream !== before.inStream) veil();
     if (next.letters !== before.letters) scale();
     if (JSON.stringify(next.keys) !== JSON.stringify(before.keys)) bindKeys();
     showStep();
@@ -268,7 +308,7 @@ function run() {
     choose: async () => (QUIET ? null : (await dialog.showOpenDialog(win, { title: 'A picture behind the pages', properties: ['openFile'], filters: [{ name: 'Pictures', extensions: ['jpg', 'jpeg', 'png'] }] })).filePaths[0] ?? null),
   });
   connect(ipcMain, {
-    ...api, hoverStatus, readPage, pickKeys, showLook, showPanel, letters, card: service.card, sizes: () => sizes(screen.getDisplayMatching(win.getBounds())), background: backdrop, restartHover: () => { hover.stop(); hover.start(); return hoverStatus(); },
+    ...api, hoverStatus, readPage, pickKeys, showLook, showPanel, moveStrip: () => { actions.move(); }, letters, card: service.card, sizes: () => sizes(screen.getDisplayMatching(win.getBounds())), background: backdrop, restartHover: () => { hover.stop(); hover.start(); return hoverStatus(); },
     openLink: (url) => (okLink(url) ? shell.openExternal(url).then(() => true) : false),
     async openFolder() { const wrong = QUIET ? '' : await shell.openPath(DATA); if (wrong) throw new Error(wrong); },
     copy(text) { if (!QUIET) clipboard.writeText(String(text ?? '').slice(0, COPIED)); }, // the pages may not touch the clipboard themselves

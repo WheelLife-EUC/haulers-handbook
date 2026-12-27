@@ -1,5 +1,6 @@
 'use strict';
 // The game writes "Area18", the lists "Area 18". On screen every place has the name the lists give it.
+const { alsoCalled } = require('./text');
 const { short } = require('./worth');
 
 const WORD = /[\p{L}\p{N}]+/gu;
@@ -11,7 +12,8 @@ const LEAST = 4; // letters. Anything shorter may be a word or the code of somet
 function createSpell(places = []) {
   const names = new Map();
   for (const { name } of places) for (const said of name ? [name, short(name)] : []) if (plain(said).length >= LEAST && !names.has(plain(said))) names.set(plain(said), said);
-  const most = Math.max(0, ...[...names.values()].map((name) => name.match(WORD).length));
+  for (const name of new Set(names.values())) for (const said of alsoCalled(name)) if (!names.has(plain(said))) names.set(plain(said), name);
+  const most = Math.max(0, ...[...names.values()].flatMap((name) => [name, ...alsoCalled(name)]).map((name) => name.match(WORD).length));
   return (text) => {
     const from = String(text ?? '');
     const words = [...from.matchAll(WORD)].map((w) => ({ at: w.index, end: w.index + w[0].length }));

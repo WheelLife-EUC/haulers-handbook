@@ -11,9 +11,10 @@ const staysFor = (card) => card.stays ?? (card.kind === 'note' ? Math.max(1600, 
 /**
  * The small window over the game. It never takes the mouse or the keyboard, so the game keeps both. `onGone` hears when a card goes by itself.
  * `look` says what the cards look like. `hint` gives the key that a card which came by itself names for the rest, or null. It hears whether that card was up already.
+ * `veiled` says whether pictures of the screen leave the panel out, and `onOpen` hears of each new window.
  * Not every card has more to show, and `onNamed` hears of one on which the key can be read, once.
  */
-function createPanel({ preload, quiet = false, onGone = () => {}, look = () => 'slim', wears = () => ({}), hint = () => null, onNamed = () => {} }) {
+function createPanel({ preload, quiet = false, onGone = () => {}, look = () => 'slim', wears = () => ({}), hint = () => null, onNamed = () => {}, veiled = () => true, onOpen = () => {} }) {
   let win = null;
   let ready = null;
   let turn = 0;
@@ -39,7 +40,8 @@ function createPanel({ preload, quiet = false, onGone = () => {}, look = () => '
     });
     win.setIgnoreMouseEvents(true);
     win.setAlwaysOnTop(true, 'screen-saver');
-    win.setContentProtection(true); // leaves the panel out of the picture the reader takes, so it never reads itself
+    win.setContentProtection(veiled());
+    onOpen(win);
     lock(win.webContents);
     win.on('closed', () => { win = null; ready = null; });
     win.webContents.on('render-process-gone', () => win?.destroy()); // the next card opens a new one
@@ -94,6 +96,8 @@ function createPanel({ preload, quiet = false, onGone = () => {}, look = () => '
       if (stays) setTimeout(() => { if (mine === turn) { hide(true); onGone(); } }, stays);
     },
     window: () => win,
+    /** `veiled` says something else now. */
+    veil() { win?.setContentProtection(veiled()); },
   };
 }
 

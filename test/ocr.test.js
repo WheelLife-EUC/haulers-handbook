@@ -187,6 +187,23 @@ test('each further look is taken in another size, since the same misreading hard
   });
 });
 
+test("the helper's own windows are black in its picture as long as others can see them, and only those", { skip: process.platform !== 'win32' }, async () => {
+  const line = (name, more = '') => `[DllImport("user32.dll")] static extern bool ${name}(IntPtr window${more});`;
+  const swaps = [
+    [line('IsWindowVisible'), 'static bool IsWindowVisible(IntPtr w) { return w.ToInt64() != 2; }'], // 2 is hidden, and pictures leave out 3
+    [line('GetWindowDisplayAffinity', ', out uint affinity'), 'static bool GetWindowDisplayAffinity(IntPtr w, out uint a) { a = w.ToInt64() == 3 ? 17u : 0u; return true; }'],
+    ['all.Add(PlaceOf(w))', 'all.Add(new RECT { Left = 100 * (int)w.ToInt64(), Top = 400, Right = 100 * (int)w.ToInt64() + 50, Bottom = 450 })'],
+    ['  $black = $whole -and', `  [Console]::Out.WriteLine('{"type":"seen","at":"' + (@(110, 160, 210, 310, 410 | ForEach-Object { if ($picture.GetPixel($_ - $x, 420 - $y).R -gt 0) { 'o' } else { 'x' } }) -join '') + '"}')\n  $black = $whole -and`],
+  ];
+  await played(standIn('$g.Clear([System.Drawing.Color]::White)', swaps), (m) => (m.type === 'seen' ? m.at : null), async (say) => {
+    await say('mouse 500 400, scan', 'ooooo');
+    await say('own 1 2 3 4, scan', 'xooox');
+    await say('whole', 'xooox');
+    await say('own 4, scan', 'oooox');
+    await say('own, scan', 'ooooo');
+  });
+});
+
 test('a key pressed while it is still reading counts for where the mouse is by then', { skip: process.platform !== 'win32' }, async () => {
   await played(standIn('Start-Sleep -Milliseconds 600; $g.Clear([System.Drawing.Color]::Black)'), spots, async (say) => {
     await say('mouse 300 500', 'ready');

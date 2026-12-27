@@ -35,7 +35,7 @@ export function draw(view, d) {
           choice('It shows', s.panelMore, [[false, 'The main thing'], [true, 'Everything']], (panelMore) => ({ panelMore })),
           choice('It stands', inCorner, [[false, 'Beside the thing'], [true, 'In a corner']], (on) => ({ panelCorner: !on ? '' : s.stripCorner === 'top-right' ? 'top-left' : 'top-right' })),
         ] }),
-        inCorner && corners({ about: 'The corner of the panel', value: CORNERS[s.panelCorner], taken: { [CORNERS[s.stripCorner]]: 'The step stands there' }, onpick: (at) => save({ panelCorner: at.replace(' ', '-') }) }),
+        inCorner && corners({ about: 'The corner of the panel', value: CORNERS[s.panelCorner], taken: s.stripAt ? {} : { [CORNERS[s.stripCorner]]: 'The step stands there' }, onpick: (at) => save({ panelCorner: at.replace(' ', '-') }) }),
       ] }),
       () => card({ title: 'When it comes', parts: [
         h('div', keyRow(view, d, 'scan', { words: 'Show the panel now', line: s.hover ? null : 'Works even while the panel is off.' }), keyRow(view, d, 'hover')),

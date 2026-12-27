@@ -84,6 +84,8 @@ test('one spelling for one thing: a planet is written as on the star map, who ru
 test('a place is found when its name is typed in one word, or with a letter wrong', () => {
   assert.deepEqual(find('grimhex').map((p) => [p.name, !!p.near]), [['Grim HEX', false]]);
   assert.deepEqual(find('area18').map((p) => p.name), ['Area 18']);
+  assert.deepEqual(find('green imperial medical').map((p) => [p.name, !!p.near]), [['Grim HEX', false]], 'the name of its clinic, which jobs send you to');
+  assert.deepEqual(mapOnly({ places: [{ name: 'Green Imperial Medical', system: 'Stanton', on: 'Yela', x: 1, y: 1, z: 0, hidden: true }] }, more), [], 'and it is no place of its own');
   assert.deepEqual(find('evrus harbor').map((p) => [p.name, p.near]), [['Everus Harbor', true]]);
   assert.deepEqual(find('zzzz'), []);
   assert.equal(more.some((p) => p.near), false, 'the list itself stays as it was');

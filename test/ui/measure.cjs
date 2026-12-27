@@ -31,7 +31,7 @@ function offline(session) { for (const kind of ['http', 'https']) if (!session.p
 /** True to size even where the screen is smaller. */
 function resize(win, width, height) { win.setBounds({ x: 0, y: 0, width, height }); win.setContentSize(width, height); }
 
-const ALL = { window: true, hover: true, scan: true, page: true, step: true, strip: true };
+const ALL = { window: true, hover: true, scan: true, page: true, step: true, strip: true, move: true };
 const status = () => { const over = JSON.parse(argued('panel') || '{}'); return { state: 'watching', message: '', on: true, last: null, seen: [], ...over, keys: { ...ALL, ...over.keys } }; };
 const PLAIN = { hoverStatus: status, restartHover: status, pickKeys: () => null, showLook: () => null, openLink: () => true, background: () => null, copy: () => null, showPanel: () => null, openFolder: () => null, sizes: () => [1, 1.25, 1.5].map((size) => ({ size, off: null })) };
 const answer = (v) => (asked) => { const t = String(v); if (t.startsWith('throw:')) throw new Error(t.slice(6)); if (t.startsWith('pick:')) { if (asked?.pick) throw new Error(t.slice(5)); return null; } if (t.startsWith('file:')) return { name: path.basename(t), bytes: fs.readFileSync(t.slice(5)) }; return v; };

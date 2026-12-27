@@ -75,6 +75,9 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
   let keys = {}; // the helper's own, for the reader to look out for in the game: { name: { held, key } }
   const sendKeys = () => send(['keys', ...Object.entries(keys).map(([name, k]) => `${name}:${k.held}:${k.key}`)].join(' '));
 
+  let own = []; // the helper's windows over the game, as Windows numbers them. The reader blackens them in its picture, so it never reads what the helper wrote
+  const sendOwn = () => send(['own', ...own].join(' '));
+
   let page = null; // the page that is being read
   let overdue = 0; // answers still to come that nobody waits for any more
   function endPage(problem, seen) {
@@ -111,6 +114,7 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     child = p;
     p.stdin?.on?.('error', () => {}); // it may close while we write; 'exit' deals with that
     if (Object.keys(keys).length) sendKeys();
+    if (own.length) sendOwn();
     p.stderr?.on?.('data', (d) => { trouble = String(d).trim().split('\n')[0] || trouble; });
     readline.createInterface({ input: p.stdout }).on('line', handle);
     let ended = false;
@@ -136,6 +140,7 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     start() { if (wanted) return; wanted = true; failures = 0; trouble = ''; tell('starting'); launch(); },
     stop() { wanted = false; clearTimeout(timer); send('quit'); child?.stdin?.end?.(); child = null; overdue = 0; endPage(NOT_RUNNING); onMoved(); setFront(null); tell('off'); },
     setKeys(next) { keys = next; sendKeys(); },
+    setOwn(next) { own = next; sendOwn(); },
     setAuto(on) { auto = !!on; keyed = false; send(on ? 'auto on' : 'auto off'); },
     /** Read now, at the mouse or at a given spot in real screen pixels. Says false if no reader is there to do it. */
     scanNow(at = null) { keyed = true; send(at ? `scan ${Math.round(at.x)} ${Math.round(at.y)}` : 'scan'); return !!child; },

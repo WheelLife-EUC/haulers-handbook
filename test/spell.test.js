@@ -39,3 +39,8 @@ test('nothing to read, or no places yet, is no reason to stop', () => {
   assert.equal(createSpell()('Area18'), 'Area18');
   assert.equal(createSpell([{ name: null }, {}, { name: 'X' }])('X marks'), 'X marks');
 });
+test('the clinic of Grim HEX, as the game names it in a job, is Grim HEX, but only where the lists have that', () => {
+  assert.equal(spell('Deliver 0/3 SCU of Medical Supplies to Green Imperial Medical'), 'Deliver 0/3 SCU of Medical Supplies to Grim HEX');
+  assert.equal(spell('Green Imperial Housing Exchange'), 'Grim HEX');
+  assert.equal(createSpell([{ name: 'Levski' }])('Go to Green Imperial Medical'), 'Go to Green Imperial Medical');
+});
