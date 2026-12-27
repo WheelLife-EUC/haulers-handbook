@@ -1,7 +1,7 @@
 import { h, set } from '../lib/dom.mjs';
 import { num, when } from '../lib/format.mjs';
 import { systemMark, spot, room, stock } from '../lib/price.mjs';
-import { aged, joined, takes, isGone, besides, saysMore, PAY, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
+import { aged, joined, takes, isGone, besides, verdict, brief, saysMore, PAY, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
 import { makeRoom } from './room.mjs';
 import { PICTURES } from './pictures.mjs';
 
@@ -154,7 +154,7 @@ function job(c, open, most, key) {
   const why = besides(c);
   return [c.illegal && 'illegal', card('job', [h('h1', joined(c.name)), (c.illegal || c.line) && h('p.quiet', c.illegal && h('span.no', c.line ? 'Illegal, ' : 'Illegal'), what && who.toLowerCase().includes(what) ? who : c.line),
     to ? h('div.range', h('b', word), h('p.price', `${from} to ${to}`), h('span.unit', coin)) : from ? [head(word), h('p.price', from, h('span.unit', coin))] : h('p.none', c.pay),
-    h('p.can', { class: c.can }, icon(c.can), h('span', c.says)), why && h('p.near.miss', isGone(c) ? `Also: ${why}` : start(why))],
+    h('p.can', { class: c.warn?.state ?? c.can }, icon({ maybe: 'ask' }[c.warn?.state] ?? c.warn?.state ?? c.can), h('span', verdict(c).text)), why && h('p.near.miss', isGone(c) && !c.warn ? `Also: ${why}` : start(why))],
   table(open ? facts : facts.slice(0, FEW)), open && told.slice(0, most).map((t) => h('p.told', t)), naming(key))];
 }
 
@@ -189,7 +189,7 @@ function list({ rows, more = 0 }, _, most) {
     const name = h('h2', c.name, c.kind === 'commodity' && !cargo && h('span.unit', ' per SCU'), c.illegal && h('span.unit.no', ' Illegal'), c.risks?.length > 0 && h('span.unit.maybe', ' Risky'));
     if (c.pay) {
       const [, about, from, to, coin] = c.pay.match(PAY) ?? [];
-      return h('li', name, h('span.sum', from && [other('PAYS'), about && h('small', 'about '), from]), h('p.can', { class: c.can }, c.says), h('span.quiet', from ? [to && `to ${to}`, coin !== 'aUEC' && coin].filter(Boolean).join(' ') : 'not listed'));
+      return h('li', name, h('span.sum', from && [other('PAYS'), about && h('small', 'about '), from]), h('p.can', { class: c.warn?.state ?? c.can }, brief(c)), h('span.quiet', from ? [to && `to ${to}`, coin !== 'aUEC' && coin].filter(Boolean).join(' ') : 'not listed'));
     }
     if (!o) return h('li', name, h('span'), h('p.quiet', c.kind === 'ship' ? 'No shop known' : 'No sell reports'));
     const at = place(o, where(o).name, where(o).far);

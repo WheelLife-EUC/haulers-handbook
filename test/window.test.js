@@ -166,7 +166,7 @@ test('the bridge calls only the functions it was given', async () => {
 });
 
 test('only https links to the sites the helper uses may open', () => {
-  for (const url of ['https://starcitizen.tools/Area_18', 'https://finder.cstone.space/Search/abc', 'https://api.star-citizen.wiki/items/x', 'https://uexcorp.space/', 'https://support.robertsspaceindustries.com/hc/en-us', 'https://star-compendium.com/']) assert.equal(okLink(url), true, url);
+  for (const url of ['https://starcitizen.tools/Area_18', 'https://finder.cstone.space/Search/abc', 'https://api.star-citizen.wiki/items/x', 'https://uexcorp.space/', 'https://uexcorp.space/data/signup', 'https://uexcorp.space/account/home/tab/account_main#panel-secret-key', 'https://support.robertsspaceindustries.com/hc/en-us', 'https://star-compendium.com/']) assert.equal(okLink(url), true, url);
   for (const url of ['http://starcitizen.tools/Area_18', 'https://starcitizen.tools.example.com/', 'file:///C:/Windows/System32/calc.exe', 'https://user:pw@starcitizen.tools/', 'javascript:alert(1)', 'ms-settings:', '', null, 'starcitizen.tools']) assert.equal(okLink(url), false, String(url));
 });
 test('on GitHub only the two projects whose data is used may open', () => {
@@ -175,7 +175,7 @@ test('on GitHub only the two projects whose data is used may open', () => {
 });
 test('every link written in the code may open', () => {
   const { BUILT_IN } = require('../src/data/goals-builtin');
-  const asked = /^https:\/\/(?:api\.uexcorp\.space|api\.github\.com|raw\.githubusercontent\.com)\//; // the app reads these itself
+  const asked = /^https:\/\/(?:api\.uexcorp\.space|api\.uexcorp\.uk|api\.github\.com|raw\.githubusercontent\.com)\//; // the app reads these itself
   const home = 'http://${HOME}:${port}'; // the game, on this computer. It is no page, and that it can be nowhere else is a test of its own
   const svg = 'http://www.w3.org/2000/svg'; // only the name that drawings have in a page. Nobody goes there
   const files = fs.readdirSync(path.join(UI, '..'), { recursive: true }).filter((f) => /\.m?js$/.test(f)).map((f) => fs.readFileSync(path.join(UI, '..', f), 'utf8'));

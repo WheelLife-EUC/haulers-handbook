@@ -1,14 +1,15 @@
 // Every page of the window: which address opens it, which file draws it, where it hangs. One table, and nobody else keeps a list of pages.
 // An address is a screen and its params: ['sell', { tab: 'worth', id: 'commodity|agricium' }]. data/doors.js holds the same addresses with the words one finds them by.
 
-/** The bar, from left to right: id, name, sign and the tabs below it. Ctrl 1 to 8 open them. Settings is the ninth, behind the gear at the right. */
+/** The bar, from left to right: id, name, sign and the tabs below it. Ctrl 1 to 9 open them. Settings has the gear at the right. */
 export const AREAS = [
   { id: 'home', name: 'Home', sign: 'home', go: ['home', {}], tabs: [] },
+  { id: 'activities', name: 'Activities', sign: 'star', tabs: [['Something for me now', ['activities', {}]], ['Top tier', ['activities', { tab: 'top' }]], ['Second tier', ['activities', { tab: 'second' }]], ['Third tier', ['activities', { tab: 'third' }]], ['Wikelo', ['progress', { tab: 'wikelo' }]]] },
   { id: 'sell', name: 'Sell and trade', sign: 'trade', tabs: [['What is it worth', ['sell', { tab: 'worth' }]], ['Sell what I have', ['sell', { tab: 'have' }]], ['Trade runs', ['sell', { tab: 'runs' }]], ['Prices over time', ['sell', { tab: 'time' }]], ['Where I left things', ['sell', { tab: 'left' }]]] },
   { id: 'jobs', name: 'Jobs', sign: 'job', tabs: [['Open to you', ['jobs', { tab: 'can' }]], ['One step away', ['jobs', { tab: 'near' }]], ['Not known yet', ['jobs', { tab: 'ask' }]], ['All', ['jobs', { tab: 'all' }]], ['Ways to earn', ['jobs', { tab: 'ways' }]]] },
   { id: 'mine', name: 'Mining and salvage', sign: 'ore', tabs: [['Start', ['mine', { tab: 'start' }]], ['Scanner', ['mine', { tab: 'scanner' }]], ['Ores', ['mine', { tab: 'ores' }]], ['Places', ['mine', { tab: 'places' }]], ['Refine', ['mine', { tab: 'refine' }]], ['Wrecks', ['mine', { tab: 'wrecks' }]], ['Claims', ['mine', { tab: 'claims' }]], ['Sell', ['mine', { tab: 'sell' }]], ['Gear', ['mine', { tab: 'gear' }]]] },
   { id: 'ships', name: 'Ships and gear', sign: 'ship', tabs: [['My ship', ['myship', {}]], ['Ships', ['ships', {}]], ['Gear', ['gear', {}]], ['Blueprints', ['blueprints', {}]]] },
-  { id: 'progress', name: 'Progress', sign: 'progress', tabs: [['Next up', ['progress', {}]], ['Ranks', ['progress', { tab: 'ranks' }]], ['Goals', ['progress', { tab: 'goals' }]], ['Wikelo', ['progress', { tab: 'wikelo' }]], ['Timers', ['progress', { tab: 'timers' }]], ['About you', ['progress', { tab: 'you' }]]] },
+  { id: 'progress', name: 'Progress', sign: 'progress', tabs: [['Next up', ['progress', {}]], ['Ranks', ['progress', { tab: 'ranks' }]], ['Goals', ['progress', { tab: 'goals' }]], ['Timers', ['progress', { tab: 'timers' }]], ['About you', ['progress', { tab: 'you' }]]] },
   { id: 'places', name: 'Places', sign: 'pin', tabs: [['Here', ['places', { tab: 'here' }]], ['Map', ['places', { tab: 'map' }]], ['List', ['places', { tab: 'list' }]]] },
   { id: 'help', name: 'Help', sign: 'help', tabs: [['Something went wrong', ['help', {}]], ['Keys', ['help', { tab: 'keys' }]], ['Law', ['help', { tab: 'law' }]], ['Guides', ['help', { tab: 'guides' }]], ['About the helper', ['help', { tab: 'helper' }]]] },
 ];
@@ -32,6 +33,9 @@ export const VIEWS = [
   { page: 'guide-answers', screen: 'guide', tab: 'answers', area: null, under: 'Answers' },
   { page: 'guide-step', screen: 'guide', area: null, under: 'Step' },
 
+  { page: 'activities', screen: 'activities', tab: ['top', 'second', 'third'], area: 'activities', under: (p) => ({ second: 'Second tier', third: 'Third tier' })[p.tab] ?? 'Top tier' },
+  { page: 'activities-now', screen: 'activities', area: 'activities', under: 'Something for me now' },
+
   { page: 'sell-places', screen: 'sell', tab: 'worth', has: ['id', 'places'], area: 'sell', under: 'What is it worth', up: ['The answer', (p) => ['sell', { tab: 'worth', id: p.id }]] },
   { page: 'sell-item', screen: 'sell', tab: 'worth', has: ['id'], area: 'sell', under: 'What is it worth', up: ['What is it worth', ['sell', { tab: 'worth' }]] },
   { page: 'sell-list', screen: 'sell', tab: 'worth', has: ['list'], area: 'sell', under: 'What is it worth', up: ['What is it worth', ['sell', { tab: 'worth' }]] },
@@ -40,6 +44,8 @@ export const VIEWS = [
   { page: 'sell-run', screen: 'sell', tab: 'runs', has: ['run'], area: 'sell', under: 'Trade runs', up: ['Trade runs', ['sell', { tab: 'runs' }]] },
   { page: 'sell-runs', screen: 'sell', tab: 'runs', area: 'sell', under: 'Trade runs' },
   { page: 'sell-time', screen: 'sell', tab: 'time', area: 'sell', under: 'Prices over time' },
+  { page: 'sell-seen', screen: 'sell', tab: 'seen', area: 'sell', under: 'Trade runs', up: ['Trade runs', ['sell', { tab: 'runs' }]] },
+  { page: 'sell-log', screen: 'sell', tab: 'log', area: 'sell', under: 'Trade runs', up: ['Trade runs', ['sell', { tab: 'runs' }]] },
   { page: 'sell-left', screen: 'sell', tab: 'left', area: 'sell', under: 'Where I left things' },
 
   { page: 'jobs-job', screen: 'jobs', tab: 'job', area: 'jobs', up: ['Jobs', ['jobs', {}]] },
@@ -78,10 +84,11 @@ export const VIEWS = [
 
   { page: 'progress-rank', screen: 'progress', tab: 'rank', area: 'progress', under: 'Ranks', up: ['Ranks', ['progress', { tab: 'ranks' }]] },
   { page: 'progress-ranks', screen: 'progress', tab: 'ranks', area: 'progress', under: 'Ranks' },
-  { page: 'progress-goal', screen: 'progress', tab: 'goal', area: 'progress', under: 'Goals', up: ['Goals', ['progress', { tab: 'goals' }]] },
+  { page: 'progress-goal', screen: 'progress', tab: 'goal', area: 'progress', under: 'Goals', up: ['Goals', ['progress', { tab: 'goals' }]], came: true },
   { page: 'progress-goals', screen: 'progress', tab: 'goals', area: 'progress', under: 'Goals' },
-  { page: 'progress-trade', screen: 'progress', tab: 'trade', area: 'progress', under: 'Wikelo', up: ['Wikelo', ['progress', { tab: 'wikelo' }]] },
-  { page: 'progress-wikelo', screen: 'progress', tab: 'wikelo', area: 'progress', under: 'Wikelo' },
+  { page: 'progress-trade', screen: 'progress', tab: 'trade', area: 'activities', under: 'Wikelo', up: ['Wikelo', ['progress', { tab: 'wikelo' }]] },
+  { page: 'progress-wikelo', screen: 'progress', tab: 'wikelo', area: 'activities', under: 'Wikelo' },
+  { page: 'progress-timers', screen: 'progress', tab: 'timers', has: ['part'], area: 'activities', under: 'Top tier', up: ['Top tier', ['activities', { tab: 'top' }]], came: true },
   { page: 'progress-timers', screen: 'progress', tab: 'timers', area: 'progress', under: 'Timers' },
   { page: 'progress-read', screen: 'progress', tab: 'you', has: ['read'], area: 'progress', under: 'About you', up: ['About you', ['progress', { tab: 'you' }]] },
   { page: 'progress-you', screen: 'progress', tab: 'you', area: 'progress', under: 'About you' },
@@ -101,7 +108,7 @@ export const VIEWS = [
   { page: 'help-helper', screen: 'help', tab: 'helper', area: 'help', under: 'About the helper' },
   { page: 'help', screen: 'help', area: 'help', under: 'Something went wrong' },
 
-  ...['panel', 'step', 'game', 'keys', 'window', 'data', 'saved'].map((name) => ({ page: `settings-${name}`, screen: 'settings', tab: name, area: 'settings', up: ['All settings', ['settings', {}]] })),
+  ...['panel', 'step', 'game', 'keys', 'window', 'auto', 'data', 'share', 'saved'].map((name) => ({ page: `settings-${name}`, screen: 'settings', tab: name, area: 'settings', up: ['All settings', ['settings', {}]] })),
   { page: 'settings', screen: 'settings', area: 'settings' },
 ];
 

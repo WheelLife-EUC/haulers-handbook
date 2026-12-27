@@ -14,7 +14,7 @@ const NEW = 'Paste a new passphrase'; const FORGET = 'Forget the passphrase';
 const OPTIONS = 'In the game open Options, then "Comms, FOIP, VR & Head Tracking", and go to its very end.';
 const HAPPENS = (kept) => [
   { bold: 'What it reads.', words: 'Your money, your CrimeStat and the law you are under, the place you are in or on your way to, the ship you are in with its fuel, whether you fly it, sit, walk or float, the job you track, hunger and thirst, and when you take off, land, are knocked out or die. It leaves out your name and everything about other players.' },
-  { bold: 'What it keeps.', words: "Money with the time, CrimeStat with the law it counts under, your ship and the guide steps that ticked themselves off go into the helper's own notes on this PC. The place you were last stays, too. The job and the rest are forgotten when the helper closes." },
+  { bold: 'What it keeps.', words: "Money with the time, CrimeStat with the law it counts under, your ship and the guide steps that ticked themselves off go into the helper's own notes on this PC. So does what your last 30 sessions brought: how long you played, what you spent, and what your runs and each kind of job paid, with the company it was for, and the cargo in your ship, worked out from what you paid and sold, and your trade log. So does what it read in your storage at each place. The place you were last and the shops where you saw prices stay, too. The rest is forgotten when the helper closes." },
   { bold: 'Who gets it.', words: 'Nobody. It stays on this PC. Only when you open the page of a ship or a job yourself, or press "Look it up", is the wiki asked about that one thing.' },
   { bold: 'How to delete it.', words: 'Forget the passphrase here, then press Delete beside "What the game told". Guide steps stay ticked off.', link: { words: 'What is saved', go: ['settings', { tab: 'saved' }] } },
   { bold: 'How to get a new one.', words: 'Click "Regenerate" beside "New Game Telemetry Passphrase", then click "Game Telemetry Passphrase" to copy the new one, and paste it here. The old one stops working, so other programs that listen to your game need the new one too.' },
@@ -57,7 +57,8 @@ export function draw(view, d) {
   const switches = () => card({ title: 'What it may do', parts: [
     toggle({ words: 'Listen to the game', on: game.on, state: line.turned.length > 3 && line.turned, line: 'Switch it off while you play on a test server (PTU), or its money is written down as yours.', onturn: turn('game') }),
     toggle({ words: 'Open the page of a job when I start to track it', on: s.gameJob, onturn: turn('gameJob') }),
-    toggle({ words: 'Tell me over the game when the job I track is about to run out', on: s.gameNotes, onturn: turn('gameNotes') })] });
+    toggle({ words: 'Tell me over the game when the job I track is about to run out', on: s.gameNotes, onturn: turn('gameNotes') }),
+    toggle({ words: 'Keep track of the cargo in my ship', on: s.cargoLog, line: 'Worked out from what you pay and get where cargo is traded.', onturn: turn('cargoLog') })] });
 
   const first = is === 'never' ? (view.form === 'narrow' ? null : 'You do it once. Money, place, ship and job then fill in by themselves.') : // in a small window the field and its button have to be in view
     is === 'off' ? 'Money, place and job stay as they were last.' : is === 'unset' ? null : is === 'calling' ? 'It takes a few seconds.' : line.line;

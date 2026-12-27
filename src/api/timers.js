@@ -17,8 +17,9 @@ module.exports = (ctx) => {
   /** No page is told about it: whatever shows the timers looks every second, and drawing the page again would take away what somebody types there. */
   const changed = (list) => { ctx.book.setTimers(list); return timers(); };
 
-  /** What an order at a refinery is about, { id, scu }, so that whoever takes the timer away knows what is done with it. */
-  const loadOf = (x) => { const { id, scu } = options(x); return typeof id === 'string' && id && amount(scu) ? { load: { id, scu: amount(scu) } } : {}; };
+  /** What an order at a refinery is about, { id, scu }, and in `more` what else comes out of it, so that whoever takes the timer away knows what is done with it. */
+  const goodOf = (x) => { const { id, scu } = options(x); return typeof id === 'string' && id && amount(scu) ? [{ id, scu: amount(scu) }] : []; };
+  const loadOf = (x) => { const [first] = goodOf(x); const more = first && Array.isArray(x.more) ? x.more.slice(0, MOST).flatMap(goodOf) : []; return first ? { load: { ...first, ...(more.length && { more }) } } : {}; };
   /** With `restart` a timer of the same name starts over. Without, there can be two orders with one name. */
   function addTimer(text, minutes, restart = false, load = null) {
     const time = Number(minutes);

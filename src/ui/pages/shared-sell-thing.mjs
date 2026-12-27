@@ -1,5 +1,5 @@
 // What the pages about one thing have in common: what they ask the service for, the list "What I have", and the head with its one answer and one button, which stands on both of them in the same place.
-import { age, and, answer, besides, clock, counter, dot, empty, facts, flight, h, howOld, kept, late, main, note, now, num, numberField, onlyIn, plural, room, rough, short, system, tabs, tag, thingOf, toggle, usually, wayTo, where, who, word } from '../parts/index.mjs';
+import { age, and, answer, besides, clock, counter, dot, empty, facts, flight, h, howOld, kept, late, main, note, now, num, numberField, onlyIn, plural, reported, room, rough, short, system, tabs, tag, thingOf, toggle, usually, wayTo, where, who, word } from '../parts/index.mjs';
 
 /** Where a page about one thing lies. */
 export const at = (id, more) => ['sell', { tab: 'worth', id, ...more }];
@@ -114,7 +114,7 @@ export function care(view, d) {
   if (d.beside) return { loud, quiet: high ? null : usually(best) }; // the list beside it shows what others pay, and how few pay this much
   if (w.dearer) return { loud, quiet: w.dearer.sold > 0 ? `${num(w.dearer.price)} at ${short(w.dearer)}, but only room for ${num(w.dearer.sold)} SCU` : `${num(w.dearer.price)} at ${short(w.dearer)}. ${refuses(w.dearer)}` };
   if (w.without) return { loud, quiet: far(w.without, view.me.place ? 'Without a jump' : `In ${w.without.system}`) };
-  if (w.older) return { loud, quiet: `Maybe more: ${num(w.older.price)} at ${short(w.older)}, reported ${howOld(w.older.updatedAt, 'ago')}` };
+  if (w.older) return { loud, quiet: `Maybe more: ${num(w.older.price)} at ${short(w.older)}, ${reported(w.older.updatedAt)}` };
   if (usually(best) && !high) return { loud, quiet: usually(best) };
   return { loud, quiet: w.beyond ? far(w.beyond, w.beyond.jumps ? `More, but ${jump(w.beyond)}` : `More in ${w.beyond.system}`) : null }; // without a place the jumps are not known
 }

@@ -54,13 +54,14 @@ export function draw(view, d) {
     ...beside(view, d, 'data'),
     right: [
       () => (first ? empty({ at: 'scene', words: `Getting your data: ${num(here(sources))} of ${num(all)} lists are here`, line: 'The first time takes about half a minute.', done: here(sources), of: all })
-        : answer({ at: 'scene', level: 1, words: undone ? undone.words : old ? `Your prices are ${old}` : 'There are no prices yet', lines: [undone ? undone.line : 'The helper looks for new ones every half hour.'] })),
+        : answer({ at: 'scene', level: 1, words: undone ? undone.words : old ? `Your prices are ${old}` : 'There are no prices yet', lines: [undone ? undone.line : 'New ones come by themselves, cargo prices every two hours.'] })),
       !first && (() => getter(view, sources, undone ? 'Try now' : 'Get everything again')),
       wide && from5,
     ],
     cards: [
       !wide && from5, two('uex', 'cstone'), two('wiki', 'github'),
       patch && (() => fold({ words: 'Which numbers are older than the patch?' }, () => h('p', patches(versions)))),
+      () => h('p', link({ words: 'What updates by itself', sign: 'again', go: ['settings', { tab: 'auto' }] })),
       () => fold({ words: 'Thanks to' }, () => texts([...THANKS.map(([name, go, what]) => [link({ words: name, sign: null, out: true, go }), ': ', what]), h('span.quiet', 'Unofficial fan tool, neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.')])),
     ],
   };

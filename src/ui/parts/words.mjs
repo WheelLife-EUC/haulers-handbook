@@ -67,12 +67,12 @@ export function facts(rows, { across = false, most = Infinity, key = null } = {}
 }
 
 /** The sign of a report's age: full while it is younger than two days, a ring after that. Never without words: those are for the ear here. */
-export const dot = (at) => h('i.dot', { class: fresh(at) ? 'new' : late(at) ? 'late' : 'older', hint: howOld(at) }, h('span.unseen', howOld(at)));
+export const dot = (at) => h('i.dot', { class: fresh(at) ? 'new' : late(at) ? 'late' : 'older', hint: howOld(at, 'said') }, h('span.unseen', howOld(at, 'said')));
 /**
- * How old a price is. look 'words' "1 day old"; 'full' the dot and the words; 'dot' the dot alone while it is new, words when not. how 'line', 'row' ("21 h") or 'ago'. more: what follows it.
+ * How old a price is. look 'words' "1 day old"; 'full' the dot and the words; 'dot' the dot alone while it is new, words when not. how 'said', 'row' ("21 h") or 'ago'. more: what follows it.
  * Over 14 days it says ", old" and turns amber by itself. Takes a time or anything with updatedAt.
  */
-export function age(at, { look = 'words', how = 'line', more = null } = {}) {
+export function age(at, { look = 'words', how = 'said', more = null } = {}) {
   const t = typeof at === 'number' ? at : at?.updatedAt; if (t == null) return null;
   if (look === 'dot' && fresh(t)) return dot(t);
   return h('span.age', { class: late(t) ? 'late' : '' }, look === 'full' && h('i.dot', { class: fresh(t) ? 'new' : late(t) ? 'late' : 'older' }), howOld(t, how), some(more) && h('span', ', ', more));

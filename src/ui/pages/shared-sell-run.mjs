@@ -1,6 +1,6 @@
 // What the pages about selling and trading share: the load of the player, the one switch for the star system, what a shop leaves over, the map with the way on it.
 import { MOST } from './shared-sell-thing.mjs';
-import { UNKNOWN, amount as much, and, button, buttons, countedFrom, h, hasBall, howOld, note, now, num, onlyIn, pick, plural, rough, sceneFor, short, small, starMap, toggle, trip, way } from '../parts/index.mjs';
+import { UNKNOWN, amount as much, and, button, buttons, countedFrom, h, hasBall, howOld, eyed, note, now, num, onlyIn, pick, plural, rough, sceneFor, short, small, starMap, toggle, trip, way } from '../parts/index.mjs';
 
 /** "id:3,id:12.5", the way the settings and a link carry the load. An id alone counts as one, and more than a field takes nobody has. */
 export const read = (text) => String(text ?? '').split(',').map((part) => { const [id, amount = '1', ...more] = part.trim().split(':'); return { id, scu: more.length ? NaN : Math.min(MOST, Number(amount)) }; }).filter((x) => x.id && x.scu >= 0);
@@ -103,7 +103,7 @@ const world = (o) => ({ name: short(o), system: o.system, ball: ball(o.place), s
 /** The two places of a run as two worlds, the way Home draws them. The planet a moon belongs to stands large behind it. */
 export const worlds = (run) => trip({ look: 'worlds', key: 'worlds', about: `Buy at ${short(run.from)}, sell at ${short(run.to)}`, stops: [{ ...world(run.from), line: `buy at ${num(run.from.price)}` }, { ...world(run.to), line: `sell at ${num(run.to.price)}`, behind: hasBall(run.to.around) ? run.to.around : null, minutes: leg(run.flight)?.minutes, jumps: run.flight?.jumps }], back: run.back && { words: `+${num(run.back.profit)} back` } });
 /** The same as a line of stops, from where the player is. The two prices stand in the picture beside it, here is how old each of them is. */
-export const stops = (run, me, live = true, ages = true) => [run.way && !run.way.here && me ? { name: short(me), line: live ? 'you are here' : 'where you were', here: live } : null, { name: short(run.from), line: ages && `price ${howOld(run.from.updatedAt)}`, here: live && !!run.way?.here, minutes: leg(run.way)?.minutes, jumps: run.way?.jumps, go: opens(run.from) }, { name: short(run.to), line: ages && `price ${howOld(run.to.updatedAt)}`, minutes: leg(run.flight)?.minutes, jumps: run.flight?.jumps, go: opens(run.to) }].filter(Boolean);
+export const stops = (run, me, live = true, ages = true) => [run.way && !run.way.here && me ? { name: short(me), line: live ? 'you are here' : 'where you were', here: live } : null, { name: short(run.from), line: ages && eyed(run.from.updatedAt) ? howOld(run.from.updatedAt, 'said') : `price ${howOld(run.from.updatedAt)}`, here: live && !!run.way?.here, minutes: leg(run.way)?.minutes, jumps: run.way?.jumps, go: opens(run.from) }, { name: short(run.to), line: ages && eyed(run.to.updatedAt) ? howOld(run.to.updatedAt, 'said') : `price ${howOld(run.to.updatedAt)}`, minutes: leg(run.flight)?.minutes, jumps: run.flight?.jumps, go: opens(run.to) }].filter(Boolean);
 
 export const LOSS = (cost) => `Cargo is not insured: lose the ship, and ${num(cost)} is gone.`;
 const HELP = (id) => ['help', { tab: 'answer', id }];

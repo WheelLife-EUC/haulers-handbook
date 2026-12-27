@@ -79,4 +79,4 @@ function first({ now, game = null, player = null, timers = [], guide = null, fol
   return answer ? { ...answer, rest: more.map((x) => x.kind), more } : null;
 }
 
-module.exports = { first, taskOf, settle };
+module.exports = { LEAST, first, taskOf, settle };

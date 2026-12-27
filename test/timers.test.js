@@ -109,7 +109,7 @@ test('what is no length of time starts nothing, and says what is missing', () =>
 
 test('a timer that was just removed comes back as it was, with what it is about', () => {
   const t = make();
-  const load = { id: 'commodity|gold', scu: 15.4 };
+  const load = { id: 'commodity|gold', scu: 15.4, more: [{ id: 'commodity|tin', scu: 2 }] };
   t.addTimer('Order', 60, false, load);
   t.addTimer('Claim', 5, false, { id: 5, scu: 'x' });
   assert.deepEqual(t.timers().map((x) => x.load), [undefined, load]);

@@ -92,6 +92,10 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     else endPage('', { ms: m.ms, screen: m.screen, words: m.words, lines: toLines(m.words), bars: m.bars ?? [], again: m.again ?? [] });
   }
 
+  let crop = null; // the part of the kept picture that was asked for
+  let late = 0; // answers still to come that nobody waits for any more: the next one who asks must not get them
+  function endCrop(jpg = '') { const c = crop; crop = null; clearTimeout(c?.timer); c?.resolve(/^[A-Za-z0-9+/]+=*$/.test(jpg) ? jpg : null); }
+
   function handle(line) {
     let m;
     try { m = JSON.parse(line); } catch { return; } // PowerShell can print warnings of its own
@@ -105,6 +109,7 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
       onRead({ why: m.why, ms: m.ms, ...flags, cursor: m.cursor, lines: toLines(m.words, m.area) });
     }
     else if (m.type === 'page') takePage(m);
+    else if (m.type === 'crop') { if (late) late--; else endCrop(String(m.jpg ?? '')); }
     else if (m.type === 'error' || m.type === 'problem') { trouble = String(m.message ?? ''); if (m.type === 'problem') tell('watching', trouble); }
   }
 
@@ -122,8 +127,9 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
       if (ended || child !== p) return;
       ended = true;
       child = null;
-      overdue = 0;
+      overdue = late = 0;
       endPage(PROBLEMS.failed);
+      endCrop();
       if (!wanted) return;
       onMoved(); // nobody is watching what it read last any more
       setFront(null);
@@ -138,7 +144,7 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
 
   return {
     start() { if (wanted) return; wanted = true; failures = 0; trouble = ''; tell('starting'); launch(); },
-    stop() { wanted = false; clearTimeout(timer); send('quit'); child?.stdin?.end?.(); child = null; overdue = 0; endPage(NOT_RUNNING); onMoved(); setFront(null); tell('off'); },
+    stop() { wanted = false; clearTimeout(timer); send('quit'); child?.stdin?.end?.(); child = null; overdue = late = 0; endPage(NOT_RUNNING); endCrop(); onMoved(); setFront(null); tell('off'); },
     setKeys(next) { keys = next; sendKeys(); },
     setOwn(next) { own = next; sendOwn(); },
     setAuto(on) { auto = !!on; keyed = false; send(on ? 'auto on' : 'auto off'); },
@@ -150,15 +156,25 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     again(ms, box = false) { send(`again ${ms}${box ? ' box' : ''}`); },
     /**
      * Reads the whole screen the game is on, once. Who asks while that runs gets the same answer.
+     * `quiet`: nobody pressed for it, so only the game's own window is read, and only while it is in front.
+     * `small`: in another size, for a second look. `keep`: the reader holds on to the picture until the next page, so that crop() can ask for a part of it.
      * `bars` are the level bars found on it: [x, y, length, bright part, marker or -1]. `again` is what the other readings of the corner with the money gave.
      */
-    readPage() {
+    readPage({ quiet = false, keep = false, small = false } = {}) {
       if (page) return page.promise;
       if (!child) return Promise.reject(new Error(wanted ? PROBLEMS.failed : NOT_RUNNING));
       page = Promise.withResolvers();
       page.timer = setTimeout(() => { overdue++; endPage(TOO_LONG); }, pageMs);
-      send('page');
+      send(quiet ? `page game${keep ? ' keep' : ''}${small ? ' small' : ''}` : 'page');
       return page.promise;
+    },
+    /** That part of the page that was read last with `keep`, as a JPG in base64. Null when there is none, or while somebody else waits for theirs. The reader writes no file, and has forgotten the picture then. */
+    crop({ x, y, w, h }) {
+      if (crop || !child) return Promise.resolve(null);
+      const c = crop = Promise.withResolvers();
+      c.timer = setTimeout(() => { if (crop === c) { late++; endCrop(); } }, pageMs);
+      send(['crop', ...[x, y, w, h].map(Math.round)].join(' '));
+      return c.promise;
     },
     status: () => state,
   };

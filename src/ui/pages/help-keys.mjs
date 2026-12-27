@@ -22,7 +22,7 @@ const NEED = {
     ['Break it', ['Mining', 'Fire the mining laser', 'More or less laser power', 'Use a mining module', 'Throw out cargo (jettison)']]] },
 };
 const HELPER = { scan: 'Show the panel now, for what you point at or look at', hover: 'Turn the panel on or off', window: 'Bring this window to the front', page: 'Read your ranks, finished jobs and money off the game', step: 'Tick off the step of Guide me', strip: 'Show that step over the game, or hide it', move: 'Move that step to another place' };
-const HERE = [['Search', { keys: ['Ctrl', 'F'], also: [['/']] }], ['Pages in the menu', { keys: ['Ctrl', '1'], also: [2, 3, 4, 5, 6, 7, 8].map((n) => ['Ctrl', String(n)]) }], ['Settings', { keys: ['Ctrl', ','] }], ['Back and forward', { keys: ['Alt', 'Left'], also: [['Alt', 'Right']] }], ['Letter size', { keys: ['Ctrl', '+'], also: [['Ctrl', '−']] }], ['This list', { keys: ['F1'] }], ['Close what is open', { keys: ['Esc'] }]];
+const HERE = [['Search', { keys: ['Ctrl', 'F'], also: [['/']] }], ['Pages in the menu', { keys: ['Ctrl', '1'], also: [2, 3, 4, 5, 6, 7, 8, 9].map((n) => ['Ctrl', String(n)]) }], ['Settings', { keys: ['Ctrl', ','] }], ['Back and forward', { keys: ['Alt', 'Left'], also: [['Alt', 'Right']] }], ['Letter size', { keys: ['Ctrl', '+'], also: [['Ctrl', '−']] }], ['This list', { keys: ['F1'] }], ['Close what is open', { keys: ['Esc'] }]];
 const EVERY = 'Everything';
 const ABOUT = { about: 'these keys', title: 'Which keys these are', lines: ['Those the game starts out with, named as on a US keyboard.', "If you changed keys in the game's options, they are different for you, and this list can't know."] };
 const START = 'These are the keys the game starts out with, named as on a US keyboard.';

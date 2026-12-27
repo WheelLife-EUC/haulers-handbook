@@ -174,7 +174,7 @@ test('what is stopped says so, and what goes on in its place', { skip }, async (
 
 // --- Read my ranks ---
 const service = require('../src/service'); const { createService } = service; const made = new WeakMap(); service.createService = (...a) => { const s = createService(...a); made.set(s.api.you, s); return s; }; // to read a screen that is made up
-const READ = 'progress?tab=you&read=true'; const CFP = 'Citizens For Prosperity|FactionReputation'; const HUNT = 'Headhunters|FactionReputation'; const [JR, NEVER] = [350, 'It looks at your screen once for each press and never touches the game.'];
+const READ = 'progress?tab=you&read=true'; const CFP = 'Citizens For Prosperity|FactionReputation'; const HUNT = 'Headhunters|FactionReputation'; const [JR, NEVER] = [350, 'Or rest the mouse on that page for a moment, then it reads by itself.'];
 /** The page. screen: what stands on the screen when it is read, one for each press of the button. byKey(): the same by the key in the game. own: with a notebook of its own, for what is not taken back. answers: gets a function that gives the api. */
 async function reader({ at = READ, screen = [], own = false, answers = () => ({}), ...o } = {}) {
   await open('settings?tab=keys', o); let api = null; let page = null; const take = (x) => made.get(page.api.you).takePage({ page: 'reputation', ranks: [], jobs: [], money: null, crime: null, unsure: [], ...x });

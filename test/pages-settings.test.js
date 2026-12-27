@@ -1,5 +1,5 @@
 'use strict';
-// The eight pages of Settings: does everything work, hover panel, connection to the game, step over the game, keys, this window, where the data comes from, what is saved. The names are those of the plan.
+// The nine pages of Settings: does everything work, hover panel, connection to the game, step over the game, keys, this window, where the data comes from, share prices, what is saved. The names are those of the plan.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -21,7 +21,7 @@ async function open(address, { who = 'sample', game = 'off', lists = 'here', gui
   return Object.create(page, { asked: { get: asked }, calls: { value: (name) => asked().filter(([n]) => n === name).map(([, ...args]) => args) }, note: { get: () => (page.note === last ? null : page.note) }, said: { get: () => (page.note === last ? null : page.said) }, dirs: { value: on.dirs } });
 }
 
-const PAGES = ['settings', ...['panel', 'step', 'game', 'keys', 'window', 'data', 'saved'].map((tab) => `settings?tab=${tab}`)];
+const PAGES = ['settings', ...['panel', 'step', 'game', 'keys', 'window', 'data', 'share', 'saved'].map((tab) => `settings?tab=${tab}`)];
 const SECRET = 'made-up violet harbor'; // no real one, and it goes nowhere
 const KEYS = { scan: true, hover: true, window: true, page: true, step: true, strip: true, move: true };
 /** hoverStatus() with something else in it than all is well. */
@@ -321,9 +321,9 @@ test('every part of Settings is found by its name and by what a player calls it'
   const page = await open('settings'); for (const [text, tab] of [['hotkey', 'keys'], ['font size', 'window'], ['wallpaper', 'window'], ['telemetry', 'game'], ['uninstall', 'saved'], ['voice', 'step'], ['overlay', 'panel'], ['sources', 'data']]) assert.ok(page.find(text).some((r) => r.address[1].tab === tab), text); assert.deepEqual(page.find('zzz'), { rows: [], none: 'No setting is called that.' });
   const data = await open('settings?tab=data'); assert.equal(data.find('fuel')[0].name, 'Fuel prices'); assert.equal(data.find('zzz').none, 'No kind of data is called that.');
 });
-test('the seven names say what each part stands at, and lead there', { skip }, async () => {
-  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all seven work', 'This window letters 100%', 'Where the data comes from game data from 5.0', 'What is saved 25 MB in one folder']);
-  for (const [words, tab] of [['Hover panel', 'panel'], ['Connect to the game', 'game'], ['Step over the game', 'step'], ['Keys of the helper', 'keys'], ['This window', 'window'], ['Where the data comes from', 'data'], ['What is saved', 'saved']]) {
+test('the names say what each part stands at, and lead there', { skip }, async () => {
+  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all seven work', 'This window letters 100%', 'What updates by itself lists and what the game tells', 'Where the data comes from game data from 5.0', 'Share prices with UEX not set up', 'What is saved 25 MB in one folder']);
+  for (const [words, tab] of [['Hover panel', 'panel'], ['Connect to the game', 'game'], ['Step over the game', 'step'], ['Keys of the helper', 'keys'], ['This window', 'window'], ['What updates by itself', 'auto'], ['Where the data comes from', 'data'], ['Share prices with UEX', 'share'], ['What is saved', 'saved']]) {
     page.root.querySelectorAll('[data-key="settings"] .row').find((r) => r.textContent.startsWith(words)).querySelector('.go').click(); await page.settled(); assert.deepEqual(page.went, { screen: 'settings', tab }, words); assert.ok(page.big, words); await page.back(); assert.deepEqual(page.went, { screen: 'settings' });
   }
 });

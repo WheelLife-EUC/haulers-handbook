@@ -26,6 +26,7 @@ export function draw(view, d) {
       () => card({ title: 'What it does', parts: [
         toggle({ words: 'Show it over the game', on: s.strip, onturn: turn }),
         toggle({ words: 'Show what to do in each job I track', on: s.jobCard, onturn: (jobCard) => save({ jobCard }) }),
+        toggle({ words: 'Suggest what to do when I track no job', on: s.nowCard, onturn: (nowCard) => save({ nowCard }) }),
         toggle({ words: 'Show it in streams and recordings', on: s.inStream, onturn: (inStream) => save({ inStream }) }),
         view.speaks !== false && toggle({ words: 'Read each new step aloud', on: s.speak, onturn: (speak) => save({ speak }) }),
         toggle({ words: 'Show help over the game when I am down', on: s.showHelp, onturn: (showHelp) => save({ showHelp }) }),

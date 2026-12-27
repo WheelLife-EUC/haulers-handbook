@@ -25,7 +25,7 @@ module.exports = (ctx) => {
     return all().toReversed().map((s) => {
       const e = ctx.m.catalog.byId.get(s.entryId) ?? null;
       const p = placeNamed(s.place);
-      return { id: s.id, what: e?.name ?? s.what, entryId: e?.id ?? null, kind: e?.kind ?? null, place: p?.name ?? s.place, placeId: p?.id ?? null, system: p?.system ?? null, amount: s.amount, at: s.at };
+      return { id: s.id, what: e?.name ?? s.what, entryId: e?.id ?? null, kind: e?.kind ?? null, place: p?.name ?? s.place, placeId: p?.id ?? null, system: p?.system ?? null, amount: s.amount, at: s.at, readAt: s.amount === s.readScu ? s.readAt : null, least: s.amount === s.readScu && !!s.least };
     }).sort((a, b) => b.at - a.at);
   }
   const changed = (list) => { ctx.book.setStash(list); ctx.emit('book', null); return stash(); };
@@ -59,7 +59,7 @@ module.exports = (ctx) => {
     const many = asNumber(amount);
     if (!Number.isFinite(many)) return stash();
     fits(many);
-    return changed(all().flatMap((s) => (s.id !== id ? [s] : many > 0 ? [{ ...s, amount: many }] : [])));
+    return changed(all().flatMap((s) => (s.id !== id ? [s] : many > 0 ? [{ ...s, amount: many, ...(s.readAt && { own: true }) }] : [])));
   }
   const removeStash = (id) => setStash(id, 0);
 

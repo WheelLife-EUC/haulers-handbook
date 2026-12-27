@@ -18,13 +18,14 @@ const { applyUpdate } = require('./data/update');
 const { fetchCstonePage } = require('./data/cstone');
 const { fetchGuide } = require('./data/guides');
 const { fetchStatus } = require('./data/status');
+const { createUex } = require('./data/uex');
 const { createBook, beganAt, placeless } = require('./data/book');
 const { createSpell } = require('./data/spell');
 const { createLink } = require('./game/link');
 const { createVault } = require('./game/vault');
 const { createSettings, DEFAULTS, MARKS } = require('./settings');
 
-const PARTS = [require('./api/you'), require('./api/items'), require('./api/gear'), require('./api/ships'), require('./api/crafting'), require('./api/work'), require('./api/world'), require('./api/player'), require('./api/travel'), require('./api/timers'), require('./api/stash'), require('./api/coach'), require('./data/keys').part, require('./data/law').part, require('./api/shop'), require('./api/trade'), require('./api/outfit'), require('./api/next'), require('./api/find'), require('./api/around'), require('./api/game'), require('./hover/hint')];
+const PARTS = [require('./api/you'), require('./api/warn'), require('./api/items'), require('./api/gear'), require('./api/ships'), require('./api/crafting'), require('./api/work'), require('./api/world'), require('./api/player'), require('./api/travel'), require('./api/timers'), require('./api/stash'), require('./api/hold'), require('./api/trades'), require('./api/freight'), require('./api/orders'), require('./api/coach'), require('./data/keys').part, require('./data/law').part, require('./api/shop'), require('./api/trade'), require('./api/outfit'), require('./api/next'), require('./api/cards'), require('./api/activities'), require('./api/now'), require('./api/find'), require('./api/around'), require('./api/sessions'), require('./api/game'), require('./hover/hint'), require('./api/sights'), require('./api/auto'), require('./api/better'), require('./api/finished')];
 const STARTERS = new Set(['uexCommodityPrices', 'wikiMissions']); // the first screen waits for prices or jobs. From a list of names alone it would say that nothing is sold anywhere
 const AGES = 43200000; // the pages are made anew after half a day: which reports are too old to count stands in them, and somebody without internet gets no new lists
 const isShopPage = (page) => Array.isArray(page?.rows) && page.rows.every((r) => typeof r?.location === 'string');
@@ -48,18 +49,19 @@ function reopenable(open) {
   return { it, again() { now = open(); } };
 }
 
-/** What the game told: money, CrimeStat, ship, place. What was typed or read off the screen in its place goes with it, and so does what taking back a reading would bring. */
+/** What the game told: money, CrimeStat, ship, place, what each session brought, the cargo worked out from that, and what was read in the stores of these places. What was typed or read off the screen in its place goes with it, and so does what taking back a reading would bring. */
 const GAME = {
   book({ coach, reads, ...book }) {
     return {
-      ...without(book, (key) => key === 'money'), ...placeless(book), crime: null, told: {},
+      ...without(book, (key) => key === 'money'), ...placeless(book), crime: null, told: {}, sessions: [], hold: [], holdAsk: null, trades: [], stores: {},
+      stash: (Array.isArray(book.stash) ? book.stash : []).filter((s) => !s?.readAt || s.own).map((s) => (s?.readAt ? without(s, (key) => ['readAt', 'readScu', 'least', 'own'].includes(key)) : s)),
       reads: (Array.isArray(reads) ? reads : []).filter(isObject).map((r) => ({ ...r, lines: [r.lines ?? []].flat().filter((x) => !/^(?:[\d,]+ aUEC|CrimeStat \d)$/.test(x)), was: without(r.was, (key) => ['money', 'moneyAt', 'crime'].includes(key)) })),
       coach: { ...(isObject(coach) && coach), money: null, shipId: null, log: [], reached: without(coach?.reached, (key) => /^money-\d+$/.test(key)) },
     };
   },
   settings: (all) => ({ ...all, at: null, shipId: '', budget: DEFAULTS.budget, scu: DEFAULTS.scu }), // the cargo space came with the ship
   /** A damaged file is only text. There every value with one of these names goes, however much of it is left. */
-  text: (text) => text.replace(/"log"\s*:\s*\[[^\]]*\]?/g, '"log": []').replace(/"(money|moneyAt|most|budget|crime|law|ship|shipId|scu)"\s*:\s*(?:"(?:[^"\\]|\\.)*"?|[^\s",{[\]}]+)/g, '"$1": null')
+  text: (text) => text.replace(/"sessions"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?|\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?)*\]?/g, '"sessions": []').replace(/"hold"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"hold": []').replace(/"trades"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"trades": []').replace(/"holdAsk"\s*:\s*\{(?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|[[{](?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|\{[^{}]*\}?)*[\]}]?)*\}?/g, '"holdAsk": null').replace(/"stores"\s*:\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\}?)*\}?)*\}?/g, '"stores": {}').replace(/\{[^{}]*"readAt"[^{}]*\}?/g, (line) => (/"own"\s*:\s*true/.test(line) ? line.replace(/"read(?:At|Scu)"\s*:\s*[\d.]+/g, (x) => x.replace(/[\d.]+$/, 'null')) : 'null')).replace(/"key"\s*:\s*"(?:job|earn)\|[^"]*"?/g, '"key": null').replace(/"log"\s*:\s*\[[^\]]*\]?/g, '"log": []').replace(/"(money|moneyAt|most|budget|crime|law|ship|shipId|scu|began|ended|played|spent|got|cost|left|work|trade|idle|before)"\s*:\s*(?:"(?:[^"\\]|\\.)*"?|[^\s",{[\]}]+)/g, '"$1": null')
     .replace(/"money-\d+"\s*:\s*[^\s,}]+/g, '"money": null').replace(/"(?:[\d,]+ aUEC|CrimeStat \d)"?/g, '""').replace(/"at"\s*:\s*\{[^}]*\}?/g, '"at": null')
     .replace(/"from"\s*:\s*\{[^{}]*"place"[^{}]*\}?/g, '"from": null'), // where a way began. Where a goal came from is a page
 };
@@ -80,10 +82,10 @@ function bothBooks(old, since, empty) {
 
 const entries = (all, none) => Object.entries(all).reduce((n, [key, v]) => n + (Array.isArray(v) || (isObject(v) && none[key] !== null) ? Object.keys(v).length : v != null && v !== none[key] ? 1 : 0), 0);
 /** How many things somebody has noted. What the game told is counted for itself, and a mark that belongs to a thing, like the time of a rank, counts with it. */
-function noted({ coach, told, crime, repAt, repIn, watched, started, touched, ...book }, none) {
+function noted({ coach, told, sessions, hold, holdAsk, trades, stores, crime, repAt, repIn, watched, started, touched, ...book }, none) {
   const { on, asked, at, money, log, shipId, reached, ...answers } = coach;
   const begun = Object.keys(started).filter((id) => !book.ticks[id] && !book.goals.some((g) => g.id === id));
-  return entries(book, none) + begun.length + entries(answers, none.coach);
+  return entries({ ...book, stash: book.stash.filter((s) => !s.readAt || s.own) }, none) + begun.length + entries(answers, none.coach);
 }
 
 /**
@@ -92,7 +94,7 @@ function noted({ coach, told, crime, repAt, repIn, watched, started, touched, ..
  * `lock` seals the passphrase for that line, and `dial` makes it.
  */
 function createService({ dir, now = Date.now, net = {}, lock = null, dial = createLink }) {
-  const web = { wikiDetail, fetchCstonePage, fetchGuide, fetchStatus, refresh, ...net };
+  const web = { wikiDetail, fetchCstonePage, fetchGuide, fetchStatus, refresh, share: createUex(), ...net };
   const cache = createStore(path.join(dir, 'cache'));
   const details = createStore(path.join(dir, 'details'), now);
   const listeners = new Map();
@@ -103,6 +105,7 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
   let broken = []; // names of the lists that could not be used
   let models;
   let builtAt = -Infinity;
+  let laid = () => {}; // puts what the player saw themselves over the lists, api/sights.js
 
   /** Everything the pages are made from. */
   function modelsOf(lists) {
@@ -138,6 +141,7 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
     };
     add(Object.keys(lists));
     models ??= modelsOf({});
+    laid();
   }
 
   let busy = null;
@@ -187,10 +191,16 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
     /** Details from the wiki change only with the game, so they carry its version. */
     wikiTag: (layout = 1) => `${models.raw.wikiVersion ?? '?'} / layout ${layout}`,
     book: files.book.it, settings: files.settings.it,
-    dial, vault: createVault({ file: path.join(dir, 'game.key'), lock }),
+    /** The prices in the lists were changed: another copy, so that nobody goes on with what they worked out before. */
+    renew() { models = { ...models, ores: buildOres(models.raw, models.catalog, models.areas) }; },
+    dial, lock, vault: createVault({ file: path.join(dir, 'game.key'), lock }),
   };
   const hover = {};
-  for (const part of PARTS) { const got = part(context); Object.assign(api, got.api); Object.assign(hover, got.hover); }
+  const add = (to, more = {}) => { for (const name of Object.keys(more)) { if (name in to) throw new Error(`Two parts of the helper answer to "${name}"`); to[name] = more[name]; } }; // the later one would silently take the place of the first
+  for (const part of PARTS) { const got = part(context); add(api, got.api); add(hover, got.hover); }
+
+  laid = context.sights.lay;
+  laid();
 
   let isNew = context.settings.fresh || !models.catalog.list.length; // they start for the first time, or never got a list yet
   /** To somebody new everything is new, so nobody tells them what the last patch brought. That is settled when the list that knows it is here. */
@@ -239,15 +249,16 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
     const why = { book: stuck('book'), settings: stuck('settings') };
     const [book, set] = [context.book.get(), context.settings.get()];
     const { money, shipId, log } = book.coach;
-    const told = Object.entries({ money: money ?? (set.budget === DEFAULTS.budget ? null : set.budget), crime: book.crime, ship: shipId ?? (set.shipId || null), place: set.at ?? beganAt(book) }).filter(([, v]) => v !== null).map(([what]) => what);
-    const times = [book.told.money, book.told.crime, book.told.ship, log.at(-1)?.at, set.at?.seen].filter(Number.isFinite);
+    const told = Object.entries({ money: money ?? (set.budget === DEFAULTS.budget ? null : set.budget), crime: book.crime, ship: shipId ?? (set.shipId || null), place: set.at ?? beganAt(book) ?? (context.sights.hasPlace() || null), sessions: book.sessions.length || null, cargo: book.hold.length || (book.holdAsk && 1), trades: book.trades.length || null, stores: Object.keys(book.stores).length || book.stash.some((s) => s.readAt) || null }).filter(([, v]) => v !== null).map(([what]) => what);
+    const times = [book.told.money, book.told.crime, book.told.ship, log.at(-1)?.at, book.sessions.at(-1)?.ended, set.at?.seen, ...book.hold.map((x) => x.at), book.trades.at(-1)?.at].filter(Number.isFinite);
     const row = (kind, list, more) => ({ kind, ...weigh(list), count: list.filter((file) => file.endsWith('.json')).length, restorable: null, ...more });
     const back = (name) => { const [last] = deleted(name); return { restorable: last ? last.at + WEEK : null }; };
-    const [copies, key, lists] = [damaged(), inside('', /^game\.key$/), inside('cache', OURS)];
+    const [copies, key, lists, own] = [damaged(), inside('', /^game\.key$/), inside('cache', OURS), context.sights.files()];
     return [
       row('notes', inside('', /^book\.json$/), { count: COUNT.book(), ...back('book'), stuck: why.book }),
       { kind: 'told', bytes: null, count: told.length, at: told.length && times.length ? Math.max(...times) : null, restorable: null, what: told },
       row('key', key, { count: key.length || context.vault.has ? 1 : 0 }),
+      row('seen', own.seen, { count: context.sights.count() }), row('share', own.key, { count: own.key.length || context.sights.hasKey() ? 1 : 0 }),
       row('settings', inside('', /^settings\.json$/), { count: COUNT.settings(), ...back('settings'), stuck: why.settings }),
       row('lists', lists, { count: SOURCES.filter((s) => lists.includes(path.join(dir, 'cache', `${s.name}.json`))).length, of: SOURCES.length }), row('pages', inside('details', OURS)), row('prices', inside('history', OURS)),
       ...(copies.length ? [row('damaged', copies, { at: Math.max(...copies.map((file) => Number(DAMAGED.exec(path.basename(file))[1]))) })] : []),
@@ -288,11 +299,16 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
       try {
         hush('book', [...damaged(), ...deleted('book').map((x) => x.file)]);
         context.next.forget();
+        context.finished.forget();
         hush('settings', deleted('settings').map((x) => x.file));
         context.game.forget();
+        context.sights.forgetGame();
+        context.sights.lay();
       } finally { emit('book', null); share(); }
     },
     key: () => api.gameForget(),
+    seen() { remove(context.sights.files().seen); context.sights.clear(); emit('book', null); },
+    share: () => api.forgetShare(),
     lists() { try { remove(inside('cache', OURS)); } finally { build(); fetchAll(); emit('data', { sources: sources(), offline: false }); } },
     pages() { remove(inside('details', OURS)); if (Object.keys(models.raw.cstonePages).length) { build(); news(); } },
     prices() { remove(inside('history', OURS)); emit('history', null); },

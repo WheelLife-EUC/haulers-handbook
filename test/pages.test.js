@@ -422,3 +422,11 @@ test('CrimeStat is the number in the badge above the word', () => {
   for (const badge of [null, 'o', '(8)', '13', '(o0)', '0', '5']) assert.deepEqual([law(badge).crime, doubts(law(badge))], [null, ['Your CrimeStat']], `${badge}`);
   assert.equal(look([['(3)', 27, 856, 32, 20], ['CRIME', 12, 899, 56, 16]]).crime, 3, 'the same badge over the game');
 });
+
+test('what stands around the mouse gives the page with the ranks away, also in part', () => {
+  const at = (...texts) => pages.signs(texts.map((text, i) => ({ text, x: 0, y: i * 20, w: 90, h: 10 })));
+  assert.equal(at('COVALEX', 'ROOKIE'), 'o:cova1ex r:rookie'.replace('1', 'i'));
+  assert.equal(pages.signs(COVALEX.map(([text, x, y, w, h]) => ({ text, x, y, w, h }))).split(' ').length >= 5, true);
+  for (const yes of [['CAREER', 'DOSSIER'], ['DOSSIER', 'COVALEX'], ['JUNIOR', 'EXPERIENCEO'], ['COVALEX', 'HOCKROW AGENCY', 'SHUBIN INTERSTELLAR']]) assert.ok(at(...yes), yes.join());
+  for (const no of [[], ['COVALEX'], ['COVALEX', 'Shubin Interstellar'], ['Rookie Rank - Direct Small Cargo Haul', 'Covalex'], ['ROOKIE'], ['Agricium', 'Cargo area']]) assert.equal(at(...no), '', no.join());
+});

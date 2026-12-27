@@ -7,9 +7,10 @@ What it can't do
 Prices are reported by players and can be old or wrong. Flight times and the pay of most jobs are worked out. The panel needs the game in English and in borderless window mode. It never presses a key, moves the mouse or plays for you, and it never touches the game's memory or files.
 
 What it does with your data
-- It reads the picture on your screen where you point, while the game is in front, to find names. The picture stays on this PC and is not kept.
+- It reads the picture on your screen where you point, while the game is in front, to find names. While your ranks, your storage, a refinery, a trade kiosk or a shop is open in the game, it reads those by itself. The picture stays on this PC and is not kept. You can switch each of these off.
+- If you want, you can send prices you saw to UEX, a site where players share them. That is off until you set it up with your own key, and nothing goes out until you press Send. A picture of the prices can go along, and everybody can see it there.
 - If you connect it to the game's own data service, it reads your money, CrimeStat, place, ship, tracked job and state. That stays on this PC.
-- Your notes, settings and the locked passphrase of that service lie in your Windows user folder. No other person gets them, and there is no account and no counting of users.
+- Your notes, trade log, settings and the locked passphrase of that service lie in your Windows user folder. No other person gets them, and there is no account and no counting of users.
 - It asks the price, shop, wiki and game file sites for their lists, and GitHub for new versions of itself. As with every web page, those sites see your internet address.
 - New versions load by themselves and are put in when you close the program.
 

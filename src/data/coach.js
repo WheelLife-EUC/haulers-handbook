@@ -88,7 +88,7 @@ function stepNow({ now, n, of }, { home, homes, help, goOf = (s) => s.go }) {
   if (!now) return null;
   const { step: s, stage } = now;
   const ways = s.where ? Object.fromEntries(Object.entries(s.where).map(([name, text]) => [homes.find((h) => samePlace(h, name)) ?? name, text])) : null;
-  return { id: s.id, stage: stage.id, stageName: stage.name, n, of, title: s.title, why: s.why, how: s.how, keys: s.keys, way: ways?.[home] ?? null, ways, done: s.done, minutes: s.minutes, tip: s.tip, fixes: titled(s.fixes ?? [], help), go: goOf(s), sign: signOf(s.id), sources: s.sources, sure: s.sure };
+  return { id: s.id, stage: stage.id, stageName: stage.name, n, of, title: s.title, why: s.why, how: s.how, keys: s.keys, way: ways?.[home] ?? null, ways, from: ways ? home : null, done: s.done, minutes: s.minutes, tip: s.tip, fixes: titled(s.fixes ?? [], help), go: goOf(s), sign: signOf(s.id), sources: s.sources, sure: s.sure };
 }
 
 // --- The money log ---
@@ -643,5 +643,5 @@ function answerFrom(row, rows) {
 }
 
 module.exports = {
-  LEVELS, KINDS, SIGNS, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, suits, thingOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
+  LEVELS, KINDS, RISKS, SIGNS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, suits, thingOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
 };

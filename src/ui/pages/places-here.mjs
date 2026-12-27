@@ -1,5 +1,5 @@
 // What can I do here? The step of the tracked job first, then what the load brings, what was left here, and what the place is for.
-import { and, answer, card, howOld, link, main, now, num, OPEN_JOB, services, span, tiles, start, way } from '../parts/index.mjs';
+import { and, answer, card, howOld, link, main, now, num, OPEN_JOB, reported, services, span, tiles, start, way } from '../parts/index.mjs';
 import { about, blind, buying, desks, forWhat, guided, leftThere, much, pick, read, rest, sameAs, sceneOf, sells, SIGNS, signs, taken, wholeList, yours } from './shared-places.mjs';
 
 export const title = (d) => (d.place ? `What can I do in ${d.place.name}?` : 'What can I do here?');
@@ -49,7 +49,7 @@ function toDo({ text, left, what }, done) {
 function first(view, d) {
   const { step } = d.place; const { load, left, count } = d; const has = d.place.services; const buy = count.cargoBuy + count.gearBuy > 0; const sell = count.cargoSell + count.gearSell > 0;
   if (step) return { say: { ...toDo(step, d.done), lines: [`For "${step.title}".${step.endsAt ? ` ${step.endsAt > now() ? start(span(step.endsAt - now())) : 'No time'} left.` : ''}`] }, press: { ...OPEN_JOB, go: ['jobs', { tab: 'job', id: step.id }] } };
-  if (load) return { is: 'load', say: { over: `${start(yours(load))} would bring`, number: num(load.pay), unit: 'aUEC here', lines: [`${load.price ? `${num(load.price)} for 1 SCU, reported` : 'Reported'} ${howOld(load.at, 'ago')}.${d.better ? ` ${d.better.short} pays ${num(d.better.more)} more, about ${way(d.better)}.` : ''}`] }, press: { sign: 'coin', words: 'Sell my load', go: ['sell', { tab: 'have', stop: d.place.id }] } };
+  if (load) return { is: 'load', say: { over: `${start(yours(load))} would bring`, number: num(load.pay), unit: 'aUEC here', lines: [`${load.price ? `${num(load.price)} for 1 SCU, ${reported(load.at)}` : start(reported(load.at))}.${d.better ? ` ${d.better.short} pays ${num(d.better.more)} more, about ${way(d.better)}.` : ''}`] }, press: { sign: 'coin', words: 'Sell my load', go: ['sell', { tab: 'have', stop: d.place.id }] } };
   if (left.length) return { is: 'left', say: left.length === 1 ? { words: `Take the ${much(left[0])}`, rest: 'you left here' } : { words: 'Take what you left here', rest: and(left.map((s) => much(s)), { most: 3 }) }, press: taken(view, d) };
   if (has.length || sell || buy) return { say: { words: forWhat(has) || 'Buy and sell', rest: `${/you need$/.test(forWhat(has)) ? 'is ' : ''}in ${d.place.short}` }, press: sell || buy ? { sign: 'list', words: sell ? 'See what sells here' : 'See what they sell', go: [view.screen, { all: sell ? 'sell' : 'buy' }] } : { sign: 'map', words: 'Look at the map', go: ['places', { tab: 'map' }] } };
   const { shops, clinic } = d.by; const far = shops && way({ ...shops, here: false });

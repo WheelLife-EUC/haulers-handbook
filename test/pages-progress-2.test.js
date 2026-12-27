@@ -174,19 +174,17 @@ const goals = (more = '') => `progress?tab=goals${more}`;
 const shown = (page) => [page.root.querySelector('.r-cards .card h2, .r-cards .card h3'), ...page.root.querySelectorAll('.tiles .tile .text > b')].filter(Boolean).map((el) => words(el));
 test('Goals answers with the one in hand, its next step and one press to go on', { skip }, async () => {
   const page = await open(goals(), { game: 'playing' }); assert.equal(large(page), 'Kill the worm (Apex Valakkar)'); assert.match(page.big, /Next: Get the code in Data Processing and print the card$/); assert.match(page.text, /1 of 11 done/); assert.equal(page.main, 'Carry on');
-  assert.deepEqual(page.tabs, ['Next up', 'Ranks', 'Goals', 'Wikelo', 'Timers', 'About you']); assert.equal(page.tab, 'Goals');
+  assert.deepEqual(page.tabs, ['Next up', 'Ranks', 'Goals', 'Timers', 'About you']); assert.equal(page.tab, 'Goals');
   await page.press('Carry on'); assert.deepEqual(page.went, { screen: 'progress', tab: 'goal', id: 'worm' });
 });
 
-test('every built-in goal stands in exactly one stage', { skip }, async () => {
-  const page = await open(goals(), { game: 'playing' }); const seen = []; const counts = {};
-  for (const stage of ['Starting out', 'Getting ahead', 'Endgame', 'Any time']) { const b = await page.press(stage); counts[stage] = Number(words(b).replace(/\D/g, '')); const now = shown(page); assert.equal(now.length, counts[stage], stage); seen.push(...now); }
-  assert.deepEqual(counts, { 'Starting out': 7, 'Getting ahead': 8, Endgame: 5, 'Any time': 2 }); assert.equal(new Set(seen).size, 22);
-  assert.deepEqual([...seen, 'Kill the worm (Apex Valakkar)'].sort(), page.api.goals().builtIn.map((g) => g.title).sort()); assert.ok(!page.presses.some((x) => /^Finished/.test(x)));
+test('what one could start next stands under Activities, one press away', { skip }, async () => {
+  const page = await open(goals(), { game: 'playing' }); assert.match(page.region('cards'), /Looking for another one\?/); assert.ok(!page.presses.some((x) => /^(?:Starting out|Endgame|Finished)/.test(x)));
+  await page.press('Something for me now'); assert.equal(page.went.screen, 'activities');
 });
 
 test('a goal is in hand once it was started or a step was ticked, a rank the player has anyway doesn\'t start it', { skip }, async () => {
-  const page = await open(goals('&stage=Starting out'), { game: 'playing' }); const bounty = find(page.api, 'first-bounty'); assert.ok(bounty.steps.some((s) => s.done)); assert.ok(!bounty.begun); assert.match(page.text, /Become a bounty hunter 1 of 6 done/); assert.equal(page.part('Also in hand'), null);
+  const page = await open(goals(), { game: 'playing' }); const bounty = find(page.api, 'first-bounty'); assert.ok(bounty.steps.some((s) => s.done)); assert.ok(!bounty.begun); assert.equal(page.part('Also in hand'), null);
   await page.api.tick('first-bounty', bounty.steps.find((s) => !s.done).id, true); await page.news('book'); assert.equal(large(page), 'Become a bounty hunter'); assert.match(page.part('Also in hand'), /Kill the worm/);
   await page.api.startGoal('siege-orison', true); await page.news('book'); assert.equal(large(page), 'Free Orison (Siege of Orison)'); assert.equal(page.rows('in hand').length, 2);
 });
@@ -196,8 +194,8 @@ test('an empty goal, one without steps and one that is too long are told what is
   const bare = await open(goals(), { who: 'new', before: (api) => api.addGoal({ title: 'Raid a bunker' }) }); assert.equal(bare.main, 'Write down the first step');
 });
 
-test('a brand-new player starts with the first goal and can choose another', { skip }, async () => {
-  const page = await open(goals(), { who: 'new' }); assert.equal(large(page), 'Learn the ropes'); assert.match(page.text, /From waking up in your room.*7 steps, alone/); assert.equal(page.main, 'Start here'); assert.equal(shown(page)[0], 'Make your first trade run'); assert.equal(shown(page).length, 6);
+test('a brand-new player starts with the first goal and finds the others under Activities', { skip }, async () => {
+  const page = await open(goals(), { who: 'new' }); assert.equal(large(page), 'Learn the ropes'); assert.match(page.text, /From waking up in your room.*7 steps, alone/); assert.equal(page.main, 'Start here'); assert.ok(page.presses.includes('Something for me now'));
   await page.press('Start here'); assert.deepEqual(page.went, { screen: 'progress', tab: 'goal', id: 'first-steps' });
 });
 
@@ -221,9 +219,9 @@ test('a goal nobody wrote yet is offered as one\'s own', { skip }, async () => {
   const there = await open(add.address, { game: 'playing' }); assert.equal(there.root.querySelector('input[data-key="own goal"]').value, 'raid a zoo'); await there.press('Add'); assert.deepEqual(there.calls('addGoal'), [[{ title: 'raid a zoo' }]]);
 });
 
-test('what is finished has its own place, and a stage with nothing left says so', { skip }, async () => {
+test('what is finished has its own place', { skip }, async () => {
   const before = async (api) => { for (const g of api.goals().builtIn.filter((x) => x.level === 'Any time')) for (const s of g.steps) await api.tick(g.id, s.id, true); };
-  const page = await open(goals('&stage=Any time'), { game: 'playing', before }); assert.match(page.region('cards'), /Any time Everything here is done/); await page.press('Finished'); assert.equal(shown(page).length, 2); assert.match(page.region('cards'), /Done/);
+  const page = await open(goals(), { game: 'playing', before }); assert.match(page.part('Finished'), /^Finished 2 .*Done.*Done/); assert.equal(shown(page).length, 3 + 2, 'the three tiers and the two that are done');
 });
 
 // --- Timers and the Executive Hangar ---
@@ -304,12 +302,16 @@ test('a picture that is pressed sets the clock, and the page counts from there',
 });
 
 test('How to get in is there with and without a clock', { skip }, async () => {
-  for (const seen of [null, ['turnedGreen', 3], ['wentOff', 2], ['wentOff', 0]]) for (const at of ['', '&part=hangar']) { const page = await open(timers(at), { game: 'playing', before: (api) => seen && api.hangarSeen(...seen) }); await page.press('How to get in'); assert.deepEqual(page.went, { screen: 'progress', tab: 'goal', id: 'exec-hangar' }, `${seen} ${at}`); }
+  for (const seen of [null, ['turnedGreen', 3], ['wentOff', 2], ['wentOff', 0]]) for (const at of ['&part=hangar']) { const page = await open(timers(at), { game: 'playing', before: (api) => seen && api.hangarSeen(...seen) }); await page.press('How to get in'); assert.deepEqual(page.went, { screen: 'progress', tab: 'goal', id: 'exec-hangar' }, `${seen} ${at}`); }
+});
+
+test('Timers has the hangar only in short, with the way to its clock', { skip }, async () => {
+  const page = await open(timers(), { game: 'playing' }); assert.equal(page.part('What its lights say'), null); await page.press('Set the clock'); assert.deepEqual(page.went, { screen: 'progress', tab: 'timers', part: 'hangar' });
 });
 
 test('Tell me when it opens is one timer, however often it is pressed', { skip }, async () => {
-  const page = await open(timers(), { game: 'playing', before: (api) => api.hangarSeen('turnedGreen', 3) }); const n = page.api.timers().length; await page.press('Tell me when it opens'); const opens = page.api.hangar().next[0].from; assert.equal(page.said, `The helper tells you over the game at ${clockOf(opens)}.`);
-  const [mine] = page.api.timers().filter((t) => t.text === 'The Executive Hangar opens'); assert.ok(Math.abs(mine.until - opens) < 60000, `${mine.until - opens}`); assert.match(page.part('Executive Hangar'), /The helper tells you when it opens/); assert.ok(!page.presses.includes('Tell me when it opens')); await page.note.undo(); await page.settled(); assert.equal(page.api.timers().length, n); await page.press('Tell me when it opens'); assert.equal(page.api.timers().length, n + 1);
+  const page = await open(timers('&part=hangar'), { game: 'playing', before: (api) => api.hangarSeen('turnedGreen', 3) }); const n = page.api.timers().length; await page.press('Tell me when it opens'); const opens = page.api.hangar().next[0].from; assert.equal(page.said, `The helper tells you over the game at ${clockOf(opens)}.`);
+  const [mine] = page.api.timers().filter((t) => t.text === 'The Executive Hangar opens'); assert.ok(Math.abs(mine.until - opens) < 60000, `${mine.until - opens}`); assert.match(page.part('Its lights now'), /The helper tells you when it opens/); assert.ok(!page.presses.includes('Tell me when it opens')); await page.note.undo(); await page.settled(); assert.equal(page.api.timers().length, n); await page.press('Tell me when it opens'); assert.equal(page.api.timers().length, n + 1);
   const there = await open(timers('&part=hangar'), { game: 'playing', before: (api) => api.hangarSeen('wentOff', 3) }); assert.ok(!there.presses.includes('Tell me when it opens')); assert.match(there.big, /The Executive Hangar is open It shuts in 36 min, at 12:38 AM/);
 });
 

@@ -441,6 +441,14 @@ inAll('for pictures and checks a card can be opened, stand still and be drawn at
 });
 
 const HAUL = { id: 'haul', kind: 'mission', name: 'Freight for Levski', line: 'Covalex, hauling', illegal: false, pay: '96,000 aUEC', can: 'yes', says: 'You can take this job', miss: null, ...CALLED };
+inAll('a job that can not be done says why at once, what to do and what else, and in a list that something is in the way', async (draw) => {
+  const warn = { state: 'maybe', text: 'At least 3 trips: your Cutlass Black holds 46 SCU, this is 96', do: 'Or take a ship with more room.', also: ['Not known: your rank with Covalex', 'Too much for one player'] };
+  const { stays, ...closed } = HAUL; const said = await draw({ ...closed, tips: [], warn });
+  for (const what of [/At least 3 trips: your Cutlass Black holds 46 SCU, this is 96/, /Or take a ship with more room\./, /Also not known: your rank with Covalex, and 1 more/]) assert.match(said, what);
+  assert.doesNotMatch(said, /You can take/); assert.equal(times(said, /3 trips/g), 1);
+  const fine = await draw({ ...closed, tips: [], warn: { state: 'yes', text: 'You can take it, and it fits in your Cutlass Black', do: null, also: [] } }); assert.match(fine, /You can take it, and it fits in your Cutlass Black/); assert.doesNotMatch(fine, /Also|null/);
+  const rows = await draw({ kind: 'list', rows: [{ ...closed, tips: [], warn }, BOOT], more: 0 }); assert.match(rows, /Something to check first/); assert.doesNotMatch(rows, /You can take/);
+});
 const BRINGS = 'Seems like this was a pretty big one, you\'ll need a ship that can transport 32 SCU cargo containers and a heavy-duty tractor beam to move it all.';
 inAll('an opened job says what to bring, however long the sentence about it is', async (draw) => {
   const said = await draw({ ...HAUL, tips: ['Nobody has asked for these crates in years.', 'The last pilot who tried came back without them.', BRINGS] });

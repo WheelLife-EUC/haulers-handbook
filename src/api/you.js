@@ -201,6 +201,7 @@ module.exports = (ctx) => {
   }
   /**
    * Writes down what a page showed. `all` comes from pages.js: { page, ranks: [{ id, min, rep }], jobs: [uuid], money, crime, unsure: [{ text, why }] }.
+   * `auto`: nobody pressed for it, so the answer names each rank also when nothing is new.
    * A rank without its number only moves the number if that isn't within the rank already.
    */
   function takePage(all) {
@@ -253,18 +254,17 @@ module.exports = (ctx) => {
     const what = joined(read)?.replace(/^./, (c) => c.toUpperCase());
     if (!read.length && !unsure.length && found.known.length) return { ok: true, title: 'Nothing new here', lines: [`${joined(found.known).replace(/ and Your/, ' and your')}, the game tells ${found.known.length > 1 ? 'them' : 'it'} by itself`], unsure, doubts };
     if (!read.length) return { ok: false, title: unsure.length ? 'Nothing on this page could be read for sure' : 'Nothing to read here', lines: unsure.length ? reasons : [howTo()], unsure, doubts };
-    if (!lines.length) { ctx.emit('book', null); return { ok: true, title: 'Nothing new here', lines: [`${what} read, all as the helper had it`], unsure, doubts }; }
+    if (!lines.length) { ctx.emit('book', null); return { ok: true, title: 'Nothing new here', lines: all.auto ? ranks.map(({ t, min }) => `${called(t)}: ${rankIn(t, min)}`) : [`${what} read, all as the helper had it`], unsure, doubts }; }
     const title = `${what} read`;
     book.addRead({ at: now, page: found.page ?? null, title, lines, was });
     ctx.emit('book', null);
     return { ok: true, title, lines, unsure, doubts };
   }
   /** `seen` is what the text reader found on the whole screen: { lines, words, screen }. */
-  const readPage = (seen) => {
+  function pages() {
     const w = world();
-    w.pages ??= require('../hover/pages').createPages({ missions: w.missions, tracks: ctx.m.tracks });
-    return takePage(w.pages.read(seen));
-  };
+    return w.pages ??= require('../hover/pages').createPages({ missions: w.missions, tracks: ctx.m.tracks });
+  }
   /** Takes a reading back. What a later one has read since then stays, and that one gives back what stood before both. */
   function undoRead(at) {
     const { reads } = book.get(); // the newest first
@@ -300,6 +300,6 @@ module.exports = (ctx) => {
   const saving = (fn) => (...args) => { fn(...args); ctx.emit('book', null); return you(); };
   return {
     api: { you, setCrime: saving(typed.setCrime), setRepAll: saving(book.setRepAll), setDid: saving(typed.setDid), undoRead: (at) => { book.once(() => undoRead(at)); return you(); } },
-    hover: { takePage: (found) => book.once(() => takePage(found)), readPage: (seen) => book.once(() => readPage(seen)) },
+    hover: { takePage: (found) => book.once(() => takePage(found)), seePage: (seen) => pages().read(seen), pageSigns: (lines) => pages().signs(lines) },
   };
 };

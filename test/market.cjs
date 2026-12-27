@@ -62,8 +62,8 @@ function data({ prices = [], things = [], ores = [], illegal = [], more = {} } =
   };
 }
 /** The service with it, for a player with a ship and some money who stands in Area 18, or knows nothing yet: `ship: null, money: null`. */
-function market({ ship = 'hauler', scu, money = 100000, now, net, ...world } = {}) {
-  const made = make({ data: data(world), now, net });
+function market({ ship = 'hauler', scu, money = 100000, now, net, dial, lock, ...world } = {}) {
+  const made = make({ data: data(world), now, net, ...(dial && { dial }), ...(lock && { lock }) });
   const own = SHIPS.find(([id]) => id === ship);
   made.s.api.setSettings({ ...(own && { shipId: ship, scu: scu ?? own[2] }), ...(money != null && { budget: money }) });
   return { ...made, api: made.s.api, here: { place: AT.tdd, system: 'Stanton' } };

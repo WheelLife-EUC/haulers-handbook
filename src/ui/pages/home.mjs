@@ -5,6 +5,8 @@ import { putAway } from './shared-mine-2.mjs';
 import { newTimer } from './shared-progress-2.mjs';
 import { adviceGo, advicePicture, walked, withKind } from './shared-guide.mjs';
 import { jobAt, jobIn, length, movedNote, movedOf, patchName, pay, settle, toJob, whom } from './shared-home.mjs';
+import { lastSession } from './shared-sessions.mjs';
+import { cargoAsk, cargoLine, jobAsk } from './shared-hold.mjs';
 
 export const title = 'What do I do now?';
 export let every = 30; // the clocks. While the first lists come in it is quicker: the bar goes on with every one of them
@@ -15,8 +17,8 @@ const PLAIN = (text) => String(text).toLowerCase().match(/[a-z0-9]+/g) ?? []; co
 
 export async function load(view) {
   await settle(view); const { call, settings } = view; const lost = Object.fromEntries(['cargo', 'jobs', 'ranks'].map((x) => [x, view.missing(x)]));
-  const [first, home, timers, you, game, coach, ways, fixes, panel, sites, runs, jobs, [rank = null]] = await Promise.all([call('first'), call('home'), call('timers'), call('you'), call('game'), call('coach'), call('coachWays'), call('coachHelp', { part: 'trouble' }), call('hoverStatus'), call('sources'),
-    lost.cargo ? null : call('runs'), lost.jobs ? null : call('bestJobs'), lost.ranks ? [] : call('nextRanks', { limit: 1 })]);
+  const [first, home, timers, you, game, coach, ways, fixes, panel, sites, runs, jobs, [rank = null], played, aboard, paidJob] = await Promise.all([call('first'), call('home'), call('timers'), call('you'), call('game'), call('coach'), call('coachWays'), call('coachHelp', { part: 'trouble' }), call('hoverStatus'), call('sources'),
+    lost.cargo ? null : call('runs'), lost.jobs ? null : call('bestJobs'), lost.ranks ? [] : call('nextRanks', { limit: 1 }), call('sessions'), call('cargoAboard'), call('jobAsk')]);
   const through = coach.on && coach.asked && coach.of > 0 && !coach.step; // the whole path is walked: what the page Guide me advises then is what Home says too
   const slim = ({ id, text, until, load }) => ({ id, text, until, load }); // what is left of a time is counted while it is drawn: an answer that differs only because a minute has gone would draw the whole page anew
   const lines = first ? joined([first, ...first.more]).map(({ rest, more, ...x }) => ({ ...x, ...(x.job && { job: { ...x.job, left: null } }), ...(x.timer && { timer: slim(x.timer) }) })) : [];
@@ -28,8 +30,8 @@ export async function load(view) {
     run: best, hold: runs?.with ?? null, job: jobs?.rows[0] ?? null, only: { run: runs?.unguided && best ? runs.with.system ?? best.from.system : null, job: jobs?.beyond ? jobs.guided : null }, can: you.open?.can ?? 0, rank, goals: home.goals, moved: await movedOf(view, you.ranks.moved), patch: home.versions.update?.patch ?? home.versions.game,
     news: fresh && { patch: fresh.patch, jobs: fresh.jobs, open: lost.jobs || !you.ranks.known ? 0 : (await call('missions', { show: 'new', mine: 'can', limit: 1 })).total },
     untold: !you.ranks.known && !timers.length && !home.goals.length, knows: coach.done > 0 || (coach.on && coach.asked), advice: through ? { said: `${walked(coach)} done.`, list: await withKind(view, coach.advice), goal: coach.nextMilestone } : null, learning: coach.on && coach.asked && !through ? coach.stages.findIndex((s) => s.state === 'now') - coach.stages.findIndex((s) => s.id === FIRST_JOBS) : null, earn: ways.rows.find((w) => w.id === ways.answer) ?? null, fixes: fixes.total,
-    prices: home.ages.cargo, hangar, notes: home.notes, pins: home.pins, read: (panel?.seen ?? []).slice(0, 5), parts: partsOf(settings.home), got: lost.cargo || lost.jobs ? counted(sites) : null, down: sites.some((s) => s.savedAt != null && (s.offline || (s.error && ['uex', 'wiki'].includes(s.host)))), // the window has a line of its own for that
-    soon: Math.min(...[...timers.map((t) => t.until), job?.endsAt - 10 * MIN, job?.endsAt, happened?.at + (happened?.what === 'down' ? 10 : 60) * MIN, hangar?.changesAt, [lost.cargo, lost.jobs].includes('coming') && now() + 1000].filter((t) => t > now()), 8.64e15), // the next moment at which something else can come first
+    aboard, paidJob, played: played.last, prices: home.ages.cargo, hangar, notes: home.notes, pins: home.pins, read: (panel?.seen ?? []).slice(0, 5), parts: partsOf(settings.home), got: lost.cargo || lost.jobs ? counted(sites) : null, down: sites.some((s) => s.savedAt != null && (s.offline || (s.error && ['uex', 'wiki'].includes(s.host)))), // the window has a line of its own for that
+    soon: Math.min(...[...timers.map((t) => t.until), job?.endsAt - 10 * MIN, job?.endsAt, played.soon, happened?.at + (happened?.what === 'down' ? 10 : 60) * MIN, hangar?.changesAt, [lost.cargo, lost.jobs].includes('coming') && now() + 1000].filter((t) => t > now()), 8.64e15), // the next moment at which something else can come first
   };
 }
 /** Food and water that are both low are one trouble with one help. */
@@ -137,7 +139,7 @@ const money = (view, d, { run }) => ({
   head: [() => answer({ words: `${num(run.profit)} profit with one run`, rest: `${num(run.scu)} SCU of ${run.name}${run.byHand?.length ? `, ${boxes(run)} to move by hand` : ''}` }), () => costs(d, run), () => facts([warning(run)].filter(Boolean))], main: { words: 'Show me this run', sign: 'route', go: toRun(run) }, under: [() => link({ words: 'All runs', sign: 'list', go: RUNS })], beside: [() => from(view, run), () => onTheWay(d)],
   cards: [(size) => card({ key: 'the way', size, parts: [trip({ stops: [run.way && view.me.place ? { name: short(view.me.place), line: view.me.live ? 'You are here' : null, here: view.me.live } : null, { name: run.from.place, line: priced('buy', run.from, view.form !== 'narrow' && stock(run.from, run.scu)), minutes: run.way?.minutes, jumps: run.way?.jumps, go: at(run.from) }, { name: run.to.place, line: priced('sell', run.to, view.form !== 'narrow' && room(run.to, run.scu)), minutes: run.flight && run.flight.seconds / 60, jumps: run.flight?.jumps, go: at(run.to) }].filter(Boolean) })], side: worlds(run) })],
 });
-const at = (o) => ['places', { tab: 'place', id: o.placeId }]; const priced = (how, o, holds) => [`${how} at ${num(o.price)}`, howOld(o.updatedAt), o.stockCode && holds].filter(Boolean).map((words, i) => (i ? words.replace(/ /g, '\u00a0') : words)).join(', '); // the age breaks as a whole, and so does what is there
+const at = (o) => ['places', { tab: 'place', id: o.placeId }]; const priced = (how, o, holds) => [`${how} at ${num(o.price)}`, howOld(o.updatedAt, 'said'), o.stockCode && holds].filter(Boolean).map((words, i) => (i ? words.replace(/ /g, '\u00a0') : words)).join(', '); // the age breaks as a whole, and so does what is there
 const boxes = (run) => plural(run.boxCount, 'box', 'boxes');
 const work = (view, d, { work: j }) => ({ head: [() => answer({ words: `${pay(j)} for ${length(j)} of work`, rest: [j.title, jobAt(j, view.me.place?.system)].filter(Boolean).join(', in ') }), () => facts(jobIn(j, view.me.place?.system).slice(1))], main: { words: 'Show me this job', sign: 'job', go: toJob(j) }, under: [() => link({ words: `All ${plural(d.can, 'job')} open to you`, sign: 'list', go: CAN })], beside: [() => from(view), () => onTheWay(d)] });
 const earning = (w) => (['mining', 'salvage'].includes(w.kind) ? ['mine', { tab: 'start', way: w.id }] : ['jobs', { tab: 'ways', way: w.id }]); const wayPay = ({ pays: p, minutes: m }) => (p ? `${range(p.low, p.high, p)} aUEC in about ${minutes(m)}` : `about ${minutes(m)}, pay not known`); // the pay is missing while the jobs are
@@ -168,9 +170,13 @@ function notice(view, d, x) {
   const status = { ...page(), go: () => view.call('openLink', STATUS) }; const bad = troubled(); const f = x?.kind === 'follow' && x.follow.ask && x.follow;
   if (view.params.part === 'servers') return listen(view, note({ sign: bad ? 'warn' : servers?.ok ? 'check' : 'info', tone: bad ? 'care' : servers?.ok ? 'good' : null, key: 'servers', words: known() ?? 'Asking the status page of the game', buttons: [status] }));
   if (bad) return note({ sign: 'warn', tone: 'care', key: 'servers', words: bad, buttons: [status] });
+  const asks = cargoAsk(view, d.aboard) ?? jobAsk(view, d.paidJob); if (asks) return asks;
+  if (d.played) return lastSession(view, d.played);
   if (f) return note({ sign: 'question', tone: 'ask', key: 'still', words: f.to ? `Still on your way to ${f.to}?` : `Still at it: ${f.headline}?`, buttons: [{ words: 'Yes', key: 'yes', go: () => view.follow({ kind: f.kind, id: f.id }) }, { words: 'Forget it', key: 'forget', go: () => stop(view, f) }] });
-  if (BUSY.has(x?.kind)) return null; // on the way, or with minutes left, news can wait
+  const carried = x?.kind === 'follow' && x.follow.kind === 'run' ? null : cargoLine(view, d.aboard); // a run says itself what becomes of its cargo
+  if (BUSY.has(x?.kind)) return x.kind === 'follow' ? carried : null; // on the way, or with minutes left, news can wait
   if (d.moved.length) { const asked = movedNote(view, d); if (asked) return asked; }
+  if (carried) return carried;
   if (x?.kind === 'ask' || d.down) return null; if (!d.news) return d.learning == null && !view.me.live && !view.settings.gameAsked && d.state === 'off' ? letGame(view) : null; const read = () => view.call('setSettings', { newsSeen: d.news.patch });
   return note({ sign: 'star', key: 'news', words: `New in ${patchName(d.news.patch)}: ${plural(d.news.jobs, 'job')}${d.news.open ? `, ${num(d.news.open)} open to you` : ''}`, buttons: [{ words: 'Show me', key: 'show news', go: async () => { await read(); view.go(['news', {}]); } }, { words: 'Got it', key: 'got it', go: read }] });
 }
@@ -231,7 +237,7 @@ function nearest({ rank: r, goals: [g], parts }) {
 const called = (g) => g.title.replace(/ \(.+\)$/, '');
 function foot(view, d, { add, open }) {
   const says = known(); const line = says && !troubled() && view.params.part !== 'servers' && link({ words: says, sign: servers.ok ? 'check' : 'question', key: 'servers', go: () => view.call('openLink', STATUS) });
-  return listen(view, buttons([d.prices != null && link({ words: `Prices ${howOld(d.prices)}`, sign: 'clock', key: 'prices', go: ['settings', { tab: 'data' }] }), line, add && link({ words: 'Add to Home', sign: 'plus', key: 'add', go: (e) => adds(view, d, e.currentTarget) }), open && rest(view, open)].filter(Boolean)));
+  return listen(view, buttons([d.prices != null && link({ words: `Prices ${howOld(d.prices)}`, sign: 'clock', key: 'prices', go: ['settings', { tab: 'data' }] }), line, link({ words: 'Something fun', sign: 'star', key: 'fun', go: ['activities', {}] }), add && link({ words: 'Add to Home', sign: 'plus', key: 'add', go: (e) => adds(view, d, e.currentTarget) }), open && rest(view, open)].filter(Boolean)));
 }
 
 // --- Parts one adds. Each comes by itself as soon as something is in it, and goes with "Take off Home" ---

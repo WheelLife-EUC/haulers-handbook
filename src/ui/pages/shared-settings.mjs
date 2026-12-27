@@ -1,4 +1,4 @@
-// What the pages of Settings share: the seven parts with what each stands at now, the line to the game, what came of the last try to get new lists, and every switch by the names a player gives it.
+// What the pages of Settings share: the parts with what each stands at now, the line to the game, what came of the last try to get new lists, and every switch by the names a player gives it.
 import { and, bytes, few, hoverPanel, howOld, keyField, main, num, oldest, ownKeys, percent, plural, rows, start } from '../parts/index.mjs';
 
 /** Control+Alt+K as one reads it. */
@@ -111,7 +111,7 @@ export function shown(view, d, least = 0) {
   return hoverPanel({ scene: 'cockpit', least, card: d.example ?? BLANK, look: s.look, letters: { small: 14 / 16, normal: 1, large: 19 / 16 }[s.panelLetters], hint, full: s.panelMore, ear: `The panel over the game with ${EXAMPLE} as the example`, key: `the panel ${s.look} ${s.panelLetters} ${s.panelMore}` });
 }
 
-// --- The seven parts ---
+// --- The parts ---
 /** The keys in the order they stand in, and what each does. */
 export const KEYS = {
   scan: 'Show the panel now, for what you point at or look at', hover: 'Turn the panel on or off', window: 'Bring this window to the front, or put it away again',
@@ -136,29 +136,33 @@ const PARTS = [
   ['step', 'Step over the game', 'step', (s) => `${s.stripAt ? 'where you put it' : CORNERS[s.stripCorner]}${s.strip ? '' : ', switched off'}`],
   ['keys', 'Keys of the helper', 'keyboard', (s, d) => { const bad = taken(d); return bad.length > 1 ? `${few(bad.length)} don't work` : bad.length ? `${said(s.keys[bad[0]])} doesn't work` : 'all seven work'; }],
   ['window', 'This window', 'window', (s, d, view) => `letters ${percent(sizeOf(view))}`],
+  ['auto', 'What updates by itself', 'again', (s, { game }) => (game.on ? 'lists and what the game tells' : 'lists, more with the game')],
   ['data', 'Where the data comes from', 'globe', (s, { sources, versions }) => (here(sources) < sources.length ? `${num(here(sources))} of ${plural(sources.length, 'list')} are here` : `game data from ${patchOf(versions)}`)],
+  ['share', 'Share prices with UEX', 'coin', (s, { saved }) => (saved.some((r) => r.kind === 'share' && r.count) ? 'your key is saved' : 'not set up')],
   ['saved', 'What is saved', 'folder', (s, { saved }) => `${bytes(saved.reduce((sum, r) => sum + (r.bytes ?? 0), 0))} in one folder`],
 ];
 const to = (part) => (part ? ['settings', { tab: part[0] }] : null);
-/** The seven names, each with what it stands at now: most questions are answered without opening one. */
+/** The names, each with what it stands at now: most questions are answered without opening one. */
 export const parts = (view, d, open = null) => rows({ about: 'Settings', key: 'settings', open, rows: PARTS.map((p) => ({ id: p[0], name: p[1], line: p[3](view.settings, d, view), go: to(p) })) });
 /** What stands behind each part: a picture of what it is about, with calm ground on the side of the large line. */
-export const BEHIND = { panel: 'cockpit', game: 'relay', step: 'cockpit', keys: 'cockpit', window: 'platforms', data: 'relay', saved: 'space' };
-/** The left side of an open part, and in one column the way back to the seven and to the part before and after. */
+export const BEHIND = { panel: 'cockpit', game: 'relay', step: 'cockpit', keys: 'cockpit', window: 'platforms', auto: 'relay', data: 'relay', share: 'city-night', saved: 'space' };
+/** The left side of an open part, and in one column the way back to all of them and to the part before and after. */
 export function beside(view, d, id) {
   const i = PARTS.findIndex((p) => p[0] === id);
   return { scene: BEHIND[id], left: [() => parts(view, d, id)], lists: { open: id, back: { words: 'All settings', go: ['settings', {}], previous: to(PARTS[i - 1]), next: to(PARTS[i + 1]) } } };
 }
 
-// --- What the search field finds on these pages: the seven parts, and every switch by its name and by what a player calls it ---
+// --- What the search field finds on these pages: the parts, and every switch by its name and by what a player calls it ---
 const NAMES = [
   ['panel', 'Hover panel', 'overlay price panel point at mouse'], ['panel', 'Show the panel by itself', 'hover panel on off'], ['panel', 'Recognize job names too', 'missions contracts'], ['panel', 'Also open it in this window', 'follow'],
   ['panel', 'How the panel looks', 'look slim strip price card drawing design'], ['panel', 'Letters of the panel', 'text size font bigger'], ['panel', 'Where the panel stands', 'corner beside'], ['panel', 'What it read last', 'recognized screen reader'],
   ['game', 'Connect to the game', 'passphrase telemetry listen'], ['game', 'Listen to the game', 'connection telemetry on off test server ptu'], ['game', 'Open the page of a job when I start to track it', 'contract mission'], ['game', 'Tell me over the game when a job is about to run out', 'time timer contract mission'], ['game', 'Forget the passphrase', 'password delete'],
-  ['step', 'Step over the game', 'card strip guide overlay corner'], ['step', 'Read each new step aloud', 'voice speak sound'], ['step', 'Show help over the game when I am down', 'dead unconscious hurt'],
+  ['step', 'Step over the game', 'card strip guide overlay corner'], ['step', 'Suggest what to do when I track no job', 'idea ideas now bored'], ['step', 'Read each new step aloud', 'voice speak sound'], ['step', 'Show help over the game when I am down', 'dead unconscious hurt'],
   ['keys', 'Keys of the helper', 'shortcuts hotkeys keyboard'], ...Object.values(KEYS).map((words) => ['keys', words, 'key shortcut hotkey']),
   ['window', 'This window', 'look'], ['window', 'Letter size', 'text size font bigger larger zoom scale letters'], ['window', 'Your own picture behind the pages', 'background wallpaper screenshot'], ['window', 'Keep this window on top of other windows', 'always on top'],
+  ['auto', 'What updates by itself', 'automatic auto update refresh last updated'],
   ['data', 'Where the data comes from', 'sources sites prices update refresh old version patch'], ['data', 'Get everything again', 'refresh update reload'], ['data', 'Thanks to', 'credits uex cstone wiki'],
+  ['panel', 'Note prices I see at a cargo kiosk', 'read terminal report shop'], ['share', 'Share prices with UEX', 'report send key datarunner'], ['share', 'Forget the key for UEX', 'delete remove'],
   ['saved', 'What is saved', 'data folder files backup'], ['saved', 'Delete your notes', 'erase remove goals ranks timers'], ['saved', 'Set everything back to how it came', 'reset default'], ['saved', 'Take the helper off this PC', 'uninstall remove delete'],
   [null, 'Legal only', 'illegal outlaw contraband smuggling stolen'],
 ];

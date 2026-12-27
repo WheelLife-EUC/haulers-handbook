@@ -18,6 +18,7 @@ const ABOUT = 0.9; // jobs that open nearly as many others as the best one count
 const GUIDE = 'Guide me';
 const UNDOS = 20; // ticks that can be taken back
 const LITTLE = 0.1; // of what the whole load costs. Less than that was fuel or a drink
+const LATE = 60000; // so long after the last tick the money for a run may come
 const DEAR = 1.5; // times the reported price. Whoever pays more has bought something else, too
 const NEARLY = 0.1; // a price moves a little between the report and the counter
 const LEADS = ['way', 'run']; // what is followed from place to place
@@ -284,14 +285,14 @@ module.exports = (ctx) => {
       const [[thing, amount = null] = []] = Object.entries(options(way.amounts));
       return { ...t, plan: way.plan ?? null, title: `${ctx.m.catalog.byId.get(thing)?.name ?? 'Cargo'} to ${t.stops.at(-1).short}`, go: { screen: 'sell', params: { tab: 'runs', run: id, amount } } };
     },
-    earn({ id }) {
+    earn({ id, way }) {
       const g = goalOf(id);
       const w = wayOfGoal(g);
       if (!g) return null;
       const go = w ? { screen: ['mining', 'salvage'].includes(w.kind) ? 'mine' : 'jobs', params: { tab: ['mining', 'salvage'].includes(w.kind) ? 'start' : 'ways', way: w.id } } : { screen: 'progress', params: { tab: 'goal', id: g.id } };
       const short = new Map((w ? ctx.coach.list(w.id) : []).filter((s) => s.big).map((s) => [s.text, s]));
       const extra = (s) => ({ keys: [], ...(s && { small: s.small, keys: s.keys, sign: signOf(s), go: s.go }) });
-      return { title: g.title, goal: g.id, steps: g.steps.map((s) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 ? s.finds[0].how : [])], ...extra(short.get(s.text)), done: s.done, optional: !!s.optional })), go };
+      return { title: g.title, goal: g.id, steps: g.steps.map((s, i) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 ? s.finds[0].how : [])], ...extra(short.get(s.text)), ...ctx.cards?.moved(w?.id, i, way), done: s.done, optional: !!s.optional })), go };
     },
     /** Whoever changes the star system gets a flight more or less, so a tick belongs to what the step is and not to its number. */
     job({ id, way }) {
@@ -393,7 +394,7 @@ module.exports = (ctx) => {
       key: j.key, id: j.id, title: j.title, go: j.id ? { screen: 'jobs', params: { tab: 'job', id: j.id } } : null,
       step: {
         id: `job:${j.key}:${title}:${flight.length ? (jump < 0 ? 'away' : 'jump') : 'there'}`, title, job: title === j.title ? null : `${j.title}${j.total > 0 ? `, ${j.done} of ${j.total} done` : ''}`,
-        how: [m?.trouble, ...(title === j.title ? ['Press F1 and open Contracts. The job says there what to do.'] : known ? ways : [MARKER])].filter(Boolean).slice(0, MOST),
+        how: [ctx.warn.now(j.id, todo), m?.trouble, ...(title === j.title ? ['Press F1 and open Contracts. The job says there what to do.'] : known ? ways : [MARKER])].filter(Boolean).slice(0, MOST),
         keys, way: to ? [to.place, near ? 'you are here' : wayWords(ctx.shop.flight(to))].filter(Boolean).join(': ') : null, then: wait ?? (then ? line(then) : null),
         sign: null, doneBy: null, ticks: 'Goes on by itself with the job', n: null, of: null, done: false,
       },
@@ -428,7 +429,7 @@ module.exports = (ctx) => {
     const id = typeof asked === 'string' ? asked : null;
     const way = (more) => ({ kind, stops: [], amounts: null, run: null, done: [], since: ctx.now(), ...more });
     if (kind === 'path') return { kind, id: null };
-    if (kind === 'earn') { const g = goalOf(id); const w = wayOfGoal(g) ?? ctx.coach.way(id); return g || w ? { kind, id: w?.id ?? g.id } : null; }
+    if (kind === 'earn') { const g = goalOf(id); const w = wayOfGoal(g) ?? ctx.coach.way(id); return g || w ? { kind, id: w?.id ?? g.id, way: (w && ctx.cards?.plan(w.id)) || null } : null; }
     if (kind === 'job') return id && { kind, id, way: way() };
     if (kind !== 'way' && (kind !== 'run' || !id)) return null;
     const run = kind === 'run' ? id : null;
@@ -454,7 +455,7 @@ module.exports = (ctx) => {
     const now = inHand();
     const old = [...now, stopped].find((x) => x && x.kind === want.kind && (x.id === want.id || x.kind === 'path'));
     const [before = null] = now.filter((x) => x !== old && x.kind !== 'path');
-    const next = { ...want, since: ctx.now(), way: want.way && old?.way ? { ...want.way, done: old.way.done, since: old.way.since } : want.way ?? old?.way ?? null };
+    const next = { ...want, since: ctx.now(), way: want.way && old?.way && want.kind !== 'earn' ? { ...want.way, done: old.way.done, since: old.way.since } : (want.kind === 'earn' && old?.way) || (want.way ?? old?.way ?? null) }; // a way to earn goes on to the places it began with
     if (want.kind === 'path' ? !before || !ctx.coach.step() : want.kind !== 'earn' && (LEADS.includes(want.kind) && !next.way || !seen(next))) return followed();
     undos.length = 0;
     if (!next.way?.done.length) purses.delete(next.id);
@@ -462,7 +463,8 @@ module.exports = (ctx) => {
     const j = nowTracked();
     gave = j && !(want.kind === 'job' && trackedJob(want.id)) ? j.key : null;
     if (old === stopped) stopped = null; // it is in hand again
-    book.once(() => { if (want.kind === 'earn') begin(want.id); note(next, before); keepPassed(); });
+    const put = want.kind === 'run' && next.way?.done.some((key) => /:buy:\d+$/.test(key)) && !next.way.done.some((key) => /:sell:\d+$/.test(key)) ? old?.way?.amounts : null; // bought already, and they put the amount right
+    book.once(() => { if (want.kind === 'earn') begin(want.id); for (const [id, was] of Object.entries(put ?? {})) ctx.hold?.corrected(id, was, next.way.amounts?.[id] ?? was); note(next, before); keepPassed(); });
     return changed();
   }
   /** Stops it. What waited is on again. With { kind: 'answer' } only the card is given back. */
@@ -484,6 +486,13 @@ module.exports = (ctx) => {
     const { n, line, on = true, undo = false } = options(o);
     if (undo) { const back = undos.pop(); if (!back) return followed(); book.once(back); return changed(); }
     const [f, waits] = inHand();
+    const first = n === undefined && line === undefined && on ? ctx.cards?.part(f) : null; // what the card has to say before that step
+    if (first) {
+      const { way } = book.get();
+      canUndo(() => book.setWay(way));
+      book.setWay({ kind: 'earn', stops: [], ...way, done: [...(way?.done ?? []), first] });
+      return changed();
+    }
     const s = n === undefined || n === f?.step.n ? f?.step : f?.steps.find((x) => x.n === n); // of the path of the guide only the step that is next is there
     const thing = line === undefined ? s : Number.isInteger(line) ? s?.lines?.[line] : null;
     if (!thing || thing.done === !!on || (f.kind === 'path' && !on)) return followed();
@@ -491,7 +500,7 @@ module.exports = (ctx) => {
     return changed();
   }
   /** Ticks this step of the thing in hand, or one line of its receipt, or opens it again. `told`: the player says so, and not only the game. Whoever calls this tells the others. */
-  function put([f, waits], s, on, { line = null, told = true } = {}) {
+  function put([f, waits], s, on, { line = null, told = true, paid = null } = {}) {
     const { follow: was, way } = book.get();
     const at = f.steps.indexOf(s);
     const ticked = line ? s.lines.filter((l) => (l === line ? on : l.done)) : [];
@@ -499,21 +508,25 @@ module.exports = (ctx) => {
     const done = [...f.steps.slice(0, at + (whole ? 1 : 0)).map((x) => x.key), ...(whole ? [] : ticked.map((l) => lineKey(s, l)))];
     const isDone = (x, l) => f.steps.indexOf(x) < at || (x === s && (whole || ticked.includes(l)));
     const sales = told ? f.steps.filter((x) => x.kind === 'sell').flatMap((x) => x.lines.filter((l) => l.done !== isDone(x, l)).map((l) => [x, l])) : [];
+    const cargo = told || paid ? f.steps.flatMap((x) => (x.kind === 'buy' || x.kind === 'sell' ? x.lines.filter((l) => l.cargo && l.done !== isDone(x, l)).map((l) => ({ kind: x.kind, id: l.id, scu: paid?.scu ?? l.amount, sum: l.sum, key: `${f.id}|${lineKey(x, l)}`, place: { place: f.stops[x.stop].place, system: f.stops[x.stop].system } })) : [])) : []; // what the game only saw them fly past nobody has paid
     const once = f.kind === 'earn' && on && f.steps.every((x) => x === s || x.done || x.optional) ? ctx.coach.onceJobs(f.id) : []; // done with the last step, for good
     const mark = {
       path: (is) => ctx.coach.mark(s.id, is ? 'done' : 'undo'),
       earn(is) { ctx.tickOff(f.goal, s.id, is); if (once.length) ctx.you.typed.setDid(once, is); },
     }[f.kind];
-    const next = { ...f, since: ctx.now(), way: f.way && { ...f.way, done } };
+    const next = { ...f, since: ctx.now(), way: f.way && { ...f.way, done: f.kind === 'earn' ? [] : done } }; // the ticks of a way to earn stand at its goal
     const live = ctx.game?.money() != null; // then what is ticked now is in that sum, too
     if (LEADS.includes(f.kind) && (live || purseOf(f).of !== moneyTold())) purses.set(f.id, { of: moneyTold(), holds: new Set(receipt(f.steps, live ? isDone : undefined).filter((l) => l.done).map((l) => l.key)) });
-    canUndo(() => { mark?.(!on); sell(f, sales, !on); book.setFollow(was); book.setWay(way); }); // before it is saved: with a full disk it counts all the same
+    let aboard = null;
+    canUndo(() => { mark?.(!on); sell(f, sales, !on); aboard?.(); book.setFollow(was); book.setWay(way); }); // before it is saved: with a full disk it counts all the same
     book.once(() => {
       mark?.(on);
       sell(f, sales, on);
-      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else note(waits && waits.kind !== 'path' ? waits : null);
+      aboard = ctx.hold?.ticked(cargo, on, paid?.sum ?? null);
+      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else { note(waits && waits.kind !== 'path' ? waits : null); if (f.kind === 'run') sold = { f, at: ctx.now() }; }
     });
   }
+  let sold = null; // the run whose last step was ticked last, { f, at }: the money for it can come after that
   const taken = new Map(); // the key of a sale -> what it took off the lists
   /** Takes what was sold off the list "What I have" and out of the notes on where things lie, or puts it back: first what was fetched for it, then what lay in their ship or where it was sold. What was bought on the way stood on neither. */
   function sell(f, sales, on) {
@@ -558,6 +571,8 @@ module.exports = (ctx) => {
     const { system, landed } = here;
     const hand = inHand();
     const [f] = hand;
+    if (f?.kind === 'earn') return ctx.cards?.arrived(f, here) ? pass(hand, f.step) : [];
+    if (here.off && tookOff(f, here.off)) return pass(hand, f.step);
     const next = f?.steps.find((s) => !s.done && s.doneBy);
     if (!next || !system) return [];
     const { stop } = next;
@@ -570,8 +585,15 @@ module.exports = (ctx) => {
     const s = left.findLast((x) => is[x.doneBy]?.(x)) ?? (jumps.length > 1 && began && system !== began ? jumps[0] : null); // half of the way through two jump points
     return s ? pass(hand, s) : [];
   }
-  function pass(hand, s, line = null) {
-    put(hand, s, true, { line, told: false });
+  /** Has the ship with what they bought for this run just left the place where they bought it? Then it is loaded. Another ship says nothing. */
+  function tookOff(f, { ship, from }) {
+    const s = f?.kind === 'run' && f.step.kind === 'load' ? f.step : null;
+    const bought = s ? f.steps.filter((x) => x.kind === 'buy' && x.stop === s.stop && x.done).flatMap((x) => x.lines.map((l) => l.id)) : [];
+    return !!s && !!from?.system && isAt(f.stops[s.stop], from) && !!ctx.hold?.holds(ship, bought);
+  }
+  /** `paid`: { sum, scu } of the payment that did it, `scu` where it was another amount than planned. */
+  function pass(hand, s, line = null, told = false, paid = null) {
+    put(hand, s, true, { line, told, paid });
     if (line && s.lines.some((l) => l !== line && !l.done)) return [{ id: null, title: line.name }];
     return hand[0].steps.filter((x) => !x.done && x.n <= s.n).map((x) => ({ id: null, title: x.title }));
   }
@@ -592,6 +614,8 @@ module.exports = (ctx) => {
   function spent(sum) {
     const hand = inHand();
     const [f] = hand;
+    if (f?.kind === 'earn') return ctx.cards?.paid(f, sum) ? pass(hand, f.step) : [];
+    if (sum < 0) return earned(hand, -sum);
     if (!(sum > 0)) return [];
     const s = f?.steps.find((x) => !x.done && x.stop === f.step.stop && (x.kind === 'buy' || x.kind === 'rent'));
     if (!s) return more(hand, sum);
@@ -599,7 +623,19 @@ module.exports = (ctx) => {
     const open = s.lines.filter((l) => !l.done);
     const off = ({ cost }) => Math.abs(sum - cost) / cost;
     const [best] = [{ cost: sumOf(open), line: null }, ...open.map((line) => ({ cost: line.sum, line }))].filter((x) => x.cost > 0 && off(x) <= NEARLY).sort((a, b) => off(a) - off(b));
-    return best ? pass(hand, s, best.line) : f.kind === 'run' ? part(hand, s, sum) : [];
+    return best ? pass(hand, s, best.line, false, { sum }) : f.kind === 'run' ? part(hand, s, sum) : [];
+  }
+  let income = { of: null, sum: 0 }; // what one counter has paid so far: it may take a load in parts
+  /** So much money has come in at once, where they were to sell. Is it about what one of the goods brings or all of them, at once or bit by bit, they are sold, as if the player had said so. */
+  function earned(hand, sum) {
+    const [f] = hand;
+    const s = f?.step.kind === 'sell' && ctx.game.here()?.live && shopsAt(f, f.step) ? f.step : null;
+    if (!s) return [];
+    const open = s.lines.filter((l) => !l.done);
+    const of = `${f.id}|${s.key}|${open.length}`;
+    income = { of, sum: sum + (income.of === of ? income.sum : 0) };
+    const [best] = [{ worth: sumOf(open), line: null }, ...open.map((line) => ({ worth: line.sum, line }))].flatMap((x) => [sum, income.sum].map((got) => ({ ...x, off: Math.abs(got - x.worth) / x.worth }))).filter((x) => x.worth > 0 && x.off <= NEARLY).sort((a, b) => a.off - b.off);
+    return best ? pass(hand, s, best.line, true, { sum }) : [];
   }
   const SAYS = (got, plan, l) => `You bought about ${got} of ${plan} SCU of ${l.name}. The run goes on with that.`;
   /** A run whose shop had less than planned, or was dearer than the report: by the reported price what they paid says how much it was, and the next step is on. */
@@ -608,8 +644,8 @@ module.exports = (ctx) => {
     const [l] = s.lines;
     if (!l?.cargo || sum < LITTLE * l.sum || sum > DEAR * l.sum) return [];
     const got = roundTo(sum / l.price, f, l);
-    if (got >= l.amount) return pass(hand, s);
-    const steps = pass([{ ...f, way: { ...f.way, amounts: { ...f.way.amounts, [l.id]: got }, plan: l.amount } }, hand[1]], s);
+    if (got >= l.amount) return pass(hand, s, null, false, { sum });
+    const steps = pass([{ ...f, way: { ...f.way, amounts: { ...f.way.amounts, [l.id]: got }, plan: l.amount } }, hand[1]], s, null, false, { sum, scu: got });
     const [marked, back] = [ctx.api.shelf?.(f.id), undos.pop()];
     canUndo(() => { back(); empty(f.id, marked); });
     empty(f.id, true);
@@ -624,11 +660,32 @@ module.exports = (ctx) => {
     const got = Math.min(plan, l.amount + roundTo(sum / l.price, f, l));
     const { follow: was, way } = book.get();
     const marked = ctx.api.shelf(f.id);
-    canUndo(() => { book.setFollow(was); book.setWay(way); empty(f.id, marked); });
+    let aboard = null;
+    canUndo(() => { aboard?.(); book.setFollow(was); book.setWay(way); empty(f.id, marked); });
+    if (got > l.amount) aboard = ctx.hold?.ticked([{ kind: 'buy', id: l.id, scu: got - l.amount, sum, key: `${f.id}|more ${got}`, place: { place: f.stops[s.stop].place, system: f.stops[s.stop].system } }], true, sum);
     book.once(() => note({ ...f, way: { ...f.way, amounts: { ...f.way.amounts, [l.id]: got }, plan: got < plan ? plan : null } }, waits?.kind === 'path' ? null : waits));
     if (got >= plan) empty(f.id, false);
     return [{ id: null, title: s.title, says: got < plan ? SAYS(got, plan, l) : `You have all ${plan} SCU of ${l.name} now.` }];
   }
+  /**
+   * What a change of the money has to do with the run they follow, for the summary of the session: { run, since, whole, cost }, or null when it was about something else. It asks before spent() ticks anything.
+   * They stand where the cargo is bought or sold, and the sum fits. `whole`: what all of it costs or brings by the reports. `cost`, for a sale: what it cost by the reports, null as long as nobody ticked that it was bought.
+   */
+  function deal(change) {
+    const [now] = inHand();
+    const f = now?.kind === 'run' ? now : sold && Math.abs(ctx.now() - sold.at) < LATE ? sold.f : null;
+    const of = (kind) => f?.steps.find((x) => x.kind === kind);
+    const s = of(change < 0 ? 'buy' : 'sell');
+    const [l] = s?.lines ?? [];
+    if (!l?.cargo || !shopsAt(f, s)) return null;
+    const whole = change < 0 ? (f.way.plan ?? l.amount) * l.price : l.sum;
+    const sum = Math.abs(change);
+    if (sum < LITTLE * whole || sum > DEAR * whole || (change < 0 && s.done && sum <= autoLoad(l.amount, [1]).fee)) return null;
+    const bought = of('buy');
+    return { run: f.id, since: f.way.since ?? null, whole, cost: change > 0 && bought?.done ? sumOf(bought.lines) : null };
+  }
+  /** The run that was ticked off last, { run, since }. Its money may still come for a moment, so it is told after that, or `soon`: when nothing can come any more. */
+  const done = (soon) => (sold && (soon || Math.abs(ctx.now() - sold.at) >= LATE) ? { run: sold.f.id, since: sold.f.way.since ?? null } : null);
   const empty = (run, on) => ctx.api.shelf?.(run, on);
   /** In whole boxes, one at least. */
   function roundTo(scu, f, l) {
@@ -639,7 +696,7 @@ module.exports = (ctx) => {
   /** Whoever shows the step hears of each change, wherever it was made: on a page, by a key, or by the game. */
   function tell() {
     const f = followed();
-    const text = JSON.stringify([lending, f, tracked()], (key, x) => (['since', 'from'].includes(key) ? undefined : x)); // where a way began is no news on any page
+    const text = JSON.stringify([lending, f, tracked(), ctx.cards?.card()], (key, x) => (['since', 'from'].includes(key) ? undefined : x)); // where a way began is no news on any page
     if (text === told) return;
     told = text;
     ctx.emit('followed', f);
@@ -657,7 +714,7 @@ module.exports = (ctx) => {
     const f = book.get().follow;
     const j = now?.job;
     if (now && gave !== null && (j ? j.id ?? j.title : null) !== gave) gave = null;
-    const is = JSON.stringify([f?.kind === 'job' ? f.id : null, j?.id ?? null, j?.title ?? null, j?.step ?? null, j?.done ?? null, ...(j ? [now.place?.path ?? null, !!now.ship?.pilot] : [])]);
+    const is = JSON.stringify([f?.kind === 'job' ? f.id : null, j?.id ?? null, j?.title ?? null, j?.step ?? null, j?.done ?? null, ...(j || f ? [now?.place?.path ?? null, !!now?.ship?.pilot, (f && ctx.game.landed()) ?? null] : [])]);
     if (is === asks) return;
     asks = is;
     keepPassed();
@@ -683,11 +740,13 @@ module.exports = (ctx) => {
   }
 
   ctx.next = {
-    passed, see, spent,
+    passed, see, spent, deal, done, isAt,
+    /** What is followed, with its note and all that its steps have. */
+    hand: () => inHand()[0] ?? null,
     /** How many jobs ask for this one and can be reached, and how many are open as soon as it is done, kept with the checks. */
     asked(uuid) { const legalOnly = legal(); return keep(`asked|${uuid}|${legalOnly}`, () => { const { asks, now } = ctx.you.askedBy(uuid, { legalOnly }); return { asks, now }; }); },
     /** Another notebook is in use now, or something was deleted out of it. What was stopped or ticked before must not come back into it. */
-    forget() { stopped = null; undos.length = 0; taken.clear(); purses.clear(); away = new Set(); },
+    forget() { ctx.hold?.forget(); stopped = null; undos.length = 0; taken.clear(); purses.clear(); sold = null; away = new Set(); },
     /** A function that tells for one job after the other what an hour of it brings from where the player is, and the way to it: { perHour, start, own, way }. */
     hours: () => { const where = whereabouts(); return (m) => { const { rank, ...hour } = hourOf(m, where); return hour; }; },
   };

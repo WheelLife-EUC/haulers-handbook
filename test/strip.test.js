@@ -623,6 +623,11 @@ test('it leaves out what there is not: no word without a text beside it', async 
   assert.equal(says(root), 'STEP 10 of 50 Walk to the spaceport Get off. PLACE Pick your place in the window for more. Tick it off in the window Ctrl Alt G Hide');
   assert.equal(root.all('ol').length, 0, 'a single action needs no number');
 });
+test('an idea says why, and the key brings another one', async (t) => {
+  const { root, show } = await sheet(t); const idea = { id: 'now:x', n: null, of: null, title: 'Take the job "Small haul"', why: 'Pays 30,000 aUEC.', how: ['Press F1 and open Contracts.', 'Track the job.'], keys: [], way: null, then: 'This card goes on.', idea: true };
+  await show(idea); assert.equal(says(root).replaceAll('\u00a0', ' '), 'IDEA Take the job "Small haul" Press F1 and open Contracts. Track the job. WHY Pays 30,000 aUEC. NEXT This card goes on. Ctrl Alt N Another idea Ctrl Alt G Hide');
+  await show(idea, { doneKey: '' }); assert.match(says(root), /NEXT This card goes on\. Ctrl Alt G Hide$/);
+});
 test('a number and what it counts stay on one line', async (t) => {
   const { root, show, read } = await sheet(t);
   await show({ ...WALK, how: ['Press 4 and wait 5 to 15 seconds.'], keys: [{ keys: '4', action: 'Medicine' }], way: 'About 265 aUEC each.' });

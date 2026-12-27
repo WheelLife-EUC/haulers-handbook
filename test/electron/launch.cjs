@@ -151,7 +151,7 @@ function inside(part) {
   const say = (kind, data = '') => fs.writeSync(1, `${kind} ${JSON.stringify(data).replaceAll(key || '\0', '(the passphrase)')}\n`);
   const check = (what, ok, detail) => say('CHECK', { what, ok: !!ok, detail });
   const began = Date.now();
-  setTimeout(() => { check('ends in time', false); app.exit(1); }, 25000).unref();
+  setTimeout(() => { check('ends in time', false); app.exit(1); }, 35000).unref(); // the longest part takes about 20 on a computer that is busy with a game
   process.on('uncaughtException', (err) => { check('no errors in the app', false, err.stack); app.exit(1); });
   process.on('unhandledRejection', (err) => check('no errors in the app', false, String(err?.stack ?? err)));
 
@@ -398,6 +398,15 @@ function inside(part) {
       check('and written down', ranks.known === 1 && reads[0]?.page === 'reputation', { ranks, reads });
       await ask('undoRead', reads[0]?.at);
       check('and can be taken back', (await ask('you')).ranks.known === 0);
+      asked.length = 0;
+      tells({ type: 'front', game: true, aims: false, x: 600, y: 400 });
+      tells({ type: 'read', why: 'rest', ms: 1, cursor: { x: 420, y: 412 }, words: [RANKS.slice(2, 3), RANKS.slice(5, 6)] });
+      const looks = async () => { const seen = await until(() => asked.includes('page game'), 4000); asked.length = 0; tells(PAGE); return seen; };
+      check('with the mouse on that page it is read without a press', await looks() && await looks());
+      check('and the rank is written down and shown', await until(async () => (await ask('you')).ranks.known === 1, 3000) && await shows('1 rank read'), await words());
+      check('meanwhile streams keep the panel', !panel().isContentProtected());
+      tells({ type: 'front', game: false });
+      await ask('undoRead', (await ask('you')).reads[0]?.at);
       await wait(700); // or it would count as the same press
       asked.length = 0;
       pressed[FREE.page]();

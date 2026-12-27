@@ -1,6 +1,6 @@
 // Everything that was stripped or mined at one place: the goods of a wreck and whatever else is put in, where the lot brings the most, the next best places, and what each good brings alone.
 import { age, answer, block, card, chooser, h, howOld, inline, link, main, note, num, numberField, rows, sceneFor, shops, short, small, starMap, start, way, where, UNKNOWN } from '../parts/index.mjs';
-import { cameBy, counted, goodName, GOODS, MOST, onMap, orderAt, RMC, salvager } from './shared-mine-2.mjs';
+import { cameBy, counted, goodName, GOODS, MOST, onMap, orderAt, outOf, RMC, salvager } from './shared-mine-2.mjs';
 import { guided, read, why } from './shared-sell-run.mjs';
 
 export const title = 'Where do I sell it all at once?';
@@ -18,7 +18,7 @@ export async function load(view) {
   const { params, me, settings } = view; const told = loadOf(params.load) ?? settings.stripped; const ship = told ? null : await salvager(view); // null while nobody has put anything in: then a full hold is the example
   const load = within(told) ?? { [RMC]: ship?.scu ?? 1 };
   const { systems } = await view.call('boot'); const mine = me.place?.system ?? systems[0]; const unknown = !me.place && !me.ship; const only = settings.system || (guided(view) || unknown ? mine : null); // nobody who has told nothing is sent through a jump
-  const waits = (await view.call('timers')).filter((t) => t.load && t.left > 0).map((t) => ({ ...t.load, at: orderAt(t) }));
+  const waits = (await view.call('timers')).filter((t) => t.load && t.left > 0).flatMap((t) => outOf(t.load).map((x) => ({ ...x, at: orderAt(t) })));
   const held = Object.entries(load).filter(([, scu]) => scu > 0).map(([id, scu]) => ({ id, scu })); const ask = (system) => (held.length ? view.call('sellAll', held, { system, limit: 1000 }) : null);
   // Whoever comes with an ore has not stripped a hull: then the three goods of a wreck are one press away.
   const ids = [...new Set([...(Object.keys(load).some((id) => GOODS.some(([x]) => x === id)) || !held.length ? GOODS.map(([id]) => id) : []), ...Object.keys(load)])];
@@ -58,7 +58,7 @@ export function draw(view, d) {
   const { all, load, held, mine } = d; const wide = view.form === 'wide'; const lone = (r) => ({ pay: r.pay, oldest: r.oldest, stops: [r] });
   const put = async (id, scu) => { const now = { ...load, [id]: scu ?? 0 }; await view.call('setSettings', { stripped: now }); view.set({ load: now, at: null }); }; // there again on the next visit
   const plan = d.chosen ? lone(d.chosen) : all?.pair ?? (all?.single ? lone(all.single) : null); const [a, b] = plan?.stops ?? []; const elsewhere = !plan ? d.free?.single : null;
-  const more = (e) => { const box = small({ at: e.currentTarget, title: 'What else do you have?', content: chooser({ hint: 'Ore, gem or any cargo', key: 'something else', find: async (text) => (!text ? [{ name: 'From a wreck', rows: GOODS.filter(([id]) => !(id in load) && !d.goods.some((g) => g.id === id)).map(([id, name]) => ({ id, name })) }].filter((g) => g.rows.length) : [{ name: null, rows: (await view.call('search', text, { limit: 8, sell: true, kind: 'commodity' })).map((r) => ({ id: r.id, name: r.name, line: r.sell ? `best price ${num(r.sell.price)}, ${howOld(r.sell.updatedAt)}` : UNKNOWN.sell })) }]), onpick: (r) => { box.close(); put(r.id, 1); } }) }); };
+  const more = (e) => { const box = small({ at: e.currentTarget, title: 'What else do you have?', content: chooser({ hint: 'Ore, gem or any cargo', key: 'something else', find: async (text) => (!text ? [{ name: 'From a wreck', rows: GOODS.filter(([id]) => !(id in load) && !d.goods.some((g) => g.id === id)).map(([id, name]) => ({ id, name })) }].filter((g) => g.rows.length) : [{ name: null, rows: (await view.call('search', text, { limit: 8, sell: true, kind: 'commodity' })).map((r) => ({ id: r.id, name: r.name, line: r.sell ? `best price ${num(r.sell.price)}, ${howOld(r.sell.updatedAt, 'said')}` : UNKNOWN.sell })) }]), onpick: (r) => { box.close(); put(r.id, 1); } }) }); };
   const other = () => link({ words: 'Something else', sign: 'plus', key: 'more goods', go: more }); const above = view.form !== 'narrow' || !plan; // over the large line of the page it is no heading, or the headings would begin with the second
   const fields = () => block({ ...(above ? {} : { title: 'I have', end: other() }), key: 'load', parts: [above && h('header', h('p.t22', 'I have'), h('div.end', other())), ...d.goods.map((g) => numberField({ words: SHORT[g.name] ?? g.name, ear: `${g.name} in SCU`, value: load[g.id] ?? 0, unit: 'SCU', min: 0, max: MOST, key: `have ${g.id}`, onvalue: (n) => put(g.id, n) })),
     d.ship && h('p.quiet', `Example: ${d.ship.own ? 'your' : 'a'} ${d.ship.name}, full`)] });

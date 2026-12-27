@@ -1,5 +1,5 @@
 // What the pages about goals, Wikelo's trades and timers share: the pictures of a goal, with whom one does it, how a step of it reads, what is ticked, how a trade reads, how a timer is started, and what the lights of the Executive Hangar say.
-import { age, amount, and, buttons, clock, few, h, lights, now, num, numberField, plural, set, short, small, span, stones, textField, ticks, way, when } from '../parts/index.mjs';
+import { age, amount, and, block, buttons, clock, few, h, lights, now, num, numberField, plural, set, short, small, span, stones, textField, ticks, way, when } from '../parts/index.mjs';
 
 /** A goal of the helper: the ground behind its page, the picture in it, the drawing on its tile. One of the player's own is shown by where it came from. */
 const LOOKS = {
@@ -138,3 +138,8 @@ export function hangarNow(hangar, again = null) {
 }
 /** The five lights as the lamps they are, with their words: nobody has to tell the colors apart. */
 export const fiveOf = (five) => { const says = ['green', 'red', 'dark'].map((c) => [five.filter((x) => x === c).length, c]).filter(([n]) => n).map(([n, c]) => `${n} ${c}`).join(', '); return { drawn: lights(five, { words: says, look: 'lamps' }), says }; };
+/** The lights of the Executive Hangar in short, wherever something leads to it: at its goal, under Top tier and under Timers. */
+export function opening(view, hangar) {
+  if (hangar === undefined) return null; const clock = hangarNow(hangar, view.again);
+  return block({ title: clock?.brief ?? 'When does the hangar open?', parts: clock && fiveOf(clock.five).drawn, link: { sign: 'clock', words: clock ? 'When it opens again' : 'Set the clock', go: ['progress', { tab: 'timers', part: 'hangar' }] } });
+}

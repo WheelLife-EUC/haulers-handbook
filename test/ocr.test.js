@@ -222,3 +222,22 @@ test('switched on, it looks at what the mouse is on already', { skip: process.pl
     await say('auto on');
   });
 });
+
+test('a part of the page that was read last is handed out once, and only while it is kept', { skip: process.platform !== 'win32' }, async () => {
+  const swaps = [ // no window and no screen of this PC is looked at
+    ['$window = [Screenside]::WindowOf($ProcessName)', '$window = [IntPtr]1'], ['[Screenside]::Minimized($window)', '$false'], ['$m = [Screenside]::ScreenOf($window)', '$m = [Screenside]::FrontPlace()'], ['$place = [Screenside]::PlaceOf($window)', '$place = [Screenside]::FrontPlace()'],
+    ['$g.CopyFromScreen($m.Left, $m.Top, 0, 0, $picture.Size)', "$g.Clear([System.Drawing.Color]::Black); $g.DrawString('LARANITE', (New-Object System.Drawing.Font 'Arial', 40), [System.Drawing.Brushes]::White, 200, 200)"],
+  ];
+  /** The size that stands in a JPG. */
+  const size = (jpg) => { const b = Buffer.from(jpg, 'base64'); for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2)) if (b[i] === 0xff && b[i + 1] === 0xc0) return `${b.readUInt16BE(i + 7)}x${b.readUInt16BE(i + 5)}`; return 'none'; };
+  const told = (m) => (m.type === 'page' ? m.words?.[0]?.[0]?.[0] ?? m.problem : m.type === 'crop' ? size(m.jpg) : null);
+  await played(standIn(undefined, swaps), told, async (say) => {
+    await say('window 100 50 1380 770, page game keep, crop 250 200 400 200', 'LARANITE', '400x200');
+    await say('crop 250 200 400 200', 'none');
+    await say('page game keep small, crop 0 0 5000 5000', 'LARANITE', '1280x720');
+    await say('page game small, crop 250 200 400 200', 'LARANITE', 'none');
+    await say('page game keep', 'LARANITE');
+    await say('program Notepad');
+    await say('crop 250 200 400 200', 'none');
+  });
+});

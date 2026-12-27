@@ -186,6 +186,39 @@ test('the whole screen is read when asked, and who asks meanwhile gets the same 
   assert.equal(await second, 'SHUBIN');
   h.stop();
 });
+test('a page nobody pressed for is read only off the window of the game', async () => {
+  const { h, made } = setup();
+  h.start();
+  await made[0].say({ type: 'ready' });
+  const quiet = said(h.readPage({ quiet: true }));
+  assert.deepEqual(made[0].sent, ['page game']);
+  await made[0].say(page('COVALEX'));
+  assert.equal(await quiet, 'COVALEX');
+  h.stop();
+});
+test('a part of the page read last comes as a picture only when somebody asked for that page to be kept', async () => {
+  const { h, made } = setup({ pageMs: 40 });
+  assert.equal(await h.crop({ x: 1, y: 2, w: 3, h: 4 }), null, 'there is no reader');
+  h.start();
+  await made[0].say({ type: 'ready' });
+  const kept = said(h.readPage({ quiet: true, keep: true, small: true }));
+  await made[0].say(page('LARANITE'));
+  assert.equal(await kept, 'LARANITE');
+  const crop = h.crop({ x: 10.4, y: -20, w: 300, h: 200 });
+  await made[0].say({ type: 'crop', jpg: '/9j/4AAQ' });
+  assert.equal(await crop, '/9j/4AAQ');
+  const none = h.crop({ x: 1, y: 2, w: 3, h: 4 });
+  await made[0].say({ type: 'crop', jpg: '' });
+  assert.equal(await none, null);
+  assert.deepEqual(made[0].sent, ['page game keep small', 'crop 10 -20 300 200', 'crop 1 2 3 4']);
+  assert.equal(await h.crop({ x: 1, y: 2, w: 3, h: 4 }), null, 'it never answers');
+  const [first, second] = [h.crop({ x: 1, y: 2, w: 3, h: 4 }), h.crop({ x: 5, y: 6, w: 7, h: 8 })];
+  assert.equal(await second, null, 'nobody gets the picture that somebody else asked for');
+  await made[0].say({ type: 'crop', jpg: '/9j/late' });
+  await made[0].say({ type: 'crop', jpg: '/9j/mine' });
+  assert.equal(await first, '/9j/mine', 'and an answer that comes too late is thrown away');
+  h.stop();
+});
 test('what goes wrong with a page is told in a sentence for the player', async () => {
   const { h, made } = setup();
   h.start();
@@ -284,6 +317,23 @@ test('the real reader looks at the corner with the money again, in three other s
     for (const reading of seen.again) for (const [text, x, y] of reading.flat()) if (/^1.022.000$/.test(text)) assert.ok(Math.abs(x - 530) < 6 && Math.abs(y - 1303) < 10, `it stands where it was drawn, not at ${x}, ${y}`);
   } finally {
     h.stop();
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+  }
+});
+test('the real reader takes a page nobody pressed for only off the window of the game, and not while another one is in front', { skip: process.platform !== 'win32' }, async () => {
+  const dir = require('./temp.cjs')();
+  const whole = ['$m = [Screenside]::ScreenOf($window)', '$m = New-Object Screenside+RECT; $m.Right = 2560; $m.Bottom = 1440'];
+  const place = '$view = if ($inFront) { [Screenside]::FrontPlace() } else { $null }';
+  const drawn = [PICTURE, '$g.Clear([System.Drawing.Color]::FromArgb(9, 22, 33))'];
+  fs.mkdirSync(path.join(dir, 'b'));
+  const [front, back] = [standIn(dir, [drawn, whole, [place, '$view = New-Object Screenside+RECT; $view.Left = -8; $view.Top = 100; $view.Right = 1500; $view.Bottom = 900']]), standIn(path.join(dir, 'b'), [drawn, whole, [place, '$view = $null']])];
+  const [a, b] = [front, back].map((file) => setup({ spawnReader: () => start(file, 'StarCitizen'), pageMs: PATIENCE }).h);
+  try {
+    a.start(); b.start();
+    const [mine, all, none] = await Promise.all([a.readPage({ quiet: true }), a.readPage({ quiet: true }).then(() => a.readPage()), said(b.readPage({ quiet: true }))]);
+    assert.deepEqual([mine.screen, all.screen, none], [{ x: 0, y: 100, w: 1500, h: 800 }, { x: 0, y: 0, w: 2560, h: 1440 }, 'The screen could not be read. Try again.']);
+  } finally {
+    a.stop(); b.stop();
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 });

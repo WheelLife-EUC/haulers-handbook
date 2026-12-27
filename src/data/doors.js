@@ -15,13 +15,21 @@ const PAGES = [
   ['guide-plan', 'Guide me', 'Plan', ['guide', { tab: 'plan' }], 'What you can do in the time you have.', 'plan|time plan|plan my time|plan my evening'],
   ['news', null, 'New in 5.0', ['news'], 'What the last update of the game brought.', 'whats new|what is new|patch|patch notes|news|new in 5 0|5 0|5 0 0|changes'],
 
+  ['activities', null, 'Activities', ['activities'], 'Something fun you can start now, by your ship, your money and who comes along.', 'activity|activities|fun|something fun|bored|i am bored|im bored|what can i do|something to do|things to do|what to do for fun'],
+  ['top-tier', 'Activities', 'Top tier', ['activities', { tab: 'top' }], 'The biggest things: Executive Hangars, the worm, the gold run, Siege of Orison.', 'top tier|endgame|end game|raid|raids|boss|big things|gold run|gold runs|gold heist|contested zones'],
+  ['second-tier', 'Activities', 'Second tier', ['activities', { tab: 'second' }], 'A good evening out: Onyx Facility, Align & Mine, bunkers, group bounties.', 'second tier|bunker|bunkers|distribution center|distribution centers'],
+  ['third-tier', 'Activities', 'Third tier', ['activities', { tab: 'third' }], 'Easy fun you can start alone, with little gear and little money.', 'third tier|easy fun|chill|relax|something easy'],
+
   ['sell-load', 'Sell and trade', 'Sell what I have', ['sell', { tab: 'have' }], 'Say what you have, and see which shop pays most for all of it.', 'sell|selling|sell my load|sell cargo|sell here|sell loot|sell gear|sell items|where to sell|what sells here|my load|sell everything|sell what i have|sell weapon|sell weapons|sell gun|sell guns|sell armor'],
   ['runs', 'Sell and trade', 'Trade runs', ['sell', { tab: 'runs' }], 'Buy here, sell there: the best run for your ship, your money and your place.', 'trade|trades|trading|trade run|trade runs|trade route|trade routes|route|routes|run|runs|best run|best trade|best route|best trade route|cargo run|cargo runs|buy low sell high|profit'],
   ['prices', 'Sell and trade', 'What is it worth', ['sell', { tab: 'worth' }], 'What a thing is worth, and where to sell or buy it.', 'price|prices|price list|all prices|cargo prices|market|what is it worth|worth'],
   ['cargo', 'Sell and trade', 'All cargo', ['sell', { tab: 'worth', list: 'cargo' }], 'Every kind of cargo you can trade, and what one SCU of it brings.', 'cargo|all cargo|cargo list|commodity|commodities|goods|trade goods'],
   ['loot', 'Sell and trade', 'All gear that shops buy', ['sell', { tab: 'worth', list: 'gear' }], 'Guns, armor and finds that a shop buys, and what it pays.', 'loot|looting|gear that shops buy|sellable gear|what loot sells|all gear that shops buy'],
   ['moved', 'Sell and trade', 'Prices over time', ['sell', { tab: 'time' }], 'Whether this is a good moment to sell.', 'prices over time|price history|price chart|chart|charts|what moved'],
+  ['seen', 'Sell and trade', 'Prices you saw', ['sell', { tab: 'seen' }], 'What you saw at cargo kiosks and in shops for gear, for you and to send to UEX.', 'prices you saw|gear prices i saw|prices i saw|seen prices|report prices|report a price|send prices|kiosk prices'],
+  ['log', 'Sell and trade', 'Your trade log', ['sell', { tab: 'log' }], 'What every purchase and sale of cargo brought you, and which run paid best.', 'trade log|my trades|trade history|trading history|profit so far|what did i earn trading|my profit|which run paid best|past trades'],
   ['stash', 'Sell and trade', 'Where I left things', ['sell', { tab: 'left' }], 'Where you left your things, as you wrote it down.', 'stash|storage|my things|left things|where i left things|where are my things|my stuff'],
+  ['aboard', 'Sell and trade', 'Cargo in my ship', ['sell', { tab: 'left' }], 'What lies in your ship, worked out from what you paid, and where to sell it.', 'cargo in my ship|cargo aboard|what do i carry|what am i carrying|my hold|cargo hold'],
 
   ['jobs', null, 'Jobs', ['jobs', { tab: 'can' }], 'Jobs that are open to you, the best paid first.', 'job|jobs|best job|best jobs|mission|missions|best mission|contract|contracts|work|open jobs|open to you'],
   ['jobs-near', 'Jobs', 'One step away', ['jobs', { tab: 'near' }], 'Jobs that open with one more rank or one more thing.', 'one step away|almost open|nearly open|locked jobs'],
@@ -54,11 +62,12 @@ const PAGES = [
 
   ['next-up', 'Progress', 'Next up', ['progress'], 'What you are closest to: a rank, a goal, a timer.', 'progress|my progress|next up|closest rank'],
   ['ranks', 'Progress', 'Ranks', ['progress', { tab: 'ranks' }], 'How much each company trusts you, and what the next rank takes.', 'rank|ranks|rep|reputation|standing|faction|factions|level up|rank up|next rank|grind|grinding|grind rep|grind reputation|farm rep|get rep|more rep|fastest rep'],
-  ['goals', 'Progress', 'Goals', ['progress', { tab: 'goals' }], 'Big things in small steps, such as the worm.', 'goal|goals|checklist|checklists|worm|to do|big things'],
-  ['wikelo', 'Progress', 'Wikelo', ['progress', { tab: 'wikelo' }], 'What Wikelo wants, and what he gives for it.', 'wikelo|wikelo trades|wikelo trade|wikelo ship|wikelo ships|banu|favor|favors|trader'],
+  ['goals', 'Progress', 'Goals', ['progress', { tab: 'goals' }], 'Big things in small steps, such as the worm.', 'goal|goals|checklist|checklists|worm|to do'],
+  ['wikelo', 'Activities', 'Wikelo', ['progress', { tab: 'wikelo' }], 'What Wikelo wants, and what he gives for it.', 'wikelo|wikelo trades|wikelo trade|wikelo ship|wikelo ships|banu|favor|favors|trader'],
   ['timers', 'Progress', 'Timers', ['progress', { tab: 'timers' }], 'What is ready next, and a new timer.', 'timer|timers|reminder|remind|remind me|set timer|new timer|alarm|countdown'],
-  ['hangar', 'Progress', 'Executive Hangar', ['progress', { tab: 'timers', part: 'hangar' }], 'When the Executive Hangar opens, and how to get in.', 'exec|exec hangar|executive hangar|hangar lights|hangar timer|hangar clock|when does the hangar open|pyam|contested zone'],
+  ['hangar', 'Activities', 'Executive Hangar', ['progress', { tab: 'timers', part: 'hangar' }], 'When the Executive Hangar opens, and how to get in.', 'exec|exec hangar|executive hangar|hangar lights|hangar timer|hangar clock|when does the hangar open|pyam|contested zone'],
   ['me', 'Progress', 'About you', ['progress', { tab: 'you' }], 'What the helper knows about you: ranks, finished jobs, money, ship.', 'me|about me|about you|my money|how much money do i have|balance|my rank|my cargo'],
+  ['sessions', 'Progress', 'Last sessions', ['progress', { tab: 'you', part: 'sessions' }], 'What you earned and spent each time you played, and what paid best.', 'last session|session|sessions|my sessions|session summary|play time|playtime|what did i earn|earnings|income per hour'],
   ['read-ranks', 'Progress', 'Read my ranks', ['progress', { tab: 'you', read: true }], 'The key, and which page to open in the game.', 'read my ranks|read ranks|scan ranks|read my screen|tick off jobs'],
   ['crime', 'You', 'CrimeStat', ['progress', { tab: 'you' }], 'CrimeStat is your wanted level, from 1 to 5.', 'crimestat|crime stat|crime|wanted|wanted level|crime rating|criminal', { kind: 'fact' }],
 
@@ -81,7 +90,9 @@ const PAGES = [
 
   ['settings', null, 'Settings', ['settings'], 'Everything you can switch on and off.', 'settings|setting|options|preferences|configure|config'],
   ['set-keys', 'Settings', 'Keys of the helper', ['settings', { tab: 'keys' }], 'The keys that work while you are in the game.', 'shortcut|shortcuts|helper keys|change key|change keys|keys of the helper'],
+  ['set-auto', 'Settings', 'What updates by itself', ['settings', { tab: 'auto' }], 'What fills in by itself, from where, and when it last did.', 'what updates by itself|automatic|automatic updates|auto update|auto updates|updates by itself|does it update|last updated'],
   ['set-data', 'Settings', 'Where the data comes from', ['settings', { tab: 'data' }], 'How old each list is, and "Get everything again now".', 'data|update|updates|refresh|reload|sources|source|old prices|version|get everything again|where the data comes from'],
+  ['set-share', 'Settings', 'Share prices with UEX', ['settings', { tab: 'share' }], 'Your key for the price site, and what goes out with it.', 'share prices|share prices with uex|uex key|secret key|datarunner|become a reporter'],
   ['set-saved', 'Settings', 'What is saved', ['settings', { tab: 'saved' }], 'What the helper keeps, with a button to delete each part.', 'saved|saved data|what is saved|my data|delete|delete my data|delete everything|erase|folder|backup|uninstall|remove'],
   // What has no switch, or one that needs its page around it
   ['set-look', 'Settings', 'How the panel looks', ['settings', { tab: 'panel' }], 'A slim strip, a card with prices, or a card with a drawing.', 'panel look|look of the panel|slim strip|price card|card with a drawing'],
@@ -101,6 +112,10 @@ const SWITCHES = [
   ['set-hover', 'Hover panel', 'panel', [
     ['hover', 'Show the panel by itself', 'Point at a thing in the game and see what it is worth.', 'panel|hover|hover panel|overlay|price panel|point at|scan screen|screen reader|turn off the panel|hide the panel'],
     ['hoverMissions', 'Recognize job names too', null, 'recognize jobs|panel for jobs'],
+    ['readRanks', 'Read my ranks when I open Rep', 'By itself, as soon as the mouse rests on that page of the mobiGlas.', 'automatic ranks|ranks by itself|ranks by themselves|automatic rank reading'],
+    ['readStore', 'Read my storage when I open the Freight Manager', 'By itself at a freight elevator, while the helper is connected to the game.', 'freight manager|freight elevator|read my storage|storage by itself|automatic storage'],
+    ['notePrices', 'Note prices I see at a cargo kiosk or in a shop', 'They count for you alone. Nothing is sent by itself.', 'note prices|read prices|kiosk|cargo kiosk|shop prices|gear prices'],
+    ['readRefinery', 'Start a timer when I look at a refinery order', 'By itself, as soon as the mouse rests on the terminal.', 'automatic refinery timer|refinery timer by itself|read the refinery terminal|refinery terminal'],
     ['hoverFollow', 'Also open it in this window', null, 'open in window|window follows the panel'],
     ['panelLetters', 'Letters of the hover panel', null, 'letters of the panel|panel letters|panel size'],
     ['panelCorner', 'Where the hover panel stands', null, 'where the panel stands|panel corner'],
@@ -109,10 +124,12 @@ const SWITCHES = [
     ['game', 'Connect to the game', 'Money, CrimeStat, place, ship and job fill in by themselves.', 'connect|connection|connected|telemetry|game telemetry|passphrase|game connection|link game|connect to the game|listen to the game|test server|ptu|disconnect|stop listening'],
     ['gameJob', 'Open the page of a job when I start to track it', null, 'open tracked job'],
     ['gameNotes', 'Tell me over the game when a job is about to run out', null, 'job runs out|notes over the game'],
+    ['cargoLog', 'Keep track of the cargo in my ship', 'Worked out from what you pay and get where cargo is traded.', 'track my cargo|cargo tracking|cargo log|count my cargo'],
   ]],
   ['set-card', 'Step over the game', 'step', [
     ['strip', 'Show the step over the game', 'Shows the step of Guide me in a corner of the game.', 'step over the game|card|strip|step card'],
     ['jobCard', 'Show what to do in each job I track', 'By itself, as soon as you track one in the game.', 'job over the game|tracked job|tracked mission|mission overlay|contract over the game'],
+    ['nowCard', 'Suggest what to do when I track no job', 'After a minute, with what pays and how to start.', 'suggestion|suggestions|suggest|idea|ideas|another idea'],
     ['speak', 'Read each new step aloud', null, 'read aloud|voice|reader'],
     ['showHelp', 'Show help over the game when I am down', 'The first two steps of help, when you are down or lost something.', 'help over the game|show help'],
     ['inStream', 'Show it in streams and recordings', 'The panel and the step. Share your whole screen, not only the window of the game.', 'stream|streaming|streams|recording|obs|discord|twitch|screen share|friends see it'],

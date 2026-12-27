@@ -4,6 +4,10 @@ const { readFile, saveFile, whyNot } = require('./data/store');
 const DEFAULTS = {
   hover: true, // the panel that appears over the game by itself
   hoverMissions: true,
+  readRanks: true, // read the ranks by itself while the page with them is open in the game. Like the panel only as long as `hover` is on
+  readStore: true, // read what lies in a store by itself while the Freight Manager is open in the game. As the ranks, and only while the game says where the player is
+  notePrices: true, // note the prices of a cargo kiosk or a shop for gear by itself while it is open in the game. On this PC, and again only as long as `hover` is on
+  readRefinery: true, // start the timer of an order at a refinery by itself while its page is open in the game. Again only as long as `hover` is on
   look: 'slim', // what that panel looks like
   scanTold: 0, scanPressed: 0, // how many cards have named the key for more, and how often it was pressed, see hover/hint.js
   hoverFollow: false, // open whatever the panel shows in the window too
@@ -25,7 +29,9 @@ const DEFAULTS = {
   game: false, // the line to the game
   gameJob: true, // open the page of a job when the player starts to track it
   jobCard: true, // what to do next in the job the game tracks, over the game
+  nowCard: true, // an idea what to do, over the game, when no job is tracked and nothing followed
   gameNotes: true, // say over the game that a job runs out
+  cargoLog: true, // work out what is aboard their ship from the money, the counter and the run they follow
   gameAsked: false, // the offer on the start page was answered
   gamePort: 2942, // where the game listens, for whoever changed it there
   letters: 0, // how large the window writes. 0 as long as nobody chose

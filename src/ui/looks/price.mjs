@@ -1,7 +1,7 @@
 import { h, set } from '../lib/dom.mjs';
 import { num, when } from '../lib/format.mjs';
 import { systemMark, spot, room, stock } from '../lib/price.mjs';
-import { aged, joined, takes, isGone, besides, saysMore, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
+import { aged, since, joined, takes, isGone, besides, verdict, brief, saysMore, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
 import { makeRoom } from './room.mjs';
 
 // --- Our own little pictures: thin lines in a field of 24 by 24 ---
@@ -49,7 +49,7 @@ const pictureOf = (c) => KINDS[c.kind] ?? WORDS.find(([words]) => words.test(c.l
 // --- Words ---
 let now = 0; // when the card is drawn: the ages count from there
 /** How old a report is. A `word` that speaks against the place stands before it: "full 3 days ago". */
-const age = (o, word) => h('small.age', { class: o.old || word ? 'warn' : '' }, word && `${word} `, word === 'full' ? aged({ ...o, old: false }, now).replace('just now', 'now') : aged(o, now));
+const age = (o, word) => h('small.age', { class: o.old || word ? 'warn' : '' }, word === 'full' ? since(word, o, now) : [word && `${word} `, aged(o, now)]);
 const list = (...parts) => parts.filter(Boolean).flatMap((x, i) => (i ? [', ', x] : [x]));
 const start = (s) => s.replace(/^./, (c) => c.toUpperCase());
 const small = (...text) => h('small', text);
@@ -196,7 +196,7 @@ function job(c, open) {
   return [
     head('job', c.name, kind(c)),
     /\d/.test(c.pay) ? h('section.strong', title(c.pay.startsWith('About') ? 'Pays about' : 'Pays'), h('p.pay', { class: pay.length > 2 ? 'range' : '' }, pay.map((x) => h(/\d/.test(x) ? 'b' : 'small', x.trim())))) : none(c.pay),
-    h('section.box.can', { class: c.can }, icon(c.can), h('p', c.says), why && small(isGone(c) ? `Also: ${why}` : start(why))),
+    h('section.box.can', { class: c.warn?.state ?? c.can }, icon({ maybe: 'ask' }[c.warn?.state] ?? c.warn?.state ?? c.can), h('p', verdict(c).text), why && small(isGone(c) && !c.warn ? `Also: ${why}` : start(why))),
     open && facts(rows.filter((r, i) => rows.findIndex((x) => x.join() === r.join()) === i)), // often said twice
     open && notes(rest.map((t) => h('li', t))),
   ];
@@ -214,7 +214,7 @@ function found({ rows, more = 0 }, _, most) {
     const name = h('p', c.name, c.illegal && h('span.chip.bad', 'Illegal'), c.risks?.length > 0 && h('span.chip.warn', 'Risky'));
     if (c.kind === 'mission') {
       const [, about, sum, unit] = c.pay.match(/^(About )?([\d,]+(?: to [\d,]+)?) (.+)$/) ?? [];
-      return line(name, sum && h('b', about && small('about '), sum), h('span', { class: `may ${c.can}` }, c.says), !sum ? c.pay : unit === 'aUEC' ? 'pay' : unit);
+      return line(name, sum && h('b', about && small('about '), sum), h('span', { class: `may ${c.warn?.state ?? c.can}` }, brief(c)), !sum ? c.pay : unit === 'aUEC' ? 'pay' : unit);
     }
     const [best] = c.sell;
     const o = best ?? c.buy;

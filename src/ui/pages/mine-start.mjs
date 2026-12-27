@@ -17,6 +17,7 @@ export async function load(view) {
   const [way, on, goals, wrecks] = await Promise.all([id ? view.call('coachWay', id) : null, view.followed(), view.call('goals'), id === CLAIMS ? view.call('salvage') : null]);
   const claim = wrecks && claimNow(wrecks.claims, view.me.place?.system ?? way?.need.system);
   if (way) way.short ??= way.steps.map((text) => ({ big: text, small: null, how: [], keys: [], go: null, draw: null, done: false })); // a way that nobody has put in short steps yet
+  if (way && on?.kind === 'earn' && on.id === id) on.steps.forEach((s, i) => { const x = way.short[i]; if (x && x.big !== s.title) way.short[i] = { ...x, big: s.title, small: s.small, how: s.how, go: s.go }; }); // it leads to the rocks that are best for them, as on the card
   return {
     one: !!one, way, claim: claim ? { cost: claim.cost, first: !wrecks.claims.some((c) => c.level && c.did) } : null, total: all.total, goal: goals.own.find((g) => g.from?.tab === 'money' && g.from.id === id && g.next)?.id ?? null, on: on?.kind === 'earn' && on.id === id ? { n: on.n, of: on.of, done: on.steps.filter((s) => s.done).map((s) => s.n) } : null,
     others: order.filter((w) => w.id !== id).map((w) => ({ id: w.id, name: w.name, open: w.open, risk: w.riskName, minutes: w.minutes, pays: w.pays, total: costs(w), wreck: besides(w), short: w.need.short > 0 ? missing(w.need) : null, oldest: Math.min(w.need.oldest ?? Infinity, priced(w) ?? Infinity), missing: w.missing[0] ?? null })),

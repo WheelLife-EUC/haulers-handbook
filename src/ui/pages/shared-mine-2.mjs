@@ -34,12 +34,14 @@ export const orderName = (at, load) => `Refinery order${load ? ` of ${load.scu} 
 export const orderAt = (t) => / at (.+)$/.exec(t.text)?.[1] ?? null;
 /** A load with so much more, or less, of one thing. What is gone leaves no row behind. */
 export function plus(load, id, scu) { const n = Math.round(((load?.[id] ?? 0) + scu) * 100) / 100; const { [id]: _, ...rest } = load ?? {}; return n > 0 ? { ...rest, [id]: n } : rest; }
+/** All that comes out of one order, the most of it first: [{ id, scu }]. */
+export const outOf = (load) => (load ? [{ id: load.id, scu: load.scu }, ...(load.more ?? [])] : []);
 /** Takes a timer away and answers how to bring it back as it was. An order that still runs takes its load out of the tab Sell. One that is ready has been fetched: the load stays. */
 export async function putAway(view, t) {
-  const { id, scu } = (t.until > now() && t.load) || {}; const had = async () => (await view.call('settings')).stripped; const gone = id ? Math.min(scu, (await had())?.[id] ?? 0) : 0;
-  const keep = async (by) => { const left = plus(await had(), id, by); await view.call('setSettings', { stripped: Object.keys(left).length ? left : null }); };
-  await view.call('removeTimer', t.id); if (gone) await keep(-gone);
-  return async () => { await view.call('restoreTimer', t); if (gone) await keep(gone); };
+  const all = t.until > now() ? outOf(t.load) : []; const had = async () => (await view.call('settings')).stripped; const has = all.length ? await had() : null; const gone = all.map(({ id, scu }) => ({ id, scu: Math.min(scu, has?.[id] ?? 0) })).filter((x) => x.scu > 0);
+  const keep = async (by) => { const left = gone.reduce((load, x) => plus(load, x.id, by * x.scu), await had()); await view.call('setSettings', { stripped: Object.keys(left).length ? left : null }); };
+  await view.call('removeTimer', t.id); if (gone.length) await keep(-1);
+  return async () => { await view.call('restoreTimer', t); if (gone.length) await keep(1); };
 }
 export const MOST = 100000; // SCU a field takes, far more than any ship holds
 

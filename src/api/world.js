@@ -141,5 +141,7 @@ module.exports = (ctx) => {
     return age >= 0 && age < STATUS_FRESH ? status : (asking ??= askStatus());
   }
 
+  ctx.serversSeen = () => status?.at ?? null; // when that was asked last, without asking again
+
   return { api: { places, place, footOf, jumps, guides, guide, reading, setReading, serverStatus } };
 };

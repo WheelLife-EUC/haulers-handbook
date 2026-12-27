@@ -245,7 +245,7 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     async show(step, { corner = 'top-right', display = null, doneKey = '', hideKey = '', moveKey = '', at = null, moves = false, speak = false } = {}) {
       if (!step && !now) return; // everything was done before it came up
       const before = JSON.stringify(now);
-      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, job: step.job ?? null, then: step.then ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey, moveKey, at, moves };
+      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, job: step.job ?? null, why: step.idea ? step.why ?? null : null, idea: !!step.idea, then: step.then ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey, moveKey, at, moves };
       aloud = speak;
       if (win && JSON.stringify(now) === before) return appear(); // a drawing under way comes to that by itself
       clearTimeout(bye);

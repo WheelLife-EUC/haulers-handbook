@@ -2,7 +2,7 @@
 import { findFold } from './shared-foot.mjs';
 import { answer, block, button, buttons, card, empty, facts, h, kept, link, links, main, num, numberField, pick, picture, plural, rows, shop, small, steps, stones, texts, textField, tiles, way, wayTo } from '../parts/index.mjs';
 import { drawn } from './shared-gear.mjs';
-import { doneOf, fiveOf, goalBy, hangarNow, headOf, isOver, isOwn, looksOf, needs, nthOf, pathOf, sizeOf, sourceOf, tickOff, tooLong, wantsOf } from './shared-progress-2.mjs';
+import { doneOf, goalBy, headOf, isOver, isOwn, looksOf, needs, nthOf, opening, pathOf, sizeOf, sourceOf, tickOff, tooLong, wantsOf } from './shared-progress-2.mjs';
 
 export const title = ({ goal }) => goal?.title ?? 'That goal is gone';
 export const every = 30; // the clock of the Executive Hangar
@@ -81,12 +81,6 @@ function packs(view, goal, pack, missing) {
 export function draw(view, data) {
   const { goal } = data; if (!goal) return { scene: 'space', head: [() => empty({ words: 'That goal is gone', line: 'It was deleted, here or on another page.', main: main({ sign: 'goal', words: 'See all goals', go: ALL }) })] };
   if (!goal.steps.length) return unwritten(view, goal); if (isOver(goal) && !view.params.step) return over(view, data); return goal.begun ? inHand(view, data) : before(view, data);
-}
-
-/** The lights of the Executive Hangar, at the goal that leads into it. */
-function opening(view, hangar) {
-  if (hangar === undefined) return null; const clock = hangarNow(hangar, view.again);
-  return block({ title: clock?.brief ?? 'When does the hangar open?', parts: clock && fiveOf(clock.five).drawn, link: { sign: 'clock', words: clock ? 'When it opens again' : 'Set the clock', go: ['progress', { tab: 'timers', part: 'hangar' }] } });
 }
 
 /** Not begun: what it is, with whom, and the button that takes it in hand. */

@@ -11,7 +11,7 @@ const ROOM = { two: 207, one: 177 }; // words of the page itself, so that no mor
 
 export async function load(view) {
   const c = await view.call('coach'); const { step, me } = c;
-  const all = { ...turned(c), of: c.of, done: c.done, level: me.level, passed: !!me.passed, levels: c.levels, home: me.home, homes: c.homes };
+  const all = { ...turned(c), of: c.of, done: c.done, level: me.level, passed: !!me.passed, levels: c.levels, home: me.home ?? c.step?.from ?? null, homes: c.homes };
   if (c.of && c.asked && !c.on) { // turned off: the three steps it would go on with
     const steps = (await view.call('coachPath')).flatMap((p) => p.steps).map((s, i) => ({ id: s.id, title: s.title, minutes: s.minutes, n: i + 1, of: c.of })); const first = steps.findIndex((s) => s.id === step?.id);
     return { ...all, soon: first < 0 ? [] : steps.slice(first, first + 3).map((s, i) => (i ? s : { ...s, why: step.why })) };

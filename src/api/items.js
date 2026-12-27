@@ -63,7 +63,7 @@ module.exports = (ctx) => {
 
   /** Of a trade with a random prize: out of how many sets it draws, and whether the thing is only in one that hardly ever comes up. */
   const luck = (t, same) => (t.sets ? { of: t.sets.filter((s) => !s.rare).length, rare: !t.sets.some((s) => !s.rare && s.items.some(same)) } : null);
-  const needsShops = (e) => !!e.cstoneId && !e.buy.some((o) => o.source === 'UEX');
+  const needsShops = (e) => !!e.cstoneId && !e.buy.some((o) => o.source === 'UEX' && !o.sight);
   const lootOf = (e) => ctx.m.raw.gameLoot?.[e.uuid] ?? ctx.m.raw.gameLoot?.[e.cstoneId] ?? [];
   const wikiId = (e) => (isUuid(e.uuid) ? e.uuid : isUuid(e.cstoneId) ? e.cstoneId : null);
   /** How many of these blueprints make which kind of thing, the most first, in the words that blueprints() has. */
@@ -100,7 +100,7 @@ module.exports = (ctx) => {
       newGear ? { data: newGear } : e.kind === 'item' && uuid && !e.isNew ? ctx.onDemand(`item-${uuid}`, { maxAge: 90 * DAY, tag: ctx.wikiTag() }, async () => slimItem(await ctx.web.wikiDetail('items', uuid))) : null,
     ]);
     const live = get(id) ?? e; // prices may have been refreshed while this was loading
-    if (shops?.data) ctx.m.catalog.addShops(live, shops.data, ctx.now());
+    if (shops?.data) ctx.sights.beside(live, () => ctx.m.catalog.addShops(live, shops.data, ctx.now()));
     return {
       id, buy: live.buy, stats: item?.data?.stats ?? [], description: item?.data?.description ?? null, image: item?.data?.image ?? null, url: item?.data?.url ?? null, found: lootOf(e),
       errors: [shops?.error, item?.error].filter(Boolean),
@@ -123,7 +123,7 @@ module.exports = (ctx) => {
     return matcher;
   }
   /** The thing the mouse is on, and everything known that can be read. */
-  const identify = (lines, cursor) => names().match(lines, cursor);
+  const identify = ctx.identify = (lines, cursor) => names().match(lines, cursor);
   const identifyAll = (lines, cursor) => names().all(lines, cursor);
   /** The thing whose own box the inventory shows. `id` is null if nothing is known by the `title` in it. No ship lies in there, only its liveries and racks, whose names begin like that. */
   const identifyBox = (lines) => {
@@ -153,7 +153,7 @@ module.exports = (ctx) => {
       if (!named) return null;
       const { m, like } = ctx.you.byTitle(named); // several jobs can share the title that was read
       const { can, says, miss } = ctx.you.check(m);
-      return { id: `mission:${m.uuid}`, kind: 'mission', name: titleFor(m), line: [m.faction ?? m.giver, jobKind(kindOf(m))].filter(Boolean).join(', '), illegal: !!m.illegal, pay: payAcross(like), can, says, miss, tips: missionTips({ ...m, illegal: false }).slice(0, 4).map((t) => t.text), uuid: m.uuid };
+      return { id: `mission:${m.uuid}`, kind: 'mission', name: titleFor(m), line: [m.faction ?? m.giver, jobKind(kindOf(m))].filter(Boolean).join(', '), illegal: !!m.illegal, pay: payAcross(like), can, says, miss, warn: ctx.warn.before([m, ...like.filter((x) => x !== m)]), tips: missionTips({ ...m, illegal: false }).slice(0, 4).map((t) => t.text), uuid: m.uuid };
     }
     const e = entry(id);
     if (!e) return null;

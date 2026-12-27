@@ -31,7 +31,8 @@ const world = () => {
   r.wikiCommodities = [{ name: 'Agricium (Ore)', refined: 'Agricium', tier: 'uncommon', methods: ['Ship'], instability: 1, resistance: 0 }];
   return r;
 };
-function make({ data = world(), net = {}, now = () => NOW } = {}) {
+const offline = () => ({ ok: false, code: 'offline', reached: false }); // UEX, which no test may ever reach
+function make({ data = world(), net = {}, now = () => NOW, ...more } = {}) {
   const dir = temp();
   const cache = createStore(path.join(dir, 'cache'));
   for (const [name, value] of Object.entries(data)) if (name !== 'cstonePages') cache.write(name, value);
@@ -39,7 +40,7 @@ function make({ data = world(), net = {}, now = () => NOW } = {}) {
   const log = (name, fn) => async (...args) => { calls.push([name, ...args]); return fn(...args); };
   const none = async () => { throw new Error('site is down'); };
   const web = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'refresh'].map((k) => [k, log(k, net[k] ?? none)]));
-  return { dir, calls, s: createService({ dir, now, net: web }) };
+  return { dir, calls, s: createService({ dir, now, net: { ...web, share: net.share ?? { user: log('user', offline), submit: log('submit', offline) } }, ...more }) };
 }
 
 /** The newest patch laid over the wiki. */

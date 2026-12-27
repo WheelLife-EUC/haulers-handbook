@@ -1,5 +1,5 @@
 // Prices over time: is this a good moment to sell, or is another place the better answer? Every mark is a report of a player with its own day, and what moved since yesterday stands beside it.
-import { age, answer, bars, block, buttons, card, day, days, dots, facts, howOld, main, note, now, num, percent, pick, plural, rough, rows, short, texts, way, wayTo } from '../parts/index.mjs';
+import { age, answer, bars, block, buttons, card, day, days, dots, facts, howOld, main, note, now, num, percent, pick, plural, reported, rough, rows, short, texts, way, wayTo } from '../parts/index.mjs';
 import { leg, read } from './shared-sell-run.mjs';
 import { at as worthOf } from './shared-sell-thing.mjs';
 
@@ -51,7 +51,7 @@ export function draw(view, d) {
   const reports = lines.flatMap((l) => l.marks.flatMap((m) => [...new Set([m.at, m.until])].map((at) => ({ at, price: m.price, shop: l.short })))); const quiet = d.fetched == null ? 0 : now() - d.fetched;
   const { change } = picked ?? {}; const prices = lines.map((l) => l.price); const few = `${num(Math.min(...prices))} to ${num(Math.max(...prices))}`;
   const says = !picked ? `${plural(lines.length, 'place')} ${lines.length === 1 ? pays : HIGH[side][1]} ${few}.${it.across ? ` Usual is ${about(it.across)}.` : ''}`
-    : [change ? `${picked.short} ${change.after > change.before ? 'rose' : 'fell'} from ${num(change.before)} to ${num(change.after)} ${when(change.at)}.` : `${picked.short} ${pays} ${num(picked.price)}, reported ${howOld(picked.updatedAt, 'ago')}.`, picked.usual && picked !== own && `It usually ${pays} ${about(picked.usual)}.`].filter(Boolean).join(' ');
+    : [change ? `${picked.short} ${change.after > change.before ? 'rose' : 'fell'} from ${num(change.before)} to ${num(change.after)} ${when(change.at)}.` : `${picked.short} ${pays} ${num(picked.price)}, ${reported(picked.updatedAt)}.`, picked.usual && picked !== own && `It usually ${pays} ${about(picked.usual)}.`].filter(Boolean).join(' ');
   const chart = () => (it.reports < 2 ? note({ sign: 'clock', key: 'one report', words: `No price of ${it.name} is saved from another day yet.` }) : card({ key: 'chart', title: `${it.name}, the last ${lasting(Math.max(2, DAYS[span] ?? Math.round(long / DAY)))} days`, parts: [
     (both || spans.length > 0) && buttons([both && pick({ about: 'Side', key: 'side', look: 'chips', value: side, rows: [{ value: 'sell', words: 'Selling' }, { value: 'buy', words: 'Buying' }], onpick: (v) => view.set({ side: v === 'buy' ? v : null, shop: null }) }),
       spans.length > 0 && pick({ about: 'How far back', key: 'span', look: 'chips', value: span, rows: spans.map(([value, words]) => ({ value, words })), onpick: (v) => view.set({ days: v === '30' ? null : v }) })].filter(Boolean)),

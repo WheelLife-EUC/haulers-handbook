@@ -19,9 +19,9 @@ const marked = (text, keys) => findKeys(text, [...keys, ...ALWAYS]).map((p) => (
 /** A row below the actions. Its word stands under their numbers. */
 const row = (word, kind, ...kids) => h('section', { class: kind }, h('b', word), h('div', kids));
 
-/** What the helper's own keys do with it. A step the game sees done needs none, and an answer of Help is not ticked off: it goes, and the step under it is back. */
-const foot = ({ lent, back, ticks }, doneKey, hideKey, moveKey) => h('footer', h('div',
-  lent ? (back && doneKey ? ours(doneKey, 'Back to my step') : !hideKey && h('span', 'Put it away in the window')) : ticks ? h('span', ticks) : doneKey ? ours(doneKey, 'Done') : h('span', 'Tick it off in the window'),
+/** What the helper's own keys do with it. A step the game sees done needs none, and an answer of Help is not ticked off: it goes, and the step under it is back. Of an idea there is another one. */
+const foot = ({ lent, idea, back, ticks }, doneKey, hideKey, moveKey) => h('footer', h('div',
+  lent ? (back && doneKey ? ours(doneKey, 'Back to my step') : !hideKey && h('span', 'Put it away in the window')) : idea ? doneKey && ours(doneKey, 'Another idea') : ticks ? h('span', ticks) : doneKey ? ours(doneKey, 'Done') : h('span', 'Tick it off in the window'),
   hideKey && ours(hideKey, 'Hide'), moveKey && ours(moveKey, 'Move')));
 
 /** While the player moves it: all of it can be grabbed, and this says so. */
@@ -31,15 +31,16 @@ const moving = (now) => now.moves && grip(now.moveKey);
 
 function card({ step, doneKey, hideKey, moveKey, at, moves }, shown, extra) {
   if (!step) return h('div.card.bye', h('header', h('p'), h('div', h('h1', BYE[0]), h('p', BYE[1]))));
-  const { n, of, how, keys, way, elsewhere, lent, job, then } = step;
+  const { n, of, how, keys, way, elsewhere, lent, idea, job, why, then } = step;
   const rest = how.length - shown;
   const others = extra ? otherKeys(how, keys) : [];
   return h('div.card', moving({ moves, moveKey }),
-    h('header', h('p', h('b', lent ? 'HELP' : n === null ? 'NOW' : 'STEP'), n !== null && [h('i', n), ` of ${of}`]), h('h1', step.title)),
+    h('header', h('p', h('b', lent ? 'HELP' : idea ? 'IDEA' : n === null ? 'NOW' : 'STEP'), n !== null && [h('i', n), ` of ${of}`]), h('h1', step.title)),
     n !== null && h('progress', { max: of, value: n - 1 }),
     how.length > 0 && h('section.do',
       h(how.length > 1 ? 'ol' : 'ul', how.slice(0, shown).map((text) => h('li', h('span', marked(text, keys))))),
       rest > 0 && h('p.rest', `and ${rest} more in the window`)),
+    why && row('WHY', 'way', bound(why)),
     job && row('JOB', 'way', bound(job)),
     way ? row('PLACE', 'way', bound(way)) : elsewhere && row('PLACE', 'rest', DEPENDS),
     then && row('NEXT', 'way', bound(then)),
@@ -66,7 +67,7 @@ window.helper.on('strip', async (now) => {
   newest = turn;
   await Promise.all([...document.fonts].map((letters) => letters.load().catch(() => {}))); // it is measured as soon as it is drawn, and other letters are wider
   if (turn !== newest) return;
-  words = step ? [step.title, ...step.how, step.way ?? (step.elsewhere && DEPENDS), step.then && `After that: ${step.then}`].filter(Boolean) : BYE;
+  words = step ? [step.title, step.why, ...step.how, step.way ?? (step.elsewhere && DEPENDS), step.then && `After that: ${step.then}`].filter(Boolean) : BYE;
   root.className = `${corner}${fresh ? '-fresh' : ''}${moves ? '-moves' : ''}`.replaceAll('-', ' ');
   fit(now);
   window.helper.panelSize(turn, root.offsetWidth, root.getBoundingClientRect().height + 1); // with the pixel below it, see strip.css

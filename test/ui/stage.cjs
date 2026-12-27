@@ -27,11 +27,12 @@ function link(from, to) {
   if (fs.existsSync(from)) for (const f of fs.readdirSync(from)) try { fs.linkSync(path.join(from, f), path.join(to, f)); } catch { fs.copyFileSync(path.join(from, f), path.join(to, f)); }
 }
 
-async function stage({ data, dir, who = 'sample', game = 'off', lists = 'here', guided = null, settings = {}, time = SAMPLE }) {
+const offline = async () => ({ ok: false, code: 'offline', reached: false }); // UEX, which no test may ever reach
+async function stage({ data, dir, who = 'sample', game = 'off', lists = 'here', guided = null, settings = {}, time = SAMPLE, share = { user: offline, submit: offline } }) {
   fs.mkdirSync(dir, { recursive: true }); require('./room.cjs').sit(); require('./shelf.cjs'); // not too many of us at once, and the lists only once for all services of this process
   const { createService } = require('../../src/service');
   if (lists === 'here' || lists === 'down') for (const name of ['cache', 'details', 'history']) if (name !== 'history' || fs.existsSync(path.join(data, name))) link(path.join(data, name), path.join(dir, name));
-  if (who === 'sample') for (const name of ['book.json', 'settings.json']) if (fs.existsSync(path.join(data, name))) fs.copyFileSync(path.join(data, name), path.join(dir, name));
+  if (who === 'sample') for (const name of ['book.json', 'settings.json', 'seen.json']) if (fs.existsSync(path.join(data, name))) fs.copyFileSync(path.join(data, name), path.join(dir, name));
   if (who === 'sample') { const file = path.join(dir, 'book.json'); if (fs.existsSync(file)) { const book = JSON.parse(fs.readFileSync(file, 'utf8')); const seen = new Set(); book.timers = (book.timers ?? []).filter((t) => !seen.has(t.text) && seen.add(t.text)); fs.writeFileSync(file, JSON.stringify(book)); } } // the sample holds its two timers twice
   let off = null; let still = time - 10 * SEC; // stands still while the game is played up to the moment, and runs from there
   const now = () => (off === null ? still : Date.now() + off);
@@ -40,7 +41,7 @@ async function stage({ data, dir, who = 'sample', game = 'off', lists = 'here', 
   const line = { state: 'off' };
   const say = (name) => { if (name !== line.state) { line.state = name; line.given.onState(name); } };
   const dial = (given) => { line.given = given; return { start() { if (line.state === 'off') say(given.key() ? 'calling' : 'key'); }, retry() {}, hurry() {}, stop: () => say('off'), state: () => line.state }; };
-  const service = createService({ dir, now, net: { wikiDetail: down, fetchCstonePage: down, fetchGuide: down, fetchStatus: down, refresh }, lock: LOCK, dial }); require('./shelf.cjs').harden();
+  const service = createService({ dir, now, net: { wikiDetail: down, fetchCstonePage: down, fetchGuide: down, fetchStatus: down, refresh, share }, lock: LOCK, dial }); require('./shelf.cjs').harden();
   const { api } = service; const states = require('../gamestates.cjs')(time);
   if (!states[game] && game !== 'later') throw new Error(`There is no state "${game}". There are: later, ${Object.keys(states).join(', ')}`);
   if (Object.keys(settings).length) api.setSettings(settings);

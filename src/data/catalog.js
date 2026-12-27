@@ -94,10 +94,13 @@ const sortOffers = (e) => {
   e.buy.sort(lowFirst);
   e.sell.sort(highFirst);
   e.rent.sort(lowFirst);
-  // Some shops pay ten times what others do, so the best price alone would mislead.
-  const fresh = e.sell.filter((o) => !o.old);
-  e.usualSell = fresh.length >= 3 ? fresh[Math.floor(fresh.length / 2)].price : null;
+  e.usualSell = usualOf(e.sell);
 };
+/** Some shops pay ten times what others do, so the best price alone would mislead. */
+function usualOf(sell) {
+  const fresh = sell.filter((o) => !o.old);
+  return fresh.length >= 3 ? fresh[Math.floor(fresh.length / 2)].price : null;
+}
 
 const NOT_IN_EVERY_NAME = new Set('misc rsi argo aegis anvil drake origin crusader tumbril greycat mirai esperia gatac aopoa kruger banu cnou hm6 super tank'.split(' '));
 /** The sites disagree on "MISC Starlite" and "Starlite", on "Ballista" and "HM6 Ballista", and on the order of words. */
@@ -184,9 +187,9 @@ function buildCatalog(raw, now = Date.now()) {
     if (sell) put(e.sell, offer(r, sell, { demand: positive(r.scu_sell) ?? positive(r.scu_sell_avg), stockCode: r.status_sell || 0, boxes, usual: usual(r.price_sell_avg) }));
   }
   for (const [name, scu] of Object.entries(raw.pieces ?? {})) { const e = byName.get(`commodity|${name}`); if (e) e.piece = scu; }
-  // Raw ore has a price list of its own. A price of 1 there is someone filling in a blank.
+  // Raw ore has a price list of its own, without a word on how much there is room for. A price of 1 there is someone filling in a blank.
   for (const r of raw.uexRawPrices ?? []) {
-    if (r.commodity_name && r.price_sell > 1) put(add('commodity', r.commodity_name, null, { category: 'Raw ore' }).sell, offer(r, r.price_sell));
+    if (r.commodity_name && r.price_sell > 1) put(add('commodity', r.commodity_name, null, { category: 'Raw ore' }).sell, offer(r, r.price_sell, { raw: true }));
   }
   const rightId = rightIds(raw);
   for (const r of raw.uexItemPrices ?? []) {
@@ -285,6 +288,13 @@ function buildCatalog(raw, now = Date.now()) {
     if (!byName.has(`ship|${key}`)) byName.set(`ship|${key}`, e);
   }
 
+  // The game writes "Raw Ice" and "Hadanite (Raw)" where the lists have "Ice (Raw)" and "Hadanite". Only what is sold as it comes out of the rock gets those names, never what a refinery made.
+  for (const c of raw.uexCommodities ?? []) {
+    const [e, base] = [byName.get(`commodity|${norm(c.name)}`), String(c.name ?? '').replace(/\s*\((?:raw|ore)\)$/i, '')];
+    if (!e || (base === c.name && !(c.is_raw && !c.is_refinable))) continue;
+    for (const other of [`${base} (Raw)`, `${base} (Ore)`, `Raw ${base}`]) if (!byName.has(`commodity|${norm(other)}`) && !e.also?.some((x) => x.key === norm(other))) (e.also ??= []).push({ key: norm(other), name: other });
+  }
+
   foldCopies(byId, byName);
   const list = [...new Set(byId.values())];
   const things = raw.applied?.things ?? {};
@@ -356,4 +366,4 @@ function mergeCstone(e, page, read, now) {
   sortOffers(e);
 }
 
-module.exports = { buildCatalog, shipKey, describeTerminal, terminalsOf, placeIds, isOld, highFirst };
+module.exports = { buildCatalog, shipKey, describeTerminal, terminalsOf, placeIds, isOld, highFirst, lowFirst, usualOf };

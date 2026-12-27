@@ -8,7 +8,7 @@ export const every = 30; // the clocks of what is running
 const CLOSE = 5; // jobs. A rank that takes more stands behind a goal in hand
 const LATER = 3; // so many ranks stand under "After that"
 const MINUTE = 60000;
-const TIMERS = ['progress', { tab: 'timers' }]; const GOALS = ['progress', { tab: 'goals' }]; const READ = ['progress', { tab: 'you', read: true }];
+const TIMERS = ['progress', { tab: 'timers' }]; const HANGAR = ['progress', { tab: 'timers', part: 'hangar' }]; const GOALS = ['progress', { tab: 'goals' }]; const READ = ['progress', { tab: 'you', read: true }];
 
 export async function load(view) {
   const [next, tracks, you, goals, timers, game] = await Promise.all([view.call('nextRanks', { limit: LATER + 2, ...anywhere(view) }), view.call('repTracks'), view.call('you'), view.call('goals'), view.call('timers'), view.call('game')]);
@@ -23,7 +23,7 @@ function waiting({ timers, hangar, ends }) {
   const once = timers.filter((t, i) => !timers.slice(0, i).some((x) => x.text === t.text && Math.abs(x.until - t.until) < MINUTE));
   return [...once.map((t) => ({ id: t.id, at: t.until, words: t.text, sign: /claim/i.test(t.text) ? 'ship' : /refin/i.test(t.text) ? 'ore' : 'clock', go: TIMERS })),
     ends && { id: 'job', at: ends, words: 'Your job ends', sign: 'crate', go: ['jobs', { tab: 'job', byGame: true }] },
-    hangar && { id: 'hangar', at: hangar.phase === 'open' ? hangar.closesAt : hangar.opensAt, words: `Executive Hangar ${hangar.phase === 'open' ? 'shuts' : 'opens'}`, sign: 'door', go: TIMERS }].filter(Boolean);
+    hangar && { id: 'hangar', at: hangar.phase === 'open' ? hangar.closesAt : hangar.opensAt, words: `Executive Hangar ${hangar.phase === 'open' ? 'shuts' : 'opens'}`, sign: 'door', go: HANGAR }].filter(Boolean);
 }
 
 /** The steps of a goal under its words in the card: a small piece for each, and how many are done. */

@@ -7,13 +7,20 @@ const { createHover, NOT_RUNNING } = require('./hover/hover');
 const { codeOf, createEars } = require('./hover/keys');
 const { createPanel } = require('./hover/panel');
 const { createWatch } = require('./hover/watch');
+const { createRankReader } = require('./hover/ranks');
+const { createFreightReader } = require('./hover/freightreader');
+const { createKioskReader } = require('./hover/kiosk');
+const { isShop } = require('./hover/shops');
+const { createRefineryReader } = require('./hover/refinery');
 const { createStrip } = require('./strip');
 const { createJobCard } = require('./jobcard');
+const { createNowCard } = require('./nowcard');
 const { connect, lock, page, UI } = require('./bridge');
 const { createBackdrop } = require('./backdrop');
 const { pickBounds, settle, least, fits, lettersOn, sizes, grown, overlay, SIZES } = require('./window');
 const { okLink, OWN } = require('./links');
 const { createUpdates } = require('./update');
+const { dueIn } = require('./data/due');
 
 const QUIET = process.env.HELPER_QUIET === '1'; // tests: run everything, show nothing
 // Installed, the folder of the program is replaced with every new version, so what the player has written down lies elsewhere.
@@ -99,7 +106,7 @@ function run() {
     again: inGame((ms, box) => hover.again(ms, box)), whole: inGame(() => hover.whole()), lacking, onSeen: () => tell('hover', hoverStatus()),
   });
   const hover = createHover({
-    auto: settings.hover, onRead: (r) => { watch.read(r).catch(complain('panel')); }, onMoved: () => { watch.moved()?.catch(complain('panel')); }, onFront: atFront, onKey: (name) => press(name, 'reader'),
+    auto: settings.hover, onRead: (r) => { watch.read(r).catch(complain('panel')); if (playing) { rankReader.saw(r.lines); freightReader.saw(r.lines); kioskReader.saw(r.lines); shopReader.saw(r.lines); refineryReader.saw(r.lines); } }, onMoved: () => { watch.moved()?.catch(complain('panel')); }, onFront: atFront, onKey: (name) => press(name, 'reader'),
     onStatus: ({ state, message }) => { tell('hover', hoverStatus()); if (message || NO_READER[state]) watch.failed(NO_READER[state] ?? message, eye()).catch(complain('panel')); },
   });
   const keysOk = {};
@@ -126,11 +133,45 @@ function run() {
     const card = (id && service.card(id)) ?? service.sample() ?? { kind: 'note', name: lacking() ?? 'This is what the panel looks like' };
     return overGame(card, { corner: settings.panelCorner || 'top-right', display, step: strip.box, stays: ONCE_MS });
   }
+  /** The ranks come by themselves while the page with them is open. The helper's own windows stay in streams meanwhile: they are only black in the reader's picture. */
+  const rankReader = createRankReader({
+    signs: service.pageSigns, read: () => hover.readPage({ quiet: true }).then(service.seePage), take: service.takePage, may: () => playing && settings.hover && settings.readRanks,
+    show: (got) => { overGame({ kind: 'page', ...got }, { corner: settings.panelCorner || 'top-right', display: gameScreen, step: strip.box }); tell('page', got); },
+  });
+  /** What lies in the store of the place comes by itself too, while the Freight Manager is open. */
+  const freightReader = createFreightReader({
+    signs: service.storeSigns, read: () => hover.readPage({ quiet: true }).then(service.seeStore), take: service.takeStore, may: () => playing && settings.hover && settings.readStore && service.storeKnown(),
+    show: (got) => { overGame({ kind: 'page', ...got }, { corner: settings.panelCorner || 'top-right', display: gameScreen, step: strip.box }); },
+  });
+  /** An order at a refinery gets its timer by itself, as soon as its page is looked at. */
+  const refineryReader = createRefineryReader({
+    signs: service.orderSigns, read: (small) => hover.readPage({ quiet: true, small }).then(service.seeRefinery), take: service.takeRefinery, may: () => playing && settings.hover && settings.readRefinery,
+    show: (got) => { overGame({ kind: 'page', ...got }, { corner: settings.panelCorner || 'top-right', display: gameScreen, step: strip.box }); },
+  });
+  /** Notes what a kiosk or a shop says. A picture of its cards is kept only for somebody who shares prices. */
+  const noting = (take) => async (facts, seen) => {
+    const id = take(facts, seen);
+    if (!id || !seen.area || !service.wantsPicture()) return;
+    const jpg = await hover.crop(seen.area);
+    if (jpg) service.kioskPicture(id, jpg);
+  };
+  /** The prices at a cargo kiosk, noted while it is open. Nothing comes up over the game for it. */
+  const kioskReader = createKioskReader({
+    read: (small) => hover.readPage({ quiet: true, small, keep: service.wantsPicture() }).then(service.seeKiosk), usual: service.kioskUsual, may: () => playing && settings.hover && settings.notePrices,
+    take: noting(service.takeKiosk),
+  });
+  /** The same in a shop for gear. */
+  const shopReader = createKioskReader({ signs: isShop, read: (small) => hover.readPage({ quiet: true, small, keep: service.wantsPicture() }).then(service.seeShop), usual: service.shopUsual, take: noting(service.takeShop), may: () => playing && settings.hover && settings.notePrices });
   /** Reads the page that is open in the game and writes down what it says about the player. */
   let reading = null; // the key can be pressed twice while one page is being read: both get the same answer
+  function takeSeen(seen) {
+    const found = service.seePage(seen);
+    if (found.page === 'reputation') rankReader.began(found.ranks);
+    return service.takePage(found);
+  }
   function readPage() {
     if (reading) return reading;
-    reading = after(settings.inStream ? VEIL_MS : 0).then(() => hover.readPage()).then(service.readPage).catch((err) => ({ ok: false, title: err.message, lines: [], unsure: [] })).finally(() => { reading = null; veil(); });
+    reading = after(settings.inStream ? VEIL_MS : 0).then(() => hover.readPage()).then(takeSeen).catch((err) => ({ ok: false, title: err.message, lines: [], unsure: [] })).finally(() => { reading = null; veil(); });
     veil();
     return reading;
   }
@@ -148,8 +189,10 @@ function run() {
   let gameScreen = null; // the one the game was on last
   let live = false; // does the game tell what goes on
   const jobCard = createJobCard({ tracked: () => api.tracked(), again: () => showStep() });
+  const nowCard = createNowCard({ on: () => settings.nowCard, ideas: () => api.ideas(), fits: (idea) => api.ideaFits(idea), again: () => showStep() });
   /**
    * What belongs on the card: an answer of Help that was lent to it, else the job the game tracks, whether the card is switched on or not, else what is followed, with the step that is next, null when every step is done.
+   * With none of these it is an idea what to do now, `idea` with its kind.
    * Until its questions were answered the guide is only on offer, as on the start page. A step without a name of its own gets one, else nobody could tell a new one from the old.
    */
   function hand() {
@@ -159,19 +202,21 @@ function run() {
     if (j) return { on: !j.hidden, job: true, step: j.step };
     const f = api.followed();
     const { on, asked, step } = api.coach();
-    const next = f && f.kind !== 'path' ? { on: true, step: { ...f.step, id: [f.kind, f.id, f.n].join(':') } } : { on: on && asked, step };
+    const own = f && f.kind !== 'path';
+    const i = nowCard.now(!!own || (settings.strip && on && asked && !!step));
+    const next = i ? { on: !i.hidden, idea: i.kind, step: { ...i.step, idea: i.kind !== 'guide' } } : own ? { on: true, step: api.stepCard() ?? { ...f.step, id: [f.kind, f.id, f.n].join(':') } } : { on: on && asked, step };
     const sees = live && SEES[next.step?.doneBy ?? next.step?.sign];
     return sees ? { ...next, step: { ...next.step, ticks: `Done by itself ${sees}` } } : next;
   }
   /** A key that another program has is not promised. */
   const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', at: settings.stripAt });
-  let lent = false; // was it an answer of Help or a tracked job that stood there last
+  let lent = false; // was it an answer of Help, a tracked job or an idea that stood there last
   /** Shows the step there is now, or nothing. Asking again when nothing changed does nothing. An answer comes whether the card is switched on or not. */
   function showStep() {
     if (strip.moves()) return moveStrip();
     const now = hand();
-    const [on, over] = [now.lent || (now.on && (now.job || settings.strip)), lent && !now.step]; // whoever has done every step was told so before the answer came
-    lent = !!(now.lent || now.job);
+    const [on, over] = [now.lent || (now.on && (now.job || now.idea || settings.strip)), lent && !now.step]; // whoever has done every step was told so before the answer came
+    lent = !!(now.lent || now.job || now.idea);
     if (!on || over) return strip.hide();
     strip.show(now.step, { corner: settings.stripCorner, display: gameScreen, ...stepKeys(), speak: settings.speak }).catch(complain('strip'));
   }
@@ -200,9 +245,10 @@ function run() {
     api.unfollow({ kind: 'answer' });
   }
   /** The player is down or has died: the first two steps of what helps then come onto the card. They go when the player is up again, with either key, or after a while. */
-  function trouble({ now }) {
+  function trouble({ state, now }) {
     jobCard.game(!!now);
     if (!!now !== live) { live = !!now; showStep(); }
+    nowCard.game({ state, now });
     if (!now) return; // the line is often cut for a moment then
     const { happened: h } = now;
     if (helped && h?.at !== helped.at) { if (api.lent()?.id === helped.id) giveBack(); else { clearTimeout(helped.end); helped = null; } }
@@ -216,6 +262,7 @@ function run() {
   function atFront(front) {
     playing = front?.game === true;
     aims = front?.aims === true;
+    if (!playing) { rankReader.stop(); freightReader.stop(); kioskReader.stop(); shopReader.stop(); refineryReader.stop(); }
     service.game.front(playing);
     const at = front?.at ? screen.getDisplayNearestPoint(screen.screenToDipPoint(front.at)).id : gameScreen;
     if (at !== gameScreen) { gameScreen = at; showStep(); }
@@ -250,7 +297,12 @@ function run() {
       const now = hand();
       if (now.lent) return giveBack();
       if (now.job) return note('The game ticks off the job you track by itself');
-      if (noStep(now)) return;
+      if (now.idea && now.idea !== 'guide') { // nothing of it is ticked off: the key brings the next one
+        if (!nowCard.next()) return note('There is no other idea right now');
+        showStep();
+        return strip.away() ? note(`Another idea: ${hand().step.title}`) : undefined;
+      }
+      if (!now.idea && noStep(now)) return;
       const more = api.stepDone();
       if (!settings.strip || strip.away() || !(more ?? api.coach().asked)) note(`Done: ${now.step.title}`); // with the last step of a way the card goes, and would leave the press without an answer
     },
@@ -258,6 +310,7 @@ function run() {
       const now = hand();
       if (now.lent) return giveBack();
       if (now.job) { jobCard.turn(); showStep(); return note(now.on ? 'The job you track is hidden. The next one comes up again.' : 'The job you track comes up in the game'); }
+      if (now.idea) { nowCard.turn(); showStep(); return note(now.on ? 'The idea is hidden. The next one comes after a job that you track.' : 'What you can do now comes up in the game'); }
       const unseen = strip.away();
       api.setSettings({ strip: !settings.strip });
       if (!noStep(hand()) && unseen) note(settings.strip ? 'The step comes up in the game' : 'The step no longer comes up in the game');
@@ -398,8 +451,12 @@ function run() {
   const refresh = () => api.refresh().catch(complain('refresh'));
   let retry = null;
   let pause = RETRY_MS;
+  let next = null; // prices that turn too old between two looks come at once then
   /** Just after the PC wakes up nobody answers yet. That is no reason to show old prices for another half hour. */
-  service.on('data', ({ offline }) => {
+  service.on('data', ({ offline, sources }) => {
+    const due = dueIn(sources, Date.now(), REFRESH_MS);
+    clearTimeout(next);
+    if (due !== null) next = setTimeout(refresh, due);
     clearTimeout(retry);
     if (offline) retry = setTimeout(refresh, pause);
     pause = offline ? Math.min(pause * 2, REFRESH_MS) : RETRY_MS;

@@ -9,11 +9,18 @@ function cleaned(text) {
   return ACCEPTED.test(inside) ? inside : null;
 }
 
+/** What is said when something goes wrong. The key for UEX has words of its own. */
+const PASSPHRASE = {
+  wrong: 'This can\'t be the passphrase: click "Game Telemetry Passphrase" in the game\'s options to copy it, then paste it here.',
+  unsaved: 'The passphrase for the game could not be saved, so it counts until the helper closes.', unopened: 'The saved passphrase for the game could not be opened.',
+  stuck: (file) => `The passphrase is forgotten for now, but its file could not be deleted, so it would be back after the next start. Close the program that has it open, then try again: ${file}`,
+};
+
 /**
  * Keeps the passphrase of the game, sealed by Windows for the account of the player. `lock` does the sealing. Without one, or when Windows refuses, it counts
  * until the helper closes, and `kept` is false. What goes wrong is said in fixed words: an error of the lock could have the passphrase in it.
  */
-function createVault({ file, lock = null }) {
+function createVault({ file, lock = null, words = PASSPHRASE }) {
   let key = null;
   let kept = true;
   let turn = 0; // whoever types or forgets one while Windows is still at work has the last word
@@ -26,7 +33,7 @@ function createVault({ file, lock = null }) {
       if (mine !== turn) return false;
       saveFile(file, sealed.toString('base64'));
       return true;
-    } catch { console.error('The passphrase for the game could not be saved, so it counts until the helper closes.'); return false; }
+    } catch { console.error(words.unsaved); return false; }
   }
 
   /** Says whether the file is gone. */
@@ -51,11 +58,11 @@ function createVault({ file, lock = null }) {
         key = cleaned(text);
         kept = true;
         if (key && stale) await save(key, mine);
-      } catch { console.error('The saved passphrase for the game could not be opened.'); }
+      } catch { console.error(words.unopened); }
     },
     async set(text) {
       const next = cleaned(text);
-      if (!next) throw new Error('This can\'t be the passphrase: click "Game Telemetry Passphrase" in the game\'s options to copy it, then paste it here.');
+      if (!next) throw new Error(words.wrong);
       const mine = ++turn;
       [key, kept] = [next, true];
       const saved = await save(next, mine);
@@ -64,7 +71,7 @@ function createVault({ file, lock = null }) {
     async forget() {
       turn++;
       key = null;
-      if ([file, `${file}.tmp`].map(remove).includes(false)) throw new Error(`The passphrase is forgotten for now, but its file could not be deleted, so it would be back after the next start. Close the program that has it open, then try again: ${file}`);
+      if ([file, `${file}.tmp`].map(remove).includes(false)) throw new Error(words.stuck(file));
     },
   };
 }

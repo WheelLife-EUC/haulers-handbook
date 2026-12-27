@@ -1,4 +1,4 @@
-// Settings, the first page: does everything work? The one thing that is wrong with the button that repairs it, the four large switches, and the seven parts with what each stands at.
+// Settings, the first page: does everything work? The one thing that is wrong with the button that repairs it, the four large switches, and the parts with what each stands at.
 import { answer, buttons, h, main, picture, tiles, toggle } from '../parts/index.mjs';
 import { ask, example, getter, inHand, lineOf, noStep, parts, pricesOf, said, same, shown, taken, tell, trouble } from './shared-settings.mjs';
 
@@ -28,7 +28,7 @@ function now(view, d) {
 export function draw(view, d) {
   const { hover, game, hand } = d; const s = view.settings; const line = lineOf(game); const none = noStep(view, hand); const is = now(view, d);
   const turn = (patch, words) => async () => { await view.call('setSettings', patch); tell(view, Object.keys(patch)[0], words || null); };
-  const list = () => parts(view, d); const narrow = view.form === 'narrow'; // in one column the switches stand before the seven parts, without their pictures
+  const list = () => parts(view, d); const narrow = view.form === 'narrow'; // in one column the switches stand before the parts, without their pictures
   // A switch that is off says in the same place what is lost by it.
   const tile = (words, on, line, onturn, side, state = on ? 'On' : 'Off') => toggle({ look: 'tile', words, line, on, state, onturn, picture: narrow ? null : side() });
   const switches = [

@@ -2,6 +2,7 @@
 import { answer, ASK, block, card, fold, h, howOld, kept, link, links, main, note, num, pick, plural, ranks as rungs, rows, share, small, textField, tiles, toggle } from '../parts/index.mjs';
 import { movedNote, movedOf, patchName } from './shared-home.mjs';
 import { ladder, named, onTheWay } from './shared-progress-1.mjs';
+import { sessionList } from './shared-sessions.mjs';
 
 export const title = 'What does the helper know about me?';
 const RANKS = 5; // so many stand here, all others on the page Ranks
@@ -12,9 +13,9 @@ const READ = ['progress', { tab: 'you', read: true }]; const jobs = (tab) => ['j
 
 export async function load(view) {
   const q = (view.params.q ?? '').trim();
-  const [you, unknown, openers, all, { versions }, hits] = await Promise.all([view.call('you'), view.call('unknowns'), view.call('openers'), view.call('repTracks'), view.call('boot'), q ? view.call('missions', { q, by: 'opens', limit: FOUND + 1 }) : null]);
+  const [you, unknown, openers, all, { versions }, played, hits] = await Promise.all([view.call('you'), view.call('unknowns'), view.call('openers'), view.call('repTracks'), view.call('boot'), view.call('sessions'), q ? view.call('missions', { q, by: 'opens', limit: FOUND + 1 }) : null]);
   const typed = you.money != null && you.told.money == null ? (await view.call('coach')).log?.at ?? null : null;
-  return { you, settles: unknown.settles, openers: openers.sort((a, b) => b.asks - a.asks).map(({ uuid, title, asks }) => ({ uuid, title, asks })), all, typed, ship: view.me.ship, hits: hits?.rows.map(({ uuid, title, from, did }) => ({ uuid, title, from, did })) ?? null, moved: await movedOf(view, you.ranks.moved), patch: patchName(versions.update?.patch) };
+  return { you, played: played.rows, settles: unknown.settles, openers: openers.sort((a, b) => b.asks - a.asks).map(({ uuid, title, asks }) => ({ uuid, title, asks })), all, typed, ship: view.me.ship, hits: hits?.rows.map(({ uuid, title, from, did }) => ({ uuid, title, from, did })) ?? null, moved: await movedOf(view, you.ranks.moved), patch: patchName(versions.update?.patch) };
 }
 /** The answer goes through every job, so it is only asked for again when the game says something else about what stands here. */
 export const live = ({ now }, view, { you, ship }) => !!now === !!you.told.live && (!now || (now.money === you.money && (now.crime ?? you.crime) === you.crime && (!now.ship || now.ship.name === ship?.name)));
@@ -59,6 +60,7 @@ export function draw(view, d) {
   // A reading that got something wrong is taken back here. Its line stays and says so.
   const read = () => reads.length > 0 && block({ title: 'Read so far', parts: rows({ about: 'Read so far', key: 'reads', first: LATELY[0], rows: reads.slice(0, LATELY[1]).map((r) => { const ago = howOld(r.at, 'ago'); const [first, ...more] = r.lines;
     return { id: r.at, name: first, line: r.undone ? 'taken back' : [...more.slice(0, LINES), more.length > LINES && `${num(more.length - LINES)} more`].filter(Boolean).join(', ') || null, age: h('span.quiet', ago), button: r.undone ? null : { words: 'Undo', ear: `Undo what was read ${ago}: ${first}`, go: () => view.call('undoRead', r.at) } }; }) }) });
+  const sessions = () => sessionList(d.played, view.params.part === 'sessions');
   const early = () => waits ?? (!ranks.of && h('p.quiet', 'You can already say what stands here. Your ranks and jobs follow as soon as their lists are there.')); // why they are not there says the line of the frame
   const connect = () => !view.settings.game && note({ sign: 'plug', words: [crime, money, d.ship].every((x) => x != null) ? 'Not connected to the game.' : 'Connect the game, and money, CrimeStat and ship fill in by themselves.', buttons: [{ words: 'Connect it', key: 'connect', go: ['settings', { tab: 'game' }] }] });
   return {
@@ -70,6 +72,6 @@ export function draw(view, d) {
       () => ranks.known < ranks.of && toggle({ words: `I have no points with anybody ${ranks.known ? 'else' : 'yet'}`, line: ranks.all ? 'Those ranks count as none.' : `Settles ${plural(d.settles, 'job')} at once.`, key: 'none', on: ranks.all, onturn: (yes) => view.call('setRepAll', yes) }),
       connect, noted,
       () => links([ranks.of > 0 && toRanks(settled ? 'All ranks' : known.length ? 'Add the others' : 'Add them by hand'), open.of > 0 && { sign: 'blueprint', words: 'Blueprints I can get', go: ['blueprints', { show: 'open' }] }].filter(Boolean))],
-    right: [bar], cards: [facts, done, read],
+    right: view.params.part === 'sessions' ? [sessions, bar] : [bar, sessions], cards: [facts, done, read],
   };
 }

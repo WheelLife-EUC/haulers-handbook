@@ -28,6 +28,9 @@ const once = (work) => { const known = new WeakMap(); return (o) => { if (!known
 /** A time in ms or a sum, which may be larger than any amount somebody types. */
 const some = (x) => (Number.isFinite(x) && x > 0 ? x : null);
 
+/** The way to the cargo area of a place. Where it leads by the marker of a job it is told for jobs only: goods of one's own have no marker. */
+const cargoWay = (place) => { const w = waySpot(place, 'cargo'); return w?.how.some((x) => /marker of the job/i.test(x)) ? null : w; };
+
 module.exports = (ctx) => {
   const entryOf = (id) => ctx.m.catalog.byId.get(id) ?? null;
   const shipOf = (id) => { const e = entryOf(id); return e?.kind === 'ship' ? e : null; };
@@ -622,7 +625,7 @@ module.exports = (ctx) => {
     const loads = bought.filter((b) => b.line.cargo).map(({ g, x, line: { amount } }) => {
       const { box = null } = shipOf(shipId) ?? {};
       const boxes = x.boxes?.filter((n) => n <= (box ?? Infinity)) ?? null;
-      return loadStep({ kind, walk: waySpot(p ?? to.place, 'cargo'), boxes: g.boxes ?? howMany(amount, boxes), loading: data().loads.has(x.terminalId) ? g.loading ?? autoLoad(amount, boxes, box) : null });
+      return loadStep({ kind, walk: cargoWay(p ?? to.place), boxes: g.boxes ?? howMany(amount, boxes), loading: data().loads.has(x.terminalId) ? g.loading ?? autoLoad(amount, boxes, box) : null });
     });
     const ore = s.refine ? refineryOf(s.refine, to) : null;
     const job = typeof s.job === 'string' ? ctx.api.mission?.(s.job) ?? null : null;
@@ -679,7 +682,7 @@ module.exports = (ctx) => {
       const flight = ctx.shop.flight(spot, { from: end, shipId });
       end = spot;
       const kind = ctx.shop.place(spot)?.kind ?? null;
-      return { kind, flight, step: fetchStep({ short: ctx.shop.short(spot.place), kind, flight, walk: waySpot(ctx.shop.place(spot) ?? spot.place, 'cargo') }, goods.map(({ e, amount, stash = null, at = null }) => ({ kind: 'load', id: e.id, name: e.name, cargo: isCargo(e), amount, stash, at }))) };
+      return { kind, flight, step: fetchStep({ short: ctx.shop.short(spot.place), kind, flight, walk: cargoWay(ctx.shop.place(spot) ?? spot.place) }, goods.map(({ e, amount, stash = null, at = null }) => ({ kind: 'load', id: e.id, name: e.name, cargo: isCargo(e), amount, stash, at }))) };
     });
     const [{ kind, flight, step: { title } }] = trips;
     return {

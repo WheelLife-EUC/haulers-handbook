@@ -256,6 +256,10 @@ function buildOres(raw, catalog, areas) {
     const terminal = terminals.get(r.id_terminal);
     o.rawSells.push({ price: r.price_sell, ...describeTerminal(terminal, r.terminal_name), terminalId: r.id_terminal, placeId: ids.of(terminal), updatedAt, old: isOld(updatedAt, catalog.builtAt), source: 'UEX', stock: null, demand: null, usual: null }); // as an offer of the catalog. Nobody keeps an average for raw ore
   }
+  for (const e of catalog.list) for (const s of e.kind === 'commodity' ? e.sell : []) { // what the player saw at such a counter since then
+    const o = s.sight && s.raw && ores.get(oreKey(e.name));
+    if (o) o.rawSells = [...o.rawSells.filter((x) => x.terminalId !== s.terminalId || x.updatedAt > s.updatedAt), s];
+  }
   const load = new Map((raw.uexRefineryCapacities ?? []).map((c) => [c.id_terminal, c])); // how full it is in percent, as players estimate it
   for (const y of raw.uexRefineryYields ?? []) {
     const o = ores.get(oreKey(y.commodity_name));

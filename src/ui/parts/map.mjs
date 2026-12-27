@@ -38,7 +38,7 @@ function linesOf(p, { names, crowd }) {
   const also = me && small14(me.o.words ?? 'you are here');
   // where that finds no room the age goes, then what follows the name gets a line of its own, then it goes too, and a long name takes more lines: the name itself always stands with its number, whose large letters get smaller for it, and at last without it
   const name = local(heard(o.name)); const tail = some(name) && heard(words).startsWith(`${name}, `) ? heard(words).slice(name.length + 2) : ''; const bare = tail ? name : heard(words);
-  const all = [[number, ...said(words), o.updatedAt != null && !fresh(o.updatedAt) && small14(howOld(o.updatedAt)), also, more], [number, ...said(words), also], tail && [number, ...said(bare), small14(tail)], [number, ...said(bare)], [number, ...said(bare, 90)], ...(best && number ? [[28, 32], [20, 24]].map(([letters, line]) => [['b', o.number, letters, line, 600], ...said(bare, 160)]) : []), firm && number && some(bare) && said(bare)].filter(Boolean).map((x) => x.filter(Boolean));
+  const all = [[number, ...said(words), o.updatedAt != null && !fresh(o.updatedAt) && small14(howOld(o.updatedAt, 'said')), also, more], [number, ...said(words), also], tail && [number, ...said(bare), small14(tail)], [number, ...said(bare)], [number, ...said(bare, 90)], ...(best && number ? [[28, 32], [20, 24]].map(([letters, line]) => [['b', o.number, letters, line, 600], ...said(bare, 160)]) : []), firm && number && some(bare) && said(bare)].filter(Boolean).map((x) => x.filter(Boolean));
   return all.filter((x, i) => !i || measure(o, x).join() !== measure(o, all[i - 1]).join());
 }
 /** A price says how old it is: where no line does, the dot beside its number, full for a new one, a ring for an older one. */

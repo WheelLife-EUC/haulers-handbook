@@ -20,9 +20,10 @@ const swallow = (t) => t.mock.method(console, 'error', () => {});
 /** A notebook with something of everything, told, typed and read. */
 const BOOK = () => ({
   goals: [{ id: 'g1', title: 'Buy a Vulture', from: null, steps: [{ id: 's1', text: 'Save up', need: null, have: 0, unit: '', done: false }] }], ticks: { worm: ['data'] }, owned: ['bp2'], pins: [O3], hangar: 5, notes: 'mine alone',
-  timers: [{ id: 't1', text: 'Refinery', until: NOW + DAY, told: false }], stash: [{ id: 'k1', what: 'Spare pens', entryId: null, place: 'Lorville', amount: 8, at: NOW - DAY }],
+  timers: [{ id: 't1', text: 'Refinery', until: NOW + DAY, told: false, load: { id: 'commodity|gold', scu: 15.4, more: [{ id: 'commodity|tin', scu: 2 }] } }], stash: [{ id: 'k1', what: 'Spare pens', entryId: null, place: 'Lorville', amount: 8, at: NOW - DAY }],
   rep: { 'Headhunters|FactionReputation': 700 }, repAt: { 'Headhunters|FactionReputation': NOW - DAY }, repIn: { 'Headhunters|FactionReputation': { name: 'Neutral', min: 0 } }, repAll: false, did: { m1: NOW - DAY },
   crime: 2, told: { money: NOW - 5, crime: NOW - 5, law: 'Crusader', ship: NOW - 5, shipId: GLADIUS, scu: 77 },
+  trades: [{ key: 'k', way: 'buy', id: 'commodity|agricium', scu: 12, sum: 33456, cost: null, place: 'Port Tressler, microTech', system: 'Stanton', from: null, at: NOW - DAY, by: 'money' }],
   reads: [{ at: NOW - 9, page: 'rep', lines: ['Headhunters: Neutral', '214,567 aUEC', 'CrimeStat 2'], was: { rep: { 'Headhunters|FactionReputation': 5 }, money: { money: 200123, budget: 200123 }, moneyAt: NOW - 9, crime: 1 } }],
   coach: { on: true, asked: true, level: 'some', home: null, shipId: GLADIUS, money: MONEY, minutes: 60, crew: null, likes: [], risk: null, done: ['tutorials'], skipped: [], at: null, log: [{ at: NOW - 9, money: 200123 }, { at: NOW - 5, money: MONEY, told: true, most: 288001, start: true }], reached: { 'money-100000': NOW - 9, rank: NOW - DAY } },
 });
@@ -42,6 +43,9 @@ function folder({ book = BOOK(), settings = SETTINGS(), data = world() } = {}) {
   if (book) put('book.json', book);
   if (settings) put('settings.json', settings);
   put('game.key', LOCK && Buffer.from([...KEY].reverse().join('')).toString('base64'));
+  put('uex.key', Buffer.from([...KEY].reverse().join('')).toString('base64'));
+  put('seen.json', { visits: [{ id: 5, last: NOW - 9, where: { terminalId: 203, by: 'game' }, shop: null, reads: [], rows: [{ id: 'commodity|agricium', name: 'Agricium', side: 'sell', price: 2500, scu: 12, status: 3, at: NOW - 9 }] }] });
+  put(`kiosk-5-${NOW - 9}.jpg`, 'a picture');
   put('details/item-one.json', { savedAt: NOW, data: { a: 1 } });
   put('details/guide-Two.json', { savedAt: NOW, data: { b: 2 } });
   put('history/cargo.json', { since: 1, shops: { '1|2': [[1, 1, 5, 0]] } });
@@ -66,13 +70,13 @@ test('each part says how large it is, how much is in it and from when it is', ()
   const { dir, put } = folder();
   const size = (name) => fs.statSync(path.join(dir, name)).size;
   const s = start(dir);
-  assert.deepEqual(s.api.saved().map((r) => r.kind), ['notes', 'told', 'key', 'settings', 'lists', 'pages', 'prices', 'damaged']);
+  assert.deepEqual(s.api.saved().map((r) => r.kind), ['notes', 'told', 'key', 'seen', 'share', 'settings', 'lists', 'pages', 'prices', 'damaged']);
   const notes = row(s, 'notes');
   assert.deepEqual([notes.bytes, notes.at, notes.restorable], [size('book.json'), Math.round(fs.statSync(path.join(dir, 'book.json')).mtimeMs), null]);
   assert.equal(notes.count, 14, 'a goal, a tick list, a blueprint, a pin, the hangar, a text, a timer, a thing somewhere, a rank, a job, a reading, and of the guide a level, the minutes and a step');
   const told = row(s, 'told');
   assert.deepEqual([told.count, told.what.slice(0, 3), told.bytes], [told.what.length, ['money', 'crime', 'ship'], null]);
-  assert.equal(told.at, NOW - 5);
+  assert.equal(told.at, NOW - 5); assert.ok(told.what.includes('trades'));
   assert.deepEqual([row(s, 'key').count, row(s, 'pages').count, row(s, 'prices').count, row(s, 'damaged').count], [1, 2, 2, 1]);
   const lists = row(s, 'lists');
   const own = fs.readdirSync(path.join(dir, 'cache')).filter((f) => f.endsWith('.json'));
@@ -96,7 +100,7 @@ test('a mark that belongs to a thing counts with it, and the way in hand is one 
 test('with nothing saved yet every part is there and empty', () => {
   const s = start(temp());
   assert.deepEqual(s.api.saved().map(({ kind, bytes, count, at, restorable }) => [kind, bytes, count, at, restorable]), [
-    ['notes', 0, 0, null, null], ['told', null, 0, null, null], ['key', 0, 0, null, null], ['settings', 0, 0, null, null], ['lists', 0, 0, null, null], ['pages', 0, 0, null, null], ['prices', 0, 0, null, null],
+    ['notes', 0, 0, null, null], ['told', null, 0, null, null], ['key', 0, 0, null, null], ['seen', 0, 0, null, null], ['share', 0, 0, null, null], ['settings', 0, 0, null, null], ['lists', 0, 0, null, null], ['pages', 0, 0, null, null], ['prices', 0, 0, null, null],
   ]);
   assert.deepEqual(row(s, 'told').what, []);
 });
@@ -105,10 +109,10 @@ test('with nothing saved yet every part is there and empty', () => {
 test('each part can be deleted alone, and every other file stays as it is, byte for byte', async () => {
   const cache = Object.keys(world()).filter((name) => name !== 'cstonePages').map((name) => `cache/${name}.json`);
   const expected = {
-    notes: ['book.json', `deleted/book-${NOW}.json`], settings: ['settings.json', `deleted/settings-${NOW}.json`], key: ['game.key', 'settings.json'], lists: cache, pages: ['details/guide-Two.json', 'details/item-one.json'],
-    prices: ['history/cargo.json', 'history/gear.json'], damaged: ['book-damaged-1796000000000.json'], told: ['book-damaged-1796000000000.json', 'book.json', 'settings.json'],
+    notes: ['book.json', `deleted/book-${NOW}.json`], settings: ['settings.json', `deleted/settings-${NOW}.json`], key: ['game.key', 'seen.json', 'settings.json'], seen: [`kiosk-5-${NOW - 9}.jpg`, 'seen.json'], share: [`kiosk-5-${NOW - 9}.jpg`, 'uex.key'], lists: cache, pages: ['details/guide-Two.json', 'details/item-one.json'],
+    prices: ['history/cargo.json', 'history/gear.json'], damaged: ['book-damaged-1796000000000.json'], told: ['book-damaged-1796000000000.json', 'book.json', 'seen.json', 'settings.json'],
   };
-  const kept = { told: expected.told, key: ['settings.json'] }; // written anew: with the line to the game goes the place it told last
+  const kept = { told: expected.told, key: ['seen.json', 'settings.json'] }; // written anew: with the line to the game goes the place it told last, and those where prices were seen
   for (const [kind, files] of Object.entries(expected)) {
     const { dir } = folder();
     const s = start(dir);
@@ -481,7 +485,7 @@ test('what was followed is gone with the notes, and nothing on the page brings i
 test('README says what the page Connect to the game says: what is kept, who hears of it, and how it is deleted', () => {
   const read = (...file) => fs.readFileSync(path.join(__dirname, '..', ...file), 'utf8');
   const [readme, page] = [read('README.md'), read('src', 'ui', 'pages', 'settings-game.mjs')];
-  const promised = ['the ship you are in with its fuel, whether you fly it, sit, walk or float', 'CrimeStat with the law it counts under', 'the guide steps that ticked themselves off', 'The place you were last stays, too. The job and the rest are forgotten when the helper closes.', 'Guide steps stay ticked off', 'is the wiki asked about that one thing'];
+  const promised = ['the ship you are in with its fuel, whether you fly it, sit, walk or float', 'CrimeStat with the law it counts under', 'the guide steps that ticked themselves off', 'what your last 30 sessions brought: how long you played, what you spent, and what your runs and each kind of job paid', 'the cargo in your ship, worked out from what you paid and sold, and your trade log', 'The place you were last and the shops where you saw prices stay, too. The rest is forgotten when the helper closes.', 'Guide steps stay ticked off', 'is the wiki asked about that one thing'];
   for (const [name, text] of Object.entries({ readme, page })) {
     for (const what of promised) assert.ok(text.includes(what), `${name} should say "${what}"`);
     assert.match(text, /Forget the passphrase.*Delete["*]* beside ["*]+What the game told["*]+/, `${name}: one press deletes it, wherever it stands`);
@@ -500,4 +504,8 @@ test('trouble that was put away with "Not now" is forgotten together with what t
   await s.api.forget('told');
   s.api.setCrime(2);
   assert.equal(s.api.first().kind, 'wanted');
+});
+test('the trade log goes with what the game told, out of every copy', async () => {
+  const { dir } = folder(); const s = start(dir); assert.equal(s.api.tradeLog().rows.length, 1); await s.api.forget('told');
+  assert.deepEqual([s.api.tradeLog().rows, row(s, 'told').what], [[], []]); for (const [name, text] of Object.entries(tree(dir))) if (/book/.test(name)) assert.doesNotMatch(text, /33456/, name);
 });

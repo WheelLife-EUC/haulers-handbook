@@ -9,7 +9,7 @@ export function meant({ key, code = '', ctrlKey = false, altKey = false, shiftKe
   if (altKey) return ctrlKey || shiftKey ? null : key === 'ArrowLeft' ? { does: 'back' } : key === 'ArrowRight' ? { does: 'forward' } : null;
   if (ctrlKey) {
     if (key === '+' || key === '=' || code === 'NumpadAdd') return { does: 'letters', with: 1 }; if (key === '-' || code === 'NumpadSubtract') return { does: 'letters', with: -1 }; if (shiftKey) return null;
-    if (key === '0' || code === 'Numpad0') return { does: 'letters', with: 0 }; if (/^[1-8]$/.test(key)) return { does: 'area', with: AREAS[key - 1].id };
+    if (key === '0' || code === 'Numpad0') return { does: 'letters', with: 0 }; if (/^[1-9]$/.test(key)) return { does: 'area', with: AREAS[key - 1].id };
     return key.toLowerCase() === 'f' ? { does: 'search' } : key === ',' ? { does: 'settings' } : null;
   }
   return key === 'F1' ? { does: 'help' } : key === '/' && !typing ? { does: 'search' } : key === 'Escape' ? { does: 'shut' } : !typing && /^[\p{L}\p{N}]$/u.test(key) ? { does: 'write' } : null;

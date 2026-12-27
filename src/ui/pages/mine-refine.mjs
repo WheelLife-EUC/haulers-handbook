@@ -121,7 +121,9 @@ function methods(view, d, m, chosen) {
 }
 
 /** An order that is ready stands there first, with the way to it. */
-const ready = (view, d) => d.timers.filter((t) => isOrder(t) && t.until <= now()).map((t) => () => { const at = orderAt(t); const s = at && placed(d.plants.find((x) => x.short === at || x.station === at)); return note({ sign: 'check', tone: 'good', key: `ready ${t.id}`, words: `Your ${t.text.replace(/^R/, 'r')} is ready`, buttons: [s && { words: wayTo(s, 'Show me the steps'), sign: 'route', go: ['way', { place: s.station, system: s.system }] }, { words: 'Remove', go: () => remove(view, t) }].filter(Boolean) }); });
+const ready = (view, d) => d.timers.filter((t) => isOrder(t) && t.until <= now()).map((t) => () => { const at = orderAt(t); const s = at && placed(d.plants.find((x) => x.short === at || x.station === at)); return note({ sign: 'check', tone: 'good', key: `ready ${t.id}`, words: `Your ${t.text.replace(/^R/, 'r')} is ready`, line: t.load && (view.settings.cargoLog || s) ? 'Did you take it? Then say where it is now.' : null, buttons: [s && { words: wayTo(s, 'Show me the steps'), sign: 'route', go: ['way', { place: s.station, system: s.system }] }, t.load && view.settings.cargoLog && { words: 'In my ship', key: `ship ${t.id}`, go: () => taken(view, t, 'ship') }, t.load && s && { words: 'In storage there', key: `store ${t.id}`, go: () => taken(view, t, 'store', s.station) }, { words: 'Remove', go: () => remove(view, t) }].filter(Boolean) }); });
+/** They fetched it: what came out is written down where it is now, and the clock is done. */
+async function taken(view, t, to, at = null) { if (await view.call('orderTaken', t.id, to, at)) view.toast(to === 'ship' ? 'It counts as in your ship now.' : `It stands under "Where I left things" now.`, { undo: async () => { await view.call('undoOrderTaken'); view.again(); } }); view.again(); }
 async function remove(view, t) { const back = await putAway(view, t); view.toast('The timer was removed.', { undo: async () => { await back(); view.again(); } }); view.again(); }
 
 /** The clock: what is running, and the time that only the terminal says, to be typed in. What the order gives back comes to the load that the tab Sell counts with. */
@@ -138,6 +140,6 @@ function order(view, d, s, load) {
   return block({ title: runs.length > 1 ? 'Your orders' : 'Your order', key: 'order', end: runs.length === 1 && button({ kind: 'sign', sign: 'close', ear: `Remove ${one.text}`, key: `remove ${one.id}`, go: gone(one) }), parts: [
     runs.length === 1 && besides({ number: left(one), words: at(one) }),
     runs.length > 1 && rows({ about: 'Your orders', key: 'orders', rows: runs.map((t) => ({ id: t.id, name: at(t), number: left(t), button: { words: 'Remove', key: `remove ${t.id}`, go: gone(t) } })) }),
-    open.value ? goesTo(form()) : !runs.length && [h('p.quiet', 'The terminal says how long it takes.'), button({ words: 'Tell me when it is ready', sign: 'clock', key: 'start', go: turn(true) })],
+    open.value ? goesTo(form()) : !runs.length && [h('p.quiet', `The terminal says how long it takes.${view.settings.hover && view.settings.readRefinery ? ' Rest the mouse on it, and the helper starts the timer if it can read the time.' : ''}`), button({ words: 'Tell me when it is ready', sign: 'clock', key: 'start', go: turn(true) })],
   ], link: runs.length > 0 && !open.value ? { words: 'Another order', sign: 'clock', key: 'start', go: turn(true) } : null });
 }

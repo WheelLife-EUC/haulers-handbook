@@ -55,6 +55,7 @@ function createWatch({ service, panel, again = () => {}, whole = () => false, la
     if (!second) look = { why, cursor, text: false, unknown: '', left };
     const hit = box ? service.identifyBox(lines) : service.identify(lines, spot);
     let card = hit?.id ? service.card(hit.id) : null;
+    if (hit?.id && !aims) service.lookedAt?.(hit, lines); // at a counter that may be what they buy next
     if (aims && !box && card && look.why !== 'key' && card.id !== shown && (!THINGS.includes(card.kind) || service.identifyAll(lines, spot).length > 2)) card = null; // names of ships and jobs fly through the view all the time, and on a page nobody knows which one is meant
     if (!second || card) last = { at: now(), why: look.why, ms, aims, lines: lines.map((l) => l.text), name: card?.name ?? null, score: card ? hit.score : null };
     if (!card) {

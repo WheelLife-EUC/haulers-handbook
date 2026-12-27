@@ -448,7 +448,17 @@ function createPages({ tracks, missions }) {
     const page = rep.here ? 'reputation' : jobs.here ? (jobs.history ? 'history' : 'contracts') : lines.some((l) => WALLET.some((name) => says(l, name))) ? 'wallet' : null;
     return { page, ranks: rep.ranks, jobs: jobs.jobs, money: money.money, crime: crime.crime, unsure: [...rep.unsure, ...jobs.unsure, ...money.unsure, ...crime.unsure] };
   }
-  return { read };
+  /**
+   * Is it the page with the ranks that the mouse rests on? `lines` are only what stands around it. A tab or a rank gives it away together with one more name from it, or three organizations. Says which, or ''.
+   * The list of contracts has organizations as well, so this is only a reason to look at the whole of it.
+   */
+  function signs(lines) {
+    const names = (list, prefix) => new Set(lines.map((l) => nearest(l.text, list)?.key).filter(Boolean).map((key) => prefix + key));
+    const [tabs, own, ranks] = [['Career', 'Dossier'].filter((name) => lines.some((l) => says(l, name))), names(orgs, 'o:'), names(everyRank, 'r:')];
+    const its = tabs.length + ranks.size;
+    return (its && its + own.size >= 2) || own.size >= 3 ? [...tabs, ...own, ...ranks].sort().join(' ') : '';
+  }
+  return { read, signs };
 }
 
-module.exports = { createPages };
+module.exports = { createPages, fold, nearest, says };

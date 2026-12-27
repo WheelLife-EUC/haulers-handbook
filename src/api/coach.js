@@ -6,7 +6,7 @@ const { shipKey } = require('../data/catalog');
 const { repPlan } = require('../data/rep');
 const { gainsOf, searchMissions, titleFor, canTake, needsOf, kindOf, waitOf, comesOnce, CAN } = require('../data/missions');
 const {
-  LEVELS, KINDS, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, thingOf, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
+  LEVELS, KINDS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, thingOf, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
 } = require('../data/coach');
 const { wayWords } = require('../data/steps');
 const { DEFAULTS } = require('../settings');
@@ -137,6 +137,8 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
   const cities = () => ctx.m.places.filter((p) => p.kind === 'City').map((p) => p.name).sort();
   const starts = homesIn(stages); // the texts stay the same while the app runs
   const homes = () => (starts.length ? starts : cities());
+  /** The city whose way a step describes: the one they picked. Whoever left that question open gets the way in the city that the game sees them in. */
+  const cityNow = (home) => { if (home) return home; const { at } = ctx.settings.get(); const [name] = at?.by === 'game' ? at.place.split(', ') : []; return (name && homes().find((h) => samePlace(h, name))) || null; };
   const answers = (patch) => answersFrom(patch, { homes: homes(), hasShip: (id) => !!shipBy(id) });
   function player() {
     const { level = null, home = null, shipId, money, minutes = null, crew = null, likes = [], risk = null, passed = null } = answers(saved()); // the file may have been edited, or come from another version
@@ -310,6 +312,7 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     if (money === undefined && !Object.keys(others).length) return coach();
     ctx.book.once(() => { // saved at the very end, so that the settings change even if the notebook can't be saved
       ctx.book.setCoach(money === null ? { ...others, ...noMoney() } : others);
+      if (money === null) ctx.book.forgetSessions();
       if (money !== undefined) ctx.you.typed.money();
       if (others.shipId !== undefined) noteShip(others.shipId, both.scu);
       if (money != null && money !== before.money) noteMoney(money);
@@ -465,7 +468,7 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     return {
       on, asked, me, levels: LEVELS, homes: homes(), kinds: KINDS,
       stages: p.stages.map(({ id, name, goal, done, of, state }) => ({ id, name, goal, done, of, state })),
-      step: stepNow(p, { home: me.home, homes: homes(), help, goOf }), then: p.then.slice(0, 3).map(({ step }) => ({ id: step.id, title: step.title })), last: last && { id: last.id, title: last.title, what: last.what, at: last.at, before: last.others.length }, done: p.done, of: p.of, finished: p.finished,
+      step: stepNow(p, { home: cityNow(me.home), homes: homes(), help, goOf }), then: p.then.slice(0, 3).map(({ step }) => ({ id: step.id, title: step.title })), last: last && { id: last.id, title: last.title, what: last.what, at: last.at, before: last.others.length }, done: p.done, of: p.of, finished: p.finished,
       advice: advice(flying(me)), log: moneyLog(log, Math.max(ctx.book.get().told.money ?? 0, ctx.game?.moneyAt() ?? 0)), ...reachedSoFar(p, me),
     };
   }
@@ -489,9 +492,9 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
       if (budget !== undefined) share({ budget });
     },
     told: { money: (money, at, first) => ctx.book.once(() => toldMoney(money, at, first)), ship: (shipId, at) => ctx.book.once(() => toldShip(shipId, at)) },
-    guides, see: (ids) => ctx.book.once(() => see(ids)),
+    guides, aged, see: (ids) => ctx.book.once(() => see(ids)),
     /** The step the player is at, as `coach()` has it. Null while the guide isn't in use, and after its last one. */
-    step: () => (guides() ? stepNow(where(), { home: player().home, homes: homes(), help, goOf }) : null),
+    step: () => (guides() ? stepNow(where(), { home: cityNow(player().home), homes: homes(), help, goOf }) : null),
     /** `what` is done, skip or undo. Whoever calls this tells the others. */
     mark: (id, what) => setStep(id, what),
     /** The things of a packing list, as its text has them. */

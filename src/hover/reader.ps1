@@ -2,10 +2,11 @@
 # While somebody walks or flies the game hides the mouse. What counts then is the middle of its window, where the player looks: readings of that say "aims".
 # The inventory doesn't write the name of an item beside the mouse, but in a box beside the character, near the middle of the window: readings of that say "box".
 # It only looks at the picture on screen, and by itself only at that part of the game's window: it never opens the game's process, memory or files, and never sends input.
-# Pictures stay in memory. One JSON line goes out per event: "read", "moved" once that reading no longer counts, and "front" when the game comes
+# Pictures stay in memory, and nothing here writes them down. Only "crop" hands a part of the last page out, and only of one that was read with "keep". One JSON line goes out per event: "read", "moved" once that reading no longer counts, and "front" when the game comes
 # to the front, leaves it, moves to another screen (with the middle of that screen), or hides the mouse or shows it again ("aims").
 # These come in: "scan" (or "scan x y" for another spot), "again 500" (read the same spot once more after 500 ms), "again 0 box" (or that box),
-# "whole" (read all of the game's window once, answered by one reading), "page" (read the whole screen the game is on, answered by one "page" line), "auto on", "auto off" and "quit".
+# "whole" (read all of the game's window once, answered by one reading), "page" (read the whole screen the game is on, answered by one "page" line), "page game" (the same, but only the game's window and only while it is in front; "keep" behind it holds on to the picture for ten seconds, until the next page, or until the game leaves the front, and "small" reads in another size),
+# "crop x y w h" (that part of the kept picture as a JPG, answered by one "crop" line, and then the picture is gone), "auto on", "auto off" and "quit".
 # "keys scan:3:75 page:3:82" names the helper's own keys. A game can keep Windows from handing those out, so while it is in front this looks whether one of them is down, and says "key" with its name. It looks at no other key.
 param(
   [string]$ProcessName = 'StarCitizen',
@@ -342,15 +343,48 @@ function Read-Again([System.Drawing.Bitmap]$picture, $m, $window, [int]$tall) {
   }
 }
 
+$kept = $null; $keptAt = $null; $keptSince = 0
+function Clear-Kept { if ($null -ne $script:kept) { $script:kept.Dispose(); $script:kept = $null } }
+# A part of the picture that was read last, for the player to send along with prices. It loses quality until it is below a megabyte.
+function Send-Crop([int]$x, [int]$y, [int]$w, [int]$h) {
+  $answer = ''; $part = $null
+  try {
+    if ($null -ne $script:kept) {
+      $place = New-Object System.Drawing.Rectangle ($x - $script:keptAt.Left), ($y - $script:keptAt.Top), $w, $h
+      $place.Intersect((New-Object System.Drawing.Rectangle 0, 0, $script:kept.Width, $script:kept.Height))
+      if ($place.Width -ge 40 -and $place.Height -ge 40) {
+        $part = $script:kept.Clone($place, $script:kept.PixelFormat)
+        $jpg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }
+        foreach ($quality in 85, 60, 35) {
+          $how = New-Object System.Drawing.Imaging.EncoderParameters 1
+          $how.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), ([long]$quality)
+          $memory = New-Object System.IO.MemoryStream
+          try { $part.Save($memory, $jpg, $how); if ($memory.Length -le 1000000) { $answer = [Convert]::ToBase64String($memory.ToArray()); break } } finally { $memory.Dispose(); $how.Dispose() }
+        }
+      }
+    }
+  } catch { $answer = '' }
+  finally {
+    if ($null -ne $part) { $part.Dispose() }
+    Clear-Kept
+    [Console]::Out.WriteLine('{"type":"crop","jpg":"' + $answer + '"}')
+  }
+}
+
 # One picture of the whole screen the game is on. Whatever happens, there is exactly one answer.
-function Read-Page {
+function Read-Page([bool]$quiet, [bool]$keep, [bool]$small) {
   $watch = [Diagnostics.Stopwatch]::StartNew()
+  Clear-Kept
   $picture = $null; $answer = '"problem":"failed"'
   try {
     $window = [Screenside]::WindowOf($ProcessName)
     if ($window -eq [IntPtr]::Zero) { $answer = '"problem":"closed"'; return }
     if ([Screenside]::Minimized($window)) { $answer = '"problem":"minimized"'; return }
     $m = [Screenside]::ScreenOf($window)
+    if ($quiet) { # nobody pressed for it, and beside the game's window other programs show what is none of our business
+      if ($null -eq $view) { return }
+      $m.Left = [Math]::Max($m.Left, $view.Left); $m.Top = [Math]::Max($m.Top, $view.Top); $m.Right = [Math]::Min($m.Right, $view.Right); $m.Bottom = [Math]::Min($m.Bottom, $view.Bottom)
+    }
     $w = $m.Right - $m.Left; $h = $m.Bottom - $m.Top
     $picture = New-Object System.Drawing.Bitmap $w, $h, ([System.Drawing.Imaging.PixelFormat]::Format32bppRgb)
     $g = [System.Drawing.Graphics]::FromImage($picture)
@@ -362,7 +396,8 @@ function Read-Page {
     $tall = [Math]::Max(480, [Math]::Min($h, $place.Bottom - $place.Top))
     $bars = [Screenside]::Bars($picture, $m.Left, $m.Top, $tall)
     $again = @(Read-Again $picture $m $place $tall)
-    $zoom = [Math]::Min((Get-Zoom $tall), [Windows.Media.Ocr.OcrEngine]::MaxImageDimension / [Math]::Max($w, $h))
+    if ($keep -and $quiet) { $script:kept = $picture.Clone(); $script:keptAt = $m; $script:keptSince = $clock.ElapsedMilliseconds }
+    $zoom = [Math]::Min((Get-Zoom $tall) * $(if ($small) { 0.8 } else { 1 }), [Windows.Media.Ocr.OcrEngine]::MaxImageDimension / [Math]::Max($w, $h))
     $picture = Resize-Picture $picture $zoom
     $words = Read-Picture $picture $zoom $m.Left $m.Top
     $answer = '"ms":' + $watch.ElapsedMilliseconds + ',"screen":{"x":' + $m.Left + ',"y":' + $m.Top + ',"w":' + $w + ',"h":' + $h + '},"words":' + $words + ',"bars":' + $bars + ',"again":[' + ($again -join ',') + ']'
@@ -409,6 +444,7 @@ while ($true) {
   if ($aims -ne $before) { $anchor = $now; $restSince = $time; $done = $false } # a page was opened or closed, and that is as good as a move
   $news = if ($inFront) { '{"type":"front","game":true,"aims":' + $(if ($aims) { 'true,' } else { 'false,' }) + [Screenside]::FrontScreen() + '}' } else { '{"type":"front","game":false}' }
   if ($news -ne $told) { $told = $news; [Console]::Out.WriteLine($news) }
+  if (-not $inFront -or $time - $keptSince -gt 10000) { Clear-Kept }
   while ($null -ne ($command = [Screenside]::Next())) {
     $now = [Screenside]::Cursor() # the command before may have taken a while
     if ($command -eq 'auto on') { $auto = $true; $done = $false }
@@ -422,7 +458,8 @@ while ($true) {
       if ($Matches[1]) { $at = New-Object Screenside+POINT; $at.X = [int]$Matches[1]; $at.Y = [int]$Matches[2] }
       Read-Spot $at 'key'; $done = $true
     }
-    elseif ($command -eq 'page') { Read-Page }
+    elseif ($command -match '^page( game)?( keep)?( small)?$') { Read-Page ([bool]$Matches[1]) ([bool]$Matches[2]) ([bool]$Matches[3]) }
+    elseif ($command -match '^crop (-?\d+) (-?\d+) (\d+) (\d+)$') { Send-Crop ([int]$Matches[1]) ([int]$Matches[2]) ([int]$Matches[3]) ([int]$Matches[4]) }
     elseif ($command -match '^own((?: \d+)*)$') { [Screenside]::Own($Matches[1]) }
     elseif ($command -match '^keys((?: \w+:\d+:\d+)*)$') { [Screenside]::Keys($Matches[1]) }
   }

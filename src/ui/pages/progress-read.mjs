@@ -95,7 +95,7 @@ export function draw(view, d) {
     if (none) return answer({ live: true, by: [marked('check', 'good', 'Noted')], words: 'You have no points with anybody yet', rest: result.value.says });
     if (first) return answer({ words: 'Is your character new?', rest: `Then the helper counts every rank as none${unknown.settles > 0 ? `, and ${num(unknown.settles)} of the ${num(unknown.unread)} open questions are settled` : ''}.` });
     if (!key) return answer({ words: 'Choose a key for reading first', rest: combo ? ['Another program uses ', withKeys(caps(combo)), '.'] : null });
-    if (!told.value || busy.value) return answer({ words: press, rest: 'It looks at your screen once for each press and never touches the game.' });
+    if (!told.value || busy.value) return answer({ words: press, rest: view.settings.hover && view.settings.readRanks ? 'Or rest the mouse on that page for a moment, then it reads by itself.' : 'It looks at your screen once for each press and never touches the game.' });
     return answer({ live: true, by: [ok ? marked('check', 'good', got) : marked('warn', 'care', got)], words: press, rest: ok ? `${lines[0]}.` : doubts.length ? null : 'Pick an organization on the left, so that its ranks show, then press again.', lines: doubts });
   };
   const names = busy.value ? [] : (told.value?.doubts ?? []).map((x) => x.text).concat(told.value?.doubts ? [] : told.value?.unsure ?? []);

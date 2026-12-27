@@ -3,6 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { readFile, saveFile, patiently, whyNot, BUSY } = require('./store');
+const { read: session, KEEP: SESSIONS } = require('./sessions');
+const { read: cargo, readAsk } = require('./hold');
+const { read: trade } = require('./trades');
 
 const COACH = () => ({
   on: true, asked: false, level: null, home: null, shipId: null, money: null, minutes: null, crew: null, likes: [], risk: null, // the player's answers
@@ -24,6 +27,10 @@ const EMPTY = () => ({
   watched: {}, // what was true when a thing was pinned: { at, sold, made }, whether a shop had it and whether a job for its blueprint was known
   started: {}, touched: {}, // when a goal was begun, and when something last happened in it
   reading: null, events: {}, // where a guide was left, { title, heading, piece, at }, and when the player said that an event of the game runs
+  stores: {}, // what the Freight Manager showed last in each place, { 'Stanton|Port Tressler': { at, all: { commodity: SCU } } }, only when the whole list was read. The next reading there is held against it
+  sessions: [], // what the last sessions of play brought, see sessions.js. The game told it
+  hold: [], holdAsk: null, // the cargo aboard their ships, worked out from the money, and the one question about it, see hold.js
+  trades: [], // what was bought and sold, with what it brought, see trades.js
   coach: COACH(),
 });
 const READS = 10; // readings to keep
@@ -87,8 +94,10 @@ function understand(raw, now) {
   const sound = (w) => isObject(w) && [w.rep, w.repAt, w.repIn, w.money].every((x) => x === undefined || isObject(x)) && (w.did === undefined || Array.isArray(w.did)) && (w.crime == null || Number.isFinite(w.crime));
   const reading = (r) => { const at = time(r?.at); return at !== null && Array.isArray(r.lines) && sound(r.was) ? { ...r, at, lines: list(r.lines, text) } : drop(); }; // what it read is in the book already, so only its place in the list goes
 
-  const timer = (t) => { const until = time(t?.until); const load = isObject(t?.load) && text(t.load.id) && amount(t.load.scu) ? { load: { id: t.load.id, scu: amount(t.load.scu) } } : {}; return until ? { id: own(t.id), text: text(t.text) || 'Timer', until, told: t.told === true, ...load } : drop(); };
-  const kept = (s) => { const [what, place] = [text(s?.what)?.trim(), text(s?.place)?.trim()]; return what && place ? { id: own(s.id), what, entryId: text(s.entryId), place, amount: amount(s.amount) || 1, at: time(s.at) } : drop(); };
+  const good = (x) => (isObject(x) && text(x.id) && amount(x.scu) ? [{ id: x.id, scu: amount(x.scu) }] : []);
+  const timer = (t) => { const until = time(t?.until); const [first] = good(t?.load); const more = Array.isArray(t?.load?.more) ? t.load.more.flatMap(good) : []; const load = first ? { load: { ...first, ...(more.length && { more }) } } : {}; return until ? { id: own(t.id), text: text(t.text) || 'Timer', until, told: t.told === true, ...load } : drop(); };
+  const kept = (s) => { const [what, place] = [text(s?.what)?.trim(), text(s?.place)?.trim()]; return what && place ? { id: own(s.id), what, entryId: text(s.entryId), place, amount: amount(s.amount) || 1, at: time(s.at), ...(time(s.readAt) && { readAt: time(s.readAt), readScu: amount(s.readScu), ...(s.least === true && { least: true }), ...(s.own === true && { own: true }) }) } : drop(); };
+  const store = (x) => (isObject(x?.all) && time(x.at) ? { at: time(x.at), all: each(x.all, amount) } : drop());
   const named = (x) => isObject(x) && !!text(x.kind);
   /** A stop, what is done there, and where the way began: whatever hangs on it is known by the name of its field. */
   const part = (v) => (v == null ? null : isObject(v) ? fields(v, STOP) : drop());
@@ -132,7 +141,8 @@ function understand(raw, now) {
     rep: each(book.rep, (v) => { const n = number(v); return n === null ? null : Math.round(n); }), repAt: each(book.repAt, time), repIn: each(book.repIn, (r) => (typeof r?.name === 'string' && Number.isFinite(r.min) ? r : drop())),
     did: Object.fromEntries(Object.entries(book.did).filter(([, at]) => at != null && at !== false).map(([id, at]) => [id, time(at)])), crime: crime === null ? null : crimeOf(crime), reads: list(book.reads, reading).slice(0, READS),
     ...inHand(book.follow, book.way), fitted: each(book.fitted, (slots) => (isObject(slots) ? each(slots, text) : drop())), rented: list(book.rented, text), modules: each(book.modules, text), have: list(book.have, text), swaps: each(book.swaps, text), shelves: each(book.shelves, time),
-    watched: each(book.watched, known), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time),
+    watched: each(book.watched, known), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time), stores: each(book.stores, store), sessions: list(book.sessions, (x) => session(x, now) ?? drop()).slice(-SESSIONS),
+    hold: list(book.hold, (x) => cargo(x, now) ?? drop()), holdAsk: book.holdAsk == null ? null : readAsk(book.holdAsk, now) ?? drop(), trades: list(book.trades, (x) => trade(x, now) ?? drop()),
     told: Object.fromEntries(Object.entries(book.told).map(([k, v]) => [k, Object.hasOwn(marks, k) ? marks[k](v) : v]).filter(([, v]) => v !== null)),
     coach: {
       ...coach, money: amount(coach.money), done: list(coach.done, text), skipped: list(coach.skipped, text), at: text(coach.at), start: text(coach.start), last: maybe(coach.last, isObject) && fields(coach.last, { id: text, what: text, at: time, others: (ids) => list(ids, text), from: text }), // the answers are checked where they are used
@@ -314,6 +324,14 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     setHangar(start) { book.hangar = Number.isFinite(start) ? Math.round(start) : null; return save(); },
     setTimers(list) { book.timers = list.map((t) => ({ id: t.id ?? newId(), text: t.text || 'Timer', until: t.until, told: !!t.told, ...(t.load && { load: t.load }) })); return save(); },
     setStash(list) { book.stash = list.map((s) => ({ ...s, id: s.id ?? newId() })); return save(); },
+    setStores(all) { book.stores = { ...all }; return save(); },
+    /** One is known by when it began. The oldest goes when there are too many. */
+    setSession(x) { const i = book.sessions.findIndex((y) => y.began === x.began); book.sessions = (i < 0 ? [...book.sessions, x] : book.sessions.with(i, x)).slice(-SESSIONS); return save(); },
+    setHold(list) { book.hold = list; return save(); },
+    setTrades(list) { book.trades = list; return save(); },
+    /** Null: nothing is open. */
+    setHoldAsk(q) { book.holdAsk = q; return save(); },
+    forgetSessions() { book.sessions = []; return save(); },
     setNotes(text) { if (text == null || typeof text === 'string' || Number.isFinite(text)) book.notes = String(text ?? ''); return save(); },
     setCoach(answers) { Object.assign(book.coach, answers); return save(); },
     /** `what` is done, skip or undo. `at` is the step the guide stands at afterwards. */

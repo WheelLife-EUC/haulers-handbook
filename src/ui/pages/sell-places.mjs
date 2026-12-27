@@ -1,5 +1,5 @@
 // All places for one thing: who buys it, who sells it, where it turns up. The answer and its button stand where the page of the thing has them, and a row that is picked takes their place.
-import { age, besides, card, counter, facts, fold, h, howOld, kept, late, link, main, note, num, numberField, pick, plural, room, rows, sceneFor, shops, short, stock, system, tabs, tag, usually, way, where } from '../parts/index.mjs';
+import { age, besides, card, counter, facts, fold, h, kept, late, link, main, note, num, numberField, pick, plural, reported, room, rows, sceneFor, shops, short, stock, system, tabs, tag, usually, way, where } from '../parts/index.mjs';
 import { aged, at, basis, colorOf, details, enough, field as amount, find as spot, forget, gone, inGems, load as along, missing, MOST, much, narrowPads, near, reach, refuses, since, there, top, toShop, unloaded, wayOf } from './shared-sell-thing.mjs';
 export { lists } from './shared-sell-thing.mjs';
 
@@ -70,7 +70,7 @@ export function draw(view, d) {
 }
 
 /** Why the answer is not the cheapest seller: the way counts too. */
-const dearer = (o, c) => (c && c.terminalId !== o.terminalId && c.price < o.price && o.minutes != null && c.minutes != null ? late(c.updatedAt) ? `${num(o.price - c.price)} less at ${short(c)}, but reported ${howOld(c.updatedAt, 'ago')}` : `${num(o.price - c.price)} more than at ${short(c)}${o.here ? '' : `, but ${(o.jumps ?? 0) < (c.jumps ?? 0) ? 'without a jump' : o.minutes < c.minutes ? 'nearer' : 'reported later'}`}` : null); // "right here" stands over it
+const dearer = (o, c) => (c && c.terminalId !== o.terminalId && c.price < o.price && o.minutes != null && c.minutes != null ? late(c.updatedAt) ? `${num(o.price - c.price)} less at ${short(c)}, but ${reported(c.updatedAt)}` : `${num(o.price - c.price)} more than at ${short(c)}${o.here ? '' : `, but ${(o.jumps ?? 0) < (c.jumps ?? 0) ? 'without a jump' : o.minutes < c.minutes ? 'nearer' : 'reported later'}`}` : null); // "right here" stands over it
 /** Who has the most of it, when that is another one. */
 const richest = (open, o) => { const [m] = open.filter((x) => x.stock > 0).sort((x, y) => y.stock - x.stock); return m && m.terminalId !== o.terminalId && m.stock > o.stock ? `. ${short(m)} has the most, ${num(m.stock)}.` : ''; };
 /** What may cost the ship or the load at this very counter. */

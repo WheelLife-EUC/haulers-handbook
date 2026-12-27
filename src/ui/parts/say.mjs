@@ -93,11 +93,16 @@ export const fresh = (at) => at != null && now() - at < FRESH;
 export const late = (at) => at != null && now() - at > LATE;
 /** The oldest report among offers, or among times: what a sum, a pair of prices or a column has to say. */
 export const oldest = (list) => [list].flat(2).reduce((min, x) => { const at = typeof x === 'number' ? x : x?.updatedAt; return dated(at) && (min == null || at < min) ? at : min; }, null);
+/** Did the player see this price at a kiosk themselves? Its time ends in half a thousandth, src/data/sights.js. */
+export const eyed = (at) => at != null && at % 1 !== 0;
+/** "reported 4 days ago", or "you saw it 5 min ago". */
+export const reported = (at) => `${eyed(at) ? 'you saw it' : 'reported'} ${howOld(at, 'ago')}`;
 /**
- * How old, never rounded up: 'line' "21 hours old", "1 day old"; 'row' "21 h", "3 days"; 'ago' "10 h ago", "2 days ago". Over 14 days a row says "24 days old" too, from 60 days on in months.
+ * How old, never rounded up: 'line' "21 hours old", "1 day old"; 'row' "21 h", "3 days"; 'ago' "10 h ago", "2 days ago"; 'said' is 'line', and "you saw it 5 min ago" for a price of their own. Over 14 days a row says "24 days old" too, from 60 days on in months.
  */
 export function howOld(at, how = 'line', to = now()) {
   if (!dated(at)) return 'no date';
+  if (eyed(at) && how === 'said') return `you saw it ${howOld(at, 'ago', to)}`; if (eyed(at) && how === 'row') return `seen ${howOld(at, 'ago', to)}`;
   const t = to - at;
   if (t < -DAY) return 'date not known'; // the clock of this PC was wrong then, or is now
   const m = Math.floor(Math.max(0, t) / MIN); const hours = Math.floor(m / 60); const d = Math.floor(hours / 24);
@@ -108,7 +113,7 @@ export function howOld(at, how = 'line', to = now()) {
 }
 
 /** One age for several prices, out of their times or offers: "prices 5 days old" when all are the same, else "prices up to 11 days old". Nothing without a time. */
-export function ages(list) { const all = [list].flat(2).map((x) => (typeof x === 'number' ? x : x?.updatedAt)).filter(dated); if (!all.length) return ''; const old = howOld(oldest(all)); return old === 'just now' ? 'prices just reported' : `prices ${new Set(all.map((x) => howOld(x))).size > 1 ? 'up to ' : ''}${old}`; }
+export function ages(list) { const all = [list].flat(2).map((x) => (typeof x === 'number' ? x : x?.updatedAt)).filter(dated); if (!all.length) return ''; const old = howOld(oldest(all)); if (all.every(eyed)) return `you saw ${all.length > 1 ? 'these prices' : 'this price'} ${howOld(oldest(all), 'ago')}`; return old === 'just now' ? 'prices just reported' : `prices ${new Set(all.map((x) => howOld(x))).size > 1 ? 'up to ' : ''}${old}`; }
 
 // --- Times ---
 /** A stretch of time: "9 min", "2 h 14 min", "under 1 min", and from 48 hours on "3 days 1 h". */

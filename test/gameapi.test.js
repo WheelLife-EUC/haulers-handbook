@@ -11,6 +11,7 @@ const { world, mission } = require('./world.cjs');
 const { NOW } = require('./fixture.cjs');
 const { standIn } = require('./game.cjs');
 const statesAt = require('./gamestates.cjs');
+const { createNowCard, QUIET_MS } = require('../src/nowcard');
 const temp = require('./temp.cjs');
 
 const SEC = 1000;
@@ -1331,7 +1332,7 @@ test('from the first call to the numbers on the screen, over a real line', async
 // --- The card of the job they track ---
 const DRAWN = [{ draw: 'take', big: 'Take the job', small: 'F1, Contracts' }, { draw: 'crate', way: 'up', big: 'Load the boxes', small: null }, { draw: 'ships', big: 'Beat them in your ship', small: '3 ships' }, { draw: 'crate', way: 'down', big: 'Hand it over', small: 'where the contract says' }];
 async function tracking(t) {
-  const data = lists(); data.uexCities = [{ id: 1, name: 'Area 18', planet_name: 'ArcCorp', star_system_name: 'Stanton', is_available_live: 1, is_visible: 1 }];
+  const data = lists(); data.wikiMissions.find((m) => m.uuid === HAUL).type = 'Hauling'; data.uexCities = [{ id: 1, name: 'Area 18', planet_name: 'ArcCorp', star_system_name: 'Stanton', is_available_live: 1, is_visible: 1 }];
   const made = await setup(t, { data }); const { s, play } = made; const about = s.api.mission; s.api.mission = (id) => { const m = about(id); return m && { ...m, steps: DRAWN }; }; let revision = 100;
   const plays = (step, more = {}, frame = {}) => { revision++; const now = { revision, details: { id: HAUL, title: 'Small haul', from: 'Covalex', step, done: 0, total: 0, endsAt: null, ...more } }; play(3 * SEC, () => ({ job: now, ...frame })); return s.api.tracked()?.step; };
   return { ...made, plays };
@@ -1348,11 +1349,26 @@ test('the job they track is on the card without a press, with where to go, how t
   const none = plays(null); assert.equal(none.title, 'Load the boxes'); assert.equal(none.then, 'Beat them in your ship, 3 ships');
   play(6 * SEC); assert.equal(s.api.tracked(), null, 'no job is tracked');
 });
+test('whoever tracks nothing for a minute gets an idea, until they track a job or follow something', async (t) => {
+  const { s, plays, play } = await tracking(t); t.mock.timers.enable({ apis: ['setTimeout'] }); let again = 0; const minute = () => { for (let i = 0; i <= QUIET_MS; i += SEC) { play(SEC); t.mock.timers.tick(SEC); } };
+  const card = createNowCard({ on: () => s.api.boot().settings.nowCard, ideas: () => s.api.ideas(), fits: (x) => s.api.ideaFits(x), again: () => { again++; } }); s.on('game', (x) => card.game(x)); const shows = () => card.now(!!s.api.followed())?.key ?? null;
+  play(3 * SEC); assert.equal(shows(), null); minute(); const key = shows(); assert.ok(key); assert.ok(again); play(3 * SEC, { money: 215100, food: 0.7 }); assert.equal(shows(), key, 'a few aUEC change nothing');
+  plays('Pick up the boxes'); assert.equal(shows(), null); play(6 * SEC); assert.equal(shows(), null, 'the job has just gone'); minute(); assert.ok(shows());
+  play(3 * SEC, { crime: 2 }); assert.equal(shows(), 'wanted:2'); s.api.way = legs; s.api.follow({ kind: 'way', stops: [TRESSLER] }); assert.equal(shows(), null); s.api.unfollow(); shows(); minute(); assert.ok(shows());
+  s.api.setSettings({ jobCard: false }); plays('Pick up the boxes'); assert.equal(s.api.tracked(), null); assert.equal(shows(), null, 'a job is tracked, whether the card shows it or not'); play(6 * SEC); shows(); minute(); assert.ok(shows()); s.api.setSettings({ nowCard: false }); assert.equal(shows(), null);
+});
 test('a job that no list has is on the card too, and in a ship one fights another way than on foot', async (t) => {
   const { plays } = await tracking(t); const other = { id: 'x', title: 'Never heard of' };
   const foot = plays('Eliminate all hostiles', other); assert.deepEqual([foot.title, foot.job], ['Eliminate all hostiles', 'Never heard of']); assert.match(foot.how.join(' '), /cover/);
   assert.match(plays('Eliminate all hostiles', other, { vehicle: CUTLASS_SEEN, ...PILOT }).how.join(' '), /SCM/);
   assert.deepEqual(plays('Calibrate the array', other).how, ['Follow the marker of the job in the game.'], 'nothing is made up'); assert.deepEqual(plays(null, other).how, ['Press F1 and open Contracts. The job says there what to do.']);
+});
+test('a tracked job that the ship can not carry in one go says so first, once, and only as long as it is true', async (t) => {
+  const { s, plays } = await tracking(t); const flying = { vehicle: CUTLASS_SEEN, ...PILOT }; const said = (step, frame = flying) => plays(step, {}, frame).how.filter((x) => /trips|hold/.test(x) && /Cutlass|Titan|Gladius/.test(x));
+  const step = plays('Deliver 0/96 SCU of Agricium to Area18', {}, flying); assert.equal(step.how[0], 'At least 3 trips: your Cutlass Black holds 46 SCU, 96 are left. Or take a ship with more room.'); assert.ok(step.how.length <= 8 && step.how.length > 2, 'the steps stay');
+  assert.deepEqual([said('Deliver 0/96 SCU of Agricium to Area18').length, said('Deliver 60/96 SCU of Agricium to Area18').length], [1, 0], 'the rest fits');
+  assert.match(said('Deliver 60/96 SCU of Agricium to Area18', { vehicle: TITAN_SEEN, ...PILOT })[0], /^At least 5 trips: your Avenger Titan holds 8 SCU, 36 are left/, 'another ship');
+  assert.deepEqual(said('Deliver 0/9 boxes of Agricium to Area18'), [], 'nobody knows how large a box is'); assert.deepEqual(said('Eliminate all hostiles'), []); assert.ok(s.api.tracked());
 });
 test('what they start to follow after it takes the card until the next job, and a run goes on under it', async (t) => {
   const { s, plays } = await tracking(t); s.api.way = legs; s.api.follow({ kind: 'way', stops: [TRESSLER] }); const was = s.api.followed().step.title;

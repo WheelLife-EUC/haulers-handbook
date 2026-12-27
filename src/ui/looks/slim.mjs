@@ -1,7 +1,7 @@
 import { h, set } from '../lib/dom.mjs';
 import { num, when } from '../lib/format.mjs';
 import { systemMark, spot, room, stock } from '../lib/price.mjs';
-import { aged, joined, isGone, besides, PAY, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
+import { aged, since, joined, isGone, besides, alsoOf, verdict, brief, PAY, hasNumber, statsOf, written, TAKE_BACK } from './words.mjs';
 import { makeRoom } from './room.mjs';
 
 const [EMPTY, FULL] = [1, 7]; // UEX stock codes
@@ -51,7 +51,7 @@ const start = (text) => text[0].toUpperCase() + text.slice(1);
 const small = (...text) => h('small', text);
 const warn = (text) => h('span.maybe', text);
 /** How old the report is. One that speaks against the place says so before it: "full now", "sold out 2 days ago". */
-const age = (o, but) => h('span.whole', { class: but || o.old ? 'maybe' : '' }, but ? `${but} ${aged({ ...o, old: false }, now).replace('just now', 'now')}` : aged(o, now));
+const age = (o, but) => h('span.whole', { class: but || o.old ? 'maybe' : '' }, but ? since(but, o, now) : aged(o, now));
 const full = (o) => o.stockCode === FULL && 'full';
 const out = (o) => o.stockCode === EMPTY && 'sold out';
 
@@ -186,25 +186,27 @@ function gist(text) {
     ['Materials', find(/(must be refined)/)], ['Bonus', find(/\(varies\) (\w+ Scrip)/)],
   ].filter(([, value]) => value);
 }
-const stateOf = (c) => ({ yes: 'yes', no: 'no' })[c.can] ?? 'maybe';
-const may = (c) => (isGone(c) ? 'Probably gone from the game' : c.says.replace('this job', 'it'));
+const stateOf = (c) => verdict(c).state;
+const may = (c, text = verdict(c).text) => (isGone(c) && !c.warn ? 'Probably gone from the game' : text.replace('this job', 'it'));
 /** A job: what it pays, whether the player can take it, and if not, why. */
 function job(c, open) {
   const [, about, least, most, unit] = c.pay.match(PAY) ?? [];
   const state = stateOf(c);
-  const can = h('p.can', { class: state }, sign(c.can === 'likely' ? 'yes' : c.can), h('span', may(c)));
+  const can = h('p.can', { class: state }, sign(c.warn ? { maybe: 'ask' }[state] ?? state : c.can === 'likely' ? 'yes' : c.can), h('span', may(c)));
   const name = [joined(c.name), chips(c)];
-  const head = !least ? low('job', name, line(can, small(c.pay)))
+  const pays = h('p.range', about && small('about'), h('b', least), most && small('to'), most && h('b', most));
+  const head = !least ? low('job', name, c.warn ? [can, small(c.pay)] : line(can, small(c.pay)))
+    : c.warn ? band('job', 'PAYS', name, unit, [can, pays]) // the reason needs the whole line, and it is read before the pay
     : most ? band('job', 'PAYS', name, null, [h('p.range', about && small('about'), h('b', least), small('to'), h('b', most)), line(can, small(unit))])
       : band('job', 'PAYS', name, unit, can, h('div.sum', about && small('about'), big(least)));
   const said = c.tips.map(pair);
   const free = said.filter(([, value]) => !value).map(([text]) => text);
   const help = free.filter((text) => HELP.test(text));
   const told = [...help, ...free.filter((text) => text.length < LONG && !help.includes(text))].slice(0, Math.max(2, help.length)); // the rest of the briefing is in the game
-  const asks = new Map(free.filter((text) => text.length >= LONG || !told.includes(text)).flatMap(gist).map((x) => [x[1], x])).values(); // each once, because two sentences can ask for the same
+  const asks = new Map(free.filter((text) => c.warn || text.length >= LONG || !told.includes(text)).flatMap(gist).map((x) => [x[1], x])).values(); // each once, because two sentences can ask for the same
   const why = besides(c);
   return [head,
-    why && row(isGone(c) ? 'ALSO' : c.can === 'no' ? 'WHY' : 'CHECK', state, h('p', start(why))),
+    why && row(c.warn ? (c.warn.do ? 'DO' : '') : isGone(c) ? 'ALSO' : c.can === 'no' ? 'WHY' : 'CHECK', state, c.warn ? [c.warn.do && h('p', c.warn.do), alsoOf(c) && h('small.also', alsoOf(c))] : h('p', start(why))),
     open && facts([[/^[a-z]/.test(c.line) ? 'Type' : 'For', c.line], ...asks, ...said]),
     open && told.length > 0 && row('', 'told', told.map((text) => h('p', text)))];
 }
@@ -219,7 +221,7 @@ function found({ rows, more = 0 }, _, most) {
     const name = h('p.one', c.name, chips(c));
     if (c.kind === 'mission') {
       const [, about, least, most, unit] = c.pay.match(PAY) ?? [];
-      return row('PAYS', '', offer(name, least ? h('div.range', about && small('about'), h('b', least), most && small('to'), most && h('b', most)) : small(c.pay), h('small.one', h('span', { class: stateOf(c) }, may(c))), least && unit !== 'aUEC' && small(unit)));
+      return row('PAYS', '', offer(name, least ? h('div.range', about && small('about'), h('b', least), most && small('to'), most && h('b', most)) : small(c.pay), h('small.one', h('span', { class: stateOf(c) }, may(c, brief(c)))), least && unit !== 'aUEC' && small(unit)));
     }
     if (!o) return row('', '', offer(name, null, small(none(c))));
     const { name: spot, rest, far } = where(o);
@@ -258,7 +260,7 @@ function page({ ok, title, lines, unsure = [] }, _, most) {
 /** For the first few times: what the sign in the corner means, and the real key. */
 const naming = (key) => h('section.hint', sign('more'), h('p', key.split(' + ').map((x) => h('kbd', x)), 'shows more'));
 
-const LEAST = ['.told p + p', '.told', '.facts dl > :nth-child(n + 7)', '.next .line:not(:first-child, :last-child)', '.facts dl > div'];
+const LEAST = ['.told p + p', '.told', '.also', '.facts dl > :nth-child(n + 7)', '.next .line:not(:first-child, :last-child)', '.facts dl > div'];
 const lines = (el) => Math.round(el.offsetHeight / parseFloat(getComputedStyle(el).lineHeight) + 0.4);
 /** Narrower letters, but only where they save a line. */
 function squeeze(el) {

@@ -254,6 +254,12 @@ test('a rank without its number never makes an exact number worse', () => {
   assert.deepEqual([got.ok, got.title, got.lines, s.api.repTracks().find((t) => t.id === ADAGIO).rep, s.api.you().reads.length], [true, 'Nothing new here', ['1 rank read, all as the helper had it'], 500, 0]);
   assert.deepEqual(s.takePage(found({ ranks: [{ id: ADAGIO, min: 350, rep: 620 }] })).lines, ['Adagio Holdings: 620 points, was 500'], 'the same rank, some points on');
 });
+test('ranks that were read without a press are named, also when nothing is new', () => {
+  const { s } = patched();
+  const read = () => s.takePage({ ...found({ ranks: [{ id: ADAGIO, min: 350, rep: null }] }), auto: true });
+  assert.equal(read().title, '1 rank read');
+  const again = read(); assert.equal(again.title, 'Nothing new here'); assert.match(again.lines[0], /^Adagio Holdings: \S/); assert.equal(s.api.you().reads.length, 1);
+});
 test('finished jobs, money and CrimeStat come in the same way', () => {
   const { s } = patched();
   const got = s.takePage(found({ page: 'history', jobs: ['c-old', 'm1'], money: 12500, crime: 1 }));

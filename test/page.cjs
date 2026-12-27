@@ -37,7 +37,7 @@ const hurry = () => { for (const [t, run] of [...waiting]) { real.clearTimeout(t
 const kept = new Map(); const folders = [];
 process.on('exit', () => { for (const dir of folders) try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* the next cleaning of the temp folder takes it */ } });
 const notes = (dir) => ['book.json', 'settings.json'].map((f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8').replace(/\b1\d{12}\b/g, 'at'); } catch { return null; } }).join('\n'); // the beat of the stage writes every second when the game last said something, and that changes nothing
-const WRITES = /^(add|remove|set[A-Z]|start[A-Z]|tick|pin|coach(Set|Step|Money|Jump)|follow$|unfollow|forget|restore|undo|shelf|step|game[A-Z]|hangarSeen|refresh)/;
+const WRITES = /^(add|remove|set[A-Z]|start[A-Z]|tick|pin|coach(Set|Step|Money|Jump)|follow$|unfollow|forget|restore|undo|shelf|step|game[A-Z]|hangarSeen|refresh|send[A-Z]|check[A-Z])/;
 async function service(options) {
   const { before, ...rest } = options; const key = JSON.stringify(rest); const old = kept.get(key);
   if (old && !before && !old.dirty && notes(old.dir) === old.notes) { kept.delete(key); kept.set(key, old); return old; }

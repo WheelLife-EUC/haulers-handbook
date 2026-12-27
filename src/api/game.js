@@ -135,6 +135,7 @@ module.exports = (ctx) => {
   let spot = null; // where the player was last: { path, seen }
   let noted = null; // the path of the place that the settings have, as text
   let stands = ''; // where they were and whether their ship had landed when the way they follow was looked at last
+  let rests = null; // where the ship they fly stood on its gear last: { ship, place }
   const counted = new Set(); // signs since the line is up that the guide knows of
   const warned = new Map(); // job -> the end that was told
 
@@ -149,6 +150,7 @@ module.exports = (ctx) => {
     const isFirst = first || !book.get().coach.log.some((x) => x.told); // or they have emptied their money since
     [said.money, paid, first] = [amount, at, isFirst && amount === 0]; // before it is saved: on a full disk it waits for the next amount, not for the next frame. What comes after a 0 may only have been late, so it was not earned
     ctx.coach.told.money(amount, at, isFirst);
+    safely('session', () => ctx.sessions.paid(amount, at));
   }
   /** Flights and prices count from there while the game is closed, too. In space nothing is noted, so the last place stays. */
   function noteSpot() {
@@ -165,7 +167,7 @@ module.exports = (ctx) => {
     ctx.emit('note', `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} left for "${jobNow(job).title}"`);
   }
   /** What the game says while the player is in the universe. */
-  function hear({ place, money, crime, law, ship, signs, job }) {
+  function hear({ place, money, crime, law, ship, signs, job, happened }) {
     const at = now();
     const due = [];
     let steps = [];
@@ -173,25 +175,31 @@ module.exports = (ctx) => {
     if (money !== null) {
       if (at - spoke >= BREAK || at < spoke - MIN) [first, said.money] = [true, undefined]; // the computer slept, the game stood in its main menu, or the clock was put back
       [amount, heard.money, spoke] = [money, at, at];
-      if (money !== said.money && Math.abs(at - paid) >= PAUSE) due.push(['money', () => { const spent = said.money - money; noteMoney(at); steps = [...steps, ...ctx.next.spent(spent)]; }]);
+      if (money !== said.money && Math.abs(at - paid) >= PAUSE) due.push(['money', () => { const [spent, known] = [said.money - money, !first]; noteMoney(at); const gone = ctx.next.spent(spent); steps = [...steps, ...gone]; if (known && !gone.length && !safely('refinery', () => ctx.orders.paid(spent))) safely('cargo', () => ctx.hold.paid(spent)); }]); // one payment is one thing
     }
     if (crime !== null) {
       heard.crime = at;
       if (crime !== said.crime || law !== said.law) due.push(['CrimeStat', () => { Object.assign(said, { crime, law }); ctx.you.told.crime(crime, law, at); }]);
     }
+    const long = safely('session', () => ctx.sessions.hear({ at, money, job, find: () => names.jobOf(job) }));
     const e = isTheirs(ship) && !isCopy(ship) ? safely('ship', () => shipOf(ship)) : null;
     if (e) {
       heard.ship = at;
       if (e.id !== book.get().told.shipId) due.push(['ship', () => ctx.coach.told.ship(e.id, at)]); // so one they pick to plan with stays until they fly another
     } else if (isTheirs(ship) && book.get().told.ship != null) due.push(['ship', () => { book.setTold({ ship: null, shipId: null }); }]); // that one is no longer the one they fly
+    const lost = safely('cargo', () => ctx.hold.hear({ at, shipId: e?.id ?? null, job: !!job, happened }));
+    if (lost) due.push(['cargo', lost]);
     const fresh = signs.filter((s) => !counted.has(s));
     if (fresh.length && ctx.coach.guides()) due.push(['guide', () => { for (const s of fresh) counted.add(s); steps = ctx.next.passed(fresh.flatMap((s) => STEPS[s] ?? [])); return steps.length > 0; }]);
     const is = place && JSON.stringify(place.path);
     const stood = JSON.stringify([is, ship?.landed ?? null]);
     if (stood !== stands) {
       stands = stood; // only what is new ticks a step, so one that is taken back stays open
-      if (place) due.push(['way', () => { const gone = ctx.next.see({ ...names.placeOf(place.path), landed: ship?.landed ?? null }); steps = [...steps, ...gone]; return gone.length > 0; }]);
+      const off = ship?.landed === false && e && rests?.ship === e.id ? rests : null; // their own ship has just taken off from there
+      if (ship?.landed === true && e && place) rests = { ship: e.id, place: place.path }; else if (ship?.landed === false) rests = null;
+      if (place) due.push(['way', () => { const gone = ctx.next.see({ ...names.placeOf(place.path), landed: ship?.landed ?? null, off: off && { ship: off.ship, from: names.placeOf(off.place) } }); steps = [...steps, ...gone]; return gone.length > 0; }]);
     }
+    if (long && !due.length) due.push(['session', () => { ctx.sessions.keep(); return false; }]); // nobody has to hear that time goes by
     write(due);
     if (steps.length) safely('telling', () => ctx.emit('ticked', steps));
     if (is && is !== noted && !due.length) { noted = is; noteSpot(); } // the money goes into the same file, so never both in one frame
@@ -202,10 +210,11 @@ module.exports = (ctx) => {
     const due = amount !== null && amount !== said.money ? [['money', () => noteMoney(heard.money)]] : [];
     const { told } = book.get();
     const marks = Object.entries(heard).filter(([what, at]) => told[what] != null && told[what] !== at);
+    if (safely('session', ctx.sessions.leave)) due.push(['session', () => { ctx.sessions.keep(); return false; }]);
     if (marks.length) due.push(['marks', () => { book.setTold(Object.fromEntries(marks)); }]);
     write(due);
     if (noted) { noted = null; noteSpot(); }
-    [said, heard, amount, stands] = [{}, {}, null, ''];
+    [said, heard, amount, stands, rests] = [{}, {}, null, '', null];
   }
 
   // --- The line ---
@@ -258,6 +267,7 @@ module.exports = (ctx) => {
       spot = null;
       if (settings.get().at?.by === 'game') safely('telling', () => ctx.emit('settings', settings.set({ at: null })));
       ctx.next.forget();
+      safely('saving', () => { ctx.sights.forgetGame(); ctx.sights.lay(); });
       if (beganAt(book.get())) { safely('saving', () => book.forgetPlace()); safely('telling', () => ctx.emit('book', null)); }
       tell();
     }
@@ -276,6 +286,8 @@ module.exports = (ctx) => {
     live,
     /** The money as the game says it now, or null. */
     money: () => (live() ? facts.get().money ?? null : null),
+    /** Does the ship they are in stand on its gear? Null outside of one, and when the game doesn't say. */
+    landed: () => (live() ? facts.get().ship?.landed ?? null : null),
     /** When the game last said how much money they have, and their CrimeStat. Null when it hasn't since they came into the universe. */
     moneyAt: () => heard.money ?? null, crimeAt: () => heard.crime ?? null,
     /** The place goes with the rest of what the game told. If it is still up, it says so again. */

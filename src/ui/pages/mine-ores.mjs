@@ -1,6 +1,7 @@
 // Which ore to look for: price times how often it turns up, because a price alone misleads. Quantainium pays most, but of fifty rocks only one is Quantainium.
 import { UNKNOWN, a, age, and, answer, bars, block, button, buttons, card, empty, h, howOld, inline, link, main, note, num, rough, rows, short, start, system, table, toggle, way, who, withKeys } from '../parts/index.mjs';
 import { ALL, HOW, KINDS, SCU, allOf, chart, choice, easier, filters, finds as findsIn, firstTrip, flown, goThere, noPrice, often, onOrAt, onScanner, points, rockMap, skyOf, spotName, spotOf } from './shared-mine-1.mjs';
+import { follow, overGame } from './shared-earn.mjs';
 import { counted } from './shared-mine-2.mjs';
 
 export const title = (d) => (d.how === 'plants' ? 'Which plant is worth picking?' : d.how === 'ship' ? 'Which ore is worth looking for?' : 'Which gem is worth looking for?');
@@ -9,16 +10,19 @@ const ROWS = { ship: 7, plants: 3 }; const FEW = 4; // rows after the answer, an
 const TIERS = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 const WAYS = { roc: 'roc-mining', hand: 'hand-mined-gems', plants: 'plants-for-rayari' };
 
+const OVER = { ship: 'ship-mining-rented', roc: 'roc-mining' }; // the card leads to the same rocks, as long as the page is about the star system they are in
+
 const at = (s) => s && { id: s.areaId, name: s.area, place: s.place, system: s.system, share: s.share, hot: s.hot, ...flown(s) };
 const lean = (r) => ({ key: r.key, name: r.name, share: r.share, value: r.value, explodes: !!r.volatility, gem: r.gem, hold: r.hold, full: r.full, price: r.best && { price: r.best.price, updatedAt: r.best.updatedAt, short: r.best.short, system: r.best.system }, other: r.other ?? null, spot: at((r.go?.share ?? -1) >= (r.spot?.share ?? -1) ? r.go ?? r.spot : r.spot), go: at(r.go) }); // the place that boils only where it really holds more
 
 export async function load(view) {
   const { how, system: where, asks } = await choice(view); const open = view.params.all != null; const every = view.params.all === 'every';
   const lists = await Promise.all(KINDS.map((k) => view.call('rockWorth', k, asks))); const all = Object.fromEntries(KINDS.map((k, i) => [k, lists[i].map(lean)])); const rows = all[how]; const [top] = rows;
-  const [more, known, elsewhere, learn] = await Promise.all([top ? view.call('ore', top.key, asks ? { system: asks } : {}) : null, open ? view.call('ores', { system: asks }) : [], asks && rows.some((r) => !r.price) ? view.call('rockWorth', how, '') : [], WAYS[how] ? view.call('coachWay', WAYS[how]) : null]);
+  const [on, more, known, elsewhere, learn] = await Promise.all([view.call('followed'), top ? view.call('ore', top.key, asks ? { system: asks } : {}) : null, open ? view.call('ores', { system: asks }) : [], asks && rows.some((r) => !r.price) ? view.call('rockWorth', how, '') : [], WAYS[how] ? view.call('coachWay', WAYS[how]) : null]);
   const abroad = new Map(elsewhere.map(lean).map((r) => [r.key, r])); for (const r of rows) if (!r.price) { const x = r.other ?? abroad.get(r.key)?.price; r.other = x && x.system !== asks ? { ...x, gem: abroad.get(r.key)?.gem ?? null } : null; } // who buys it in another star system, where nobody here does
   const found = more?.found.find((f) => f.areaId === top.go?.id); const near = top?.go?.system ?? asks; const groups = (more?.found ?? []).filter((f) => f.cMax > 1);
   return {
+    on: on?.kind === 'earn' && on.id === OVER[how],
     how, system: where, open, every, rows, counts: Object.fromEntries(KINDS.map((k) => [k, all[k].length])), pool: KINDS.flatMap((k) => (every || k === how ? all[k].map((r) => ({ ...r, how: k })) : [])), names: KINDS.flatMap((k) => all[k].map(({ key, name, price, share, spot }) => ({ key, name, how: k, price, share, spot }))),
     known: Object.fromEntries(known.map((o) => [o.key, { raw: o.rawPrice, rawAt: o.rawAt, number: o.signature, tier: o.tier }])), other: (!top?.price && top?.other) || null,
     top: more && { tier: more.tier, number: found?.signature ?? more.signature, group: [found?.cMin ?? 1, found?.cMax ?? 1], type: found?.type ?? null, places: found?.places ?? [], groups: groups.length ? [Math.min(...groups.map((f) => f.cMin)), Math.max(...groups.map((f) => f.cMax))] : null },
@@ -45,7 +49,8 @@ export function draw(view, d) {
   const says = () => answer({ at: 'column', over: who({ picture: mine.picture, name: top.name, sub: view.form === 'narrow' ? mine.by : more?.tier && a(`${more.tier} ${mine.one}`) }), ...(pays ? { ...pays, unit: / SCU/.test(pays.unit) ? told1(how) : pays.unit, rest: points(start(rest)) } : { words: start(rest) }), lines: [inline([go && wide && system(go.system), go && way(go), top.price && age(top.price, { look: 'full' })].filter(Boolean)), richer(), !top.price && !priceless && `${UNKNOWN.sell}${wide ? '' : ` in ${d.system}`}`, d.other && `${d.other.short} in ${d.other.system} pays ${num(d.other.price)} for 1 SCU.`] });
   const openIt = { sign: mine.sign, words: `Open ${top.name}`, go: oreAt(top.key) }; const mapped = !told && how !== 'hand' && go;
   const lead = () => (flies || mapped ? goThere(view, { go, name: go.name, places: more?.places.length <= 5 ? more.places : [go.place], system: go.system, title: top.name }, d.map) : main(openIt)); const learnIt = { sign: 'help', words: 'Which tool do I need?', go: ['mine', { way: WAYS.hand }] };
-  const beside = () => buttons([(flies || mapped) && button({ ...openIt, key: 'open' }), !told && how === 'hand' && button({ ...learnIt, key: 'tool' })]); const easy = go && easier(d.first, { place: go.place, name: go.name, system: go.system });
+  const leads = flies && OVER[how] && go.system === view.me.place.system && top.price && !top.explodes;
+  const beside = () => buttons([leads && overGame(view, d.on && !!view.settings.strip, () => follow(view, { kind: 'earn', id: OVER[how] })), (flies || mapped) && button({ ...openIt, key: 'open' }), !told && how === 'hand' && button({ ...learnIt, key: 'tool' })]); const easy = go && easier(d.first, { place: go.place, name: go.name, system: go.system });
 
   const unsold = (r) => (r.other ? `${each && r.other.gem != null ? rough(r.other.gem) : `${num(r.other.price)}${each ? ' for 1 SCU' : ''}`} in ${r.other.system}` : `${UNKNOWN.sell}${wide ? '' : ` in ${d.system}`}`);
   const rate = (r) => (priceless ? r.share : each ? r.gem : r.price?.price) ?? null; /* a bar is the number beside it */ const head = priceless ? 'how often' : each ?? refined(how); const next = all.slice(1); const room = next.slice(0, (ROWS[how] ?? FEW) - (view.guided || counted(view) ? 1 : 0)); const shown = room.length > 3 ? room.slice(0, room.length - Math.ceil(room.filter((r) => (r.go ?? r.spot)?.jumps).length / 4)) : room; /* a jump makes a row longer, so there are fewer of them */ const most = Math.max(...[top, ...shown].map((r) => rate(r) ?? 0)); const tall = view.form === 'tall';

@@ -1,4 +1,4 @@
-// The bar at the top: the eight entries, the lamp, settings, room for the three buttons of the window. Draws what it is told and keeps nothing. Owner: builder "frame".
+// The bar at the top: the nine entries, the lamp, settings, room for the three buttons of the window. Draws what it is told and keeps nothing. Owner: builder "frame".
 import { h, press, walk } from '../parts/base.mjs';
 import { sign } from '../parts/signs.mjs';
 import { AREAS } from './doors.mjs';

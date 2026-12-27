@@ -1,7 +1,7 @@
 // What is running: every timer on one line of time, a new one, and the clock of the Executive Hangar, which is set once by its five lights and counts on from there.
 import { answer, block, button, buttons, card, facts, fields, h, kept, left, main, now, picture, rows, sceneFor, ticks, tiles, timeline, when } from '../parts/index.mjs';
 import { putAway } from './shared-mine-2.mjs';
-import { fiveOf, hangarNow, newTimer, NO, noTimer, START, timerFields } from './shared-progress-2.mjs';
+import { fiveOf, hangarNow, newTimer, NO, noTimer, opening, START, timerFields } from './shared-progress-2.mjs';
 
 export const title = 'Timers';
 export const every = 30;
@@ -37,8 +37,9 @@ export function draw(view, { timers: all, hangar, beat, ends, soon }) {
       () => (params.add ? standing(view) : params.part === 'hangar' ? main(!c ? { words: 'Set the clock', sign: 'clock', go: SET } : tell || { words: 'How to get in', sign: 'goal', go: HOW }) : main(done ? { words: 'Remove it', sign: 'bin', go: remove(view, lead) } : another)),
       () => !params.add && done && button(another),
       () => marks.length > 0 && block({ title: marks.some((m) => m.at <= now()) ? 'Your timers' : 'Running', key: 'running', parts: timeline({ seconds: true, scale: view.form === 'tall' ? 3.4 : 2.4, marks }), link: params.part === 'hangar' && !params.add && another }),
+      () => params.part !== 'hangar' && opening(view, hangar), // its clock has a page of its own under Activities
     ],
-    cards: [() => lights(view, { hangar, c, told, tell, answered: params.part === 'hangar' }), () => c && card({ title: 'It opens again', key: 'next', parts: timeline({ look: 'flat', marks: hangar.next.filter((w) => w.from > c.opensAt).slice(0, 4).map((w) => ({ at: w.from, words: '' })) }) }), () => cycle(beat)],
+    cards: params.part !== 'hangar' ? [] : [() => lights(view, { c, told, tell }), () => c && card({ title: 'It opens again', key: 'next', parts: timeline({ look: 'flat', marks: hangar.next.filter((w) => w.from > c.opensAt).slice(0, 4).map((w) => ({ at: w.from, words: '' })) }) }), () => cycle(beat)],
   };
 }
 
@@ -57,13 +58,13 @@ function ofHangar(view, hangar) {
   return answer({ words: phase === 'charging' ? ['The Executive Hangar opens in ', ticks(opensAt, { over: SOON, onover: view.again })] : `The Executive Hangar is ${phase === 'open' ? 'open' : 'shut'}`, rest: phase === 'dark' ? ['All lights are out. ', ...rest] : rest });
 }
 /** How its lights look now, so that one sees at once whether the clock is right. */
-function lights(view, { hangar, c, told, tell, answered }) {
+function lights(view, { c, told, tell }) {
   const how = { sign: 'goal', words: 'How to get in', key: 'how', go: HOW }; const match = { sign: 'clock', words: 'Set the clock', key: 'set', go: SET };
   const flat = view.form === 'wide'; // the narrow side of a card there would cut off three of the five lamps
-  if (!c) return card({ title: 'Executive Hangar', size: 'l', key: 'hangar', line: answered ? WHAT : [WHAT, MATCH], parts: [!answered && buttons([match]), flat && picture({ name: 'lights', at: '40% 0%', high: 230 })], link: how, side: !flat && picture({ name: 'lights', at: '40% 20%' }) });
-  const { drawn, says } = fiveOf(c.five); const main = answered && !tell; // then the way in is the main button already
-  return card({ title: answered ? 'Its lights now' : 'Executive Hangar', size: 'm', key: 'hangar', says: answered ? null : c.words, line: answered ? WHAT : [c.rest, WHAT],
-    parts: [told ? facts([{ sign: 'check', tone: 'good', words: 'The helper tells you when it opens' }]) : !answered && tell && button(tell)], link: [!main && how, { ...match, words: 'Set it again' }].filter(Boolean), side: [drawn, h('p', says)] });
+  if (!c) return card({ title: 'Executive Hangar', size: 'l', key: 'hangar', line: WHAT, parts: flat && picture({ name: 'lights', at: '40% 0%', high: 230 }), link: how, side: !flat && picture({ name: 'lights', at: '40% 20%' }) });
+  const { drawn, says } = fiveOf(c.five); // without `tell` the way in is the main button already
+  return card({ title: 'Its lights now', size: 'm', key: 'hangar', line: WHAT,
+    parts: told && facts([{ sign: 'check', tone: 'good', words: 'The helper tells you when it opens' }]), link: [tell && how, { ...match, words: 'Set it again' }].filter(Boolean), side: [drawn, h('p', says)] });
 }
 
 /** What the lights say, for whoever stands before them the first time. */
