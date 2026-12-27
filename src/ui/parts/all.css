@@ -1,2 +1,2 @@
 /* Every parts file has its css beside it. The page grid comes last, because the distances between parts are its business and not theirs. */
-@import url("art.css"); @import url("words.css"); @import url("press.css"); @import url("rows.css"); @import url("cards.css"); @import url("numbers.css"); @import url("map.css"); @import url("ships.css"); @import url("steps.css"); @import url("page.css");
+@import url("art.css"); @import url("words.css"); @import url("press.css"); @import url("rows.css"); @import url("cards.css"); @import url("numbers.css"); @import url("map.css"); @import url("route.css"); @import url("ships.css"); @import url("steps.css"); @import url("page.css");

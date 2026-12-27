@@ -11,7 +11,7 @@ export function draw(view, d) {
   const now = view.settings.keys; const bad = taken(d); const own = Object.keys(KEYS).some((k) => now[k] !== CAME[k]);
   const rows = Object.fromEntries(Object.keys(KEYS).map((k) => [k, keyRow(view, d, k, k === 'scan' && !view.settings.hover ? { line: 'Works even while the panel is off.' } : {})]));
   const change = () => { const b = rows[bad[0] ?? 'scan'].querySelector('button'); b.focus(); b.click(); }; // the cap waits at once
-  const back = async () => { const own = { ...now }; await view.call('setSettings', { keys: CAME }); view.again(); tell(view, 'keys', 'The seven keys are as they came.', { undo: async () => { await view.call('setSettings', { keys: own }); view.again(); } }); };
+  const back = async () => { const own = { ...now }; await view.call('setSettings', { keys: CAME }); view.again(); tell(view, 'keys', 'All the keys are as they came.', { undo: async () => { await view.call('setSettings', { keys: own }); view.again(); } }); };
   return {
     ...beside(view, d, 'keys'), fill: true,
     right: [

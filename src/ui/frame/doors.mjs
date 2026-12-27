@@ -33,6 +33,7 @@ export const VIEWS = [
   { page: 'guide-answers', screen: 'guide', tab: 'answers', area: null, under: 'Answers' },
   { page: 'guide-step', screen: 'guide', area: null, under: 'Step' },
 
+  { page: 'activities-map', screen: 'activities', tab: 'map', area: 'activities', up: ['Activities', ['activities', {}]], came: true },
   { page: 'activities', screen: 'activities', tab: ['top', 'second', 'third'], area: 'activities', under: (p) => ({ second: 'Second tier', third: 'Third tier' })[p.tab] ?? 'Top tier' },
   { page: 'activities-now', screen: 'activities', area: 'activities', under: 'Something for me now' },
 

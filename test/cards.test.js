@@ -49,7 +49,7 @@ async function start(t, { line = true, placed = true, best = { key: 'agricium', 
   if (placed && !line) a.setSettings({ at: { place: 'Area 18, ArcCorp', name: 'Area 18', system: 'Stanton', by: 'you', seen: NOW } });
   if (line) { await a.gameKey(KEY); a.setSettings({ game: true }); await s.game.start(); given.say('open'); play(); }
   /** Ticks by hand until the step with this title is on the card. */
-  const to = (title) => { for (let i = 0; a.stepCard() && a.stepCard().title !== title; i++) { assert.ok(i < 12, `no step "${title}"`); a.stepDone(); } return a.stepCard(); };
+  const to = (title) => { for (let i = 0; a.stepCard() && a.stepCard().title !== title; i++) { assert.ok(i < 30, `no step "${title}"`); a.stepDone(); } return a.stepCard(); };
   return { a, s, play, to, ticked, followed, asked, has: (text) => a.stepCard().how.some((x) => x.includes(text)) };
 }
 const NAMES = Object.keys(DOING);
@@ -75,7 +75,8 @@ test('on every way each step says what, how and what comes next, in at most eigh
       const c = a.stepCard(); const name = `${id} ${c.n} ${c.title} ${JSON.stringify(how)}`; n++; assert.ok(n < 14, name);
       assert.ok(c.title && c.how.length > 0 && c.how.length <= MOST, name); assert.equal(new Set(c.how).size, c.how.length, name);
       for (const x of c.how) assert.ok(typeof x === 'string' && x && !/undefined|null|NaN|\[object/.test(x), `${name}: ${x}`);
-      const last = c.n === c.of && !c.id.includes(':first'); assert.ok(last ? !c.then || c.id.includes('away') : c.then, `${name}: what comes next`);
+      const last = c.n === c.of && (c.point?.n ?? 1) === (c.point?.of ?? 1) && !c.id.includes(':first'); assert.ok(last ? !c.then || c.id.includes('away') : c.then, `${name}: what comes next`);
+      if (id === 'hand-mined-gems' && c.point.n < c.point.of) n--; // waypoints of one step
       a.stepDone();
     }
     assert.equal(n, DOING[id].steps.length + DOING[id].steps.filter((r) => r.first).length, id);
@@ -99,7 +100,7 @@ test('mining with a ROC and by hand, and with a crew', async (t) => {
   let c = to('Fly to Daymar'); assert.equal(c.doneBy, 'landed'); assert.ok(has('Press N to put the landing gear down.')); play({ place: DAYMAR, landed: false }); assert.equal(a.stepCard().title, 'Fly to Daymar', 'still in the air'); assert.ok(has('landing gear') && !has('press R'));
   play({ landed: true }); assert.equal(a.stepCard().title, 'Find the rocks'); to('Heat, then collect'); assert.ok(has('drive out') && has('Point at the gems'));
   c = to('Sell the gems'); assert.match(c.way, /^Port Tressler/);
-  a.unfollow(); play({ place: AREA18 }); a.follow({ kind: 'earn', id: 'hand-mined-gems' }); assert.ok(has('Pyro RYT Multi-Tool: 400 aUEC, reported today.')); c = to('Heat, then collect'); assert.ok(has('press F on each crystal') && has('stay in the green')); to('Hand them in'); assert.ok(has('Lower Elevator'));
+  a.unfollow(); play({ place: AREA18 }); a.beAt({ id: 'hand-mined-gems', step: 1, n: 5 }); assert.ok(has('Pyro RYT Multi-Tool: 400 aUEC, reported today.')); to('Loose crystals'); assert.ok(has('press F on each crystal')); to('Screen by the elevator'); assert.ok(has('Lower Elevator'));
   a.unfollow(); a.follow({ kind: 'earn', id: 'crew-mining' }); to('Give friends a seat'); assert.ok(has('Make a party')); play({ place: AREA18 }); c = to('Find the rocks'); assert.match(c.way, /^Daymar/); assert.ok(has('click Daymar') && has('Hold Tab'), 'this way has no step for the flight, so both stand there');
 });
 test('salvage: the job, the wreck, the hull, the boxes, the breaking, and who buys it', async (t) => {

@@ -29,6 +29,7 @@ These work while you are in the game. You can change them under **Settings**, **
 | Ctrl + Alt + J | Turn the hover panel on or off |
 | Ctrl + Alt + R | Read your ranks, finished jobs or money off the page that is open in the game |
 | Ctrl + Alt + N | Guide me: this step is done, show the next one. On an idea what to do now: show another one |
+| Ctrl + Alt + B | Go one step back, if you pressed Done too early |
 | Ctrl + Alt + G | Guide me: show the step over the game, or hide it |
 | Ctrl + Alt + M | Move the step over the game: drag it where you want it, then press the keys again |
 
@@ -51,7 +52,7 @@ These work while you are in the window of the helper:
 | In the bar | What it answers |
 | --- | --- |
 | Home | What do I do next? The job you are on, the best trade run and the best job for you now, your timers, and what is new in this patch. After you have played: how long it was, what you earned, and what paid best for an hour. |
-| Activities | What can I do for fun? The big things such as Executive Hangars with their lights, the worm and gold runs, a good evening out, and easy fun, in three tiers, each with what it gives, whether you are ready and every step. **Something for me now** picks one. Wikelo's trades are here too. |
+| Activities | What can I do for fun? The big things such as Executive Hangars with their lights, the worm and gold runs, a good evening out, and easy fun, in three tiers, each with what it gives, whether you are ready and every step. **Map** draws the way through it: the flight there, where you accept the job, which shuttle or elevator you take, and the way out, point by point. Press the point where you are, and the map and the step over the game go on from there. **Something for me now** picks one. Wikelo's trades are here too. |
 | Sell and trade | What is this worth, and where do I sell it? **Sell what I have** finds the stops that pay most for everything on board. **Trade runs** lists every good run for your ship and your money, those inside one star system and those to another one, with profit, stock and room, and picks the best one if you like. Prices over time, and where you left your things. At a freight elevator the helper can read that by itself, see below. |
 | Jobs | Which jobs can I take, which pay most for their time, and which are one step away? **Ways to earn** has all the kinds of work, with what they bring and what they need. |
 | Mining and salvage | Where is which ore, what does the number on my scanner mean, is it better to sell raw or to refine? Where are the wrecks, and which claims pay? |
@@ -173,7 +174,7 @@ There you also choose how large its letters are, whether it shows the main thing
 - In a shop, at a terminal for cargo, in the loadout of a ship and where things are made you can point anywhere on the card of a thing, not just at its name.
 - While you walk around, the game hides the mouse. Then look straight at an item until its name shows.
 - **Run the game in borderless window mode.** In full screen mode Windows draws nothing over the game.
-- It only looks at the picture on your screen, with the text reader that is built into Windows. It never touches the game's memory or files, and never presses a key or moves the mouse for you. While the game is in front it also looks whether one of its own seven keys is down, because the game can keep those from other programs. It looks at no other key. When the helper is connected to the game, the place you are in comes from the game.
+- It only looks at the picture on your screen, with the text reader that is built into Windows. It never touches the game's memory or files, and never presses a key or moves the mouse for you. While the game is in front it also looks whether one of its own eight keys is down, because the game can keep those from other programs. It looks at no other key. When the helper is connected to the game, the place you are in comes from the game.
 - By itself it looks only while the game is in front and your mouse rests, or while the page with your ranks, the Freight Manager, a refinery terminal, a cargo kiosk or a shop for gear is open. What it sees stays on your PC, except prices that you send to UEX yourself. For a thing it recognizes it may get more facts from the sites below, as if you had opened that thing in the helper.
 - When it isn't sure about a name, it shows nothing by itself. The key always gets an answer, if only that no name was found.
 - It doesn't appear in your screenshots, streams and recordings unless you want it to. To let others see it, turn on **Show it in streams and recordings** under **Settings**, **Step over the game**, and share the whole screen, not only the window of the game.

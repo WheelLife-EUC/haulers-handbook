@@ -1,6 +1,7 @@
 // One goal: what one has to do now, how it is done, what to bring. A goal nobody has begun says first what it is.
 import { findFold } from './shared-foot.mjs';
 import { answer, block, button, buttons, card, empty, facts, h, kept, link, links, main, num, numberField, pick, picture, plural, rows, shop, small, steps, stones, texts, textField, tiles, way, wayTo } from '../parts/index.mjs';
+import { backAStep, toMap } from './shared-earn.mjs';
 import { drawn } from './shared-gear.mjs';
 import { doneOf, goalBy, headOf, isOver, isOwn, looksOf, needs, nthOf, opening, pathOf, sizeOf, sourceOf, tickOff, tooLong, wantsOf } from './shared-progress-2.mjs';
 
@@ -12,7 +13,8 @@ export async function load(view) {
   const [pack, tracks] = await Promise.all([goal?.kit?.length || goal?.pack ? view.call('packing', goal.id) : null, step?.ladder ? view.call('repTracks') : null]);
   const trades = goal?.from?.tab === 'wikelo' && step?.need != null ? await view.call('wikelo') : null; const want = trades?.find((t) => t.uuid === goal.from.id)?.wants.find((w) => w.name === step.text); // what he wants for a trade: where it comes from is said here, too
   const others = goal && isOver(goal) ? all.builtIn.filter((g) => !g.begun && !isOver(g)) : []; const near = others.filter((g) => g.level === goal.level);
-  return { goal, step, pack, others: [...near, ...others.filter((g) => !near.includes(g))].slice(0, 4), source: want ? sourceOf({ trades }, (await wantsOf(view, [want]))[0], step.need - step.have) : null, track: tracks?.find((t) => t.id === step.ladder) ?? null, hangar: goal?.clock ? all.hangar : undefined, missing: view.missing('gear') };
+  const { map, back } = goal ? await view.call('mapFor', { id: goal.id }) : {};
+  return { map, back, goal, step, pack, others: [...near, ...others.filter((g) => !near.includes(g))].slice(0, 4), source: want ? sourceOf({ trades }, (await wantsOf(view, [want]))[0], step.need - step.have) : null, track: tracks?.find((t) => t.id === step.ladder) ?? null, hangar: goal?.clock ? all.hangar : undefined, missing: view.missing('gear') };
 }
 
 const ALL = ['progress', { tab: 'goals' }];
@@ -84,7 +86,7 @@ export function draw(view, data) {
 }
 
 /** Not begun: what it is, with whom, and the button that takes it in hand. */
-function before(view, { goal, step, pack, track, missing, hangar }) {
+function before(view, { goal, step, pack, track, missing, hangar, map }) {
   const start = async () => { await view.call('startGoal', goal.id, true); await view.set({ show: null, step: null }); view.toast('It is in hand now.', { undo: () => view.call('startGoal', goal.id, false) }); };
   const all = view.params.show === 'all'; const who = goal.crew.split('. ').slice(1).join('. '); const low = view.form === 'narrow';
   const quiet = [
@@ -94,7 +96,7 @@ function before(view, { goal, step, pack, track, missing, hangar }) {
   ];
   return { scene: looksOf(goal).scene,
     head: [() => answer({ words: goal.title, rest: `${sizeOf(goal)[0].toUpperCase()}${sizeOf(goal).slice(1)}` })],
-    left: [() => main({ sign: 'goal', words: 'Start this goal', go: start }), ...(low ? [] : quiet)], foot: low ? quiet : [],
+    left: [() => main({ sign: 'goal', words: 'Start this goal', go: start }), () => map && buttons([toMap(map)]), ...(low ? [] : quiet)], foot: low ? quiet : [],
     steady: !low, cards: all ? [() => how(view, goal, step, track, headOf(goal, step)), () => everyStep(view, goal, step)] : pack && view.params.show === 'pack' ? [() => packs(view, goal, pack, missing)] : [
       () => card({ title: 'What it is', size: 'l', line: goal.summary, facts: [who && { sign: 'people', words: who }, { sign: 'pin', words: goal.where }].filter(Boolean), parts: block({ title: 'What you get', level: 3, parts: texts(goal.rewards, { kind: 'dots' }) }), side: picture({ name: looksOf(goal).photo, dim: true }) }),
       () => goal.warnings.length > 0 && card({ title: 'Know this first', key: 'warnings', parts: facts(warned(goal.warnings)) }), // never folded away: a press on Start comes after it
@@ -114,7 +116,7 @@ const startOver = (view, goal) => ({ sign: 'undo', words: 'Start over', key: 'st
 const ends = (view, goal, came = true) => (isOwn(goal) ? [came && origin(goal), { sign: 'bin', words: 'Delete this goal', key: 'delete', go: async () => { await view.call('removeGoal', goal.id); view.go(ALL); view.toast(`"${goal.title}" was deleted.`, { undo: () => view.call('addGoal', goal) }); } }] : [{ sign: 'info', words: 'About this goal', key: 'about', go: about(goal) }]).filter(Boolean);
 
 /** In hand: the step that is next, how it is done, what comes after it. */
-function inHand(view, { goal, step, pack, track, hangar, missing, source }) {
+function inHand(view, { goal, step, pack, track, hangar, missing, source, map, back }) {
   const own = isOwn(goal); const at = goal.steps.indexOf(step); const { show } = view.params; const later = goal.steps.slice(at + 1).filter((s) => !s.done);
   const counts = own && step.need != null; const pieces = counts && !step.unit; const door = counts && !track ? null : helps(step); const set = async (n) => { await view.call('count', goal.id, step.id, n); if (n >= step.need) { view.set({ step: null }); view.toast('Step ticked off.', { undo: () => view.call('count', goal.id, step.id, step.have) }); } };
   const tick = async () => { await tickOff(view, goal, step); if (view.params.step) view.set({ step: null }); };
@@ -135,6 +137,7 @@ function inHand(view, { goal, step, pack, track, hangar, missing, source }) {
     left: [
       () => (step.done ? main({ ...(goal.next ? { sign: 'arrow', words: `Go on with step ${num(goal.steps.indexOf(goal.next) + 1)}` } : { sign: 'left', words: 'Back to the goal' }), key: 'done', go: () => view.set({ step: null }) }) : door ? main(door) : main({ sign: 'check', key: 'done', ...press })),
       () => (step.done ? !(step.follows && !step.more) && buttons([{ sign: 'undo', words: 'Open it again', go: () => tickOff(view, goal, step, false) }]) : door && buttons([{ sign: 'check', key: 'done', ...press }])),
+      () => buttons([toMap(map), !step.done && backAStep(view, back, goal.id)].filter(Boolean)),
       () => own && origin(goal) && buttons([origin(goal)]),
       () => counts && numberField({ words: 'I have', value: step.have, unit: `of ${num(step.need)}${step.unit ? ` ${step.unit}` : ''}`, max: step.need, whole: step.unit !== 'SCU', step: step.unit === 'SCU' ? 0.01 : 1, key: 'have', onvalue: set }),
       () => skipped && link({ sign: 'half', words: `Step ${num(goal.steps.indexOf(skipped) + 1)} is optional`, key: 'optional', go: () => view.set({ step: skipped.id }) }),

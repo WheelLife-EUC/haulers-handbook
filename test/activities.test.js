@@ -27,7 +27,7 @@ test('each row has a name, a danger, its page and a way over the game, and says 
 test('the gold run is the tips of Bit Zeros, with what the list asks for them', { skip }, async (t) => {
   const { rows, gold } = (await open(t)).activities({ tier: 'top' }); assert.ok(rows.every((r) => r.tier === 'top')); const heist = rows.find((r) => r.id === 'gold-run');
   assert.deepEqual(heist.jobs.map((j) => [j.title, j.cost]).sort((a, b) => a[1] - b[1]), [['Easy Pickings', 13500], ['Goods for the Getting', 33000], ['XenoThreat = GoodLoot', 43000]]);
-  assert.equal(heist.follow.kind, 'job'); assert.equal(heist.minutes, null); assert.ok(gold === null || gold.oldest > 0);
+  assert.deepEqual(heist.follow, { kind: 'earn', id: 'gold-run' }); assert.equal(heist.minutes, null); assert.ok(gold === null || gold.oldest > 0);
 });
 
 const row = (id, more = {}) => ({ id, tier: 'third', state: 'yes', alone: true, risk: 2, minutes: [30, 30], ...more });

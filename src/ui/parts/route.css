@@ -1,0 +1,11 @@
+/* route.mjs: the drawn way through one step */
+.trail { position: relative; height: var(--tall, 214px); } .trail > .plan { position: absolute; inset: 0; }
+.plan > svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; } .plan > svg > path { fill: none; stroke: var(--ring); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; } .plan > svg > .went { stroke: var(--blue); stroke-dasharray: none; }
+.trail .area { position: absolute; height: 200px; padding: 8px 12px; font-size: 14px; line-height: 18px; color: var(--quiet); background: color-mix(in srgb, var(--box) 82%, transparent); border: 1px solid var(--line); border-radius: 4px; }
+.trail ol { list-style: none; margin: 0; padding: 0; } .trail li { position: absolute; display: grid; justify-items: center; gap: 4px; padding: 0 10px; text-align: center; font-size: 16px; line-height: 20px; }
+.trail li b { font-weight: 600; margin-top: 6px; } 
+.trail li b .icon { display: inline-block; vertical-align: -3px; margin-right: 5px; } .trail li small { font-size: 14px; line-height: 18px; color: var(--mark); }
+.trail .stop { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ring); background: var(--ground); color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; }
+.trail button.stop:hover { background: var(--hover); border-color: var(--ink); } .trail button.stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.trail li.unsure .stop { border-style: dashed; } .trail li.done .stop { border-color: var(--track); } .trail li.done b { color: var(--quiet); font-weight: 400; } .trail li.now .stop { background: var(--blue); border-color: var(--blue); color: var(--ground); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 30%, transparent); }
+.trail .by { position: absolute; display: grid; justify-items: center; transform: translate(-50%, -14px); font-size: 14px; line-height: 16px; color: var(--quiet); } .trail .by i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--deep); } .trail .by small { font-size: 14px; white-space: nowrap; }

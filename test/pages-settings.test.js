@@ -23,7 +23,7 @@ async function open(address, { who = 'sample', game = 'off', lists = 'here', gui
 
 const PAGES = ['settings', ...['panel', 'step', 'game', 'keys', 'window', 'data', 'share', 'saved'].map((tab) => `settings?tab=${tab}`)];
 const SECRET = 'made-up violet harbor'; // no real one, and it goes nowhere
-const KEYS = { scan: true, hover: true, window: true, page: true, step: true, strip: true, move: true };
+const KEYS = { scan: true, hover: true, window: true, page: true, step: true, back: true, strip: true, move: true };
 /** hoverStatus() with something else in it than all is well. */
 const panel = (more = {}) => ({ hoverStatus: () => ({ state: 'watching', message: '', on: true, last: null, seen: [], ...more, keys: { ...KEYS, ...more.keys } }) });
 /** The lists of the service with something else on some of them. */
@@ -215,9 +215,9 @@ test('arrows and the signs of the number pad are saved as Electron calls them', 
 });
 test('two rows never have the same keys', { skip }, async () => {
   const page = await open('settings?tab=keys'); const keys = async () => Object.values((await page.api.boot()).settings.keys);
-  page.reach('Change the keys: Show the panel now, for what you point at or look at'); await page.key('Enter'); await page.key('j', { code: 'KeyJ', ctrlKey: true, altKey: true }); const { settings } = await page.api.boot(); assert.equal(settings.keys.scan, 'Control+Alt+J'); assert.equal(settings.keys.hover, 'Control+Alt+K'); assert.equal(new Set(await keys()).size, 7);
+  page.reach('Change the keys: Show the panel now, for what you point at or look at'); await page.key('Enter'); await page.key('j', { code: 'KeyJ', ctrlKey: true, altKey: true }); const { settings } = await page.api.boot(); assert.equal(settings.keys.scan, 'Control+Alt+J'); assert.equal(settings.keys.hover, 'Control+Alt+K'); assert.equal(new Set(await keys()).size, 8);
   assert.equal(page.said, '"Turn the panel on or off" had these keys. It has Ctrl + Alt + K now.');
-  await page.press('Back to the keys it came with'); assert.equal(page.said, 'The seven keys are as they came.'); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+K'); assert.ok(!page.presses.includes('Back to the keys it came with')); await page.note.undo(); await page.settled(); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+J');
+  await page.press('Back to the keys it came with'); assert.equal(page.said, 'All the keys are as they came.'); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+K'); assert.ok(!page.presses.includes('Back to the keys it came with')); await page.note.undo(); await page.settled(); assert.equal((await page.api.boot()).settings.keys.scan, 'Control+Alt+J');
 });
 test('the key that does not work is the one that waits', { skip }, async () => {
   const page = await open('settings?tab=keys', { answers: panel({ keys: { window: false } }) }); assert.equal(page.big, "Ctrl + Alt + H doesn't work"); assert.match(page.text, /Bring this window to the front, or put it away again taken/); await page.press('Pick another key'); assert.match(page.focus, /Bring this window to the front/); assert.match(page.root.querySelector('[data-key="key window"]').closest('.key-field').textContent, /Press the keys…/);

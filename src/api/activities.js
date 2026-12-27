@@ -3,6 +3,7 @@
 const { ACTIVITIES, TIERS, RULE, suits, inTime } = require('../data/activities');
 const { RISKS } = require('../data/coach');
 const { titleFor } = require('../data/missions');
+const { routeOf } = require('../data/routes');
 const { options } = require('./shape');
 
 const DAY = 86400000;
@@ -58,7 +59,8 @@ module.exports = (ctx) => {
       return {
         id: a.id, tier: a.tier, goal: goal?.id ?? null, way: way?.id ?? null, job: job?.uuid ?? null, name: a.name ?? goal?.title ?? way?.name ?? job?.title ?? null, does: a.does, gives: a.gives, only: a.only ?? null,
         alone: a.alone, people: goal?.crew ?? null, crew: way?.crew ?? null, minutes: minutes || null, time: a.time ?? null, stop: !!a.stop, fresh: !!a.fresh, risk, riskName: RISKS[risk - 1], pays: way?.pays ?? (a.minutes === 'job' && job ? paid(job.uuid) : null), kind: way?.kind ?? null,
-        state: goal && isDone(goal) ? 'done' : !goal && !way && lost ? (jobs ? 'gone' : 'coming') : missing.length ? 'no' : asks.length || (a.jobs && !jobs) ? 'ask' : 'yes', missing, asks, begun: !!goal?.begun, jobs: a.goal ? [] : (jobs ?? []).map(({ uuid, title, cost }) => ({ uuid, title, cost })),
+        state: goal && isDone(goal) ? 'done' : ((!goal && !way) || a.needsJob) && lost ? (jobs ? 'gone' : 'coming') : missing.length ? 'no' : asks.length || (a.jobs && !jobs) ? 'ask' : 'yes', missing, asks, begun: !!goal?.begun, jobs: a.goal && !a.needsJob ? [] : (jobs ?? []).map(({ uuid, title, cost }) => ({ uuid, title, cost })),
+        map: routeOf(goal?.id, way?.id) ? goal?.id ?? way.id : null,
         go: goal ? { screen: 'progress', params: { tab: 'goal', id: goal.id } } : way ? { screen: 'coach', params: { tab: 'money', id: way.id } } : job && { screen: 'jobs', params: { tab: 'job', id: job.uuid } },
         follow: goal || way ? { kind: 'earn', id: goal?.id ?? way.id } : job && { kind: 'job', id: job.uuid },
       };

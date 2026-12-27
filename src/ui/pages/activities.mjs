@@ -1,6 +1,6 @@
 // One tier of things to do: each with what one does, what it gives, with whom, how long, how dangerous it is and whether one is ready. A press opens its page with every step. The top tier has the lights of the Executive Hangar and the gold beside it.
 import { answer, block, card, facts, howOld, main, num, rows, short } from '../parts/index.mjs';
-import { follow } from './shared-earn.mjs';
+import { follow, toMap } from './shared-earn.mjs';
 import { gives, howLong, over, people, quiet, ready, toPage } from './shared-activities.mjs';
 import { opening } from './shared-progress-2.mjs';
 
@@ -18,7 +18,7 @@ const upper = (text) => text[0].toUpperCase() + text.slice(1);
 const size = (a) => `${upper([people(a), howLong(a), a.riskName.toLowerCase()].filter(Boolean).join(', '))}.`;
 function row(view, a, on) {
   const is = ready(a, view); const { words, go, pressed } = over(view, a, on, follow);
-  return { id: a.id, name: a.name, sign: is.sign, line: [a.does, gives(a), size(a), is.words].filter(Boolean), go: toPage(a), button: a.follow && a.state !== 'done' ? { kind: 'small', sign: 'over', words: pressed ? 'Is shown' : 'Show', ear: `${words}: ${a.name}`, hint: words, pressed, key: `over ${a.id}`, go } : null };
+  return { id: a.id, name: a.name, sign: is.sign, line: [a.does, gives(a), size(a), is.words].filter(Boolean), go: toPage(a), button: a.map ? toMap(a.map, { small: true, name: a.name }) : a.follow && a.state !== 'done' ? { kind: 'small', sign: 'over', words: pressed ? 'Is shown' : 'Show', ear: `${words}: ${a.name}`, hint: words, pressed, key: `over ${a.id}`, go } : null };
 }
 
 /** The gold: the jobs in which one takes it off a locked ship, and the run that trades in it. What nobody can vouch for in 5.0 is said. */
@@ -35,7 +35,7 @@ export function draw(view, d) {
   const more = top ? [() => gold(view, d), () => opening(view, d.hangar)] : [];
   return {
     scene: { top: 'lights', second: 'cave', third: 'gate' }[tier.id], long: true,
-    about: { about: 'the tiers', title: 'What makes a tier', lines: [d.rule, 'A press on a name opens its page with every step. "Show" puts the next step over the game.', 'Where no time stands, nobody has said how long it takes.', 'How dangerous something is: for ways to earn as their page says, for the rest by what its goal warns of.'] },
+    about: { about: 'the tiers', title: 'What makes a tier', lines: [d.rule, 'A press on a name opens its page with every step. "Map" draws the way there, point by point.', 'Where no time stands, nobody has said how long it takes.', 'How dangerous something is: for ways to earn as their page says, for the rest by what its goal warns of.'] },
     head: [() => answer({ words: tier.head, rest: tier.says })],
     left: [() => main({ words: 'Pick one for me', sign: 'star', go: ['activities', { tier: tier.id }] }), ...(narrow ? [] : more)],
     right: [() => card({ title: open ? `You can start ${num(open)} of ${num(all.length)} now` : 'Each of them needs something first', key: 'tier', parts: rows({ about: tier.name, key: `tier ${tier.id}`, rows: all.map((a) => row(view, a, on)) }) })],

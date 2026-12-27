@@ -30,7 +30,7 @@ export function draw(view, d) {
         toggle({ words: 'Show it in streams and recordings', on: s.inStream, onturn: (inStream) => save({ inStream }) }),
         view.speaks !== false && toggle({ words: 'Read each new step aloud', on: s.speak, onturn: (speak) => save({ speak }) }),
         toggle({ words: 'Show help over the game when I am down', on: s.showHelp, onturn: (showHelp) => save({ showHelp }) }),
-        h('div', keyRow(view, d, 'step', { words: 'Tick off the step' }), keyRow(view, d, 'strip', { words: 'Show or hide the step' }), keyRow(view, d, 'move', { words: 'Move the step' })),
+        h('div', keyRow(view, d, 'step', { words: 'Tick off the step' }), keyRow(view, d, 'back', { words: 'Go one step back' }), keyRow(view, d, 'strip', { words: 'Show or hide the step' }), keyRow(view, d, 'move', { words: 'Move the step' })),
       ] }),
       () => note({ sign: 'window', words: 'Run the game in borderless window mode, or Windows draws nothing over it. For a stream, share your whole screen: the window of the game alone doesn\'t have the step in it.' }),
     ],

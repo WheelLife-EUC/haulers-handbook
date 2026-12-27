@@ -1,13 +1,13 @@
 // How exactly do I do it? One way to earn: its steps with the place of the first one, and at the left what can go wrong, what it takes and where it leads, each on the same card.
 import { answer, block, buttons, card, counter, empty, facts, fold, h, howOld, kept, link, links, main, note, now as today, num, OPEN_JOB, rows, short, steps, texts, tiles, toggle, wayTo } from '../parts/index.mjs';
-import { check, count, danger, follow as put, ground, inLine, lacking, once, overGame, picked, sketches, source, speaks, unsaid, untold, wayGo, worth } from './shared-earn.mjs';
+import { backAStep, check, count, danger, follow as put, ground, inLine, lacking, once, overGame, picked, sketches, source, speaks, toMap, unsaid, untold, wayGo, worth } from './shared-earn.mjs';
 import { doubt, sketch } from './shared-guide.mjs';
 import { sourcesOf } from './shared-help.mjs';
 
 export const title = ({ way }) => way?.name ?? 'How do I do it?';
 export async function load(view) {
-  const id = view.params.way; const [way, on, goals] = await Promise.all([view.call('coachWay', id, picked(view.params)), view.followed(), view.call('goals')]);
-  return { way, goal: goals.own.find((g) => g.from?.tab === 'money' && g.from.id === id && g.next)?.id ?? null, on: on?.kind === 'earn' && on.id === id ? { n: on.n, of: on.of, done: on.steps.filter((s) => s.done).map((s) => s.n) } : null };
+  const id = view.params.way; const [{ map }, way, on, goals] = await Promise.all([view.call('mapFor', { id }), view.call('coachWay', id, picked(view.params)), view.followed(), view.call('goals')]);
+  return { map, way, goal: goals.own.find((g) => g.from?.tab === 'money' && g.from.id === id && g.next)?.id ?? null, on: on?.kind === 'earn' && on.id === id ? { n: on.n, of: on.of, done: on.steps.filter((s) => s.done).map((s) => s.n), back: on.back } : null };
 }
 
 const ALL = ['jobs', { tab: 'ways' }]; const RUNS = { words: 'Open Trade runs', go: ['sell', { tab: 'runs' }] };
@@ -18,7 +18,7 @@ const CAN = { yes: ['check', 'you can take it'], likely: ['half', 'most likely']
 /** Jobs, and the versions of one, as they fit here and now: first those that are not done and open to them, of these the ones in the star system they are in, then what they can take for sure, then the best paid. */
 const bestFirst = (list, here) => { const order = Object.keys(CAN); const by = (j) => [j.did || j.can === 'no', here && !j.systems.includes(here), order.indexOf(j.can), -j.pay].map(Number); return [...list].sort((x, y) => { const [p, q] = [by(x), by(y)]; const i = p.findIndex((v, k) => v !== q[k]); return i < 0 ? 0 : p[i] - q[i]; }); };
 
-export function draw(view, { way: w, on, goal }) {
+export function draw(view, { way: w, on, goal, map }) {
   if (!w) return { scene: 'space', head: [() => empty({ at: 'page', words: 'This way is no longer in the guide', main: main({ words: 'All ways', go: ALL }) })] };
   const ended = kept('ended', null); if (ended.value && !on) return over(view, w, ended);
   const form = view.form; const narrow = form === 'narrow'; const { need } = w; const own = w.yours?.steps ?? []; const names = new Set(w.jobs.map((j) => j.title)); const unsure = unsaid(w, view); const here = view.me.place?.system ?? null;
@@ -70,7 +70,7 @@ export function draw(view, { way: w, on, goal }) {
   const views = [['steps', 'Steps', null, w.steps.length], ...more]; const lit = on || (view.guided && w.open); const step = on && forStep();
   // The steps are what this page is for, so all of them stand there. Only where they would be too much to read, in the one column of a small window, the last ones fold. With Guide me on every step of a way one can begin stays open.
   const sum = (list) => list.reduce((a, b) => a + b, 0); const drawn = form === 'tall' || (!narrow && w.steps.length < 7); const draws = drawn ? sketches(w) : []; const long = w.steps.map((text, i) => count(i + 1, own.includes(i + 1) && w.yours.text, text, draws[i]?.keys)); const named = views.map(([, name, , n]) => count(name, n));
-  const room = (narrow ? 163 : 213) - (view.guided && 6) - count('Ways to earn', by, w.name, worth(w, view), says.map((x) => x.words), lead.words, !isOver && 'Show it over the game', 'Add to goals', on && ['Now', step?.words]) - [0, 25, 30][Object.keys(asks).length] - sum(narrow ? named : named.slice(0, 4)); // of a list the first four rows count
+  const room = (narrow ? 163 : 213) - (view.guided && 6) - count('Ways to earn', by, w.name, worth(w, view), says.map((x) => x.words), lead.words, !isOver && 'Show it over the game', 'Add to goals', map && 'Map', on && 'Back a step', on && ['Now', step?.words]) - [0, 25, 30][Object.keys(asks).length] - sum(narrow ? named : named.slice(0, 4)); // of a list the first four rows count
   let n = long.length; if (!(view.guided && w.open)) while (n > 5 && sum(long.slice(0, n)) + (n < long.length && 3) > room) n = n === long.length ? Math.max(5, n - 2) : n - 1; // one alone is never put away
   const later = n < long.length ? Math.max(2, n - now - (lit ? 1 : 0)) : undefined; // counted from the step that is next
 
@@ -85,7 +85,7 @@ export function draw(view, { way: w, on, goal }) {
     head: [() => answer({ by: by && [by], words: w.name, rest: worth(w, view) }), () => facts(says, { across: inLine(says) })],
     left: [
       () => main(lead),
-      () => buttons([!isOver && overGame(view, shown, () => follow(view, w)), narrow && keep]),
+      () => buttons([toMap(map), on && backAStep(view, on.back), !isOver && overGame(view, shown, () => follow(view, w)), narrow && keep]),
       () => !narrow && link(keep),
       () => view.need(asks),
       () => !narrow && list(),

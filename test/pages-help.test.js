@@ -156,7 +156,7 @@ test('in the narrow window the 27 groups stand behind one button, not before the
   const page = await open('help?tab=keys&now=all'); await page.turn('narrow'); assert.equal(page.root.querySelector('[data-key="groups"]'), null); await page.press('Everything'); assert.match(page.small, /Everything 317.*Flying 26/); await page.press('Flying', { inside: page.root.ownerDocument.querySelector('.pop:popover-open') }); assert.equal(page.view.params.group, 'Flying'); assert.equal(page.data.sets[0].rows.length, 26);
 });
 test('the keys of the helper are the ones that are set, not the ones it came with', { skip }, async () => {
-  const page = await open('help?tab=keys&now=helper'); const { keys } = page.view.settings; assert.match(page.big, /^Ctrl \+ Alt \+ K shows what you point at/); assert.equal(page.main, 'Pick other keys'); await page.press('Pick other keys'); assert.deepEqual(page.went, { screen: 'settings', tab: 'keys' }); assert.equal(page.rows('helper').length, 7);
+  const page = await open('help?tab=keys&now=helper'); const { keys } = page.view.settings; assert.match(page.big, /^Ctrl \+ Alt \+ K shows what you point at/); assert.equal(page.main, 'Pick other keys'); await page.press('Pick other keys'); assert.deepEqual(page.went, { screen: 'settings', tab: 'keys' }); assert.equal(page.rows('helper').length, 8);
   const own = await open('help?tab=keys&now=helper', { settings: { keys: { ...keys, scan: 'F6', strip: 'Alt+F7' } } }); assert.match(own.big, /^F6 shows/); assert.match(own.part('While you are in the game'), /Alt \+ F7/); assert.doesNotMatch(own.text, /Alt \+ K/);
 });
 test('the keys in this window are the ones the window listens to', { skip }, async () => {

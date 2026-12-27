@@ -115,10 +115,10 @@ export function shown(view, d, least = 0) {
 /** The keys in the order they stand in, and what each does. */
 export const KEYS = {
   scan: 'Show the panel now, for what you point at or look at', hover: 'Turn the panel on or off', window: 'Bring this window to the front, or put it away again',
-  page: 'Read ranks, finished jobs and money off the page open in the game', step: 'Tick off the step of Guide me', strip: 'Show that step over the game, or hide it', move: 'Move that step to another place',
+  page: 'Read ranks, finished jobs and money off the page open in the game', step: 'Tick off the step you are at', back: 'Go one step back', strip: 'Show that step over the game, or hide it', move: 'Move that step to another place',
 };
 /** The keys the helper comes with, as in src/settings.js. */
-export const CAME = { scan: 'Control+Alt+K', hover: 'Control+Alt+J', window: 'Control+Alt+H', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G', move: 'Control+Alt+M' };
+export const CAME = { scan: 'Control+Alt+K', hover: 'Control+Alt+J', window: 'Control+Alt+H', page: 'Control+Alt+R', step: 'Control+Alt+N', back: 'Control+Alt+B', strip: 'Control+Alt+G', move: 'Control+Alt+M' };
 export const taken = ({ hover }) => Object.keys(KEYS).filter((k) => hover.keys[k] === false);
 /** One key with "Change". While it waits the helper lets go of its own keys, or they would never arrive here. Keys that another row has change places with these, or one of the two would stop working. */
 export function keyRow(view, d, name, more = {}) {

@@ -497,6 +497,13 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     step: () => (guides() ? stepNow(where(), { home: cityNow(player().home), homes: homes(), help, goOf }) : null),
     /** `what` is done, skip or undo. Whoever calls this tells the others. */
     mark: (id, what) => setStep(id, what),
+    /** The step that one step back opens again, { id, title }: the one ticked last, or the last one that stands before this one. */
+    before() {
+      const p = where();
+      const at = p.steps.findIndex((x) => x.step.id === standsAt(p));
+      const x = p.steps.slice(0, at < 0 ? p.steps.length : at).findLast((y) => !y.open)?.step;
+      return lastStep(p) ?? (x ? { id: x.id, title: x.title } : null);
+    },
     /** The things of a packing list, as its text has them. */
     pack: (id) => kits.find((k) => k.id === id)?.items ?? [],
     /** A way to earn by its id: what it is called, of which kind it is, and its steps. */

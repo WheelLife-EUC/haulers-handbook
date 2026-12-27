@@ -18,6 +18,11 @@ export async function follow(view, what) {
 /** The button for it, and once it stands there the same button says so. A second press of the same hand must not stop what the first one began. */
 export const overGame = (view, shown, go, key = 'over the game') => ({ sign: 'over', key, words: shown ? 'Shown over the game' : 'Show it over the game', pressed: shown, go: shown ? () => view.toast('Your next step stands over the game while it runs.') : go });
 
+/** The way through it, drawn point by point: the button to its map, where there is one. */
+export const toMap = (id, { small = false, name = null } = {}) => id && { sign: 'map', key: `map ${id}`, words: 'Map', ear: `Map of the way${name ? `: ${name}` : ''}`, ...(small && { kind: 'small' }), go: ['activities', { tab: 'map', id }] };
+/** One step back, for whoever pressed Done too early. `title` is what it opens again, `goal` names one that is not followed. */
+export const backAStep = (view, title, goal = null) => title && { sign: 'undo', key: 'back a step', words: 'Back a step', hint: `Back to: ${title}`, go: async () => { const to = await view.call('stepBack', goal ? { goal } : {}); view.toast(to ? `Back at: ${to.title}.` : 'This is where it begins.'); } };
+
 /** "~86,250 to 103,500", with the sign for what the helper worked out. */
 export const pay = (p) => `${p.about ? '~' : ''}${p.low === p.high ? num(p.low) : `${num(p.low)} to ${num(p.high)}`}`;
 /** What it pays, for how long. */

@@ -457,6 +457,40 @@ const BUILT_IN = [
     ],
     sources: [wiki('Klescher Rehabilitation Facility (Aberdeen)', 'September 2026', 'Klescher Rehabilitation Facility'), PATCH_50, GAME_DATA],
   },
+
+  // GOLD RUN. Sure of the ranks, the prices of the tips, the ship and the console: 5.0 files. The way through the base, the turrets and that the cargo is gold come from guides from before 5.0.
+  {
+    id: 'gold-run', level: 'Endgame', kind: 'Combat', title: 'Rob a ship full of cargo (gold run)',
+    summary: 'Buy a tip from Bit Zeros, fight your way into an asteroid base and take a locked-up ship with all of its cargo.', where: 'An asteroid base in Pyro. The tip gives you the place', crew: 'Solo or small group',
+    rewards: ['The whole cargo of the ship. By player guides it is gold in Goods for the Getting', 'The ship itself to fly it out, a MISC Freelancer in the 5.0 game data'], bring: ['Armor, two guns, ammo and healing for a fight on foot', 'A suit and helmet that hold air. You float to the entrance', 'A tractor beam, if you want to move the cargo into your own ship', 'Money for the tip: 13,500, 33,000 or 43,000 aUEC'],
+    warnings: ['The tip pays nothing by itself. You only earn what you carry out and sell.', 'The base has turrets, and enemy fighters may wait around it.', 'The way through the base and the terminal that opens the hangar come from guides from before 5.0 or without a version. The game\'s own job text says the same in short: up by elevator, then a console in the hangar.', 'In 4.1 the stolen ship could vanish during a quantum jump, with all of its cargo. No source says whether that still happens in 5.0.', 'That the cargo is gold comes from guides from before 5.0 or without a version. The 5.0 game data does not name the cargo.', 'Pyro has no police, so other players can attack you on the way out.'],
+    steps: [
+      step('rank', 'Get to Jr. Contractor with Citizens For Prosperity or the Headhunters. The tips ask for that.', { tips: ['Going by the 5.0 game data, Easy Pickings needs Jr. Contractor, Goods for the Getting Sr. Contractor and XenoThreat = GoodLoot Head Contractor.', 'One of the two factions is enough. Each has its own copy of every tip.'] }),
+      step('tip', 'Buy a tip from Bit Zeros in the Contracts app: Easy Pickings, Goods for the Getting or XenoThreat = GoodLoot.', { tips: ['They cost 13,500, 33,000 and 43,000 aUEC.', 'Easy Pickings is the cheapest and asks for the lowest rank. Start with it.', 'Sources disagree on whether the tip can be shared. Try Share before a friend buys their own.', 'Going by the game data you can take the same one again after giving it up, but not after failing it.'] }),
+      step('base', 'Fly to the asteroid base and park nearby, out of reach of its turrets.', { tips: ['Shoot down enemy fighters first if there are any.', 'Note where you left your ship. You may need it to move the cargo.'] }),
+      step('inside', 'Float to the main entrance and fight your way through the base.', { tips: ['The 5.0 game data gives 13 as the number of enemies, but lists more groups than that. A sniper and a Juggernaut, an enemy in very heavy armor, are among them.', 'Search the bodies for ammo and MedPens.'] }),
+      step('hangar', 'Take the elevator to the locked hangar and lift the lockdown at the console.', { tips: ['The hangar can only be reached by elevator, not from outside.', 'An older guide says it is the ship terminal near the hangar\'s elevators.'] }),
+      step('leave', 'Get the cargo out: fly the ship away, or move the boxes into your own.', { tips: ['Moving the boxes takes longer, but it is safer if the old fault with the vanishing ship is still there.', 'Leave soon. Other players may come by.'] }),
+      step('sell', 'Sell the cargo where stolen goods are taken.', { tips: ['One guide sells the gold at Rat\'s Nest in Pyro, and bigger loads in the big cities of Stanton.', 'Each shop takes only a limited amount at a time.', 'If a shop won\'t take it, look for one marked No Questions Asked.'] }),
+    ],
+    sources: [{ label: 'Star Citizen Wiki game data: Easy Pickings', url: 'https://api.star-citizen.wiki/missions/easy-pickings-5', note: 'for patch 5.0' }, { label: 'Star Citizen Wiki game data: Goods for the Getting', url: 'https://api.star-citizen.wiki/missions/goods-for-the-getting-2', note: 'for patch 5.0' }, { label: 'Star Citizen Wiki game data: XenoThreat = GoodLoot', url: 'https://api.star-citizen.wiki/missions/xenothreat-goodloot-5', note: 'for patch 5.0' }, { label: 'Star Citizen Wiki: Bit Zeros, seen only as an excerpt in search results', url: 'https://starcitizen.tools/Bit_Zeros', note: 'for patch 4.1' }],
+  },
+  // DISTRIBUTION CENTERS. The jobs, their parts of the building and how long they take: 5.0 files. No source describes the way from the lobby to each part.
+  {
+    id: 'distribution-centers', level: 'Getting ahead', kind: 'Combat', title: 'Clear a distribution center',
+    summary: 'Outlaws have broken into a giant warehouse. Eckhart Security pays you to clear the part they hold.', where: 'Stanton: big warehouses on Hurston and microTech', crew: '1 to 4. The first jobs work alone, bring friends for the bounty with support forces',
+    rewards: ['The pay of the job, more for the harder ones', 'Points with Eckhart Security', 'What you take from the bodies'], bring: ['Armor and a helmet', 'Two guns, or one with lots of ammo', 'MedPens'],
+    warnings: ['Do not hurt the security guards. That makes you wanted.', 'These buildings are giant, and nobody has described the way from the lobby to each part. Follow the marker of the job.'],
+    steps: [
+      step('take', 'Take Expel Outlaws or a bounty from Eckhart Security.', { tips: ['Expel Outlaws is the simplest: clear one part of the building. Some of these jobs are open to a Security Trainee, the first rank.', 'The job names the place and the part: Lobby, Storehouse, Inventory Center, Security Compound or Exterior Zone 2.', 'Take the job before you fly near. Most of these centers keep strangers out.'] }),
+      step('land', 'Fly to the center and land there.', { tips: ['The job normally calls off the guards and turrets. Some players were shot at all the same.', 'If turrets shoot at you, turn away and land farther off, behind a hill.'] }),
+      step('lobby', 'Go inside to the lobby. The ways to the other parts start there.', { tips: ['In a Lobby job the enemies are right here. Have your gun ready before the door.', 'Is your job in Exterior Zone 2 or the Security Compound? Follow its marker. It may not lead through the lobby.'] }),
+      step('area', 'Follow the marker to the part of the building your job names.', { tips: ['Don\'t clear the whole building. Only the part in your job counts.', 'It is easy to get lost in here. Remember the way back to the lobby.'] }),
+      step('clear', 'Beat the outlaws there until the job is done.', { tips: ['In a High-Risk Bounty the target sends others first. Beat them and he comes out.', 'Security guards are not your enemies. Hurting one makes you wanted.', 'Going by the game files a job takes about 12 to 20 minutes.'] }),
+      step('leave', 'Take your loot, go back to your ship and leave.', { tips: ['You are paid when the job is done. You don\'t hand anything in.'] }),
+    ],
+    sources: [{ label: 'Star Citizen Wiki: Distribution center', url: 'https://starcitizen.tools/Distribution_center', note: 'no date' }, { label: 'Player reports on the official forum', url: 'https://robertsspaceindustries.com/spectrum/community/SC/forum/3/thread/distribution-center-i-don-t-know-what-i-m-doing', note: 'no date' }, { label: 'Star Citizen Wiki, game data for contracts', url: 'https://api.star-citizen.wiki', note: 'no date' }],
+  },
 ];
 
 /** The goal that gives a thing, by the name of the thing in the lists: { id, title }, or null. */

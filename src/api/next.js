@@ -11,6 +11,7 @@ const { keyOf, headlineOf, LED } = require('../data/travel');
 const { wayOfJob } = require('../data/inside');
 const { saidOf, drawnOf, showHow } = require('../data/showhow');
 const { wayWords } = require('../data/steps');
+const { routeOf, pointsOf, reached, acceptedAt } = require('../data/routes');
 const { options, DAY } = require('./shape');
 const { autoLoad } = require('../data/trade');
 
@@ -292,7 +293,7 @@ module.exports = (ctx) => {
       const go = w ? { screen: ['mining', 'salvage'].includes(w.kind) ? 'mine' : 'jobs', params: { tab: ['mining', 'salvage'].includes(w.kind) ? 'start' : 'ways', way: w.id } } : { screen: 'progress', params: { tab: 'goal', id: g.id } };
       const short = new Map((w ? ctx.coach.list(w.id) : []).filter((s) => s.big).map((s) => [s.text, s]));
       const extra = (s) => ({ keys: [], ...(s && { small: s.small, keys: s.keys, sign: signOf(s), go: s.go }) });
-      return { title: g.title, goal: g.id, steps: g.steps.map((s, i) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 ? s.finds[0].how : [])], ...extra(short.get(s.text)), ...ctx.cards?.moved(w?.id, i, way), done: s.done, optional: !!s.optional })), go };
+      return { title: g.title, goal: g.id, steps: g.steps.map((s, i) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 && !pointsOf(routeOf(g.id, w?.id), s.id, i + 1).length ? s.finds[0].how : [])], ...extra(short.get(s.text)), ...ctx.cards?.moved(w?.id, i, way), done: s.done, optional: !!s.optional })), go };
     },
     /** Whoever changes the star system gets a flight more or less, so a tick belongs to what the step is and not to its number. */
     job({ id, way }) {
@@ -322,11 +323,13 @@ module.exports = (ctx) => {
     const walk = todo ? todo.left > 0 && ctx.shop.foot(todo) : draw === 'crate' && way === 'down' && wayOfJob({ place: small, unit: 'SCU' });
     return walk ? { ...s, how: [...s.how, ...walk.how, LED.words], keys: [...s.keys, ...LED.keys] } : s;
   }
+  /** The step that is next: the first open one that must be done, or one that need not be, once the player has said that they are at it. */
+  const stepAt = (goalId, steps) => steps.find((s) => !s.done && s.optional && s.id === book.get().spots[goalId]?.step) ?? steps.find((s) => !s.done && !s.optional);
   /** What a note says today: its steps and the one that is next. Null when none is left, or when nobody knows the thing any more. */
   function seen(note) {
     const view = VIEWS[note.kind]?.(note);
     const steps = view?.steps.map((s, i, { length }) => ({ way: null, sign: null, doneBy: null, n: i + 1, of: length, ...s })) ?? [];
-    const step = view?.step ?? steps.find((s) => !s.done && !s.optional);
+    const step = view?.step ?? (note.kind === 'earn' ? stepAt(view?.goal, steps) : steps.find((s) => !s.done && !s.optional));
     return step ? { ...note, ...view, steps, step } : null;
   }
   /** What is followed, and then what waits for it. */
@@ -336,6 +339,15 @@ module.exports = (ctx) => {
     return [...noted, ...(noted.some((x) => x.kind === 'path') ? [] : [{ kind: 'path' }])].map(seen).filter(Boolean);
   }
   const plain = ({ key, optional, ...step }) => step;
+  /** The waypoints of the step that is next, { route, points, n }: `n` of them are behind the player. Null where nobody has described the way. */
+  function pointsNow(f) {
+    if (f?.kind !== 'earn' || !f.goal) return null;
+    const route = routeOf(f.goal, f.id);
+    const points = pointsOf(route, f.step.id, f.step.n);
+    if (!points.length) return null;
+    const spot = book.get().spots[f.goal];
+    return { route, points, n: spot?.step === f.step.id ? Math.min(spot.n, points.length - 1) : 0 };
+  }
   /**
    * The one thing the player follows, with the step that is next. `headline` is the large line of its page, and on a way `to` and `flight` belong to the next stop.
    * `sold`: what the ticked things on the receipts brought, of all of them, and `money`: { now, after, end }, see moneyOn(). `ask`: nothing was done for it in a day, so are they still at it?
@@ -346,7 +358,7 @@ module.exports = (ctx) => {
     const since = f.kind === 'path' ? null : Math.max(f.since ?? 0, f.goal ? book.get().touched[f.goal] ?? 0 : 0) || null; // null as well when nobody can say
     return {
       kind: f.kind, id: f.id, title: f.title, headline: f.headline ?? f.title, to: f.to ?? null, flight: f.flight ?? null, sold: f.sold ?? null, money: LEADS.includes(f.kind) ? moneyOn(f) : null, ...(f.kind === 'run' && { plan: f.plan }), ...(f.goal && { goal: f.goal }), ...(f.tracked && { tracked: true }),
-      step: plain(f.step), n: f.step.n, of: f.step.of, steps: f.kind === 'path' ? null : f.steps.map(plain), go: f.go,
+      step: plain(f.step), ...((p) => p && { point: { ...p.points[p.n], n: p.n + 1, of: p.points.length } })(pointsNow(f)), ...((r) => r && { map: r.id.replace(/^way:/, '') })(f.kind === 'earn' && routeOf(f.goal, f.id)), ...((to) => to && f.kind === 'earn' && { back: to.title })(backTo()), n: f.step.n, of: f.step.of, steps: f.kind === 'path' ? null : f.steps.map(plain), go: f.go,
       since, ask: since !== null && ctx.now() - since >= DAY, waits: waits ? { kind: waits.kind, id: waits.id, title: waits.title } : null,
     };
   }
@@ -364,11 +376,11 @@ module.exports = (ctx) => {
   }
   /**
    * The job that the game tracks, for the card, without anybody having pressed for it: what the game asks for now, where that is, how one gets there and how it is done, and what comes after it. What is followed goes on under it and is not touched.
-   * Null when no job is tracked, when they switched it off, and when they started to follow something else after it.
+   * Null when no job is tracked, when they switched it off, and when they started to follow something else after it. An activity that it belongs to has the card itself: its waypoints say more.
    */
   function tracked() {
     const j = ctx.settings.get().jobCard ? nowTracked() : null;
-    if (!j || j.key === gave) return null;
+    if (!j || j.key === gave || onWay(j)) return null;
     const m = j.id ? ctx.api.mission(j.id) : null;
     const drawn = m?.steps ?? [];
     const open = drawn.slice(behindThem(drawn, j) + 1);
@@ -400,6 +412,34 @@ module.exports = (ctx) => {
       },
     };
   }
+
+  /** Does this job belong to the activity they follow? */
+  function onWay(j) {
+    const [f] = inHand();
+    const route = f?.kind === 'earn' ? routeOf(f.goal, f.id) : null;
+    return !!route && acceptedAt(j.title).some((x) => x.route === route);
+  }
+  let joined = null; // the job whose activity was brought up for them. Whoever puts that away is not asked again
+  /** The game tracks a contract that belongs to an activity: its way comes onto the card, unless they are at something else. What had to be done to get the contract is behind them. */
+  function join(j) {
+    if (!j) { joined = null; return; }
+    if (!ctx.settings.get().jobCard || j.key === gave) return;
+    const [f] = inHand();
+    const all = acceptedAt(j.title);
+    if (joined !== j.key && all.length === 1 && (!f || f.kind === 'path')) { joined = j.key; follow({ kind: 'earn', id: all[0].route.id.replace(/^way:/, '') }); }
+    const [g] = inHand();
+    const x = g?.kind === 'earn' && all.find((y) => y.route === routeOf(g.goal, g.id));
+    if (!x || took === j.key) return;
+    took = j.key; // once for each contract, so that a step back stays
+    const steps = ctx.goal(g.goal).steps;
+    const at = steps.findIndex((s, i) => s.id === x.step || String(i + 1) === x.step);
+    const now = steps.findIndex((s) => s.id === g.step.id);
+    if (at < now || (at === now && (pointsNow(g)?.n ?? 0) > x.n)) return;
+    const last = x.n === x.route.steps[x.step].length - 1;
+    beAt({ id: g.id, step: steps[at].id, n: last ? x.n : x.n + 1 });
+    if (last) stepDone();
+  }
+  let took = null; // the contract that was seen last
 
   let lending = null; // the answer of Help that was put on the card over the game, by its id
   /**
@@ -465,6 +505,7 @@ module.exports = (ctx) => {
     if (old === stopped) stopped = null; // it is in hand again
     const put = want.kind === 'run' && next.way?.done.some((key) => /:buy:\d+$/.test(key)) && !next.way.done.some((key) => /:sell:\d+$/.test(key)) ? old?.way?.amounts : null; // bought already, and they put the amount right
     book.once(() => { if (want.kind === 'earn') begin(want.id); for (const [id, was] of Object.entries(put ?? {})) ctx.hold?.corrected(id, was, next.way.amounts?.[id] ?? was); note(next, before); keepPassed(); });
+    if (ahead().length) undos.length = 0; // a thing begins there, nothing was done
     return changed();
   }
   /** Stops it. What waited is on again. With { kind: 'answer' } only the card is given back. */
@@ -480,10 +521,11 @@ module.exports = (ctx) => {
   }
   /**
    * Ticks the step that is next, or the one with the number `n`: with it a second press on the same button ticks nothing. On a way and in a job all before it are done with it, and `on: false` opens it and all after it again. After the last step what waited is on again.
+   * `point` is the number of the waypoint that was reached, for a button that must not count twice; without it and without `n` it is the one that is next. Only the last waypoint ticks the step.
    * With `line`, its place in `lines` from 0 on, it is one thing on the receipt, "Sold", and the last of them ticks the step. What is sold goes off the player's lists. `undo: true` takes the last tick back.
    */
   function stepDone(o) {
-    const { n, line, on = true, undo = false } = options(o);
+    const { n, line, point, on = true, undo = false } = options(o);
     if (undo) { const back = undos.pop(); if (!back) return followed(); book.once(back); return changed(); }
     const [f, waits] = inHand();
     const first = n === undefined && line === undefined && on ? ctx.cards?.part(f) : null; // what the card has to say before that step
@@ -493,10 +535,111 @@ module.exports = (ctx) => {
       book.setWay({ kind: 'earn', stops: [], ...way, done: [...(way?.done ?? []), first] });
       return changed();
     }
+    const p = (n === undefined || point !== undefined) && line === undefined && on ? pointsNow(f) : null;
+    if (point !== undefined && (p?.n !== point - 1 || (n !== undefined && n !== f.step.n))) return followed();
+    if (p && p.n < p.points.length - 1) { // the next waypoint of this step
+      asOne(() => goOn(f, p.n + 1));
+      return changed();
+    }
     const s = n === undefined || n === f?.step.n ? f?.step : f?.steps.find((x) => x.n === n); // of the path of the guide only the step that is next is there
     const thing = line === undefined ? s : Number.isInteger(line) ? s?.lines?.[line] : null;
     if (!thing || thing.done === !!on || (f.kind === 'path' && !on)) return followed();
-    put([f, waits], s, !!on, { line: thing === s ? null : thing });
+    const tick = () => put([f, waits], s, !!on, { line: thing === s ? null : thing });
+    if (on && thing === s) asOne(tick); else tick();
+    return changed();
+  }
+  /** Something that was ticked, and the waypoints that are behind the player with it: one Undo takes both back. */
+  function asOne(tick) {
+    const was = undos.at(-1);
+    tick();
+    const own = undos.at(-1);
+    if (own === was || own === over?.back || !ahead().length) return;
+    const [auto] = undos.splice(-1);
+    undos.pop();
+    canUndo(() => { auto(); own(); }, own.of);
+  }
+  /** So many waypoints of the step that is next are behind the player. */
+  function goOn(f, n) {
+    const was = book.get().spots[f.goal] ?? null;
+    canUndo(() => book.setSpot(f.goal, was), mineOf(f));
+    book.once(() => { book.setSpot(f.goal, { step: f.step.id, n }); book.touch(f.goal, ctx.now()); });
+  }
+  /** Leaves out the waypoints that only lead to where the game sees the player already. */
+  function ahead(here = ctx.game?.here?.()?.live ? { ...ctx.game.here(), landed: ctx.game.landed?.() ?? null } : null) {
+    const hand = inHand();
+    const [f] = hand;
+    const p = here && pointsNow(f);
+    const n = p ? reached(p.points, p.n, here) : 0;
+    if (!p || n === p.n) return [];
+    if (n >= p.points.length) return pass(hand, f.step);
+    const gone = p.points.slice(p.n, n).map((x) => ({ id: null, title: x.at }));
+    goOn(f, n);
+    return gone;
+  }
+
+  /** The step before the one that is next, which can be opened again. What follows a rank ticks itself off, so nobody can go back to it. */
+  function before(g, at) {
+    const now = g.steps.findIndex((s) => s.id === at);
+    return g.steps.slice(0, now < 0 ? g.steps.length : now).findLast((s) => s.done && !s.follows) ?? null;
+  }
+  /** Where one step back leads in a goal: to the waypoint before, or to the last one of the step before. */
+  function backIn(g, wayId = wayOfGoal(g)?.id ?? null) {
+    const route = routeOf(g.id, wayId);
+    const at = stepAt(g.id, g.steps) ?? null;
+    const spot = book.get().spots[g.id];
+    const points = at ? pointsOf(route, at.id, g.steps.indexOf(at) + 1) : [];
+    const n = spot && spot.step === at?.id ? Math.min(spot.n, points.length - 1) : 0;
+    if (n > 0) return { step: at, open: false, n: n - 1, title: points[n - 1].at };
+    const s = before(g, at?.id);
+    if (!s) return null;
+    const there = pointsOf(route, s.id, g.steps.indexOf(s) + 1);
+    return { step: s, open: true, n: Math.max(0, there.length - 1), title: there.at(-1)?.at ?? s.head ?? s.text };
+  }
+  let over = null; // what takes back the last step of a thing, which is no longer in hand then
+  /** What one step back would do now: { title, go }, or null at the very beginning. With `goal` it is asked for that one, followed or not. */
+  function backTo(asked = null) {
+    const [f] = inHand();
+    if (asked && f?.goal !== asked) { const g = ctx.goal(asked); return g ? inGoal(g) : null; }
+    if (over && undos.at(-1) === over.back) return { title: over.title, go: () => undos.pop()() };
+    if (!f) return null;
+    if (f.kind === 'earn') {
+      const first = f.way?.done.at(-1);
+      if (first === `first:${f.step.n}`) { const { way } = book.get(); return { title: f.step.title, go: () => book.setWay({ ...way, done: way.done.slice(0, -1) }) }; }
+      return inGoal(ctx.goal(f.goal), f.id);
+    }
+    const last = f.kind === 'path' ? null : f.steps.findLast((s) => s.done && s.n < f.step.n);
+    if (undos.at(-1)?.of === mineOf(f)) return { title: last?.title ?? ctx.coach.before()?.title ?? f.step.title, go: () => undos.pop()() };
+    if (f.kind === 'path') { const s = ctx.coach.before(); return s && { title: s.title, go: () => ctx.coach.mark(s.id, 'undo') }; }
+    if (!last || (f.tracked && !f.way?.done.includes(last.key))) return null; // what the game has ticked it would tick again
+    return { title: last.title, go: () => put(inHand(), f.steps.find((s) => s.n === last.n), false) };
+  }
+  function inGoal(g, wayId) {
+    const to = backIn(g, wayId);
+    return to && { title: to.title, go: () => { if (to.open) ctx.tickOff(g.id, to.step.id, false); book.setSpot(g.id, { step: to.step.id, n: to.n }); } };
+  }
+  /** One step back, or one waypoint where the way is told in those. It works after a restart too. Gives { title } of where they are again, or null when there is nothing before. */
+  function stepBack(o) {
+    const { goal = null } = options(o);
+    const to = backTo(typeof goal === 'string' ? goal : null);
+    if (!to) return null;
+    book.once(to.go);
+    undos.length = 0; // what was done after it is gone
+    over = null;
+    changed();
+    return { title: to.title };
+  }
+  /** The player says at which waypoint they are: `id` is the goal or the way, `step` the id or the number of its step and `n` the waypoint, from 0 on. What comes before it is done, and nothing after it. Whoever says so is at it, so it is followed from then on. */
+  function beAt(o) {
+    const { id, step, n } = options(o);
+    if (!pointsOf(typeof id === 'string' ? routeOf(id, id) : null, step, step)[n]) return followed();
+    if (inHand()[0]?.id !== id) follow({ kind: 'earn', id });
+    const g = goalOf(id);
+    const at = g?.steps.findIndex((s, i) => s.id === step || i + 1 === step) ?? -1;
+    if (at < 0) return followed();
+    const was = { ticks: g.steps.map((s) => s.done), spot: book.get().spots[g.id] ?? null };
+    const set = (done) => g.steps.forEach((s, i) => { if (!s.follows && done[i] !== ctx.goal(g.id).steps[i].done) ctx.tickOff(g.id, s.id, done[i]); });
+    canUndo(() => { set(was.ticks); book.setSpot(g.id, was.spot); });
+    book.once(() => { set(g.steps.map((s, i) => (i < at ? s.done || !s.optional : false))); book.setSpot(g.id, { step: g.steps[at].id, n }); });
     return changed();
   }
   /** Ticks this step of the thing in hand, or one line of its receipt, or opens it again. `told`: the player says so, and not only the game. Whoever calls this tells the others. */
@@ -512,18 +655,19 @@ module.exports = (ctx) => {
     const once = f.kind === 'earn' && on && f.steps.every((x) => x === s || x.done || x.optional) ? ctx.coach.onceJobs(f.id) : []; // done with the last step, for good
     const mark = {
       path: (is) => ctx.coach.mark(s.id, is ? 'done' : 'undo'),
-      earn(is) { ctx.tickOff(f.goal, s.id, is); if (once.length) ctx.you.typed.setDid(once, is); },
+      earn(is) { ctx.tickOff(f.goal, s.id, is); const after = f.steps[at + 1]; if (is && s.optional && after?.optional && !after.done && pointsOf(routeOf(f.goal, f.id), after.id, after.n).length) book.setSpot(f.goal, { step: after.id, n: 0 }); /* whoever does one that need not be goes on to the next */ if (once.length) ctx.you.typed.setDid(once, is); },
     }[f.kind];
     const next = { ...f, since: ctx.now(), way: f.way && { ...f.way, done: f.kind === 'earn' ? [] : done } }; // the ticks of a way to earn stand at its goal
     const live = ctx.game?.money() != null; // then what is ticked now is in that sum, too
     if (LEADS.includes(f.kind) && (live || purseOf(f).of !== moneyTold())) purses.set(f.id, { of: moneyTold(), holds: new Set(receipt(f.steps, live ? isDone : undefined).filter((l) => l.done).map((l) => l.key)) });
     let aboard = null;
-    canUndo(() => { mark?.(!on); sell(f, sales, !on); aboard?.(); book.setFollow(was); book.setWay(way); }); // before it is saved: with a full disk it counts all the same
+    const spot = f.goal ? book.get().spots[f.goal] ?? null : null;
+    canUndo(() => { mark?.(!on); sell(f, sales, !on); aboard?.(); book.setFollow(was); book.setWay(way); if (f.goal) book.setSpot(f.goal, spot); }, on ? mineOf(f) : null); // before it is saved: with a full disk it counts all the same
     book.once(() => {
       mark?.(on);
       sell(f, sales, on);
       aboard = ctx.hold?.ticked(cargo, on, paid?.sum ?? null);
-      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else { note(waits && waits.kind !== 'path' ? waits : null); if (f.kind === 'run') sold = { f, at: ctx.now() }; }
+      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else { over = { back: undos.at(-1), title: s.title }; note(waits && waits.kind !== 'path' ? waits : null); if (f.kind === 'run') sold = { f, at: ctx.now() }; }
     });
   }
   let sold = null; // the run whose last step was ticked last, { f, at }: the money for it can come after that
@@ -548,12 +692,14 @@ module.exports = (ctx) => {
     if (now.selling !== before.selling) ctx.api.setSettings({ selling: now.selling });
     if (now.stash !== before.stash) book.setStash(now.stash);
   }
-  function canUndo(back) { undos.push(back); if (undos.length > UNDOS) undos.shift(); }
+  const mineOf = ({ kind, id }) => (kind === 'path' ? kind : `${kind}|${id}`);
+  /** `of` is what was ticked. A step back takes only a tick of what is followed away, and never one that opened something. */
+  function canUndo(back, of = null) { back.of = of; undos.push(back); if (undos.length > UNDOS) undos.shift(); }
   /** Ticks the steps of the guide that the game saw done, and says which those were. One Undo takes them all back. */
   function passed(ids) {
     const { at } = book.get().coach;
     const steps = ctx.coach.see(ids) ?? [];
-    if (steps.length) canUndo(() => { for (const { id } of steps) ctx.coach.mark(id, 'undo'); book.setCoach({ at }); });
+    if (steps.length) canUndo(() => { for (const { id } of steps) ctx.coach.mark(id, 'undo'); book.setCoach({ at }); }, 'path');
     return steps;
   }
   /** Is this place where the game sees them? What trades is found as everywhere. A cave, a belt and a gate without a shop have only their name, and on a moon they are wherever on it they stand. */
@@ -571,7 +717,7 @@ module.exports = (ctx) => {
     const { system, landed } = here;
     const hand = inHand();
     const [f] = hand;
-    if (f?.kind === 'earn') return ctx.cards?.arrived(f, here) ? pass(hand, f.step) : [];
+    if (f?.kind === 'earn') return ctx.cards?.arrived(f, here) ? pass(hand, f.step) : ahead(here);
     if (here.off && tookOff(f, here.off)) return pass(hand, f.step);
     const next = f?.steps.find((s) => !s.done && s.doneBy);
     if (!next || !system) return [];
@@ -718,6 +864,7 @@ module.exports = (ctx) => {
     if (is === asks) return;
     asks = is;
     keepPassed();
+    if (now) join(nowTracked());
     tell();
   });
 
@@ -741,14 +888,18 @@ module.exports = (ctx) => {
 
   ctx.next = {
     passed, see, spent, deal, done, isAt,
+    /** The waypoints of the step that is next, for the card. */
+    points: pointsNow, canBack: () => !!backTo(), goalOf,
+    /** Where the player is on the way of a goal, { step, n }: `n` of its waypoints are behind them. Null at its end. */
+    whereIn(g, wayId) { if (!g) return { step: '1', n: 0 }; const s = stepAt(g.id, g.steps); if (!s) return null; const spot = book.get().spots[g.id]; const { length } = pointsOf(routeOf(g.id, wayId), s.id, g.steps.indexOf(s) + 1); return { step: s.id, n: spot?.step === s.id ? Math.max(0, Math.min(spot.n, length - 1)) : 0 }; },
     /** What is followed, with its note and all that its steps have. */
     hand: () => inHand()[0] ?? null,
     /** How many jobs ask for this one and can be reached, and how many are open as soon as it is done, kept with the checks. */
     asked(uuid) { const legalOnly = legal(); return keep(`asked|${uuid}|${legalOnly}`, () => { const { asks, now } = ctx.you.askedBy(uuid, { legalOnly }); return { asks, now }; }); },
     /** Another notebook is in use now, or something was deleted out of it. What was stopped or ticked before must not come back into it. */
-    forget() { ctx.hold?.forget(); stopped = null; undos.length = 0; taken.clear(); purses.clear(); sold = null; away = new Set(); },
+    forget() { ctx.hold?.forget(); stopped = null; undos.length = 0; over = null; taken.clear(); purses.clear(); sold = null; away = new Set(); },
     /** A function that tells for one job after the other what an hour of it brings from where the player is, and the way to it: { perHour, start, own, way }. */
     hours: () => { const where = whereabouts(); return (m) => { const { rank, ...hour } = hourOf(m, where); return hour; }; },
   };
-  return { api: { first, followed, tracked, lent, follow, unfollow, stepDone, bestJobs, openers, unknowns, events, setEvent, nextRanks, opens }, hover: {} };
+  return { api: { first, followed, tracked, lent, follow, unfollow, stepDone, stepBack, beAt, backTo: (o) => { const to = backTo(typeof options(o).goal === 'string' ? options(o).goal : null); return to && { title: to.title }; }, bestJobs, openers, unknowns, events, setEvent, nextRanks, opens }, hover: {} };
 };

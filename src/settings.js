@@ -19,7 +19,7 @@ const DEFAULTS = {
   inStream: false, // what the helper shows over the game can be seen in streams and recordings. Only whoever wants that turns it on: it tells where they are and what they do
   speak: false, // read each new step aloud
   showHelp: true, // the first two steps of help over the game, when the player is down or lost something
-  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', strip: 'Control+Alt+G', move: 'Control+Alt+M' },
+  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', back: 'Control+Alt+B', strip: 'Control+Alt+G', move: 'Control+Alt+M' },
   scu: 46, budget: 50000, system: '', legalOnly: true, shipId: '',
   at: null, // where the player was last: { place: 'Area 18, ArcCorp', name: 'Area 18', system, by: 'game' or 'you', seen }. The place carries its surroundings, since only then every flight from there is known
   selling: '', // the list under "Sell what I have", the way a link carries it

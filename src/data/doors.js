@@ -18,6 +18,7 @@ const PAGES = [
   ['activities', null, 'Activities', ['activities'], 'Something fun you can start now, by your ship, your money and who comes along.', 'activity|activities|fun|something fun|bored|i am bored|im bored|what can i do|something to do|things to do|what to do for fun'],
   ['top-tier', 'Activities', 'Top tier', ['activities', { tab: 'top' }], 'The biggest things: Executive Hangars, the worm, the gold run, Siege of Orison.', 'top tier|endgame|end game|raid|raids|boss|big things|gold run|gold runs|gold heist|contested zones'],
   ['second-tier', 'Activities', 'Second tier', ['activities', { tab: 'second' }], 'A good evening out: Onyx Facility, Align & Mine, bunkers, group bounties.', 'second tier|bunker|bunkers|distribution center|distribution centers'],
+  ['way-map', 'Activities', 'Map of the way', ['activities', { tab: 'map' }], 'The way through what you follow, drawn point by point, or the maps of all activities.', 'way map|route map|waypoint|waypoints|where do i go|where now|walkthrough|map of the way'],
   ['third-tier', 'Activities', 'Third tier', ['activities', { tab: 'third' }], 'Easy fun you can start alone, with little gear and little money.', 'third tier|easy fun|chill|relax|something easy'],
 
   ['sell-load', 'Sell and trade', 'Sell what I have', ['sell', { tab: 'have' }], 'Say what you have, and see which shop pays most for all of it.', 'sell|selling|sell my load|sell cargo|sell here|sell loot|sell gear|sell items|where to sell|what sells here|my load|sell everything|sell what i have|sell weapon|sell weapons|sell gun|sell guns|sell armor'],
@@ -104,7 +105,7 @@ const PAGES = [
   ['set-thanks', 'Settings', 'Thanks to', ['settings', { tab: 'data' }], 'The sites and people the lists come from.', 'thanks|thanks to'],
   ...[
     ['scan', 'Show the panel now, for what you point at or look at', 'panel key|scan key'], ['hover', 'Turn the panel on or off', 'panel on off'], ['window', 'Bring this window to the front, or put it away again', 'window key|bring window to front'],
-    ['page', 'Read ranks, finished jobs and money off the page open in the game', 'read page key'], ['step', 'Tick off the step of Guide me', 'tick off step|step done key'], ['strip', 'Show that step over the game, or hide it', 'hide the step|step key'], ['move', 'Move that step to another place', 'move the step|move the card|move the box|move overlay|drag'],
+    ['page', 'Read ranks, finished jobs and money off the page open in the game', 'read page key'], ['step', 'Tick off the step of Guide me', 'tick off step|step done key'], ['back', 'Go one step back', 'step back|back a step|previous step|undo step'], ['strip', 'Show that step over the game, or hide it', 'hide the step|step key'], ['move', 'Move that step to another place', 'move the step|move the card|move the box|move overlay|drag'],
   ].map(([key, name, words]) => [`key-${key}`, 'Settings', name, ['settings', { tab: 'keys' }], 'One of the keys that work while you are in the game.', words]),
 ];
 

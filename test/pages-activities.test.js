@@ -17,8 +17,8 @@ test('a press on a row opens the page that has every step, and Back leads home a
   await page.press('Goods for the Getting'); assert.equal(page.went.screen, 'jobs'); assert.equal(page.went.tab, 'job');
 });
 
-test('Show puts it over the game and starts the goal', { skip }, async () => {
-  const page = await open('activities?tab=top', { game: 'playing' }); await page.press('Show it over the game: Free Orison (Siege of Orison)');
+test('Map leads to its drawn way, and from there it goes over the game and the goal is started', { skip }, async () => {
+  const row = await open('activities?tab=top', { game: 'playing' }); await row.press('Map of the way: Free Orison (Siege of Orison)'); assert.equal(row.went.tab, 'map'); const page = await open(row.went, { game: 'playing' }); await page.press('Guide me there');
   assert.deepEqual(page.calls('startGoal'), [['siege-orison', true]]); assert.equal(page.api.followed().id, 'siege-orison');
 });
 

@@ -1,5 +1,6 @@
 // Home: what to do now, what is coming up, what pays best. The service says what comes first (src/data/first.js holds the order), and what became the answer stands here only once.
 import { ASK, OPEN_JOB, answer, block, button, buttons, card, clock, countedFrom, crates, empty, facts, few, gauge, gauges, h, howOld, kept, left, lights, link, main, minutes, note, now, num, onlyIn, picture, plural, range, rows, short, sign, small, span, start, steps, stock, room, table, textField, timeline, toggle, trip, way, when, withKeys } from '../parts/index.mjs';
+import { backAStep } from './shared-earn.mjs';
 import { worlds } from './shared-sell-run.mjs';
 import { putAway } from './shared-mine-2.mjs';
 import { newTimer } from './shared-progress-2.mjs';
@@ -104,12 +105,19 @@ const tracked = (d, x) => { const o = d.lines.find((l) => l !== x && l.job); ret
 /** What one follows since a press: a way to a shop, a run, a way to earn. "Fly to CRU-L1" is what one reads from afar, what to do there follows. */
 function followed(view, d, { follow: f }) {
   const at = /^(Fly|Go) /.test(f.headline) ? f.headline.search(/ and (?=(?:sell|buy|rent|hand) )/) : -1; const { step: s, flight: far } = f; const jumps = far?.jumps ? ` and ${far.jumps > 1 ? `${far.jumps} jumps` : 'one jump'}` : ''; const flown = far && !far.here; const more = at < 0 ? null : f.headline.slice(at + 1);
+  if (f.point) return onMap(view, f);
   return {
     head: [() => answer({ words: at < 0 ? f.headline : f.headline.slice(0, at), rest: more ?? (flown ? `${minutes(far.minutes)} of quantum travel${jumps}, plus take-off and landing` : null) }), () => crates({ have: s.n - 1, of: s.of, unit: 'steps', look: 'squares', lines: [h('b', `Step ${s.n} of ${s.of}`), more && flown && [h('b', minutes(far.minutes)), `${jumps || ' of quantum travel'}`]].filter(Boolean) }), () => h('p', withKeys(once(s), { names: s.keys }))],
     main: { words: 'Go on', sign: 'route', go: [f.go.screen, f.go.params] },
     under: [() => buttons([{ words: 'Done', ear: `Done, ${s.title}`, sign: 'check', key: 'done', go: async () => { await view.call('stepDone', { n: s.n }); view.toast(`Done: ${s.title}.`, { undo: () => view.call('stepDone', { undo: true }) }); } }, link({ words: 'Stop this way', sign: 'close', key: 'stop', go: () => stop(view, f) })])],
   };
 }
+/** An activity with a map: the point to go to now, what to do there, and the way back for whoever pressed too early. */
+const onMap = (view, f) => ({
+  head: [() => answer({ words: f.point.at, rest: f.point.do }), () => crates({ have: f.point.n - 1, of: f.point.of, unit: 'points', look: 'squares', lines: [[h('b', `Point ${f.point.n} of ${f.point.of}`), `, step ${f.step.n} of ${f.step.of}`], f.title] })],
+  main: { words: 'Show the map', sign: 'map', go: ['activities', { tab: 'map', id: f.map }] },
+  under: [() => buttons([{ words: 'Done', ear: `Done, ${f.point.at}`, sign: 'check', key: 'done', go: async () => { await view.call('stepDone', { point: f.point.n }); view.toast(`Done: ${f.point.at}.`, { undo: () => view.call('stepDone', { undo: true }) }); } }, backAStep(view, f.back), link({ words: 'Stop this way', sign: 'close', key: 'stop', go: () => stop(view, f) })].filter(Boolean))],
+});
 /** The step in one line and the first thing to do in it. Where that says the title again in more words it stands alone, and where it says no more than the title the next one follows. */
 function once({ title: name, how }) {
   const [first = null, next = null] = how; const [own, its] = [PLAIN(name), PLAIN(first)]; const again = own.every((w) => its.includes(w));

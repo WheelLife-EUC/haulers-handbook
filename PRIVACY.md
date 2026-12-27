@@ -5,13 +5,13 @@ There is no account, no counting of users and no server of ours. We, who make th
 | What | Why | Where it goes | How long it stays |
 | --- | --- | --- | --- |
 | The picture on your screen: where you point, when you press a key, and by itself while the game's page with your ranks, the Freight Manager, a refinery terminal, a trade kiosk or a shop for gear is open | To find the name of a thing, your ranks, money and finished jobs, what lies in your storage, refinery orders and prices | Nowhere, unless you share prices (see below). It is read in the memory of this PC | It is not kept, except the pictures for UEX (see below). What was read (such as a rank, an amount or a price) is saved in the helper's folder. Each kind of reading can be switched off under **Settings**, **Hover panel** |
-| Whether one of the helper's own seven keys is down, while the game is in front | So that they work in the game | Nowhere | Not at all |
-| What the game tells, if you connect it: money, CrimeStat, place, ship, fuel, tracked job, hunger and thirst, whether you are down | To fill in what you would have to type, and to help when something happens | Nowhere | Money with its times, CrimeStat, ship, last place and finished guide steps until you delete them. The rest until the helper closes |
+| Whether one of the helper's own eight keys is down, while the game is in front | So that they work in the game | Nowhere | Not at all |
+| What the game tells, if you connect it: money, CrimeStat, place, ship, fuel, tracked job, hunger and thirst, whether you are down | To fill in what you would have to type, to tick off a point of a map once you are there, and to help when something happens | Nowhere | Money with its times, CrimeStat, ship, last place and finished guide steps until you delete them. The rest until the helper closes |
 | The passphrase of the game's data service | To connect to the game | Only to the game on this PC | Locked with your Windows account until you press **Forget the passphrase** |
 | What the helper works out from that: the cargo in your ship, your trade log, what your last 30 sessions brought, jobs that were done | To show what you have, what paid best and what to do next | Nowhere | Until you delete them |
 | Your refinery orders: what comes out, the fee, the time, the method and the refinery, read at the terminal or typed in by you | To show what each refinery and method takes from you | Nowhere | Until you delete them |
 | Prices you saw at kiosks and in shops, with the shop | For your own trade runs | Nowhere, unless you share them (see below) | A week |
-| Your goals, notes, answers and settings | So that they are there next time | Nowhere | Until you delete them |
+| Your goals, how far you are on each way and its map, notes, answers and settings | So that they are there next time | Nowhere | Until you delete them |
 
 What the helper shows over the game is left out of screenshots, streams and recordings. If you turn on **Show it in streams and recordings**, everybody who watches sees it too, with the job you track, where you are and prices. You can turn it off again at any time.
 

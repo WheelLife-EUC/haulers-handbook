@@ -224,14 +224,14 @@ test('a way to earn is followed by its goal, which is made once and stays', () =
   assert.deepEqual([f.step.title, f.step.how, f.step.keys], ['Press F1, open Contracts and find "Interested in Building a Better Future?"', [], []]);
   const [goal] = a.goals().own;
   assert.deepEqual([goal.title, goal.from, goal.steps.map((s) => s.text)], [w.name, { screen: 'coach', tab: 'money', id: w.id }, w.steps]);
-  assert.equal(a.stepDone().n, 2);
+  assert.equal(a.stepDone({ n: 1 }).n, 2);
   assert.deepEqual(a.goals().own[0].steps.map((s) => s.done), w.steps.map((_, i) => !i), 'the tick stands at the goal');
   a.check(goal.id, goal.steps[1].id, true);
   assert.equal(a.followed().n, 3, 'and one that is made there counts here');
   a.unfollow();
   assert.deepEqual([a.goals().own.length, a.follow({ kind: 'earn', id: goal.id }).n], [1, 3], 'stopping it leaves the goal');
   assert.deepEqual([a.follow({ kind: 'earn', id: w.id }).n, a.followed().waits, a.goals().own.length], [3, null, 1], 'the goal and its way are the same thing');
-  for (let i = 3; i <= w.steps.length; i++) a.stepDone();
+  for (let i = 3; i <= w.steps.length; i++) a.stepDone({ n: i });
   assert.equal(a.followed(), null);
   assert.deepEqual([a.follow({ kind: 'earn', id: w.id }).n, a.goals().own.length], [1, 1], 'once more from the start');
 });
@@ -240,7 +240,8 @@ test('the last step of a way that comes only once marks its jobs as done, too, a
   const { a, told } = start({ missions: [mission('j-once', 'Interested in Building a Better Future?', { faction: 'Rayari Incorporated', onceOnly: true })] });
   const did = () => a.you().did.map((d) => d.uuid);
   const { of } = a.follow({ kind: 'earn', id: 'plants-for-rayari' });
-  for (let i = 1; i < of; i++) a.stepDone();
+  for (let i = 1; i < of; i++) a.stepDone({ n: i });
+  while (a.followed().point && a.followed().point.n < a.followed().point.of) a.stepDone();
   assert.deepEqual(did(), [], 'one step is left');
   told.length = 0;
   a.stepDone();

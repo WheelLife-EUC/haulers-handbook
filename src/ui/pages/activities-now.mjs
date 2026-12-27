@@ -1,6 +1,6 @@
 // Something for me now: one thing to do that fits the ship, the money, the ranks, the time and who comes along, and the next one at a press.
 import { answer, block, buttons, card, empty, facts, link, main, minutes, pick, rows } from '../parts/index.mjs';
-import { follow, inLine } from './shared-earn.mjs';
+import { follow, inLine, toMap } from './shared-earn.mjs';
 import { gives, howLong, looks, over, people, quiet, ready, toPage } from './shared-activities.mjs';
 
 export const title = 'What can I do for fun?';
@@ -28,7 +28,7 @@ export function draw(view, d) {
     scene: look.scene, sticky: true,
     about: { about: 'this pick', title: 'How it picks', lines: ['What you have begun comes first, then what you can start right away, the higher tier first. Each day another one leads.', d.rule] },
     head: [() => answer({ by: [a.begun ? 'You have begun it' : 'Something for you now', tier], words: a.name, rest: a.does, lines: [gives(a)] }), () => facts(says, { across: inLine(says) })],
-    left: [() => main({ words: 'Show me every step', sign: 'goal', go: toPage(a) }), () => buttons([over(view, a, on, follow), of > 1 && next]), () => facts([is]), own],
+    left: [() => main({ words: 'Show me every step', sign: 'goal', go: toPage(a) }), () => buttons([toMap(a.map), over(view, a, on, follow), of > 1 && next]), () => facts([is]), own],
     right: [() => others.length > 0 && card({ title: 'Also for you now', key: 'others', parts: rows({ about: 'Also for you now', key: 'others', rows: others.slice(0, view.form === 'narrow' ? 4 : 6).map((o) => ({ id: o.id, name: o.name, sign: ready(o, view).sign, line: [o.does, gives(o)].filter(Boolean), go: toPage(o) })) }), link: { words: `All of the ${tier.toLowerCase()}`, sign: 'list', go: ['activities', { tab: a.tier }] } })],
     foot: [() => quiet(d.rule)],
   };

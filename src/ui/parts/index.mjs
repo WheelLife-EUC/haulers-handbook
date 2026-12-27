@@ -11,3 +11,4 @@ export * from './numbers.mjs';
 export * from './map.mjs';
 export * from './ships.mjs';
 export * from './steps.mjs';
+export * from './route.mjs';

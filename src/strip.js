@@ -239,13 +239,13 @@ function createStrip({ preload, quiet = false, volume = quiet ? 0 : 1, onView = 
     /**
      * Shows a step, or with null the line for whoever has just finished the last one. Asking again for what is there changes nothing.
      * `doneKey` and `hideKey` are left out when they don't work, `display` is the id of a screen (the main one if missing).
-     * `at` is where the player has put it, and then the corner doesn't count. `moveKey` is named until they have, and `moves` while they do.
+     * `at` is where the player has put it, and then the corner doesn't count. `backKey` goes a step back and is left out where there is none. `moveKey` is named until they have moved it, and `moves` while they do.
      * `job` names the job that the game tracks, and `then` says what comes after this. An answer of Help is `lent` and has no number, and `back` when a step waits under it. `ticks` says when the game sees that a step is done.
      */
-    async show(step, { corner = 'top-right', display = null, doneKey = '', hideKey = '', moveKey = '', at = null, moves = false, speak = false } = {}) {
+    async show(step, { corner = 'top-right', display = null, doneKey = '', hideKey = '', moveKey = '', backKey = '', at = null, moves = false, speak = false } = {}) {
       if (!step && !now) return; // everything was done before it came up
       const before = JSON.stringify(now);
-      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, job: step.job ?? null, why: step.idea ? step.why ?? null : null, idea: !!step.idea, then: step.then ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey, moveKey, at, moves };
+      now = { id: step?.id ?? null, step: step && { n: step.n ?? null, of: step.of ?? null, title: step.title, how: step.how ?? [], keys: step.keys ?? [], way: step.way ?? null, elsewhere: !!step.ways && !step.way, ticks: step.ticks ?? null, job: step.job ?? null, about: step.about ?? null, point: step.point ?? null, trail: step.trail ?? null, why: step.idea ? step.why ?? null : null, idea: !!step.idea, then: step.then ?? null, lent: !!step.lent, back: !!step.back }, corner, display, doneKey, hideKey, moveKey, backKey, at, moves };
       aloud = speak;
       if (win && JSON.stringify(now) === before) return appear(); // a drawing under way comes to that by itself
       clearTimeout(bye);

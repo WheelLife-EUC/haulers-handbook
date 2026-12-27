@@ -209,7 +209,7 @@ function run() {
     return sees ? { ...next, step: { ...next.step, ticks: `Done by itself ${sees}` } } : next;
   }
   /** A key that another program has is not promised. */
-  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', at: settings.stripAt });
+  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', backKey: keysOk.back && !hand().lent && !hand().job && !hand().idea && api.backTo() ? settings.keys.back : '', at: settings.stripAt });
   let lent = false; // was it an answer of Help, a tracked job or an idea that stood there last
   /** Shows the step there is now, or nothing. Asking again when nothing changed does nothing. An answer comes whether the card is switched on or not. */
   function showStep() {
@@ -281,7 +281,7 @@ function run() {
   function held(name) {
     const before = pressed[name];
     pressed[name] = performance.now();
-    return pressed[name] - before < ({ step: 1200, scan: 300 }[name] ?? 600);
+    return pressed[name] - before < ({ step: 1200, back: 1200, scan: 300 }[name] ?? 600);
   }
   const actions = {
     window() { if (win?.isFocused()) return win.minimize(); front(); tell('find'); },
@@ -305,6 +305,16 @@ function run() {
       if (!now.idea && noStep(now)) return;
       const more = api.stepDone();
       if (!settings.strip || strip.away() || !(more ?? api.coach().asked)) note(`Done: ${now.step.title}`); // with the last step of a way the card goes, and would leave the press without an answer
+    },
+    /** One step back, for whoever went on too early. */
+    back() {
+      const now = hand();
+      if (now.lent) return giveBack();
+      if (now.job) return note('The game says how far the job you track is, so there is no step back');
+      if (now.idea && now.idea !== 'guide') return note('This is only an idea, so there is no step back');
+      const to = api.stepBack();
+      if (!to) return note(now.step ? 'This is the first step' : 'There is no step to go back to');
+      note(`Back to: ${to.title}`);
     },
     strip() {
       const now = hand();

@@ -26,6 +26,7 @@ const EMPTY = () => ({
   modules: {}, // which module a ship carries that takes several: { plain ship: the ship with it }, or the plain one itself for none
   have: [], swaps: {}, shelves: {}, fabricator: false, // things ticked in packing lists, what is taken in place of another one, and whether the machine for blueprints is there
   watched: {}, // what was true when a thing was pinned: { at, sold, made }, whether a shop had it and whether a job for its blueprint was known
+  spots: {}, // how far the player is in the step of a goal that is done waypoint by waypoint, { goalId: { step, n } }: n of its points are behind them
   started: {}, touched: {}, // when a goal was begun, and when something last happened in it
   reading: null, events: {}, // where a guide was left, { title, heading, piece, at }, and when the player said that an event of the game runs
   stores: {}, // what the Freight Manager showed last in each place, { 'Stanton|Port Tressler': { at, all: { commodity: SCU } } }, only when the whole list was read. The next reading there is held against it
@@ -143,7 +144,7 @@ function understand(raw, now) {
     rep: each(book.rep, (v) => { const n = number(v); return n === null ? null : Math.round(n); }), repAt: each(book.repAt, time), repIn: each(book.repIn, (r) => (typeof r?.name === 'string' && Number.isFinite(r.min) ? r : drop())),
     did: Object.fromEntries(Object.entries(book.did).filter(([, at]) => at != null && at !== false).map(([id, at]) => [id, time(at)])), crime: crime === null ? null : crimeOf(crime), reads: list(book.reads, reading).slice(0, READS),
     ...inHand(book.follow, book.way), fitted: each(book.fitted, (slots) => (isObject(slots) ? each(slots, text) : drop())), rented: list(book.rented, text), modules: each(book.modules, text), have: list(book.have, text), swaps: each(book.swaps, text), shelves: each(book.shelves, time),
-    watched: each(book.watched, known), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time), stores: each(book.stores, store), sessions: list(book.sessions, (x) => session(x, now) ?? drop()).slice(-SESSIONS),
+    watched: each(book.watched, known), spots: each(book.spots, (x) => (isObject(x) && isId(x.step) && Number.isInteger(x.n) && x.n >= 0 ? { step: x.step, n: x.n } : drop())), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time), stores: each(book.stores, store), sessions: list(book.sessions, (x) => session(x, now) ?? drop()).slice(-SESSIONS),
     hold: list(book.hold, (x) => cargo(x, now) ?? drop()), holdAsk: book.holdAsk == null ? null : readAsk(book.holdAsk, now) ?? drop(), trades: list(book.trades, (x) => trade(x, now) ?? drop()), refined: list(book.refined, (x) => refined(x, now) ?? drop()),
     told: Object.fromEntries(Object.entries(book.told).map(([k, v]) => [k, Object.hasOwn(marks, k) ? marks[k](v) : v]).filter(([, v]) => v !== null)),
     coach: {
@@ -210,6 +211,8 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
   const stepOf = (goalId, stepId) => goal(goalId)?.steps.find((s) => s.id === stepId);
   const put = (map, id, value) => { if (value == null) delete map[id]; else if (isId(id)) map[id] = value; };
   const touch = (goalId, at = now()) => put(book.touched, goalId, at);
+  /** A step that is done has no waypoints left. */
+  const passed = (goalId, stepId) => { if (book.spots[goalId]?.step === stepId) delete book.spots[goalId]; };
   const makeStep = (s) => {
     const most = numberOf(s.need);
     const need = most > 0 && Number.isFinite(most) ? most : null;
@@ -234,6 +237,7 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     tick(goalId, stepId, on) {
       if (!isId(goalId) || !isId(stepId)) return book;
       book.ticks[goalId] = toggle(book.ticks[goalId] ?? [], stepId, on);
+      if (on) passed(goalId, stepId);
       touch(goalId);
       return save();
     },
@@ -246,7 +250,7 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
       save();
       return g;
     },
-    removeGoal(id) { book.goals = book.goals.filter((g) => g.id !== id); put(book.started, id, null); touch(id, null); return save(); },
+    removeGoal(id) { book.goals = book.goals.filter((g) => g.id !== id); put(book.started, id, null); put(book.spots, id, null); touch(id, null); return save(); },
     /** `was` is a step that was removed, with its place `at`: it comes back as it stood. */
     addStep(goalId, text, was = null) {
       const [g, old] = [goal(goalId), isObject(was) ? was : {}];
@@ -258,7 +262,7 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
       return save();
     },
     removeStep(goalId, stepId) { const g = goal(goalId); if (g) { g.steps = g.steps.filter((s) => s.id !== stepId); touch(goalId); } return save(); },
-    check(goalId, stepId, done) { const s = stepOf(goalId, stepId); if (s) { s.done = !!done; if (s.need != null) s.have = done ? s.need : Math.min(s.have, 0); touch(goalId); } return save(); },
+    check(goalId, stepId, done) { const s = stepOf(goalId, stepId); if (s) { if (done) passed(goalId, stepId); s.done = !!done; if (s.need != null) s.have = done ? s.need : Math.min(s.have, 0); touch(goalId); } return save(); },
     count(goalId, stepId, have) {
       const [s, n] = [stepOf(goalId, stepId), have == null ? 0 : numberOf(have)];
       if (s?.need == null || !Number.isFinite(n)) return book;
@@ -270,6 +274,8 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     /** 0: put back among the others, with its ticks. Null: not begun after all. */
     setStarted(goalId, at) { put(book.started, goalId, at); if (at != null) touch(goalId, at || null); return save(); },
     touch(goalId, at) { touch(goalId, at); return save(); },
+    /** So many waypoints of this step are behind the player. Null: they stand at the first one of the step that is next. */
+    setSpot(goalId, spot) { put(book.spots, goalId, spot?.n >= 0 && isId(spot.step) ? { step: spot.step, n: Math.floor(spot.n) } : null); return save(); },
     setFollow(f) { book.follow = f ? { kind: f.kind, id: f.id ?? null, since: f.since ?? now(), before: f.before ?? null } : null; return save(); },
     forgetPlace() { Object.assign(book, placeless(book)); return save(); },
     setWay(w) { book.way = w ? { kind: w.kind, stops: w.stops ?? [], amounts: w.amounts ?? null, run: w.run ?? null, ...(w.plan && { plan: w.plan }), done: w.done ?? [], since: w.since ?? now() } : null; return save(); },

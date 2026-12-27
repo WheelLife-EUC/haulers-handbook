@@ -36,10 +36,23 @@ section { font-stretch: 90%; text-wrap: pretty; }
 .do li + li { margin-top: calc(.5rem - 4 * var(--px)); }
 .do li > span, .do .rest, footer div { grid-column: 2; }
 ol { counter-reset: step; }
-ol li::before { counter-increment: step; content: counter(step); text-align: center; color: var(--quiet); }
+.do ol li::before { counter-increment: step; content: counter(step); text-align: center; color: var(--quiet); }
 .way { background-color: var(--tile); }
 .rest, .keys { color: var(--quiet); }
 .keys ul { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-size: .87rem; }
+
+header .about { margin-top: .2rem; font-size: .87rem; font-stretch: 90%; text-align: left; color: var(--quiet); }
+/* The way from one waypoint to the next: a line in the narrow column with a dot for each */
+.trail { background-color: var(--tile); }
+.trail ol { grid-column: 1 / -1; }
+.trail li { position: relative; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: calc(12 * var(--px)); align-items: center; padding-block: calc(.32rem - 2 * var(--px)); color: var(--quiet); }
+.trail li::before { content: ""; position: absolute; inset: 0 auto; left: calc(var(--side) / 2 - 1 * var(--px)); width: calc(2 * var(--px)); background: var(--bright); opacity: .45; }
+.trail li:first-child::before { top: 50%; }
+.trail li:last-child::before { bottom: 50%; }
+.trail i { position: relative; justify-self: center; width: .62rem; height: .62rem; border: calc(2 * var(--px)) solid var(--bright); border-radius: 50%; background: var(--gap); }
+.trail .done i { border-color: var(--yes); background: var(--yes); }
+.trail .now { font-weight: 600; color: #fff; }
+.trail .now i { width: .95rem; height: .95rem; border-color: #fff; background: var(--bright); }
 
 /* What is pressed is the brightest there is, because somebody looks for it who is flying. The helper's own keys stay back */
 kbd { display: inline-block; min-width: 1.6em; margin-block: -.1em; padding: .15em .4em 0; border-radius: calc(3 * var(--px)); background: #fff; font-size: .9rem; font-weight: 600; line-height: 1.1; text-align: center; white-space: nowrap; color: rgb(2 31 44); }

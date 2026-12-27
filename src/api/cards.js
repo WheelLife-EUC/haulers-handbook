@@ -5,6 +5,7 @@ const { DOING, TRADE, GROUND, BEAM, readOut } = require('../data/doing');
 const { waySpot, wayInside } = require('../data/inside');
 const { counterOf, goSteps, landStep, say, LED } = require('../data/travel');
 const { wayWords } = require('../data/steps');
+const { pointsOf } = require('../data/routes');
 const { DAY } = require('./shape');
 
 const MOST = 8; // sentences on a card, as on the one for the tracked job
@@ -112,7 +113,41 @@ module.exports = (ctx) => {
   /** The step that comes after this one. */
   const nextOf = (f) => f.steps.slice(f.steps.indexOf(f.step) + 1).find((s) => !s.done && !s.optional)?.title ?? null;
 
-  function earns(f) {
+  // --- Waypoints: an activity whose way somebody has described is told from one to the next ---
+  const KEYS = { F: 'Use it', F1: 'Open the mobiGlas', F2: 'Open the map', M: 'Open the map', I: 'Open your inventory', C: 'Crouch', 'Left Alt + N': 'Ask for a landing spot', N: 'Landing gear', 'Hold N': 'Land by itself', 'Hold I': 'Search the body', 'Hold F': 'Choose', 'Hold B': 'Travel mode', T: 'Light' };
+  const all = (name) => ctx.shop.place({ place: name });
+  /** The place that a waypoint flies to, as { place, system }. Null when the lists have none of that name. */
+  function flownTo({ points, n, route }) {
+    const { at, by } = points[n];
+    if (!['quantum', 'fly'].includes(by)) return null;
+    const p = [at, at.replace(/, .*/, '')].map(all).find((x) => x?.system && x.name);
+    const own = p && [p.name, p.around].filter((x) => typeof x === 'string' && x).join(', ');
+    return p ? { place: own, system: p.system } : n === 0 && by === 'quantum' && route.start && route.steps[Object.keys(route.steps)[0]] === points && all(route.start.place) ? route.start : null;
+  }
+  /** The waypoints around the one that is next: the one before, this one and the next two, also those of the steps after it. */
+  function trailOf(f, { points, n, route }) {
+    const after = f.steps.slice(f.steps.indexOf(f.step) + 1).filter((s) => !s.done && !s.optional).flatMap((s) => { const own = pointsOf(route, s.id, s.n); return own.length ? own.map((p) => p.at) : [s.title]; });
+    return [...(n ? [{ at: points[n - 1].at, state: 'done' }] : []), { at: points[n].at, state: 'now' }, ...[...points.slice(n + 1).map((p) => p.at), ...after].slice(0, 2).map((at) => ({ at, state: 'next' }))];
+  }
+  function pointed(f, p) {
+    const point = p.points[p.n];
+    const last = p.n === p.points.length - 1;
+    const to = flownTo(p);
+    const near = to && nearTo(to);
+    const trip = to && near !== true && point.by === 'quantum' ? flightTo(to, { go: true }, near === false) : [];
+    const more = !last ? null : rowOf(f) ? earns(f, true) : f.step; // what the step itself has to say comes with its last waypoint
+    const job = ctx.api.game?.().now?.job;
+    return {
+      title: point.at, how: [point.do, ...trip.flatMap((s) => s.how), ...(point.sure === 'low' ? ['No guide says exactly where this is. Look around here.'] : []), ...(more?.how ?? [])],
+      keys: [...(point.key ? [{ keys: point.key, action: KEYS[point.key] ?? 'For this' }] : []), ...trip.flatMap((s) => s.keys), ...(more?.keys ?? [])],
+      about: f.step.title, point: { n: p.n + 1, of: p.points.length }, trail: trailOf(f, p), job: job?.step ?? null,
+      way: to ? wayTo(to, near) : point.area === point.at ? null : point.area, then: trailOf(f, p).find((x) => x.state === 'next')?.at ?? null, doneBy: null, sign: null, phase: `point ${p.n + 1}${trip.length ? ' away' : ''}`,
+    };
+  }
+
+  function earns(f, bare = false) {
+    const p = bare ? null : ctx.next.points(f);
+    if (p && !part(f)) return pointed(f, p);
     const row = rowOf(f);
     if (!row) return { then: nextOf(f) };
     const first = !!part(f);

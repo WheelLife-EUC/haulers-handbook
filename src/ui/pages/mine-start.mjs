@@ -1,6 +1,6 @@
 // Which way of digging or salvaging suits this ship and this money: what it brings, what it takes, how it goes, and the others beside it on one scale. With `way` the same for one of them, and everything else the guide knows about it.
 import { UNKNOWN, a, and, answer, block, buttons, capped, card, counter, empty, facts, fold, h, howOld, kept, link, links, main, minutes, note, now as today, num, OPEN_JOB, ranges, rows, sceneFor, short, steps, texts, thing as drawing, tiles, toggle, wayTo } from '../parts/index.mjs';
-import { check, danger, once, pay, shortOf, source, wayGo } from './shared-earn.mjs';
+import { backAStep, check, danger, once, pay, shortOf, source, toMap, wayGo } from './shared-earn.mjs';
 import { doubt } from './shared-guide.mjs';
 import { sourcesOf } from './shared-help.mjs';
 import { telling } from './shared-mine-1.mjs';
@@ -14,12 +14,12 @@ export async function load(view) {
   const one = view.params.way ?? null; const all = await view.call('coachWays'); const dig = all.rows.filter((w) => KINDS.includes(w.kind)); const cost = (w) => w.need.total ?? Infinity;
   const order = dig.some((w) => w.open) ? dig : [...dig].sort((x, y) => cost(x) - cost(y)); // nobody can say what one can start as long as ship and money are not known: then what takes the least comes first
   const id = one ?? (dig.find((w) => w.open && w.fits.some((x) => /^Your /.test(x))) ?? order.find((w) => w.open) ?? order[0])?.id ?? null; // what one's own ship can do goes before what has to be rented
-  const [way, on, goals, wrecks] = await Promise.all([id ? view.call('coachWay', id) : null, view.followed(), view.call('goals'), id === CLAIMS ? view.call('salvage') : null]);
+  const [{ map }, way, on, goals, wrecks] = await Promise.all([view.call('mapFor', { id }), id ? view.call('coachWay', id) : null, view.followed(), view.call('goals'), id === CLAIMS ? view.call('salvage') : null]);
   const claim = wrecks && claimNow(wrecks.claims, view.me.place?.system ?? way?.need.system);
   if (way) way.short ??= way.steps.map((text) => ({ big: text, small: null, how: [], keys: [], go: null, draw: null, done: false })); // a way that nobody has put in short steps yet
   if (way && on?.kind === 'earn' && on.id === id) on.steps.forEach((s, i) => { const x = way.short[i]; if (x && x.big !== s.title) way.short[i] = { ...x, big: s.title, small: s.small, how: s.how, go: s.go }; }); // it leads to the rocks that are best for them, as on the card
   return {
-    one: !!one, way, claim: claim ? { cost: claim.cost, first: !wrecks.claims.some((c) => c.level && c.did) } : null, total: all.total, goal: goals.own.find((g) => g.from?.tab === 'money' && g.from.id === id && g.next)?.id ?? null, on: on?.kind === 'earn' && on.id === id ? { n: on.n, of: on.of, done: on.steps.filter((s) => s.done).map((s) => s.n) } : null,
+    map, one: !!one, way, claim: claim ? { cost: claim.cost, first: !wrecks.claims.some((c) => c.level && c.did) } : null, total: all.total, goal: goals.own.find((g) => g.from?.tab === 'money' && g.from.id === id && g.next)?.id ?? null, on: on?.kind === 'earn' && on.id === id ? { n: on.n, of: on.of, done: on.steps.filter((s) => s.done).map((s) => s.n), back: on.back } : null,
     others: order.filter((w) => w.id !== id).map((w) => ({ id: w.id, name: w.name, open: w.open, risk: w.riskName, minutes: w.minutes, pays: w.pays, total: costs(w), wreck: besides(w), short: w.need.short > 0 ? missing(w.need) : null, oldest: Math.min(w.need.oldest ?? Infinity, priced(w) ?? Infinity), missing: w.missing[0] ?? null })),
   };
 }
@@ -48,7 +48,7 @@ const behind = (w) => SCENE[w.id] ?? (sceneFor({ kind: w.kind }));
 const own = (w) => { const s = w.ships.find((x) => x.mine); return w.yours?.text ?? (s ? `Fits your ${s.name}` : w.fits.find((x) => /^Your /.test(x)) ?? null); };
 
 export function draw(view, d) {
-  const { one, way: w, on, goal, others } = d;
+  const { one, way: w, on, goal, others, map } = d;
   if (!w) return { scene: 'space', head: [() => empty({ at: 'page', words: one ? 'This way is no longer in the guide' : 'The guide has no way to dig yet', main: main({ words: one ? 'All ways to dig' : 'All ways to earn', go: one ? START : ALL }) })] };
   const ended = kept('ended', null); if (ended.value && !on) return over(view, w, ended);
   const { form } = view; const narrow = form === 'narrow'; const { need } = w; const known = view.me.money != null; const poor = !one && !w.open && known && !reached(w);
@@ -116,7 +116,7 @@ export function draw(view, d) {
     head: [head],
     left: [
       () => main(lead),
-      () => buttons([overGame, narrow && keep]), () => !narrow && keep && link(keep),
+      () => buttons([toMap(map), on && backAStep(view, on.back), overGame, narrow && keep]), () => !narrow && keep && link(keep),
       () => counted(view), () => view.need(asks),
       list, () => !narrow && beside(), () => one && !narrow && link({ sign: 'left', words: `${num(others.length)} other ways`, key: 'back', go: START }),
     ],
