@@ -3,13 +3,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { isDeepStrictEqual: same } = require('node:util');
 const { createStore, readFile, saveFile, patiently, BUSY } = require('./data/store');
-const { SOURCES, UNREADABLE, refresh, fit, wikiDetail } = require('./data/sources');
+const { SOURCES, UNREADABLE, pricePast, refresh, fit, wikiDetail } = require('./data/sources');
 const { createOnDemand } = require('./data/ondemand');
 const { buildCatalog } = require('./data/catalog');
 const { buildAreas } = require('./data/deposits');
 const { buildOres } = require('./data/mining');
 const { buildTracks } = require('./data/rep');
 const { buildUses, isBlueprintPage } = require('./data/blueprints');
+const { isPast } = require('./data/past');
 const { isShipPage } = require('./data/ships');
 const { wikeloTrades } = require('./data/wikelo');
 const { buildPlaces, mapOnly } = require('./data/places');
@@ -25,12 +26,12 @@ const { createLink } = require('./game/link');
 const { createVault } = require('./game/vault');
 const { createSettings, DEFAULTS, MARKS } = require('./settings');
 
-const PARTS = [require('./api/you'), require('./api/warn'), require('./api/items'), require('./api/gear'), require('./api/ships'), require('./api/crafting'), require('./api/work'), require('./api/world'), require('./api/player'), require('./api/travel'), require('./api/timers'), require('./api/stash'), require('./api/hold'), require('./api/trades'), require('./api/freight'), require('./api/orders'), require('./api/coach'), require('./data/keys').part, require('./data/law').part, require('./api/shop'), require('./api/trade'), require('./api/outfit'), require('./api/next'), require('./api/cards'), require('./api/activities'), require('./api/now'), require('./api/find'), require('./api/around'), require('./api/sessions'), require('./api/game'), require('./hover/hint'), require('./api/sights'), require('./api/auto'), require('./api/better'), require('./api/finished')];
+const PARTS = [require('./api/you'), require('./api/warn'), require('./api/items'), require('./api/gear'), require('./api/ships'), require('./api/crafting'), require('./api/work'), require('./api/world'), require('./api/player'), require('./api/travel'), require('./api/timers'), require('./api/stash'), require('./api/hold'), require('./api/trades'), require('./api/freight'), require('./api/refined'), require('./api/orders'), require('./api/coach'), require('./data/keys').part, require('./data/law').part, require('./api/shop'), require('./api/trade'), require('./api/outfit'), require('./api/next'), require('./api/cards'), require('./api/activities'), require('./api/now'), require('./api/find'), require('./api/around'), require('./api/sessions'), require('./api/game'), require('./hover/hint'), require('./api/sights'), require('./api/auto'), require('./api/better'), require('./api/finished')];
 const STARTERS = new Set(['uexCommodityPrices', 'wikiMissions']); // the first screen waits for prices or jobs. From a list of names alone it would say that nothing is sold anywhere
 const AGES = 43200000; // the pages are made anew after half a day: which reports are too old to count stands in them, and somebody without internet gets no new lists
 const isShopPage = (page) => Array.isArray(page?.rows) && page.rows.every((r) => typeof r?.location === 'string');
 /** What a page saved on its own must have to be shown. One with something else in it counts as missing. */
-const WHOLE = { cstone: isShopPage, ship: isShipPage, blueprint: isBlueprintPage };
+const WHOLE = { past: isPast, cstone: isShopPage, ship: isShipPage, blueprint: isBlueprintPage };
 const only = (all, names) => Object.fromEntries(names.map((name) => [name, all[name]]));
 
 // --- What is saved about the player ---
@@ -51,9 +52,9 @@ function reopenable(open) {
 
 /** What the game told: money, CrimeStat, ship, place, what each session brought, the cargo worked out from that, and what was read in the stores of these places. What was typed or read off the screen in its place goes with it, and so does what taking back a reading would bring. */
 const GAME = {
-  book({ coach, reads, ...book }) {
+  book({ coach, reads, refined, ...book }) {
     return {
-      ...without(book, (key) => key === 'money'), ...placeless(book), crime: null, told: {}, sessions: [], hold: [], holdAsk: null, trades: [], stores: {},
+      ...without(book, (key) => key === 'money'), ...placeless(book), crime: null, told: {}, sessions: [], hold: [], holdAsk: null, trades: [], stores: {}, refined: (Array.isArray(refined) ? refined : []).filter(isObject).map((r) => ({ ...r, place: null })), // the rest of an order was read off the terminal
       stash: (Array.isArray(book.stash) ? book.stash : []).filter((s) => !s?.readAt || s.own).map((s) => (s?.readAt ? without(s, (key) => ['readAt', 'readScu', 'least', 'own'].includes(key)) : s)),
       reads: (Array.isArray(reads) ? reads : []).filter(isObject).map((r) => ({ ...r, lines: [r.lines ?? []].flat().filter((x) => !/^(?:[\d,]+ aUEC|CrimeStat \d)$/.test(x)), was: without(r.was, (key) => ['money', 'moneyAt', 'crime'].includes(key)) })),
       coach: { ...(isObject(coach) && coach), money: null, shipId: null, log: [], reached: without(coach?.reached, (key) => /^money-\d+$/.test(key)) },
@@ -61,7 +62,7 @@ const GAME = {
   },
   settings: (all) => ({ ...all, at: null, shipId: '', budget: DEFAULTS.budget, scu: DEFAULTS.scu }), // the cargo space came with the ship
   /** A damaged file is only text. There every value with one of these names goes, however much of it is left. */
-  text: (text) => text.replace(/"sessions"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?|\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?)*\]?/g, '"sessions": []').replace(/"hold"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"hold": []').replace(/"trades"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"trades": []').replace(/"holdAsk"\s*:\s*\{(?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|[[{](?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|\{[^{}]*\}?)*[\]}]?)*\}?/g, '"holdAsk": null').replace(/"stores"\s*:\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\}?)*\}?)*\}?/g, '"stores": {}').replace(/\{[^{}]*"readAt"[^{}]*\}?/g, (line) => (/"own"\s*:\s*true/.test(line) ? line.replace(/"read(?:At|Scu)"\s*:\s*[\d.]+/g, (x) => x.replace(/[\d.]+$/, 'null')) : 'null')).replace(/"key"\s*:\s*"(?:job|earn)\|[^"]*"?/g, '"key": null').replace(/"log"\s*:\s*\[[^\]]*\]?/g, '"log": []').replace(/"(money|moneyAt|most|budget|crime|law|ship|shipId|scu|began|ended|played|spent|got|cost|left|work|trade|idle|before)"\s*:\s*(?:"(?:[^"\\]|\\.)*"?|[^\s",{[\]}]+)/g, '"$1": null')
+  text: (text) => text.replace(/"sessions"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?|\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?)*\]?/g, '"sessions": []').replace(/"hold"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"hold": []').replace(/"trades"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?/g, '"trades": []').replace(/"refined"\s*:\s*\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?|\[(?:[^[\]"]|"(?:[^"\\]|\\.)*"?)*\]?)*\]?/g, '"refined": []').replace(/"holdAsk"\s*:\s*\{(?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|[[{](?:[^[\]{}"]|"(?:[^"\\]|\\.)*"?|\{[^{}]*\}?)*[\]}]?)*\}?/g, '"holdAsk": null').replace(/"stores"\s*:\s*\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\}?)*\}?)*\}?/g, '"stores": {}').replace(/\{[^{}]*"readAt"[^{}]*\}?/g, (line) => (/"own"\s*:\s*true/.test(line) ? line.replace(/"read(?:At|Scu)"\s*:\s*[\d.]+/g, (x) => x.replace(/[\d.]+$/, 'null')) : 'null')).replace(/"key"\s*:\s*"(?:job|earn)\|[^"]*"?/g, '"key": null').replace(/"log"\s*:\s*\[[^\]]*\]?/g, '"log": []').replace(/"(money|moneyAt|most|budget|crime|law|ship|shipId|scu|began|ended|played|spent|got|cost|left|work|trade|idle|before)"\s*:\s*(?:"(?:[^"\\]|\\.)*"?|[^\s",{[\]}]+)/g, '"$1": null')
     .replace(/"money-\d+"\s*:\s*[^\s,}]+/g, '"money": null').replace(/"(?:[\d,]+ aUEC|CrimeStat \d)"?/g, '""').replace(/"at"\s*:\s*\{[^}]*\}?/g, '"at": null')
     .replace(/"from"\s*:\s*\{[^{}]*"place"[^{}]*\}?/g, '"from": null'), // where a way began. Where a goal came from is a page
 };
@@ -94,7 +95,7 @@ function noted({ coach, told, sessions, hold, holdAsk, trades, stores, crime, re
  * `lock` seals the passphrase for that line, and `dial` makes it.
  */
 function createService({ dir, now = Date.now, net = {}, lock = null, dial = createLink }) {
-  const web = { wikiDetail, fetchCstonePage, fetchGuide, fetchStatus, refresh, share: createUex(), ...net };
+  const web = { wikiDetail, pricePast, fetchCstonePage, fetchGuide, fetchStatus, refresh, share: createUex(), ...net };
   const cache = createStore(path.join(dir, 'cache'));
   const details = createStore(path.join(dir, 'details'), now);
   const listeners = new Map();

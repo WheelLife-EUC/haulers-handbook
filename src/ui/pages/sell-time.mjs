@@ -1,5 +1,5 @@
 // Prices over time: is this a good moment to sell, or is another place the better answer? Every mark is a report of a player with its own day, and what moved since yesterday stands beside it.
-import { age, answer, bars, block, buttons, card, day, days, dots, facts, howOld, main, note, now, num, percent, pick, plural, reported, rough, rows, short, texts, way, wayTo } from '../parts/index.mjs';
+import { age, answer, bars, block, buttons, card, day, days, dots, facts, howOld, main, note, now, num, percent, pick, plural, reported, rough, rows, short, table, texts, way, wayTo } from '../parts/index.mjs';
 import { leg, read } from './shared-sell-run.mjs';
 import { at as worthOf } from './shared-sell-thing.mjs';
 
@@ -13,10 +13,11 @@ export async function load(view) {
   // Without a thing in the address: the cargo on the list that brings the most, else the cargo looked at last, else what moved most.
   const [dearest] = sums.filter((s) => isCargo(s.id) && s.sum).sort((a, b) => b.sum - a.sum); const id = p.id ?? dearest?.id ?? view.lately?.().find((x) => isCargo(String(x.id)))?.id ?? moved[0]?.id ?? null;
   const own = [...new Set([id, ...held.map((x) => x.id), ...home.pins.map((x) => x.id)])].filter(Boolean).slice(0, 12); const names = await Promise.all(own.map(async (x) => { const w = await view.call('worth', x); return { id: x, name: w?.name, raw: w?.verdict === 'refine' }; }));
-  const [sell, buy] = id ? await Promise.all([ask(id, 'sell'), ask(id, 'buy')]) : [await ask(null, 'sell'), null];
-  const side = buy?.lines.length && (p.side === 'buy' || !sell.lines.length) ? 'buy' : 'sell';
+  // What was reported before the helper kept prices is asked for first, for the side that is shown: the chart counts with it.
+  const both = () => (id ? Promise.all([ask(id, 'sell'), ask(id, 'buy')]) : Promise.all([ask(null, 'sell'), null])); const sideOf = ([sell, buy]) => (buy?.lines.length && (p.side === 'buy' || !sell.lines.length) ? 'buy' : 'sell');
+  let got = await both(); const side = sideOf(got); const past = id ? await view.call('pricePast', id, { side, shop: p.shop ?? null }) : null; if (past?.got) got = await both(); const [sell, buy] = got;
   const { lines } = side === 'buy' ? buy : sell; const most = [...lines].sort((x, y) => (side === 'buy' ? x.price - y.price : y.price - x.price)).slice(0, 5); const ways = await Promise.all(most.map((l) => (view.me.place ? view.call('flight', { place: view.me.place.place, system: view.me.place.system }, { place: l.place, system: l.system }) : null)));
-  return { now: most.map((l, i) => ({ placeId: l.placeId, short: l.short, system: l.system, price: l.price, updatedAt: l.updatedAt, way: ways[i] })), it: id && sell.name ? (side === 'buy' ? buy : sell) : null, both: !!(sell.lines.length && buy?.lines.length), side, span, mine: view.me.place?.system ?? systems[0], moved, fetched: home.ages?.cargo ?? null, own: names.filter((x) => x.name), refine: side === 'sell' && !!names.find((x) => x.id === id)?.raw, kept: sell.kept };
+  return { now: most.map((l, i) => ({ placeId: l.placeId, short: l.short, system: l.system, price: l.price, updatedAt: l.updatedAt, way: ways[i] })), it: id && sell.name ? (side === 'buy' ? buy : sell) : null, both: !!(sell.lines.length && buy?.lines.length), side, span, past, mine: view.me.place?.system ?? systems[0], moved, fetched: home.ages?.cargo ?? null, own: names.filter((x) => x.name), refine: side === 'sell' && !!names.find((x) => x.id === id)?.raw, kept: sell.kept };
 }
 /** The search at the top finds a cargo for this page. */
 export const find = async (text, view) => (await view.call('search', text, { limit: 6, kind: 'commodity' })).map((x) => ({ name: x.name, sign: 'clock', line: 'its prices over time', address: ['sell', { tab: 'time', id: x.id }] }));
@@ -59,8 +60,16 @@ export function draw(view, d) {
     lines.length > 1 && pick({ about: 'Whose line', key: 'shop', look: 'chips', value: picked?.short ?? 'all', rows: [...chips.map((l) => ({ value: l.short, words: named(l) })), { value: 'all', words: lines.length === 2 ? 'Both places' : `All ${num(lines.length)} places` }], onpick: (v) => view.set({ shop: v === lead.short ? null : v }) }),
   ] }));
 
-  // The same prices side by side: how far the best one is above the others.
-  const places = () => d.now.length > 1 && card({ key: 'places now', title: buying ? 'What the best places ask now' : 'What the best places pay now', parts: [bars({ look: 'rows', key: 'now', about: 'The best places now', rows: d.now.map((o) => ({ id: o.placeId, name: named(o), value: o.price, number: num(o.price), words: o.way?.here || o.short === (view.me.place && short(view.me.place)) ? (view.me.live ? 'here' : 'where you were') : way(leg(o.way), 'row') || null, age: o.updatedAt, tone: o.placeId === top.placeId ? 'best' : 'plain', go: worthOf(it.id, { places: side }) })) })], link: lines.length > d.now.length ? { words: `All ${plural(lines.length, 'place')}`, go: worthOf(it.id, { places: side }) } : null });
+  // The best places side by side with what was reported of them: from where to where the price went, and how much they had or took.
+  const listed = [...new Set([...d.now.map((o) => lines.find((l) => l.placeId === o.placeId && l.short === o.short)), picked])].filter(Boolean); const known = listed.some((l) => l.stock); const again = listed.some((l) => l.reports > 1); const flown = (l) => d.now.find((o) => o.placeId === l.placeId && o.short === l.short)?.way ?? null;
+  const span_ = (l) => { const all = l.marks.map((m) => m.price); const [low, high] = [Math.min(...all), Math.max(...all)]; return low === high ? { words: l.reports > 1 ? 'always the same' : null, value: 0 } : { words: `${num(low)} to ${num(high)}`, value: high - low }; };
+  const held = (l) => (!l.stock ? { words: null, none: 'not known', value: null } : l.stock.usual == null ? { words: l.stock.low === l.stock.high ? num(l.stock.low) : `${num(l.stock.low)} to ${num(l.stock.high)}`, value: l.stock.low } : { words: `~${num(l.stock.usual)}`, value: l.stock.usual, line: l.stock.low === l.stock.high ? null : `${num(l.stock.low)} to ${num(l.stock.high)}` });
+  const places = () => listed.length > 1 && card({ key: 'places now', title: buying ? 'What the best places ask now' : 'What the best places pay now', parts: [table({ about: 'The best places now', key: 'now', sort: false, heads: [{ id: 'place', words: 'Place', sort: false }, { id: 'price', words: 'For 1 SCU', side: 'right', sort: buying ? 'up' : 'down' }, again && { id: 'span', words: 'Went from, to', side: 'right', sort: 'down', spare: true }, known && { id: 'held', words: buying ? 'Usual stock, SCU' : 'Usual room, SCU', side: 'right', sort: 'down' }, again && { id: 'reports', words: 'Reports', side: 'right', sort: 'down', spare: true }].filter(Boolean),
+    rows: listed.map((l) => { const there = flown(l); const near = there?.here || l.short === (view.me.place && short(view.me.place)); return { id: `${l.placeId} ${l.short}`, here: near && view.me.live, tone: l === own ? 'best' : null, go: () => view.set({ shop: l.short }), cells: { place: { words: named(l), value: l.short, line: near ? (view.me.live ? 'here' : 'where you were') : way(leg(there), 'row') || null }, price: { words: num(l.price), value: l.price, line: age(l.updatedAt, { how: 'row' }) }, span: span_(l), held: held(l), reports: { words: num(l.reports), value: l.reports } } }; }) })],
+    link: lines.length > listed.length ? { words: `All ${plural(lines.length, 'place')}`, go: worthOf(it.id, { places: side }) } : null });
+  // Report by report how much there was: the price hardly moves, the shelf does, and that decides whether a run fills the hold.
+  const shelf = () => { const s = picked?.stock; if (!s || s.reports < 2) return null; const last = s.amounts.slice(-6).reverse(); return card({ key: 'shelf', title: `${buying ? 'In stock' : 'Room'} at ${picked.short}`, line: `${num(s.low)} to ${num(s.high)} SCU in ${num(s.reports)} reports${s.usual != null ? `, mostly around ${num(s.usual)}` : ''}.`, parts: [bars({ look: 'rows', key: 'shelf', about: 'Report by report', rows: last.map((x, i) => ({ id: `${x.at} ${i}`, name: howOld(x.at, 'ago'), value: x.amount, number: x.amount ? `${num(x.amount)} SCU` : 'none', tone: i ? 'plain' : 'best' })) })] }); };
+  const older = () => { const { past } = d; if (!past?.asked) return null; return past.coming ? note({ sign: 'clock', key: 'older', words: 'Older reports are on their way.' }) : past.error && !past.got ? note({ sign: 'clock', key: 'older', words: 'The price site did not answer, so only what is kept on this PC stands here.' }) : null; };
 
   return {
     ...common,
@@ -72,16 +81,16 @@ export function draw(view, d) {
       () => narrow && say[2] && texts([say[2]]),
       tall && move,
     ],
-    third: tall ? null : [move], right: tall ? null : [chart], cards: [tall && chart, places, () => habit(kept)].filter(Boolean),
+    third: tall ? null : [move], right: tall ? null : [chart], cards: [tall && chart, older, places, shelf, () => habit(kept)].filter(Boolean),
   };
 }
 const about_ = ({ since }) => ({ ...ABOUT, lines: [...ABOUT.lines, since != null && `Kept on this PC since ${day(since, false)}.`].filter(Boolean) });
-const ABOUT = { about: 'old prices', title: 'Where the old prices come from', lines: ['Every mark is a price that a player reported on that day.', 'The price site keeps only the newest report of each shop. The helper keeps what it has seen, on this PC, for a year.', 'Nobody knows the price of tomorrow, so this page names none.'] };
+const ABOUT = { about: 'old prices', title: 'Where the old prices come from', lines: ['Every mark is a price that a player reported on that day.', 'The reports since the newest version of the game come from the price site, for the best five places and the one you press. The helper keeps what it has seen, on this PC, for a year.', 'Nobody knows the price of tomorrow, so this page names none.'] };
 
 /** What the newest reports changed since yesterday: what the player has or watches first, then the largest change. */
-function whatMoved(view, { moved, kept }) {
+function whatMoved(view, { moved, kept, past }) {
   if (kept.lost && !moved.length) return note({ sign: 'clock', key: 'moved', words: 'The old prices could not be read, so this page starts anew today.' });
-  if (!moved.length) return note({ sign: 'clock', key: 'moved', words: !kept.reports ? 'Prices are kept from now on. Come back tomorrow, then you see here what moved.' : ['Nothing moved since yesterday.', kept.fresh.reports > 0 && `All ${num(kept.fresh.reports)} new reports name the same price as before.`].filter(Boolean).join(' ') });
+  if (!moved.length) return note({ sign: 'clock', key: 'moved', words: !kept.reports ? (past?.got ? 'Come back tomorrow, then you see here what moved since today.' : 'Prices are kept from now on. Come back tomorrow, then you see here what moved.') : ['Nothing moved since yesterday.', kept.fresh.reports > 0 && `All ${num(kept.fresh.reports)} new reports name the same price as before.`].filter(Boolean).join(' ') });
   const first = view.form === 'tall' ? 5 : 3;
   return block({ title: 'What moved since yesterday', key: 'moved', parts: [rows({ about: 'What moved since yesterday', key: 'moved', first, more: moved.length > first ? `${num(moved.length - first)} more` : null,
     rows: moved.map((m) => ({ id: `${m.id} ${m.short} ${m.side}`, name: m.name, sign: m.share > 0 ? 'arrowup' : 'arrowdown', line: `${m.side === 'buy' ? 'to buy at ' : ''}${m.short}, ${num(m.before)} to ${num(m.after)}`, number: `${m.share > 0 ? '+' : '−'}${percent(Math.abs(m.share))}`, age: m.at, go: ['sell', { tab: 'time', id: m.id, ...(m.side === 'buy' && { side: 'buy' }), shop: m.short }] })) })] });

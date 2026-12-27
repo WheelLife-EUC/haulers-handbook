@@ -9,6 +9,7 @@ There is no account, no counting of users and no server of ours. We, who make th
 | What the game tells, if you connect it: money, CrimeStat, place, ship, fuel, tracked job, hunger and thirst, whether you are down | To fill in what you would have to type, and to help when something happens | Nowhere | Money with its times, CrimeStat, ship, last place and finished guide steps until you delete them. The rest until the helper closes |
 | The passphrase of the game's data service | To connect to the game | Only to the game on this PC | Locked with your Windows account until you press **Forget the passphrase** |
 | What the helper works out from that: the cargo in your ship, your trade log, what your last 30 sessions brought, jobs that were done | To show what you have, what paid best and what to do next | Nowhere | Until you delete them |
+| Your refinery orders: what comes out, the fee, the time, the method and the refinery, read at the terminal or typed in by you | To show what each refinery and method takes from you | Nowhere | Until you delete them |
 | Prices you saw at kiosks and in shops, with the shop | For your own trade runs | Nowhere, unless you share them (see below) | A week |
 | Your goals, notes, answers and settings | So that they are there next time | Nowhere | Until you delete them |
 
@@ -26,7 +27,7 @@ This is off until you set it up yourself. UEX is a site where players report pri
 
 ## What the internet sees
 
-The helper asks these sites for their lists and pages: UEX, CStone, the Star Citizen Wiki and its API, the RSI status page and GitHub. It asks GitHub also for new versions of itself. They see your internet address, as with every web page, and that a helper like this one asks. If you open the page of a ship, a job or another thing, the wiki may be asked about that one thing. Nothing about you or your game goes along. The only exception is what you send to UEX yourself, as said above.
+The helper asks these sites for their lists and pages: UEX, CStone, the Star Citizen Wiki and its API, the RSI status page and GitHub. It asks GitHub also for new versions of itself. They see your internet address, as with every web page, and that a helper like this one asks. If you open the page of a ship, a job or another thing, the wiki may be asked about that one thing. If you open the old prices of a cargo, UEX is asked for the reports about it at the five best places and at a place you press. Nothing about you or your game goes along. The only exception is what you send to UEX yourself, as said above.
 
 ## Delete it
 

@@ -39,7 +39,7 @@ function make({ data = world(), net = {}, now = () => NOW, ...more } = {}) {
   const calls = [];
   const log = (name, fn) => async (...args) => { calls.push([name, ...args]); return fn(...args); };
   const none = async () => { throw new Error('site is down'); };
-  const web = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'refresh'].map((k) => [k, log(k, net[k] ?? none)]));
+  const web = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'pricePast', 'refresh'].map((k) => [k, log(k, net[k] ?? none)]));
   return { dir, calls, s: createService({ dir, now, net: { ...web, share: net.share ?? { user: log('user', offline), submit: log('submit', offline) } }, ...more }) };
 }
 

@@ -83,6 +83,8 @@ A trade run you follow goes on by itself once you have bought the cargo, if the 
 
 **Your trade log** is written by the helper too. Every purchase and sale of cargo that it notices goes in, with the amount, the shop, what you paid or got, and the profit. Under **Sell and trade**, **Trade runs**, **Your trade log** you see which run and which cargo paid you best, and **Trade runs** says "You made 34,000 with this last time". All of it is worked out from your money. Where the helper doesn't know what the cargo had cost, it names no profit, and what a station takes for loading is not counted. You can remove single trades or delete the whole log. **Keep track of the cargo in my ship** under **Settings**, **Connect to the game**, switches it off together with the cargo.
 
+**Prices over time** shows what players reported since the newest version of the game, for the five best places of a cargo and for any place you press: from where to where the price went, and how much the shop had each time. A run tells you the same about the shop where you buy, once you have looked at it there, so you see beforehand when a shop often has less than your ship holds. There are no such old reports for raw ore and for gear. For those the page counts from the day the helper first saw a price.
+
 ## Where the prices come from
 
 Players report prices on UEX. The helper works out the runs from them. You can help it, in two ways:
@@ -143,6 +145,8 @@ If you don't want any of this, leave it off. Everything else works without it.
 
 ## Timers
 
+**Your refinery orders** are written down too. Every order that the helper reads at a refinery terminal, and every one you type in, goes into a list with what comes out, the fee, the time, the method and the refinery. Under **Mining and salvage**, **Refine**, **Your refinery orders** you see what each refinery and each method takes from you for 1 SCU, and what your orders bring after the fee. No site has numbers for that, so they are your own, and they stay on this PC. You can remove single orders or delete the whole list.
+
 The game doesn't tell you when a refinery order is done or when a job comes up again. On **Home** and under **Progress**, **Timers** you can start a timer for anything, and the helper tells you over the game, with a sound, when the time is up. It also works for a timer that ran out while the helper was closed: it says so at the next start.
 
 Where the helper knows how long something takes, there is a button for it: on the page of a job you can do again, at a ship's insurance claim, and at the lights of the Executive Hangar. For a refinery order there is a timer under **Mining and salvage**, **Refine**: the helper reads it off the terminal, or you type in how long the terminal says it takes.
@@ -186,7 +190,7 @@ The helper looks for news when it starts, every half hour, and as soon as prices
 - Cargo prices every 2 hours, item and raw ore prices every 6 hours, ship prices, fuel prices and changes from the newest patch once a day.
 - Shops and places every two or three days.
 - Ship parts, blueprints, missions and what comes from the game files (gear, keys, crimes, loot, where places are) every week, places to mine and ranks every month. It checks twice a day whether the wiki has a new version of the game. If so, it gets everything from there anew.
-- A guide, a picture or the details of one thing only when you open it, and the server status when you look at **Home**.
+- A guide, a picture, the details of one thing or the old prices of one cargo only when you open it, and the server status when you look at **Home**.
 
 It also asks GitHub whether there is a new version of the helper itself. It only asks for those lists and pages. It sends nothing about you, your account or your game by itself. Only when you set up sharing and press **Send to UEX** do prices you saw go to `api.uexcorp.uk`, with your key. What the game tells it stays on your PC too, except that the wiki is asked about a ship or a job when you open its page yourself, or press **Look it up**.
 

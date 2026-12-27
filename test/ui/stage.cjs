@@ -41,7 +41,7 @@ async function stage({ data, dir, who = 'sample', game = 'off', lists = 'here', 
   const line = { state: 'off' };
   const say = (name) => { if (name !== line.state) { line.state = name; line.given.onState(name); } };
   const dial = (given) => { line.given = given; return { start() { if (line.state === 'off') say(given.key() ? 'calling' : 'key'); }, retry() {}, hurry() {}, stop: () => say('off'), state: () => line.state }; };
-  const service = createService({ dir, now, net: { wikiDetail: down, fetchCstonePage: down, fetchGuide: down, fetchStatus: down, refresh, share }, lock: LOCK, dial }); require('./shelf.cjs').harden();
+  const service = createService({ dir, now, net: { wikiDetail: down, fetchCstonePage: down, fetchGuide: down, fetchStatus: down, pricePast: down, refresh, share }, lock: LOCK, dial }); require('./shelf.cjs').harden();
   const { api } = service; const states = require('../gamestates.cjs')(time);
   if (!states[game] && game !== 'later') throw new Error(`There is no state "${game}". There are: later, ${Object.keys(states).join(', ')}`);
   if (Object.keys(settings).length) api.setSettings(settings);

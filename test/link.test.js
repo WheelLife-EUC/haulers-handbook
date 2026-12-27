@@ -501,10 +501,10 @@ for (const [name, bring] of Object.entries(PHASES)) {
   });
   test(`try again ${name}: there is one line, and it works`, async (t) => {
     const { game, link, frames, sockets } = await reach(t);
-    const [had, calls] = [frames.length, sockets.length];
+    const [had, calls, asked] = [frames.length, sockets.length, game.asked.length];
     link.retry();
     assert.equal(link.state(), 'calling');
-    await until(() => game.open === 1 && game.lines() === 1);
+    await until(() => game.asked.length > asked && game.open === 1 && game.lines() === 1); // the new one, not the old one that the game has not yet seen go
     await sleep(60); // whatever was still waiting would come now
     game.send(FULL);
     await until(() => frames.length > had);

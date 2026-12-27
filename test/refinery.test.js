@@ -224,3 +224,32 @@ test('a price seen at the counter for ore is what the sale is counted with', asy
   m.pays(-20 * 2700);
   assert.deepEqual(m.api.cargoAboard().rows.map((r) => [r.id, r.scu]), [[RAW, 10]]);
 });
+
+// ---- the log of orders
+test('every order goes into the log, with what the terminal said of it', async (t) => {
+  const m = await start(t);
+  m.take({ quote: quoteOf() }); m.take({ accepted: true });
+  const [row] = m.api.orderLog().rows;
+  assert.deepEqual([row.goods.map((g) => [g.name, g.scu]), row.cost, row.time, row.method, row.place, row.scu], [[['Gold', 15.36], ['Tin', 2.5]], 4120, 2 * HOUR, 'Dinyx Solventation', 'ARC-L1', 17.86]);
+  assert.equal(m.take({ orders: [m.order(2 * HOUR)] }), null); assert.equal(m.api.orderLog().times, 1, 'the same one, looked at again');
+  const log = m.api.orderLog(); assert.equal(Math.round(log.fee), Math.round(4120 / 17.86)); assert.deepEqual([log.places[0].name, log.methods[0].name], ['ARC-L1', 'Dinyx Solventation']);
+  assert.deepEqual(m.api.refineryFee('ARC-L1', 'Cormack').method, null, 'another method there is a hint only'); assert.equal(m.api.refineryFee('ARC-L1', 'Dinyx Solventation').times, 1); assert.equal(m.api.refineryFee('CRU-L1'), null);
+});
+test('one that ran already is noted without what nobody saw, and its goods come when they are read', async (t) => {
+  const m = await start(t); const o = m.order(HOUR);
+  m.take({ orders: [o] }); assert.deepEqual(m.api.orderLog().rows.map((r) => [r.goods, r.cost, r.time, r.worth]), [[[], null, null, null]]);
+  m.take({ orders: [{ ...o, goods: LOAD }] }); assert.equal(m.api.orderLog().rows[0].scu, 17.86);
+});
+test('a timer that was taken away while it ran was no order, and comes back with its line. One that was fetched stays', async (t) => {
+  const m = await start(t); m.take({ orders: [m.order(HOUR, LOAD)] }); const [timer] = m.api.timers();
+  m.api.removeTimer(timer.id); assert.equal(m.api.orderLog().times, 0); m.api.restoreTimer(timer); assert.equal(m.api.orderLog().times, 1);
+  m.clock.at += 2 * HOUR; assert.ok(m.api.orderTaken(timer.id, 'ship')); assert.equal(m.api.orderLog().times, 1);
+});
+test('what they typed in counts too, and a line or the whole log can go and come back', async (t) => {
+  const m = await start(t); const [timer] = m.api.addTimer('Refinery order of 10 SCU Gold at ARC-L1', 90, false, { id: GOLD, scu: 10 });
+  m.api.noteOrder(timer.id, { method: 'Cormack' }); m.api.noteOrder('nothing'); m.api.noteOrder(timer.id);
+  assert.deepEqual(m.api.orderLog().rows.map((r) => [r.scu, r.method, r.place, r.cost, r.time]), [[10, 'Cormack', 'ARC-L1', null, 90 * MIN]]);
+  const gone = m.api.removeOrders([timer.id]); assert.equal(m.api.orderLog().times, 0); m.api.restoreOrders(gone); m.api.restoreOrders(gone); assert.equal(m.api.orderLog().times, 1);
+  assert.equal(m.api.removeOrders().length, 1); assert.deepEqual([m.api.orderLog().rows, m.api.orderLog().left, m.api.orderLog().since], [[], null, null]);
+  for (const x of [null, 'x', [null, {}, { key: 'a' }, { key: 'a', at: 'x' }]]) m.api.restoreOrders(x); assert.equal(m.api.orderLog().times, 0);
+});

@@ -59,6 +59,7 @@ export const VIEWS = [
   { page: 'mine-ores', screen: 'mine', tab: 'ores', area: 'mine', under: 'Ores' },
   { page: 'mine-places', screen: 'mine', tab: 'places', area: 'mine', under: 'Places' },
   { page: 'mine-refine', screen: 'mine', tab: 'refine', area: 'mine', under: 'Refine' },
+  { page: 'mine-orders', screen: 'mine', tab: 'orders', area: 'mine', under: 'Refine', up: ['Refine', ['mine', { tab: 'refine' }]] },
   { page: 'mine-wrecks', screen: 'mine', tab: 'wrecks', area: 'mine', under: 'Wrecks' },
   { page: 'mine-claims', screen: 'mine', tab: 'claims', area: 'mine', under: 'Claims' },
   { page: 'mine-sell', screen: 'mine', tab: 'sell', area: 'mine', under: 'Sell' },

@@ -34,18 +34,24 @@ module.exports = (ctx) => {
     const { id, text, until, load } = options(row);
     const left = until - ctx.now();
     if (typeof until !== 'number' || !(until > 0 && left <= DAYS * 1440 * MINUTE) || all().some((t) => t.id === id)) return timers();
-    return add({ ...(typeof id === 'string' && id && { id }), text: words(text)?.slice(0, LETTERS) ?? '', until, told: left <= 0, ...loadOf(load) }, all());
+    return add({ ...(typeof id === 'string' && id && { id }), text: words(text)?.slice(0, LETTERS) ?? '', until, told: left <= 0, ...loadOf(load) }, all(), () => ctx.refined?.timerBack(id));
   }
-  function add(timer, kept) {
+  function add(timer, kept, then = () => {}) {
     while (kept.length >= MOST) {
       const [oldest] = kept.filter((t) => over(t) && t.told).sort((a, b) => a.until - b.until);
       if (!oldest) break;
       kept.splice(kept.indexOf(oldest), 1);
     }
     if (kept.length >= MOST) throw new Error(`There are ${MOST} timers already. Remove one first.`);
-    return changed([...kept, timer]);
+    const list = changed([...kept, timer]);
+    then();
+    return list;
   }
-  const removeTimer = (id) => changed(all().filter((t) => t.id !== id));
+  function removeTimer(id) {
+    const t = all().find((x) => x.id === id);
+    if (t) ctx.refined?.timerGone(t);
+    return changed(all().filter((x) => x.id !== id));
+  }
 
   let card = [];
   /**

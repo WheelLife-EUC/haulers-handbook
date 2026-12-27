@@ -50,7 +50,7 @@ function everything() {
   if (!fs.existsSync(path.join(DATA, 'cache'))) throw new Error(`There is no data in ${DATA}. Say where it is: --data=<folder>`);
   fs.cpSync(path.join(DATA, 'cache'), path.join(own, 'cache'), { recursive: true });
   const down = async () => { throw new Error('site is down'); };
-  const net = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'refresh'].map((k) => [k, down]));
+  const net = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'pricePast', 'refresh'].map((k) => [k, down]));
   const service = createService({ dir: own, net });
   const saved = Object.fromEntries(fs.readdirSync(path.join(own, 'cache')).map((name) => [path.parse(name).name, JSON.parse(fs.readFileSync(path.join(own, 'cache', name), 'utf8')).data]));
   const { list, missions, events, older } = buildCatalog(applyUpdate(saved, saved.gameUpdate), now);

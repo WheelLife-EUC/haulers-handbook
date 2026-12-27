@@ -34,7 +34,7 @@ const played = arg('game');
 const START_MS = 10000; // a healthy window shows its first page in well under a second, a very busy PC takes a few
 const STOP_MS = offline ? 8000 : 12000;
 const down = async () => { throw new Error('site is down'); };
-const OFFLINE = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'refresh'].map((k) => [k, down]));
+const OFFLINE = Object.fromEntries(['wikiDetail', 'fetchCstonePage', 'fetchGuide', 'fetchStatus', 'pricePast', 'refresh'].map((k) => [k, down]));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 app.setPath('userData', path.join(DATA, 'electron'));

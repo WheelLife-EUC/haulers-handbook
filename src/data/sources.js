@@ -72,6 +72,15 @@ const uex = (path) => async () => {
   return got.data;
 };
 
+/** What was reported of one cargo at one shop since the game has its newest version. A shop of which nobody said anything has an empty list. */
+const pastRows = rows({ number: ['date_added'], maybe: ['price_buy', 'price_sell', 'scu_buy', 'scu_sell', 'status_buy', 'status_sell'] });
+async function pricePast(terminal, commodity) {
+  const got = await uex(`commodities_prices_history?id_terminal=${Number(terminal)}&id_commodity=${Number(commodity)}`)();
+  const list = Array.isArray(got) && !got.length ? got : pastRows(got);
+  if (!list) throw new Error(UNREADABLE);
+  return list;
+}
+
 /**
  * One list made of many small pages. A page that fails gets another try at the end, and is left out if that fails too.
  * When more than one in twenty fail, or the site stops answering, there is no list and the old copy stays.
@@ -246,4 +255,4 @@ async function refresh(store, { sources = SOURCES, force = false, again = [], on
 
 const readAll = (store) => Object.fromEntries(SOURCES.map((s) => [s.name, store.read(s.name)?.data]));
 
-module.exports = { SOURCES, UNREADABLE, reason, refresh, fit, rows, collect, readAll, wikiDetail, isSalvageJob, slimMission, slimVehicle, slimComponent };
+module.exports = { SOURCES, UNREADABLE, reason, refresh, fit, rows, collect, readAll, wikiDetail, pricePast, isSalvageJob, slimMission, slimVehicle, slimComponent };

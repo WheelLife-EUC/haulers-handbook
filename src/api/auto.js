@@ -21,7 +21,7 @@ const TABLE = [
   ['screens', 'did', 'Finished jobs', 'Open Contracts, History, then press the key for reading', ({ read }) => ({ at: newest([read('history'), read('contracts')]), key: 'page', go: ['progress', { tab: 'you' }] })],
   ['screens', 'stores', 'What lies in a store', 'Open the Freight Manager there', ({ book, s }) => ({ at: newest(Object.values(book.stores).map((x) => x.at)), off: (!s.hover && 'hover') || (!s.readStore && 'readStore') || (!s.game && 'game'), go: ['sell', { tab: 'left' }] })],
   ['screens', 'kiosk', 'Prices at kiosks and in shops', 'Rest the mouse on a price there', ({ ctx, s }) => ({ at: newest(ctx.api.seen().visits.map((v) => Math.floor(v.updatedAt))), off: (!s.hover && 'hover') || (!s.notePrices && 'notePrices'), go: ['sell', { tab: 'seen' }] })],
-  ['screens', 'orders', 'Refinery orders', 'Look at your order on the refinery terminal', ({ ctx, s }) => ({ at: ctx.ordersSeen(), off: (!s.hover && 'hover') || (!s.readRefinery && 'readRefinery'), go: ['mine', { tab: 'refine' }] })],
+  ['screens', 'orders', 'Refinery orders', 'Look at your order on the refinery terminal', ({ ctx, s }) => ({ at: ctx.ordersSeen(), off: (!s.hover && 'hover') || (!s.readRefinery && 'readRefinery'), go: ['mine', { tab: 'orders' }] })],
   ['sites', 'cargo-prices', 'Cargo prices', ['uexCommodityPrices']],
   ['sites', 'item-prices', 'Item prices', ['uexItemPrices']],
   ['sites', 'ship-prices', 'Ship prices', ['uexVehicleBuy', 'uexVehicleRent']],

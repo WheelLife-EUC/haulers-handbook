@@ -1,6 +1,6 @@
 {
   "name": "haulers-handbook",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Prices, ship upgrades, blueprints and a hover panel for Star Citizen",
   "main": "src/main.js",

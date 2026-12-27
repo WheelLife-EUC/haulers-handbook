@@ -8,6 +8,8 @@ const { wayInside, waySpot, photoOf, planOf } = require('../data/inside');
 const { counterOf, goSteps, landStep, beStep, rockStep, dealStep, loadStep, fetchStep, refineStep, jobSteps, headline, headlineOf, unsold, thingOf, oreWords, say, about, thingWords } = require('../data/travel');
 const { wayWords } = require('../data/steps');
 const { LISTS, stood, pricesOf, average, movedSince, againSince, whatCame, createHistory } = require('../data/history');
+const { slimPast, joined, stockOf } = require('../data/past');
+const { pool } = require('../data/http');
 const { whatIs } = require('../data/labels');
 const { RAW, amount: said } = require('../data/worth');
 const { norm } = require('../data/text');
@@ -818,13 +820,56 @@ module.exports = (ctx) => {
     }
     return (all.numbers = { named, of });
   }
+  const pasts = new Map(); // shop|cargo -> what players reported there before the helper kept it, see past.js
+  const refused = new Map(); // shop|cargo -> when the price site gave no answer
+  const [PAST_SHOPS, PAST_AT_ONCE, PAST_KEPT, PAST_WAITS, PAST_REST] = [5, 3, 12 * 3600000, 1500, 10 * 60000];
+  const cargoNumber = (e) => numbers().of.get(e?.id)?.find(([kind]) => kind === 'cargo')?.[1] ?? null;
   /** What is saved of one shop. Of a shop that is not in the store only the report of now is known. */
   function marksOf(stores, e, o, side) {
+    const past = pasts.get(`${o.terminalId}|${cargoNumber(e)}`) ?? null;
+    const whole = (marks, version) => ({ ...(past ? joined(marks, past) : { marks, times: null }), version, past });
     for (const [kind, thing] of numbers().of.get(e.id) ?? []) {
       const marks = stores[kind]?.shops[`${o.terminalId}|${thing}`];
-      if (marks) return { marks, version: stores[kind].version };
+      if (marks) return whole(marks, stores[kind].version);
     }
-    return { marks: o.updatedAt == null ? [] : [[sec(o.updatedAt), sec(o.updatedAt), side === 'sell' ? o.price : 0, side === 'buy' ? o.price : 0]], version: [] };
+    return whole(o.updatedAt == null ? [] : [[sec(o.updatedAt), sec(o.updatedAt), side === 'sell' ? o.price : 0, side === 'buy' ? o.price : 0]], []);
+  }
+  /** The best offer of each place, the best place first. Old reports only where there are no others. */
+  function placesFor(e, side) {
+    const better = (a, b) => (side === 'sell' ? b.price - a.price : a.price - b.price) || (b.updatedAt ?? 0) - (a.updatedAt ?? 0);
+    const open = e[side].some((x) => !x.old) ? e[side].filter((x) => !x.old) : e[side];
+    return { better, open, places: [...Map.groupBy(open, spotOf).values()].map((l) => l.sort(better)[0]).sort(better) };
+  }
+  /**
+   * Asks the price site what was reported of a cargo before the helper kept prices, and priceDays() counts with it from then on. Only for the five best places and the one that the player pressed (`shop`, its short name):
+   * neither the place of the player nor their ship has a say in it, because the site would learn of them that way. `saved`: only what is on this PC. An answer that takes long comes with the event 'history'.
+   */
+  async function pricePast(id, o) {
+    const { side: asked, shop = null, saved = false, patience = PAST_WAITS } = options(o);
+    const side = asked === 'buy' ? 'buy' : 'sell';
+    const [e, none] = [entryOf(id), { asked: 0, got: 0, coming: false, error: null }];
+    const thing = cargoNumber(e);
+    if (thing === null) return none;
+    const { places } = placesFor(e, side);
+    const those = [...new Set([...places.slice(0, PAST_SHOPS), ...places.filter((x) => shop && ctx.shop.short(x.place || x.shop) === shop)])];
+    const tag = ctx.m.catalog.versions.game ?? '?';
+    let [got, error] = [0, null];
+    const work = pool(those, PAST_AT_ONCE, async ({ terminalId }) => {
+      const key = `${terminalId}|${thing}`;
+      const rests = ctx.now() - (refused.get(key) ?? -Infinity) < PAST_REST;
+      const page = await ctx.onDemand(`past-${terminalId}-${thing}`, { maxAge: PAST_KEPT, tag, ...((saved || rests) && { saved: true, old: true }) }, async () => {
+        const rows = slimPast(await ctx.web.pricePast(terminalId, thing));
+        return { rows };
+      });
+      if (page.data) { pasts.set(key, page.data.rows); got++; }
+      if (page.error) { refused.set(key, ctx.now()); error = page.error; } else if (!rests) refused.delete(key);
+    });
+    let timer;
+    const late = new Promise((done) => { timer = setTimeout(done, patience, true); });
+    const coming = (await Promise.race([work.then(() => false), late])) === true;
+    clearTimeout(timer);
+    if (coming) work.then(() => ctx.emit('history', null), () => {});
+    return { asked: those.length, got, coming, error };
   }
   /** Of cargo prices that were as far above the usual one of their shop: what the next report said. */
   function nextOf(store, price, usual, side) {
@@ -857,19 +902,18 @@ module.exports = (ctx) => {
     const none = { id: e?.id ?? null, name: e?.name ?? null, side, from: null, oldest: null, days, lines: [], best: null, guided: null, usual: null, across: null, now: null, reports: 0, next: null, versions: [], kept: keptSince(stores, sinceOf(since)) };
     if (!e) return none;
     const how = { from: ctx.shop.from(from), shipId: ctx.settings.get().shipId };
-    const better = (a, b) => (side === 'sell' ? b.price - a.price : a.price - b.price) || (b.updatedAt ?? 0) - (a.updatedAt ?? 0);
-    const open = e[side].some((x) => !x.old) ? e[side].filter((x) => !x.old) : e[side];
-    const shops = [...Map.groupBy(open, spotOf).values()].map((l) => l.sort(better)[0]).map((x) => { const { marks, version } = marksOf(stores, e, x, side); return { x, marks, line: pricesOf(marks, side), version }; }).filter((s) => s.line.length);
+    const { better, open, places } = placesFor(e, side);
+    const shops = places.map((x) => { const known = marksOf(stores, e, x, side); return { x, ...known, line: pricesOf(known.marks, side) }; }).filter((s) => s.line.length);
     if (!shops.length) return none;
     const [first, last] = [Math.min(...shops.map((s) => s.line[0][0])), Math.max(...shops.map((s) => s.line.at(-1)[1]))];
     const start = days == null ? first : Math.min(Math.max(first, sec(ctx.now()) - days * (DAY / 1000)), last);
-    const lines = shops.map(({ x, marks, line, version }) => {
+    const lines = shops.map(({ x, marks, line, version, times, past }) => {
       const steps = stood(line, start);
       const [was, is] = [line.at(-2), line.at(-1)];
       const own = average(marks, { side, from: version.length > 1 ? version.at(-1)[0] : null }); // the first version stands for the day the helper began, no price changed with it
       return {
         placeId: ctx.shop.place(x)?.id ?? null, place: x.place, short: ctx.shop.short(x.place || x.shop), system: x.system, shop: x.shop, price: x.price, updatedAt: x.updatedAt, usual: x.usual ?? own.usual,
-        change: was && is[0] >= start ? { before: was[2], after: is[2], share: is[2] / was[2] - 1, at: is[0] * 1000 } : null, reports: steps.reduce((n, m) => n + (m[0] === m[1] ? 1 : 2), 0), marks: steps.map(([at, until, price]) => ({ at: at * 1000, until: until * 1000, price })),
+        change: was && is[0] >= start ? { before: was[2], after: is[2], share: is[2] / was[2] - 1, at: is[0] * 1000 } : null, reports: times ? times.filter((at) => at >= start).length : steps.reduce((n, m) => n + (m[0] === m[1] ? 1 : 2), 0), stock: past && stockOf(past.filter(([at]) => at >= start), side), marks: steps.map(([at, until, price]) => ({ at: at * 1000, until: until * 1000, price })),
       };
     });
     const [[found], guided] = ctx.shop.answers(e, [side === 'sell' ? 'best' : 'pick'], { ...how, guided: wish });
@@ -904,5 +948,5 @@ module.exports = (ctx) => {
     }).sort((a, b) => b.own - a.own || Math.abs(b.share) - Math.abs(a.share) || b.at - a.at);
   }
 
-  return { api: { shelf, worth, worthOf, offers, runs, allRuns, run, sellAll, way, priceDays, moved }, hover: {} };
+  return { api: { shelf, worth, worthOf, offers, runs, allRuns, run, sellAll, way, priceDays, pricePast, moved }, hover: {} };
 };

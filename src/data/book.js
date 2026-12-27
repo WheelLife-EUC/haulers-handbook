@@ -6,6 +6,7 @@ const { readFile, saveFile, patiently, whyNot, BUSY } = require('./store');
 const { read: session, KEEP: SESSIONS } = require('./sessions');
 const { read: cargo, readAsk } = require('./hold');
 const { read: trade } = require('./trades');
+const { read: refined } = require('./refined');
 
 const COACH = () => ({
   on: true, asked: false, level: null, home: null, shipId: null, money: null, minutes: null, crew: null, likes: [], risk: null, // the player's answers
@@ -31,6 +32,7 @@ const EMPTY = () => ({
   sessions: [], // what the last sessions of play brought, see sessions.js. The game told it
   hold: [], holdAsk: null, // the cargo aboard their ships, worked out from the money, and the one question about it, see hold.js
   trades: [], // what was bought and sold, with what it brought, see trades.js
+  refined: [], // orders at a refinery, see refined.js
   coach: COACH(),
 });
 const READS = 10; // readings to keep
@@ -142,7 +144,7 @@ function understand(raw, now) {
     did: Object.fromEntries(Object.entries(book.did).filter(([, at]) => at != null && at !== false).map(([id, at]) => [id, time(at)])), crime: crime === null ? null : crimeOf(crime), reads: list(book.reads, reading).slice(0, READS),
     ...inHand(book.follow, book.way), fitted: each(book.fitted, (slots) => (isObject(slots) ? each(slots, text) : drop())), rented: list(book.rented, text), modules: each(book.modules, text), have: list(book.have, text), swaps: each(book.swaps, text), shelves: each(book.shelves, time),
     watched: each(book.watched, known), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time), stores: each(book.stores, store), sessions: list(book.sessions, (x) => session(x, now) ?? drop()).slice(-SESSIONS),
-    hold: list(book.hold, (x) => cargo(x, now) ?? drop()), holdAsk: book.holdAsk == null ? null : readAsk(book.holdAsk, now) ?? drop(), trades: list(book.trades, (x) => trade(x, now) ?? drop()),
+    hold: list(book.hold, (x) => cargo(x, now) ?? drop()), holdAsk: book.holdAsk == null ? null : readAsk(book.holdAsk, now) ?? drop(), trades: list(book.trades, (x) => trade(x, now) ?? drop()), refined: list(book.refined, (x) => refined(x, now) ?? drop()),
     told: Object.fromEntries(Object.entries(book.told).map(([k, v]) => [k, Object.hasOwn(marks, k) ? marks[k](v) : v]).filter(([, v]) => v !== null)),
     coach: {
       ...coach, money: amount(coach.money), done: list(coach.done, text), skipped: list(coach.skipped, text), at: text(coach.at), start: text(coach.start), last: maybe(coach.last, isObject) && fields(coach.last, { id: text, what: text, at: time, others: (ids) => list(ids, text), from: text }), // the answers are checked where they are used
@@ -329,6 +331,7 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     setSession(x) { const i = book.sessions.findIndex((y) => y.began === x.began); book.sessions = (i < 0 ? [...book.sessions, x] : book.sessions.with(i, x)).slice(-SESSIONS); return save(); },
     setHold(list) { book.hold = list; return save(); },
     setTrades(list) { book.trades = list; return save(); },
+    setRefined(list) { book.refined = list; return save(); },
     /** Null: nothing is open. */
     setHoldAsk(q) { book.holdAsk = q; return save(); },
     forgetSessions() { book.sessions = []; return save(); },

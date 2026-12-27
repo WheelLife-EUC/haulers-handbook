@@ -60,7 +60,7 @@ module.exports = (ctx) => {
   const alike = (a, b) => !a || !b || JSON.stringify(a) === JSON.stringify(b);
 
   /** Starts the timer of an order, or gives the one that is there its goods. `taken` are timers that belong to other orders of the same page. Answers with its text when something is new. */
-  function begin({ until, goods }, taken = new Set()) {
+  function begin({ until, goods }, taken = new Set(), offer = null) {
     const place = placeNow();
     const now = ctx.now();
     if (until <= now) return null;
@@ -72,6 +72,7 @@ module.exports = (ctx) => {
       const text = textOf(goods, x.place ?? place);
       ctx.book.setTimers(ctx.book.get().timers.map((y) => (y.id === id ? { ...y, text, load: loadOf(goods) } : y)));
       own.set(id, { ...x, goods });
+      ctx.refined.fill(id, { goods, place });
       count(goods, 1);
       return text;
     }
@@ -81,6 +82,7 @@ module.exports = (ctx) => {
     const t = ctx.api.addTimer(text, (until - now) / MINUTE, false, loadOf(goods)).find((x) => !all.some((y) => y.id === x.id));
     if (!t) return null;
     own.set(t.id, { until, place, goods });
+    ctx.refined.add({ key: t.id, goods: goods ?? [], place, ...(offer && { cost: offer.cost, time: offer.time, method: offer.method }) });
     readAt = now;
     taken.add(t.id);
     if (goods) count(goods, 1);
@@ -91,7 +93,7 @@ module.exports = (ctx) => {
     const q = quote;
     quote = null;
     fee = q.cost ? { cost: q.cost, at: ctx.now() } : null;
-    return begin({ until: ctx.now() + q.time, goods: q.goods });
+    return begin({ until: ctx.now() + q.time, goods: q.goods }, new Set(), q);
   }
 
   const WRONG = "Wrong? Remove it in the helper's window, under Mining and salvage, Refine.";
@@ -110,7 +112,7 @@ module.exports = (ctx) => {
         for (const o of orders) {
           const q = quote && !o.goods && orders.length === 1 && quote.goods && o.until - quote.time >= quote.at - CLOSE && o.until - quote.time <= now + CLOSE ? quote : null; // it began after it was offered, so it is that one
           if (q) [quote, fee] = [null, q.cost ? { cost: q.cost, at: now } : null];
-          add(begin(q ? { ...o, goods: q.goods } : o, taken), o.until, q);
+          add(begin(q ? { ...o, goods: q.goods } : o, taken, q), o.until, q);
         }
       });
     } catch (err) { return lines.length ? card(lines) : { ok: false, title: 'No timer for this order', lines: [err.message], unsure: [] }; } // there are 30 already

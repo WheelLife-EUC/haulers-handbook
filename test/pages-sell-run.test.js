@@ -422,7 +422,7 @@ test('the money after selling has the loading taken off, and the answer names lo
   assert.match(page.part('How it goes'), /^How it goes Cargo is not insured: lose the ship, and 55,292 is gone\./); const order = page.text; assert.ok(order.indexOf('Show it over the game') < order.indexOf('I buy'));
 });
 test('sell-time: the chart stands in a card, says the same usual price as the sentence, and the best places stand beside each other', { skip }, async () => {
-  const page = await open('sell?tab=time', G); assert.match(page.part('Agricium, the last'), /usual 10,600/); assert.match(page.region('left'), /~10,600/); const rows = [...page.root.querySelectorAll('[data-key="now"] li')]; assert.equal(rows.length, 5); assert.match(rows[0].textContent, /^ARC-L4.*12,000/); assert.match(page.part('What the best places pay now'), /All 27 places$/);
+  const page = await open('sell?tab=time', G); assert.match(page.part('Agricium, the last'), /usual 10,600/); assert.match(page.region('left'), /~10,600/); const rows = [...page.root.querySelectorAll('[data-key="now"] tbody tr')]; assert.equal(rows.length, 5); assert.match(rows[0].textContent, /^ARC-L4.*12,000/); assert.match(page.part('What the best places pay now'), /All 27 places$/);
 });
 test('Add something puts the cursor into the field, and Escape gives the keyboard back to it', { skip }, async () => {
   const wait = () => new Promise((r) => setTimeout(r, 20)); const page = await open('sell?tab=have', { game: 'playing' }); await page.press('Add something'); await wait(); assert.equal(document.activeElement.localName, 'input'); assert.equal(document.activeElement.closest('[data-key="add"]') != null || document.activeElement.dataset.key === 'add', true);

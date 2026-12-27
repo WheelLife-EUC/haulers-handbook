@@ -14,14 +14,15 @@ const SPEED = ['slow', 'neither slow nor fast', 'fast']; const COST = ['cheap', 
 /** The ore and the amount of the last visit are there again, so whoever comes back from the mine changes one number. */
 export async function load(view) {
   const last = view.settings.refining; const { key = last?.key ?? null, at = null } = view.params;
-  const [ores, timers, how, ship] = await Promise.all([view.call('ores', {}), view.call('timers'), view.call('coachAnswer', 'refine-ore'), view.me.ship ? view.call('ship', view.me.ship.id) : null]);
+  const [ores, timers, how, ship, log] = await Promise.all([view.call('ores', {}), view.call('timers'), view.call('coachAnswer', 'refine-ore'), view.me.ship ? view.call('ship', view.me.ship.id) : null, view.call('orderLog')]);
   const scu = said(view.params) || last?.scu || ship?.facts?.ore || HOLD; const ore = ores.find((o) => o.key === key) ?? null; const needs = (o) => o.methods.includes('Ship');
   if (ore && (ore.key !== last?.key || (said(view.params) && scu !== last?.scu))) await view.call('setSettings', { refining: { key: ore.key, scu: said(view.params) ?? last?.scu ?? null } }); // whoever came by a link finds that ore again
   const some = ore ?? ores.find(needs); const all = some && await view.call('refine', some.key, scu, at); // the methods and the refineries are there before an ore is chosen
   const system = all?.station?.system ?? null; const map = system && await view.call('starMap', system); const spots = new Map((map?.points ?? []).map((p) => [p.name, p]));
   const plants = timers.some(isOrder) ? (await view.call('nearestWith', 'refinery')).rows.map(({ name, short, system, flight }) => ({ station: name, short, system, flight })) : []; // for the way to an order that is ready
+  const by = all?.methods.find((x) => x.name === view.params.by) ?? all?.methods[0]; const paid = all?.station && by ? await view.call('refineryFee', all.station.short, by.name) : null; // what the player's own orders cost there
   return {
-    scu, plants, ore: ore && { key, name: oreName(ore), id: ore.entryId ?? ore.refinedId, needs: needs(ore) }, all, timers, how: how && { steps: how.steps, note: how.note }, ores: ores.map((o) => ({ key: o.key, name: oreName(o), needs: needs(o), price: o.refinedPrice, id: o.entryId ?? o.refinedId })),
+    scu, paid, orders: log.times, plants, ore: ore && { key, name: oreName(ore), id: ore.entryId ?? ore.refinedId, needs: needs(ore) }, all, timers, how: how && { steps: how.steps, note: how.note }, ores: ores.map((o) => ({ key: o.key, name: oreName(o), needs: needs(o), price: o.refinedPrice, id: o.entryId ?? o.refinedId })),
     map: map && { system: map.system, gates: map.gates, planets: map.planets.map(({ name, x, y }) => ({ name, x, y })), here: map.here && { name: map.here.name, x: map.here.x, y: map.here.y }, spots: Object.fromEntries(all.stations.filter((s) => spots.has(s.station)).map((s) => [s.station, { x: spots.get(s.station).x, y: spots.get(s.station).y }])) },
   };
 }
@@ -50,7 +51,7 @@ export function draw(view, d) {
   };
   const full = () => [
     () => r.ore.volatility > 0 && note({ sign: 'warn', tone: 'bad', key: 'explodes', words: `It explodes in your hold after a while. Go straight to ${s ? s.short : 'a refinery'}.` }),
-    ...(narrow ? [] : [amount, field]), () => says(r, s, m, ore), () => leads(r, s, m, ore, scu), ...(narrow ? [amount, field] : []), () => counted(view), () => view.need({ place: 'to find the nearest good refinery' }), () => sums(r, m, ore, scu),
+    ...(narrow ? [] : [amount, field]), () => says(r, s, m, ore), () => leads(r, s, m, ore, scu), ...(narrow ? [amount, field] : []), () => counted(view), () => view.need({ place: 'to find the nearest good refinery' }), () => sums(r, m, ore, scu, d.paid),
   ];
   return {
     scene: sceneFor(r ? { system: d.map?.system } : { page: 'mine-refine' }), thing: ore?.id && { id: ore.id, kind: 'commodity', name: ore.name },
@@ -84,11 +85,12 @@ function leads(r, s, m, ore, scu) {
   if (m.refined == null || m.better === 'raw') return main({ words: 'Show who buys it raw', sign: 'trading', go: ['sell', { tab: 'worth', id: r.ore.rawId, places: 'sell' }] });
   return s ? main({ sign: 'route', words: wayTo(s, 'Show me the steps'), go: ['way', { place: s.station, system: s.system, refine: { key: ore.key, scu, method: m.name } }] }) : main({ sign: 'refinery', words: 'Show all refineries', go: ['places', { tab: 'map', services: 'refinery' }] });
 }
-const sums = (r, m, ore, scu) => (m.refined != null || m.raw != null) && [
+const sums = (r, m, ore, scu, paid) => (m.refined != null || m.raw != null) && [
   bars({ about: `What ${num(scu)} SCU of ${ore.name} bring`, rows: [
     { id: 'refined', value: m.refined, number: m.refined == null ? '' : rough(m.refined), words: `${back(m)} SCU refined`, age: r.sell, tone: m.better === 'raw' ? 'third' : 'best' },
     { id: 'raw', value: m.raw, number: m.raw == null ? '' : num(m.raw), words: 'raw', age: r.ore.rawAt, tone: m.better === 'raw' ? 'best' : 'third' }].filter((x) => x.value != null) }),
   h('p.quiet', r.sell && m.refined != null ? `Sold at ${r.sell.short}, before the fee.` : 'Before the fee.'),
+  paid && m.refined != null && h('p.quiet', { key: 'own fee' }, `Your own orders there cost ~${rough(paid.fee * m.back).replace(/^~/, '')} for so much${paid.method ? '' : ', with other methods'}.`),
 ];
 
 /** On the map: the refineries of the star system. The chosen one says what comes back there, the others on hover: the list beside it compares them. */
@@ -133,7 +135,7 @@ function order(view, d, s, load) {
   const start = async () => {
     if (hours.value == null && minutes.value == null && performance.now() - since.value < TWICE) return; // the second half of a double press on the button that stood there
     const name = orderName(s?.short, load); let list; try { list = await view.call('addTimer', name, (hours.value ?? 0) * 60 + (minutes.value ?? 0), false, load && { id: load.id, scu: load.scu }); } catch (err) { wrong.value = err.message; typed.value = true; return view.redraw(); } // no time, more than 14 days, 30 timers already
-    const t = list.filter((x) => x.text === name).at(-1); for (const x of [hours, minutes, wrong, open]) x.forget(); if (load) await view.call('setSettings', { stripped: plus(view.settings.stripped, load.id, load.scu) }); view.toast(`The helper tells you over the game at ${when(t.until)}.`); view.again();
+    const t = list.filter((x) => x.text === name).at(-1); for (const x of [hours, minutes, wrong, open]) x.forget(); if (load) await view.call('setSettings', { stripped: plus(view.settings.stripped, load.id, load.scu) }); if (t) await view.call('noteOrder', t.id, { method: load ? d.all?.methods.find((x) => x.name === view.params.by)?.name ?? d.all?.methods[0]?.name ?? null : null }); view.toast(`The helper tells you over the game at ${when(t.until)}.`); view.again();
   };
   const form = () => fields({ key: 'how long', title: 'The terminal says how long:', yes: 'Tell me when it is ready', onsend: start, onclose: turn(false), rows: [inline([[hours, 'Hours', 'h'], [minutes, 'Minutes', 'min']].map(([of, ear, unit]) => numberField({ look: 'inline', step: 0, ear, unit, key: ear, value: of.value, onvalue: (n) => { of.value = n; } }))), wrong.value && h('p.wrong', { role: 'alert' }, wrong.value)] });
   const at = (t) => t.text.replace(/^Refinery order (of )?(?=.)/, ''); const gone = (t) => () => remove(view, t); const [one] = runs; const left = (t) => h('span', { hint: `ready at ${when(t.until)}` }, ticks(t.until, { onover: view.redraw }));
@@ -141,5 +143,5 @@ function order(view, d, s, load) {
     runs.length === 1 && besides({ number: left(one), words: at(one) }),
     runs.length > 1 && rows({ about: 'Your orders', key: 'orders', rows: runs.map((t) => ({ id: t.id, name: at(t), number: left(t), button: { words: 'Remove', key: `remove ${t.id}`, go: gone(t) } })) }),
     open.value ? goesTo(form()) : !runs.length && [h('p.quiet', `The terminal says how long it takes.${view.settings.hover && view.settings.readRefinery ? ' Rest the mouse on it, and the helper starts the timer if it can read the time.' : ''}`), button({ words: 'Tell me when it is ready', sign: 'clock', key: 'start', go: turn(true) })],
-  ], link: runs.length > 0 && !open.value ? { words: 'Another order', sign: 'clock', key: 'start', go: turn(true) } : null });
+  ], link: [runs.length > 0 && !open.value && { words: 'Another order', sign: 'clock', key: 'start', go: turn(true) }, d.orders > 0 && { words: 'Your refinery orders', sign: 'list', key: 'all orders', go: ['mine', { tab: 'orders' }] }].filter(Boolean) });
 }
