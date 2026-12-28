@@ -1,14 +1,10 @@
 // What the six pages about gear have in common: where a thing is bought and the button that leads there, how that shop was picked, the other shops, the one line of Guide me, and which drawing shows a thing.
-import { age, ages, card, few, h, info, inline, late, link, main, note, num, onlyIn, price, rows, shop, short, small, start, steps, tag, thingOf, wayTo, where } from '../parts/index.mjs';
+import { age, ages, buyAt, card, counter, door, few, h, info, inline, late, link, main, note, num, onlyIn, price, rows, small, start, steps, tag, thingOf, wayTo, where } from '../parts/index.mjs';
 import { sketches } from './shared-help.mjs';
 
-/** The counter by the name one reads over its door: "CenterMass" for "CenterMass - IO North Tower - Area 18". */
-export const counter = (o) => shop(o).split(', ')[0];
-/** The same within a sentence. Some shops are called by what they sell: "6 at the shop "Armor"", else nobody takes it for a name. */
-const PLAIN = /^(Admin|Armor|Guns|Noodles|Pizza|Rust|Sundries|Tools & Supplies|Weapons and Armor)$|^(Bar|Cargo Services|Clothing Shop|FPS Shop|Medical Shop|Pharmacy)$/;
-export const door = (o) => { const name = counter(o); const [, is, does] = PLAIN.exec(name) ?? []; return is ? `the shop "${name}"` : does ? `the ${name}` : name; };
-/** Where a thing is bought, as the end of a sentence: "at CenterMass, here in Area 18", "at Pyro Gateway (Stanton), 2 min away". The counter is named where one stands, and with `whole` for a list that one counter has all of. */
-export const at = (o, whole = o.here) => `at ${[whole && door(o), where(o)].filter(Boolean).join(', ')}`;
+export { counter, door };
+/** Where a thing is bought, as the end of a sentence, always with the shop: "at CenterMass, here in Area 18", "at Platinum Bay, Port Tressler, 5 min away". */
+export const at = (o) => `at ${[door(o), where(o)].filter(Boolean).join(', ')}`;
 /** Where the main button leads: to the list of just these things, each with its counter, its price and "I bought it", also when one stands in the place already: a shop with 300 things would hide them. buy: an id, or a list of { id, count, shop }. counters: at how many of them. */
 export const leads = (o, buy = null, counters = 1) => ({ ...(o.here ? { sign: 'shop', words: counters > 1 ? `Show ${counters === 2 ? 'both' : `all ${few(counters)}`} shops` : 'Show the shop' } : { sign: 'route', words: wayTo(o) }), go: ['way', { place: o.place, system: o.system, placeId: o.placeId, buy }] });
 export const toShop = (o, buy, counters) => main(leads(o, buy, counters));
@@ -26,7 +22,8 @@ export const known = (updatedAt, more = null) => inline([age(updatedAt, { look: 
 
 /** Prices in a list. One age stands for all of them in its head, and what is older than two weeks says so in its own row. */
 export const since = (offers) => ages(offers.filter((o) => o && !late(o.updatedAt)));
-export const near = (o) => (o.here ? 'here' : short(o));
+/** Under a price in a list: the shop and its place, "CenterMass, Area 18". */
+export const near = (o) => buyAt(o, counter(o));
 export const cost = (o, unit = near(o)) => price(o, { unit, look: late(o.updatedAt) ? 'row' : 'bare' });
 /** The end of a row in a list: the price, or that a shop has it and nobody has ever reported for how much. */
 export const paid = (r) => (r.pick ? cost(r.pick) : r.inShops ? h('span.quiet', 'price not known') : null);

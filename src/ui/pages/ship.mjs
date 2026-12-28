@@ -3,7 +3,7 @@ import { age, and, answer, bars, besides, block, buttons, card, empty, facts, fo
 import { doubt } from './shared-guide.mjs';
 import { patchName } from './shared-home.mjs';
 import { soon } from './shared-make.mjs';
-import { bare, claiming, claimOf, clause, counted, crew, earn, getting, guideOf, kindOf, makeMine, onlyHere, otherShops, PADS, reach, reasoned, saving, shipOf, shopsThat, spot, toShop, traded, whole, without } from './shared-ships.mjs';
+import { bare, claiming, claimOf, clause, counted, counter, crew, earn, getting, guideOf, kindOf, makeMine, onlyHere, otherShops, PADS, reach, reasoned, saving, shipOf, shopsThat, toShop, traded, whole, without } from './shared-ships.mjs';
 
 export const lists = ['ships'];
 export const title = ({ ship }) => (ship ? `Is the ${ship.name} for me?` : 'This ship is no longer in the data');
@@ -33,7 +33,7 @@ const top = (s) => who({ picture: outlines({ ships: [s], size: 'tile', high: 64 
 /** How one gets it now: for a day, for good, or what is missing for the cheaper of the two. */
 function take(view, { ship: s, guide: g }, { offer: o, kind, rent, short: missing }) {
   return [
-    () => answer({ at: 'column', over: top(s), words: kind === 'save' ? 'Save up for it' : `${rent ? 'Rent' : 'Buy'} it for`, number: num(o.price), unit: rent ? 'aUEC a day' : 'aUEC', rest: spot(o, view), lines: [age(o, { look: 'full' })] }),
+    () => answer({ at: 'column', over: top(s), words: kind === 'save' ? 'Save up for it' : `${rent ? 'Rent' : 'Buy'} it for`, number: num(o.price), unit: rent ? 'aUEC a day' : 'aUEC', rest: counter(o, view), lines: [age(o, { look: 'full' })] }),
     ...reasoned(view, () => main(kind === 'save' ? earn(missing) : toShop(o, s.id, { rent })), () => kind === 'save' && saving(view, o.cost, missing),
       () => g && besides({ words: clause(g.opens), line: [g.carried ?? (s.roles.includes('ground') && kind !== 'buy' ? g.why : null), kind === 'buy' && g.rentFirst && s.rentPick && 'Rent it for a day first. If you like the work, buy it.'].filter(Boolean).join(' ') || null })),
   ];
@@ -51,7 +51,7 @@ const watch = (view, s) => async () => { await view.call('pin', s.id, !s.pinned)
 /** The other way to it: for good instead of for a day, or a day before one buys. With what helps until one has the money. */
 function other(view, { ship: s, goal }, way, mine) {
   const { buyPick: buy, rentPick: rent } = s; const first = mine ? null : way?.offer; if (!buy && !rent) return null;
-  const costs = (o, words, line = null) => besides({ number: num(o.price), words, age: age(o, { look: 'dot' }), line: [spot(o, view).replace(/^./, (x) => x.toUpperCase()), line].filter(Boolean).join('. ') });
+  const costs = (o, words, line = null) => besides({ number: num(o.price), words, age: age(o, { look: 'dot' }), line: [counter(o, view).replace(/^./, (x) => x.toUpperCase()), line].filter(Boolean).join('. ') });
   const parts = [buy && buy !== first && costs(buy, mine ? 'aUEC to buy' : 'aUEC'), buy && buy !== first && !mine && way?.kind !== 'save' && s.short > 0 && saving(view, buy.cost, s.short), rent && rent !== first && costs(rent, 'aUEC a day', !mine && way?.kind === 'buy' && s.deal.days ? `After ${plural(s.deal.days, 'day')} buying is cheaper` : null)].filter(Boolean);
   const all = (offers, verbs, what, daily) => offers?.length > 1 && { words: shopsThat(offers, verbs, what), sign: 'shop', key: daily ? 'renters' : 'sellers', go: (e) => otherShops(view, e.currentTarget, { id: s.id, name: s.name, rent: daily }) };
   return block({ title: mine ? 'To get another one' : !parts.length ? 'Keep an eye on it' : buy !== first ? 'To keep it' : 'Or rent it', parts: [...parts, links([

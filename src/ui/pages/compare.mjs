@@ -1,5 +1,5 @@
 // Two or three things side by side: what do I win and lose? The large line says what the best of them does best, the one below what the others have over it, the table shows it row by row. One page for ships, for gear and for parts of ships. Which one is best in a row comes from the service (`best` there).
-import { and, answer, buttons, compare, empty, h, kept, link, links, liters, main, minutes, num, short, signed, start, thing, where } from '../parts/index.mjs';
+import { and, answer, buttons, buyWay, compare, empty, h, kept, link, links, liters, main, minutes, num, short, signed, start, thing, where } from '../parts/index.mjs';
 import { free, most, onlyHere, over, soon } from './shared-make.mjs';
 import { drawn } from './shared-gear.mjs';
 import { bare, NUMBERS, pictureOf, shipOf, SLOT_OF, written } from './shared-ships.mjs';
@@ -33,7 +33,7 @@ async function gear(view, keys) {
 const no = (words) => ({ words, no: true });
 const cost = (o, none) => (o ? { value: o.price, age: o.updatedAt } : none);
 const whole = (n) => (n == null ? null : Math.round(n));
-const spot = (o) => (o ? (o.here ? 'here' : where(o, { how: 'row' })) : no('nowhere'));
+const spot = (o) => (o ? buyWay(o, 'row') : no('nowhere'));
 const unit = (u) => (n) => ({ value: n, words: `${num(n)}${u}` });
 const PADS = { XS: 'extra small', S: 'small', M: 'medium', L: 'large', XL: 'extra large' }; const pad = (s) => PADS[s.pad] ?? s.pad;
 const crew = (s) => { const [least, all] = [s.crewMin, s.crew].filter((n) => n > 0).sort((x, y) => x - y); return least == null ? null : all > least ? `${num(least)} to ${num(all)}` : num(least); };

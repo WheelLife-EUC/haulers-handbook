@@ -53,6 +53,13 @@ test('a place: its short name, the way, another star system, what one has to kno
 });
 
 // --- Words that explain themselves, keys, notes ---
+test('what one buys or rents is named with its shop, from near and from far', async () => {
+  const { buyAt, buyWay, door } = await alone(); const far = { shop: 'CenterMass - IO North Tower - Area 18', place: 'Area 18, ArcCorp', system: 'Stanton', minutes: 5, jumps: 0 };
+  assert.deepEqual([buyAt(far), buyWay(far), buyWay(far, 'row')], ['CenterMass, Area 18', 'CenterMass, Area 18, 5 min away', 'CenterMass, Area 18, 5 min']);
+  assert.deepEqual([buyAt({ ...far, here: true }), buyWay({ ...far, here: true })], ['CenterMass, here', 'CenterMass, here']);
+  assert.deepEqual(['Armor - Area 18', 'Refinery Shop - Area 18', 'Admin - Area 18'].map((shop) => door({ ...far, shop })), ['the shop "Armor"', 'the Refinery Shop', 'the Admin office']);
+  assert.equal(buyAt({ ...far, shop: 'Area 18' }), 'Area 18', 'a shop that is called like its place is not said twice');
+});
 test('a word of the game and the sign i open a small window that says what it is, and give the focus back', async () => {
   const { word, info, doors, show, words, settle, document } = await alone(); doors.explains = (of) => (of === 'SCU' ? 'One box of 1.25 m.' : null);
   try {

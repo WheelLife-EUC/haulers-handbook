@@ -3,6 +3,7 @@ const { norm } = require('./text');
 const { question } = require('./search');
 const rule = require('./worth');
 const { titleFor, earnings, canTake, comesOnce, CAN } = require('./missions');
+const { counterOf } = require('./travel');
 
 // The thinking behind "Guide me": where the player is, what pays, what to get next, what to do with an evening.
 // The answers, the texts and the world are handed in and nothing here is changed or saved, so every part can be tried on its own.
@@ -199,8 +200,10 @@ const ONCE = /\b(?:do|done|only) once\b|\bone-time\b/i; // how the texts put it
 const OVER = 'You did this already, and it comes only once';
 
 const at = (o) => rule.short(o.place || o.shop);
+/** Where to buy or rent it, with the shop: "CenterMass, Area 18". */
+const bought = (o) => [o.place && counterOf(o).counter, at(o)].filter(Boolean).join(', ');
 const oldNote = (o) => (o.old ? ', an old price' : '');
-const rentText = (s) => `The ${s.name} rents for ${num(s.rent.price)} aUEC a day at ${at(s.rent)}${oldNote(s.rent)}`;
+const rentText = (s) => `The ${s.name} rents for ${num(s.rent.price)} aUEC a day at ${bought(s.rent)}${oldNote(s.rent)}`;
 const cheapest = (ships, by) => ships.filter((s) => s[by]).sort((a, b) => a[by].old - b[by].old || a[by].price - b[by].price)[0] ?? null;
 const leastOf = (ships, size) => { const sizes = ships.map((s) => s[size]).filter((n) => n > 0); return sizes.length ? Math.min(...sizes) : 0; };
 
@@ -225,14 +228,14 @@ function shipText(needs, { named, rent, buy, price, cost }, { money, ship }) {
   const gap = money != null && cost > money ? `, ${num(cost - money)} more than you have` : '';
   const all = cost > price && !(money >= cost) ? `. In all you need ${num(cost)} aUEC to start${gap}` : '';
   if (rent) return `${what}. ${rentText(rent)}${all || gap}`;
-  if (buy) return `${what}. The ${buy.name} costs ${num(price)} aUEC at ${at(buy.buy)}${oldNote(buy.buy)}${money >= price ? ', and you have that' : all ? '' : gap}. ${needs.rentable === false ? 'Nobody rents it out' : 'No place to rent it is known'}${all}`;
+  if (buy) return `${what}. The ${buy.name} costs ${num(price)} aUEC at ${bought(buy.buy)}${oldNote(buy.buy)}${money >= price ? ', and you have that' : all ? '' : gap}. ${needs.rentable === false ? 'Nobody rents it out' : 'No place to rent it is known'}${all}`;
   return `${what}${needs.shipNames.length ? `. No shop price is known for the ${needs.shipNames.join(' or the ')}` : ''}${all}`;
 }
 
 const sumOf = (list, by) => list.reduce((n, x) => n + x[by], 0);
 const ten = (n) => Math.ceil(n / 10) * 10;
 /** One thing to get for some work, and where. */
-const thingOf = ({ id, name }, how, { price, place, shop, system, updatedAt, old = false, flight = null }) => ({ id, name, how, price, place: place || shop, system, updatedAt, old, flight });
+const thingOf = ({ id, name }, how, { price, place, shop, system, updatedAt, old = false, flight = null }) => ({ id, name, how, price, place: place || shop, shop, system, updatedAt, old, flight });
 
 /**
  * What the ship and the start of some work take. The money in the texts is all of it: the load, the gear, and a ship for a day, or its price where they know of no place to rent one.
@@ -491,7 +494,7 @@ function advise({ me, ways, ships, goal, rank }) {
   const trial = others.filter((s) => me.likes.length && s.canRent && s.fresh && s.ship.id !== best?.rentId).sort((a, b) => a.rent.old - b.rent.old || a.rent.price - b.rent.price)[0];
   if (trial) {
     const most = trial.rent.price > me.money / 2;
-    say(most ? 60 : 80, `Rent the ${trial.name} for a day`, `You like ${fun(trial.uses[0])}. It costs ${num(trial.rent.price)} aUEC a day at ${at(trial.rent)}${oldNote(trial.rent)}, ${most ? 'which is most of what you have' : 'and you have that'}.`, toShip(trial.id));
+    say(most ? 60 : 80, `Rent the ${trial.name} for a day`, `You like ${fun(trial.uses[0])}. It costs ${num(trial.rent.price)} aUEC a day at ${bought(trial.rent)}${oldNote(trial.rent)}, ${most ? 'which is most of what you have' : 'and you have that'}.`, toShip(trial.id));
   }
   // Without a favorite the one to save up for is the one that can do the most.
   const next = others.filter((s) => s.need > 0 && s !== trial && (s.next || me.likes.length) && s.better).sort((a, b) => b.next - a.next || b.kinds.length - a.kinds.length || a.need - b.need)[0];
@@ -499,7 +502,7 @@ function advise({ me, ways, ships, goal, rank }) {
     const lasts = (r) => !r.once && (r.times === Infinity || (r.times * r.minutes / 60) * r.pay.low >= next.need);
     const steady = good.find((r) => r.pay.high > 0 && lasts(r)); // what comes once, or ends before, doesn't pay for a ship
     const pays = steady ? ` At what ${steady === best ? 'your best work' : `"${steady.name}"`} pays, that is ${hoursFor(next.need, steady.pay)}.` : '';
-    say(45, `Save up for the ${next.name}`, `It costs ${num(next.buy.price)} aUEC at ${at(next.buy)}${oldNote(next.buy)}${me.money > 0 ? `, and you are ${num(next.need)} aUEC short` : ''}.${pays}`, toShip(next.id));
+    say(45, `Save up for the ${next.name}`, `It costs ${num(next.buy.price)} aUEC at ${bought(next.buy)}${oldNote(next.buy)}${me.money > 0 ? `, and you are ${num(next.need)} aUEC short` : ''}.${pays}`, toShip(next.id));
   }
 
   if (goal) say(goal.done / goal.total >= 0.5 ? 70 : 50, `Go on with "${goal.title}"`, `${goal.done} of ${plural(goal.total, 'step')} done. Next: ${goal.next}`, { screen: 'goals', params: { id: goal.id } });
@@ -643,5 +646,5 @@ function answerFrom(row, rows) {
 }
 
 module.exports = {
-  LEVELS, KINDS, RISKS, SIGNS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, suits, thingOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
+  LEVELS, KINDS, RISKS, SIGNS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, suits, thingOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at, bought,
 };

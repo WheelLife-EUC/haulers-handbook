@@ -1,5 +1,5 @@
 // What the pages about goals, Wikelo's trades and timers share: the pictures of a goal, with whom one does it, how a step of it reads, what is ticked, how a trade reads, how a timer is started, and what the lights of the Executive Hangar say.
-import { age, amount, and, block, buttons, clock, few, h, lights, now, num, numberField, plural, set, short, small, span, stones, textField, ticks, way, when } from '../parts/index.mjs';
+import { age, amount, and, block, buttons, buyAt, clock, few, h, lights, now, num, numberField, plural, set, small, span, stones, textField, ticks, way, when } from '../parts/index.mjs';
 
 /** A goal of the helper: the ground behind its page, the picture in it, the drawing on its tile. One of the player's own is shown by where it came from. */
 const LOOKS = {
@@ -75,7 +75,7 @@ export function sourceOf({ trades, plans = null }, w, lack) {
   const { how: g, name, entryId } = w; const page = entryId && ['gear', { id: entryId }]; const plan = plans?.[name]; if (plan) return { sign: 'blueprint', words: 'He gives you the blueprint for it', go: ['blueprints', { id: plan }] };
   if (g?.how === 'buy' || g?.how === 'old') { // the offer of the trade is the one for as much as he wants. A shop may still have less
     const o = w.offer ?? g.offer; const less = w.scu && o.stock != null && o.stock < lack; const [first, ...rest] = [o.jumps > 0 && way(o, 'row'), less && `only ${num(o.stock)} SCU in stock`].filter(Boolean);
-    return { sign: 'shop', words: `${num(o.price)} aUEC ${w.scu ? 'for 1 SCU ' : ''}in ${short(o)}`, more: first && `${[first[0].toUpperCase() + first.slice(1), ...rest].join(', ')}.`, age: age(o), go: ['way', { place: o.place, system: o.system, buy: [{ id: entryId, count: Math.max(1, Math.ceil(lack)) }] }] };
+    return { sign: 'shop', words: `${num(o.price)} aUEC ${w.scu ? 'for 1 SCU ' : ''}at ${buyAt(o)}`, more: first && `${[first[0].toUpperCase() + first.slice(1), ...rest].join(', ')}.`, age: age(o), go: ['way', { place: o.place, system: o.system, buy: [{ id: entryId, count: Math.max(1, Math.ceil(lack)) }] }] };
   }
   const more = 'No shop sells it.'; const giving = trades.filter((t) => !t.sets && t.gives.some((x) => x.name === name));
   if (giving.length) return { sign: 'swap', words: `${few(giving.length, true)} of his trades ${giving.length === 1 ? 'gives' : 'give'} one`, more, go: giving.length === 1 ? toTrade(giving[0]) : ['progress', { tab: 'wikelo', kind: giving[0].group }] };

@@ -55,14 +55,14 @@ test('a goal that was only started is in hand and can be put back', { skip }, as
 
 test('a goal and the list under Gear show one sum and one place', { skip }, async () => {
   const page = await open(goal('worm', '&show=pack'), { game: 'playing' }); const { top, things } = page.api.packing('worm'); const card = page.part('Pack for it');
-  assert.equal(top.cost, 63365); assert.equal(top.n, 9); assert.match(card, /63,365 ?aUEC 9 things at Pyro Gateway \(Stanton\) 2 min away 56 days old/);
+  assert.equal(top.cost, 63365); assert.equal(top.n, 9); assert.match(card, /63,365 ?aUEC 9 things at the shop "Armor" and Cargo Center Supplies, Pyro Gateway \(Stanton\) 2 min away 56 days old/);
   assert.match(card, /Far more ammo than you think/); for (const t of things) assert.ok(card.includes(t.plain), t.plain);
   await page.press('Show the way'); assert.equal(page.went.screen, 'way'); assert.equal(page.went.place, top.place); assert.equal(page.went.buy.length, 9);
 });
 
 test('a thing nobody sells there says so and is left out of the sum', { skip }, async () => {
   const page = await open(goal('worm', '&show=pack'), { game: 'playing' }); const { top, things } = page.api.packing('worm');
-  assert.match(page.part('Not sold there'), /FS-9 LMG Orbituary, 7 min, one jump.*7,029/); assert.ok(!top.got.some((x) => /LMG/.test(x.name)));
+  assert.match(page.part('Not sold there'), /FS-9 LMG Guns, Orbituary, 7 min, one jump.*7,029/); assert.ok(!top.got.some((x) => /LMG/.test(x.name)));
   assert.equal(top.cost, top.got.reduce((sum, x) => sum + x.price * x.count, 0)); const none = await open(goal('worm', '&show=pack'), { game: 'playing', answers: { packing: () => ({ ...page.api.packing('worm'), things: things.map((t) => (t.shop ? t : { ...t, offer: null, price: null })) }) } });
   assert.match(none.part('Not sold there'), /FS-9 LMG No shop known/); assert.match(none.part('Pack for it'), /63,365/);
 });
@@ -79,7 +79,7 @@ test('everything ticked: you have it, and no shop is asked for it', { skip }, as
 });
 
 test('what the sum of the list leaves out is said beside it', { skip }, async () => {
-  const page = await open(goal('worm'), { game: 'playing' }); assert.match(page.part('Pack for it'), /FS-9 LMG: 7,029 at Orbituary/); const bare = await open(goal('siege-orison', '&show=pack'), { game: 'playing' }); assert.doesNotMatch(bare.text, /went wrong|could not be shown/); assert.equal(bare.main, 'Start this goal');
+  const page = await open(goal('worm'), { game: 'playing' }); assert.match(page.part('Pack for it'), /FS-9 LMG: 7,029 at the shop "Guns", Orbituary/); const bare = await open(goal('siege-orison', '&show=pack'), { game: 'playing' }); assert.doesNotMatch(bare.text, /went wrong|could not be shown/); assert.equal(bare.main, 'Start this goal');
   const none = find(page.api, 'first-steps') && all(page.api).find((g) => !page.api.packing(g.id)); if (none) { const there = await open(goal(none.id, '&show=pack'), { game: 'playing' }); assert.ok(large(there).length > 3); assert.doesNotMatch(there.ear, JUNK); }
 });
 
@@ -412,10 +412,10 @@ test('under Guide me his first trade is the first step while it is open, then th
 
 test('cargo has its price for 1 SCU, says how little there is, and what nobody knows is called so', { skip }, async () => {
   const page = await open(trade(GOLEM), { game: 'playing' }); let scu = 0; let unknown = 0;
-  for (const x of page.api.wikelo()) { page.view.set({ id: x.uuid }); await page.settled(); const text = page.region('cards'); scu += /aUEC for 1 SCU in/.test(text); unknown += /Nobody knows yet where it comes from\./.test(text); }
+  for (const x of page.api.wikelo()) { page.view.set({ id: x.uuid }); await page.settled(); const text = page.region('cards'); scu += /aUEC for 1 SCU at/.test(text); unknown += /Nobody knows yet where it comes from\./.test(text); }
   assert.ok(scu > 0, `${scu}`); assert.ok(unknown > 0, `${unknown}`);
-  const id = page.api.wikelo().find((x) => x.title === 'ATLS Orange Line').uuid; const trades = page.api.wikelo(); page.view.set({ id }); await page.settled(); assert.match(page.region('cards'), /Corundum 2,508 aUEC for 1 SCU in SAL-5/); // the shop that has as much as he wants, not the 1 SCU at Levski
-  const short = trades.map((x) => (x.uuid === id ? { ...x, wants: x.wants.map((w) => ({ ...w, offer: null })) } : x)); const less = await open(trade(id), { game: 'playing', answers: { wikelo: () => short } }); assert.match(less.region('cards'), /Corundum 2,822 aUEC for 1 SCU in Levski 9 min, one jump, only 1 SCU in stock\./);
+  const id = page.api.wikelo().find((x) => x.title === 'ATLS Orange Line').uuid; const trades = page.api.wikelo(); page.view.set({ id }); await page.settled(); assert.match(page.region('cards'), /Corundum 2,508 aUEC for 1 SCU at SAL-5/); // the shop that has as much as he wants, not the 1 SCU at Levski
+  const short = trades.map((x) => (x.uuid === id ? { ...x, wants: x.wants.map((w) => ({ ...w, offer: null })) } : x)); const less = await open(trade(id), { game: 'playing', answers: { wikelo: () => short } }); assert.match(less.region('cards'), /Corundum 2,822 aUEC for 1 SCU at Levski 9 min, one jump, only 1 SCU in stock\./);
 });
 
 test('typing how many you have makes it a goal and keeps the number', { skip }, async () => {

@@ -1,5 +1,5 @@
 // How do I earn money now, with what I have? The way that suits best in one sentence, all others with their pay on one scale, as they suit one or by the hour, and the next one that is nearly open.
-import { ASK, UNKNOWN, a, answer, besides, block, buttons, card, clock, empty, facts, fold, h, howOld, kept, link, main, minutes, num, pick, picture, ranges, short, tabs, texts } from '../parts/index.mjs';
+import { a, answer, ASK, besides, block, buttons, buyAt, card, clock, empty, facts, fold, h, howOld, kept, link, main, minutes, num, pick, picture, ranges, short, tabs, texts, UNKNOWN } from '../parts/index.mjs';
 import { count } from './shared-jobs.mjs';
 import { check, costs, shortOf, danger, forTime, ground, hourly, inLine, once, pay, picked, source, speaks, unsaid, untold, wayGo, worth } from './shared-earn.mjs';
 
@@ -28,7 +28,7 @@ const untouched = (view) => view.set({ kind: null, minutes: null, crew: null, ri
 const lacks = ({ need, missing }) => (need.what === 'money' && need.short ? `${num(shortOf(need))} aUEC short` : need.what === 'money' && need.total ? `${num(costs(need))} aUEC to start` : missing[0]);
 const gap = (w) => (w.need.what === 'money' ? w.need.short ?? w.need.total : Infinity);
 /** What the money is for: the first thing one has to get, where, and what it costs. */
-const buys = ({ things: [t] }) => (t ? [{ sign: /^item\|/.test(t.id) ? 'shop' : 'ship', words: `${t.how === 'rent' ? 'Rent' : 'Buy'} ${a(t.name)} at ${short(t)}` }, { sign: 'wallet', words: `${num(t.price)} ${t.how === 'rent' ? 'a day' : 'aUEC'}, ${howOld(t.updatedAt)}` }] : null);
+const buys = ({ things: [t] }) => (t ? [{ sign: /^item\|/.test(t.id) ? 'shop' : 'ship', words: `${t.how === 'rent' ? 'Rent' : 'Buy'} ${a(t.name)} at ${buyAt(t)}` }, { sign: 'wallet', words: `${num(t.price)} ${t.how === 'rent' ? 'a day' : 'aUEC'}, ${howOld(t.updatedAt)}` }] : null);
 const few = (n, one, more) => `${num(n)} ${n === 1 ? one : more}`;
 const ENDS = { from: 5000, to: 5000000, scale: 'tens', marks: [10000, 100000, 1000000] }; // one round pays between 8,600 and more than three million
 

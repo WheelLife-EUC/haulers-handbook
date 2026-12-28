@@ -33,9 +33,10 @@ test('a row says what the work is and where its pay comes from', { skip }, async
 });
 test('what is nearly open says what is missing, for what and where', { skip }, async () => {
   const page = await open('jobs?tab=ways', { game: 'playing' }); const { rows } = await page.api.coachWays({}); const [w] = rows.filter((x) => x.need.short).sort((x, y) => x.need.short - y.need.short); const [t] = w.need.things;
+  const sold = (o) => `${o.shop.split(' - ')[0]}, ${o.place.split(',')[0]}`; // the shop and its place, so that one finds it there
   const short = w.need.short - (w.need.things.length === 1 ? w.need.total - t.price : 0); assert.equal(short, 8756, 'one thing alone has its own price, not the rounded sum');
-  const card = page.part('Nearly open'); assert.ok(card.startsWith(`Nearly open ${n(short)} aUEC short ${w.name} Rent a ${t.name.replace('ARGO ', '')} at ${t.place.split(',')[0]}`) && card.includes(`${n(t.price)} a day, `), card); assert.match(card, /\d (?:day|hour)s? old See what it takes/); assert.doesNotMatch(page.region('right') + card, /aUEC more/);
-  await page.press('7 need something first'); assert.match(page.region('right'), new RegExp(`One round .*?${w.name} ${n(short)} aUEC short`)); const own = await open(way(w.id), { game: 'playing' }); assert.ok(own.region('head').includes(`The ${t.name.replace('ARGO ', '')} rents for ${n(t.price)} aUEC a day at ${t.place.split(',')[0]}, ${n(short)} more than you have`), own.region('head')); assert.ok((await open(way('roc-mining'), { game: 'playing' })).region('head').includes('You have the 2,468 aUEC it takes to start')); assert.equal(page.root.querySelector('.ranges .go .name b').textContent, w.name, 'the card and the first row are the same way');
+  const card = page.part('Nearly open'); assert.ok(card.startsWith(`Nearly open ${n(short)} aUEC short ${w.name} Rent a ${t.name.replace('ARGO ', '')} at ${sold(t)}`) && card.includes(`${n(t.price)} a day, `), card); assert.match(card, /\d (?:day|hour)s? old See what it takes/); assert.doesNotMatch(page.region('right') + card, /aUEC more/);
+  await page.press('7 need something first'); assert.match(page.region('right'), new RegExp(`One round .*?${w.name} ${n(short)} aUEC short`)); const own = await open(way(w.id), { game: 'playing' }); assert.ok(own.region('head').includes(`The ${t.name.replace('ARGO ', '')} rents for ${n(t.price)} aUEC a day at ${sold(t)}, ${n(short)} more than you have`), own.region('head')); assert.ok((await open(way('roc-mining'), { game: 'playing' })).region('head').includes('You have the 2,468 aUEC it takes to start')); assert.equal(page.root.querySelector('.ranges .go .name b').textContent, w.name, 'the card and the first row are the same way');
 });
 test('without the prices there is no verdict, and it says when they come', { skip }, async () => {
   for (const [lists, says] of [['coming', 'What it takes comes with the prices, in about half a minute'], ['lost', 'What it takes is not known, the prices could not be loaded']]) {
@@ -76,7 +77,7 @@ test('after a job it says what it earned', { skip }, async () => {
   const off = await open('jobs?tab=ways&crew=either'); await off.press('What you earned'); assert.match(off.region('left'), /Type in your money after a job, and you see here what it earned you\. Tell me Read it off my screen$/); await off.press('Tell me'); assert.deepEqual(off.asks, ['money']); await off.press('Read it off my screen'); assert.equal(off.went.read, true);
 });
 test('ways to earn stays at about 200 words in two columns and under 200 in one, for every player', { skip }, async () => {
-  for (const o of [{ game: 'playing' }, {}, { game: 'rough' }, { who: 'new' }, { who: 'new', guided: true }, { game: 'playing', guided: true }, { game: 'playing', lists: 'down' }, { game: 'playing', before: (api) => api.coachMoney(226800) }]) { const page = await open('jobs?tab=ways&crew=alone', o); for (const [form, most] of [['tall', 220], ['wide', 220], ['narrow', 204]]) { await page.turn(form); /* four of them are the numbers in the tabs */ assert.ok(page.count + FRAME < most, `${JSON.stringify(o)} ${form}: ${page.count + FRAME}`); } }
+  for (const o of [{ game: 'playing' }, {}, { game: 'rough' }, { who: 'new' }, { who: 'new', guided: true }, { game: 'playing', guided: true }, { game: 'playing', lists: 'down' }, { game: 'playing', before: (api) => api.coachMoney(226800) }]) { const page = await open('jobs?tab=ways&crew=alone', o); for (const [form, most] of [['tall', 224], ['wide', 224], ['narrow', 204]]) { await page.turn(form); /* four of them are the numbers in the tabs */ assert.ok(page.count + FRAME < most, `${JSON.stringify(o)} ${form}: ${page.count + FRAME}`); } }
 });
 
 // --- One way ---
@@ -122,7 +123,7 @@ test('the facts of a way end where the picture begins, or stand one below anothe
 });
 test('every price in what is missing has its age', { skip }, async () => {
   await through({ who: 'new' }, (page, id, w) => { for (const text of w.missing.flatMap((x) => x.split(/(?<=\.) /))) if (/ rents? for | costs? /.test(text)) { assert.ok(w.need.updatedAt, id); assert.match(page.region('head'), new RegExp(`${text.replace(/\.$/, '').replace(/[()]/g, '\\$&')}, (?:\\d+ (?:hour|day)s?,? old|just now)`), id); } });
-  const page = await open(way('trading-250k'), { game: 'playing' }); assert.equal(page.region('head'), 'Not open to you yet Trade with a bigger hold 101,900 to 133,800 aUEC for about 45 min A ship with room for 64 SCU The MISC Hull A rents for 32,319 aUEC a day at Pyro Gateway (Stanton), 1 day old In all you need 270,000 aUEC to start, 55,500 more than you have Some risk'); assert.equal(page.main, 'Show what earns it');
+  const page = await open(way('trading-250k'), { game: 'playing' }); assert.equal(page.region('head'), 'Not open to you yet Trade with a bigger hold 101,900 to 133,800 aUEC for about 45 min A ship with room for 64 SCU The MISC Hull A rents for 32,319 aUEC a day at Traveler Rentals, Pyro Gateway (Stanton), 1 day old In all you need 270,000 aUEC to start, 55,500 more than you have Some risk'); assert.equal(page.main, 'Show what earns it');
 });
 test('the main button is where the first step happens', { skip }, async () => {
   const nothing = await open(way('nothing'), { game: 'playing' }); assert.equal(nothing.big, 'This way is no longer in the guide'); assert.equal(nothing.main, 'All ways'); const plain = (title) => title.replace(/ ?\([^)]*\).*$/, '').toLowerCase(); const seen = {};
@@ -158,7 +159,7 @@ test('everything of a way is still there, each on the same card, and its links l
 });
 test('things are bought where the player stands, if they are sold there', { skip }, async () => {
   const page = await open(way('first-fights-on-foot'), { game: 'playing' }); const { way: w } = page.data; const here = w.gear.filter((g) => g.offer?.here); assert.ok(here.length >= 2); await page.press('Show me what to buy'); const rows = page.rows('gear of it'); assert.equal(rows.length, w.gear.length);
-  for (const g of here) { const row = rows.find((x) => x.startsWith(g.name)); assert.match(row, /here, at /, row); assert.ok(row.includes(n(g.offer.price)), row); assert.doesNotMatch(row, /HUR-L2/, row); }
+  for (const g of here) { const row = rows.find((x) => x.startsWith(g.name)); assert.match(row, / at [^,]+, here /, row); assert.ok(row.includes(n(g.offer.price)), row); assert.doesNotMatch(row, /HUR-L2/, row); }
   const { api } = page; const own = await open(way('first-fights-on-foot'), { game: 'playing', answers: { coachWay: async (...a) => { const x = await api.coachWay(...a); return { ...x, gear: x.gear.map((g, i) => ({ ...g, have: i ? 0 : 3 })) }; } } }); await own.press('What to bring'); const [first, ...others] = own.rows('gear of it'); assert.match(first, /you have 3/); for (const x of others) assert.doesNotMatch(x, /you have/);
 });
 test('a way goes on the goals and off again', { skip }, async () => {

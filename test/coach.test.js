@@ -80,7 +80,7 @@ const job = (uuid, title, more = {}) => ({
   reputation: [{ faction: 'Headhunters', amount: 50, scope: 'FactionReputation' }], url: null, ...more,
 });
 function world() {
-  const r = raw();
+  const r = raw(); r.uexTerminals.find((x) => x.id === 107).name = 'CenterMass - Area 18'; // as the real list writes it
   r.uexVehicles = [
     { id: 9, name: 'Gladius', name_full: 'Aegis Gladius', uuid: 'b6b59889', scu: 0, is_military: 1 }, { id: 10, name: 'Cutter', name_full: 'Drake Cutter', uuid: 'cutter', scu: 4, is_cargo: 1 },
     { id: 11, name: 'Titan', name_full: 'Aegis Avenger Titan', uuid: 'titan', scu: 8, is_cargo: 1 }, { id: 12, name: 'Prospector', name_full: 'MISC Prospector', uuid: 'prospector', scu: 0, is_mining: 1 },
@@ -441,8 +441,8 @@ test('with no money only the work that needs none is open, and the rest says wha
   const got = api.coachWays();
   assert.deepEqual(ids(got.rows.filter((r) => r.open)).sort(), ['courier', 'dig']);
   assert.deepEqual([got.total, got.openCount], [7, 2]);
-  assert.deepEqual(rowOf(api, 'haul').missing, ['A ship with room for 4 SCU. The Cutter rents for 9,000 aUEC a day at Area 18, 9,000 more than you have']);
-  assert.deepEqual(rowOf(api, 'trade').missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at Area 18. In all you need 77,000 aUEC to start, 77,000 more than you have']);
+  assert.deepEqual(rowOf(api, 'haul').missing, ['A ship with room for 4 SCU. The Cutter rents for 9,000 aUEC a day at CenterMass, Area 18, 9,000 more than you have']);
+  assert.deepEqual(rowOf(api, 'trade').missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at CenterMass, Area 18. In all you need 77,000 aUEC to start, 77,000 more than you have']);
   assert.ok(got.rows.every((r) => r.open === (r.missing.length === 0)));
 });
 test('some money rents a ship, but not a ship and a load as well', () => {
@@ -450,7 +450,7 @@ test('some money rents a ship, but not a ship and a load as well', () => {
   api.coachSet({ money: 60000 });
   const haul = rowOf(api, 'haul');
   assert.deepEqual([haul.open, haul.missing], [true, []]);
-  assert.equal(haul.fits[0], 'The Cutter rents for 9,000 aUEC a day at Area 18', 'the condition comes before the reasons');
+  assert.equal(haul.fits[0], 'The Cutter rents for 9,000 aUEC a day at CenterMass, Area 18', 'the condition comes before the reasons');
   const trade = rowOf(api, 'trade');
   assert.equal(trade.open, false, '60,000 is not enough for the load and the ship');
   assert.match(trade.missing[0], /17,000 more than you have$/);
@@ -464,8 +464,8 @@ test('much money opens everything money can open', () => {
 });
 test('money that was never given is not guessed', () => {
   const { api } = make();
-  assert.deepEqual(rowOf(api, 'trade').missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at Area 18. In all you need 77,000 aUEC to start']);
-  assert.deepEqual(rowOf(api, 'haul').missing, ['A ship with room for 4 SCU. The Cutter rents for 9,000 aUEC a day at Area 18']);
+  assert.deepEqual(rowOf(api, 'trade').missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at CenterMass, Area 18. In all you need 77,000 aUEC to start']);
+  assert.deepEqual(rowOf(api, 'haul').missing, ['A ship with room for 4 SCU. The Cutter rents for 9,000 aUEC a day at CenterMass, Area 18']);
   api.coachSet({ shipId: 'titan' });
   assert.deepEqual(rowOf(api, 'trade').missing, ['50,000 aUEC to start with']);
   assert.deepEqual(rowOf(api, 'trade', { money: 49000 }).missing, ['1,000 aUEC more to start with']);
@@ -554,8 +554,8 @@ test('an old rent price is used and named as old, and no price says so', () => {
   const other = make({ content }).api;
   const missing = (id) => rowOf(other, id, { money: 9e9 }).missing;
   assert.deepEqual(missing('strip'), ['A salvage ship. No shop price is known for the Vulture']);
-  assert.deepEqual(missing('never'), ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at Area 18, and you have that. Nobody rents it out']);
-  assert.deepEqual(rowOf(other, 'never', { money: 599999 }).missing, ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at Area 18, 1 more than you have. Nobody rents it out']);
+  assert.deepEqual(missing('never'), ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at CenterMass, Area 18, and you have that. Nobody rents it out']);
+  assert.deepEqual(rowOf(other, 'never', { money: 599999 }).missing, ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at CenterMass, Area 18, 1 more than you have. Nobody rents it out']);
   assert.deepEqual(missing('unknown'), ['A ship made for this work. No shop price is known for the Nobody Flies This']);
 });
 test('the money in the texts is everything it takes, so a ship of their own takes its rent off', () => {
@@ -566,9 +566,9 @@ test('the money in the texts is everything it takes, so a ship of their own take
   ];
   const { api } = make({ content });
   api.coachSet({ money: 31250 });
-  assert.deepEqual(rowOf(api, 'gems').fits, ['The Titan rents for 27,000 aUEC a day at Area 18', 'You have the 31,250 aUEC it takes to start'], 'the car is what the ship carries');
-  assert.deepEqual(rowOf(api, 'gems', { money: 30000 }).missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at Area 18. In all you need 31,250 aUEC to start, 1,250 more than you have']);
-  assert.deepEqual(rowOf(api, 'fleet').missing, ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at Area 18. Nobody rents it out. In all you need 900,000 aUEC to start, 868,750 more than you have']);
+  assert.deepEqual(rowOf(api, 'gems').fits, ['The Titan rents for 27,000 aUEC a day at CenterMass, Area 18', 'You have the 31,250 aUEC it takes to start'], 'the car is what the ship carries');
+  assert.deepEqual(rowOf(api, 'gems', { money: 30000 }).missing, ['A ship with room for 8 SCU. The Titan rents for 27,000 aUEC a day at CenterMass, Area 18. In all you need 31,250 aUEC to start, 1,250 more than you have']);
+  assert.deepEqual(rowOf(api, 'fleet').missing, ['A ship with room for 4 SCU. The Cutter costs 600,000 aUEC at CenterMass, Area 18. Nobody rents it out. In all you need 900,000 aUEC to start, 868,750 more than you have']);
   assert.deepEqual(rowOf(api, 'dream', { money: 1000 }).missing, ['A ship made for this work. No shop price is known for the Nobody Flies This. In all you need 5,000 aUEC to start, 4,000 more than you have']);
   api.coachSet({ shipId: 'titan', money: 0 });
   assert.deepEqual(rowOf(api, 'ore').fits, ['Your Titan can do it', 'Needs no money'], 'the texts round up a little');
@@ -592,7 +592,7 @@ test('where the texts know of no rent, they count the price of the ship, also on
   content.money.ways = [way('fuel', {}, { money: 1300000, ship: 'special', shipNames: ['Titan'], rentable: null })];
   const { api } = make({ content });
   api.coachSet({ money: 40000 });
-  assert.deepEqual(rowOf(api, 'fuel').fits, ['The Titan rents for 27,000 aUEC a day at Area 18', 'You have the 37,000 aUEC it takes to start'], '10,000 for the start and the ship for a day');
+  assert.deepEqual(rowOf(api, 'fuel').fits, ['The Titan rents for 27,000 aUEC a day at CenterMass, Area 18', 'You have the 37,000 aUEC it takes to start'], '10,000 for the start and the ship for a day');
   api.coachSet({ shipId: 'titan', money: 0 });
   assert.deepEqual(rowOf(api, 'fuel').missing, ['10,000 aUEC more to start with']);
 });
@@ -882,14 +882,14 @@ test('nobody is told to rent a ship when their own can do it, and the first step
   assert.equal(first('roc-mining')[0], false);
   api.coachSet({ shipId: 'roc' });
   assert.deepEqual(first('roc-mining'), [true, 'Rent a ROC', 'Your ROC can do it']);
-  assert.deepEqual(first('ship-mining-rented'), [false, 'Rent a Golem', 'Area 18'], 'here only the Prospector has a price');
+  assert.deepEqual(first('ship-mining-rented'), [false, 'Rent a Golem', 'CenterMass, Area 18'], 'here only the Prospector has a price');
   ctx.travel = { flight: () => ({ seconds: 300, minutes: 5, jumps: 0 }) };
   ctx.settings.set({ at: { place: 'Lorville, Hurston', name: 'Lorville', system: 'Stanton', by: 'you', seen: NOW } });
   const [rent, fly] = api.coachWay('ship-mining-rented').short;
-  assert.deepEqual([rent.small, fly.small, fly.go], ['Area 18, 5 min', '5 min', { screen: 'way', params: { place: 'Cellin', system: 'Stanton' } }]);
+  assert.deepEqual([rent.small, fly.small, fly.go], ['CenterMass, Area 18, 5 min', '5 min', { screen: 'way', params: { place: 'Cellin', system: 'Stanton' } }]);
   assert.deepEqual(rent.go, { screen: 'way', params: { place: 'Area 18, ArcCorp', system: 'Stanton', buy: { id: 'prospector', rent: true } } });
   ctx.settings.set({ at: { place: 'Area 18, ArcCorp', name: 'Area 18', system: 'Stanton', by: 'you', seen: NOW } });
-  assert.equal(api.coachWay('ship-mining-rented').short[0].small, 'here in Area 18');
+  assert.equal(api.coachWay('ship-mining-rented').short[0].small, 'CenterMass, here in Area 18');
   assert.deepEqual(api.coachWay('ship-mining-rented').short[5].go, { screen: 'mine', params: { tab: 'refine' } }, 'the tab about refining says who buys the ore, the other one is about salvage');
 });
 test('the sentence that gets a ship is ticked when their own can do it, also in the ways without short steps', () => {
@@ -1319,7 +1319,7 @@ test('ships: the way, the list and the advice name the shop of the one rule, not
   const both = (rent, buy) => [rent, buy, rent, buy];
   api.coachSet({ on: false, level: 'flying', money: 60000, likes: ['hauling'], risk: 2 });
   assert.deepEqual(shops(), both(['Area 18', 9000], ['Area 18', 600000]), 'nobody said where they are, so the star system they live in counts');
-  assert.match(api.coach().advice.find((a) => a.text === 'Rent the Titan for a day').why, /27,000 aUEC a day at Area 18/);
+  assert.match(api.coach().advice.find((a) => a.text === 'Rent the Titan for a day').why, /27,000 aUEC a day at CenterMass, Area 18/);
   standing(ctx, 'Area 18, ArcCorp');
   assert.deepEqual(shops(), both(['Area 18', 9000], ['Ruin Station', 400000]), 'for 500 aUEC nobody goes through the tunnel, for 200,000 they do');
   assert.deepEqual([api.coachWay('haul').need.place, api.coachWay('haul').need.price], ['Area 18, ArcCorp', 9000]);
@@ -1368,7 +1368,7 @@ test('kits: today\'s price for every item, the total, and the shop with most of 
   assert.deepEqual(ids(api.coachKits()), ['dig', 'basic'], 'what they like first');
   const data = world();
   data.uexItemPrices.push({ id_item: 3, id_category: 18, id_terminal: 107, price_buy: 900, price_sell: 0, date_modified: sec(2), item_name: 'LH86 Pistol', item_uuid: '' });
-  assert.deepEqual(make({ data }).api.coachKits()[0].oneShop, { shop: 'CenterMass Area 18', place: 'Area 18, ArcCorp', system: 'Stanton', covers: 2 });
+  assert.deepEqual(make({ data }).api.coachKits()[0].oneShop, { shop: 'CenterMass - Area 18', place: 'Area 18, ArcCorp', system: 'Stanton', covers: 2 });
   assert.equal(make({ data }).api.coachKits()[0].total, 2 * 900 + 15461, 'the total counts what the shops cost that are named: nobody goes to Pyro for a pistol'); // it counted the cheapest report, from a shop no line named
 });
 test('while the guide is on, the gear for some work comes from the own star system too, as long as somebody there has it', () => {
@@ -1391,7 +1391,7 @@ test('a place has the one short name of all pages, also in the sentences', () =>
   Object.assign(data.uexTerminals.find((t) => t.id === 107), { space_station_name: 'HUR-L1 Green Glade Station', city_name: null, planet_name: 'Hurston', displayname: 'HUR-L1 Green Glade Station' });
   const { api } = make({ data });
   api.coachSet({ money: 50000 });
-  assert.match(rowOf(api, 'haul').fits[0], /^The Cutter rents for 9,000 aUEC a day at HUR-L1$/);
+  assert.match(rowOf(api, 'haul').fits[0], /^The Cutter rents for 9,000 aUEC a day at CenterMass, HUR-L1$/);
 });
 test('kits, goals and ways send the player to the shop of the one rule, not to the first report', () => {
   const data = world();
@@ -2008,11 +2008,11 @@ test('advice: at most three, the most useful first, each with a reason', () => {
   const { advice } = api.coach();
   assert.ok(advice.length <= 3 && advice.every((a) => a.text && a.why && a.go));
   assert.equal(new Set(advice.map((a) => a.text)).size, advice.length);
-  assert.deepEqual(advice.find((a) => a.go.screen === 'ships'), { text: 'Rent the Prospector for a day', why: 'You like mining. It costs 70,000 aUEC a day at Area 18, an old price, and you have that.', go: { screen: 'ships', params: { id: 'prospector' } }, way: null });
+  assert.deepEqual(advice.find((a) => a.go.screen === 'ships'), { text: 'Rent the Prospector for a day', why: 'You like mining. It costs 70,000 aUEC a day at CenterMass, Area 18, an old price, and you have that.', go: { screen: 'ships', params: { id: 'prospector' } }, way: null });
   assert.match(api.coachSet({ money: 90000 }).advice.find((a) => a.go.screen === 'ships').why, /most of what you have/);
   api.coachSet({ money: 1090000, shipId: 'cutter', likes: ['hauling'] });
   const next = api.coach().advice.find((a) => a.go.screen === 'ships');
-  assert.deepEqual([next.text, next.why], ['Save up for the Titan', 'It costs 1,290,000 aUEC at Area 18, and you are 200,000 aUEC short. At what your best work pays, that is about 3 to 4 hours.'], '200,000 at 50,000 to 70,000 an hour, and no renting of what their own ship can do');
+  assert.deepEqual([next.text, next.why], ['Save up for the Titan', 'It costs 1,290,000 aUEC at CenterMass, Area 18, and you are 200,000 aUEC short. At what your best work pays, that is about 3 to 4 hours.'], '200,000 at 50,000 to 70,000 an hour, and no renting of what their own ship can do');
   ctx.book.setRep('Headhunters|FactionReputation', 790);
   const rank = api.coach().advice.find((a) => /Jr\. Contractor/.test(a.text));
   assert.deepEqual(rank, { text: 'One more job makes you Jr. Contractor with Headhunters', why: 'You have 790 of 800 points. "Move one box" gives 50.', go: { screen: 'reputation', params: { id: 'Headhunters|FactionReputation' } }, way: null });
@@ -2057,13 +2057,13 @@ test('advice: a ship to rent or to save up for is a step up for the work they li
 test('advice and plan name the rent if the work needs a ship first', () => {
   const { api } = make();
   api.coachSet({ money: 20000, likes: ['hauling'], risk: 2 });
-  assert.equal(api.coach().advice[0].why, 'You like hauling cargo, and you can start now. The Cutter rents for 9,000 aUEC a day at Area 18. Players reported 50,000 to 70,000 aUEC an hour.');
-  assert.match(api.coachPlan(60).items.find((x) => x.way).why, /The Cutter rents for 9,000 aUEC a day at Area 18\. Players/);
+  assert.equal(api.coach().advice[0].why, 'You like hauling cargo, and you can start now. The Cutter rents for 9,000 aUEC a day at CenterMass, Area 18. Players reported 50,000 to 70,000 aUEC an hour.');
+  assert.match(api.coachPlan(60).items.find((x) => x.way).why, /The Cutter rents for 9,000 aUEC a day at CenterMass, Area 18\. Players/);
   assert.deepEqual(api.coach().advice.map((a) => a.text), ['Work haul', 'Save up for the Titan'], 'the rent was named before, so it is no second advice');
   api.coachSet({ shipId: 'cutter' });
   assert.doesNotMatch(api.coach().advice[0].why, /rents/);
   api.coachSet({ shipId: null, money: 100000, likes: ['trading'], risk: 3 });
-  assert.match(api.coach().advice[0].why, /The Titan rents for 27,000 aUEC a day at Area 18, and in all it takes 77,000 aUEC to start\./);
+  assert.match(api.coach().advice[0].why, /The Titan rents for 27,000 aUEC a day at CenterMass, Area 18, and in all it takes 77,000 aUEC to start\./);
 });
 test('advice and plan call something the best of the safer work as long as nobody said how much danger is okay', () => {
   const content = CONTENT();
@@ -2097,7 +2097,7 @@ test('advice: the hours to the next ship go by work that can be repeated, from i
   assert.equal(end([once, way('box', { pays: pays(100000, 100000) })], 1090000, data), 'At what "Work box" pays, that is about 2 hours.');
   assert.equal(end([once], 1090000, data), undefined, 'nothing to count with');
   assert.equal(end([way('flown', { pays: pays(10000, 59000) }, { money: 9000, ship: 'fighter', shipNames: ['Cutter'], rentable: true })]), 'At what your best work pays, that is about 3 to 20 hours.', 'their own ship is named, so there is no rent');
-  assert.equal(why([way('a', { pays: pays(100000, 100000) })], 0), 'It costs 1,290,000 aUEC at Area 18. At what your best work pays, that is about 13 hours.', 'nobody with nothing has to hear how much that is short');
+  assert.equal(why([way('a', { pays: pays(100000, 100000) })], 0), 'It costs 1,290,000 aUEC at CenterMass, Area 18. At what your best work pays, that is about 13 hours.', 'nobody with nothing has to hear how much that is short');
 });
 test('advice: work that ends before the money is there does not count for the hours to the next ship', () => {
   const pays = (low) => ({ low, high: low, per: 'hour', from: 'player reports', date: null, patch: null });

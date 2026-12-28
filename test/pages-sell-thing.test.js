@@ -189,7 +189,7 @@ test('with Guide me on the answer stays in the own star system and says so, unti
 });
 test('with Guide me on the cheapest seller is named with its star system, and Look everywhere counts for the run and the raw ore too', { skip }, async () => {
   const page = await open(at(ID.agricium), { game: 'playing', guided: true }); assert.deepEqual(page.calls('runs').at(-1), [{ id: ID.agricium }]); assert.deepEqual(page.calls('worth').find(([id]) => id === ID.ore), [ID.ore, {}]); assert.match(page.part('Cheapest in Stanton'), /^Cheapest in Stanton 8,721 aUEC at SMCa-6/); assert.doesNotMatch(page.text, /Cheapest to buy/);
-  const all = await open(at(ID.agricium, { everywhere: true }), { game: 'playing', guided: true }); assert.deepEqual(all.calls('runs').at(-1), [{ id: ID.agricium, guided: false }]); assert.deepEqual(all.calls('worth').findLast(([id]) => id === ID.ore), [ID.ore, { guided: false }]); assert.match(all.part('Cheapest to buy'), /6,840 aUEC at Endgame/);
+  const all = await open(at(ID.agricium, { everywhere: true }), { game: 'playing', guided: true }); assert.deepEqual(all.calls('runs').at(-1), [{ id: ID.agricium, guided: false }]); assert.deepEqual(all.calls('worth').findLast(([id]) => id === ID.ore), [ID.ore, { guided: false }]); assert.match(all.part('Cheapest to buy'), /6,840 aUEC at the Admin office, Endgame/);
 });
 test('a part for a ship that nobody has looked up yet is looked up once, and the page says so until then', { skip }, async () => {
   const mine = await open(at(ID.hemera), { game: 'playing' }); const { w } = mine.data; const ship = { id: '6135a874-4cb1-4f49-9f29-5781e5991f2b', name: '100i' }; const settings = { shipId: ship.id };
@@ -253,7 +253,7 @@ test('a row that is picked takes the place of the answer, and Back brings the an
   const small = await open(at(ID.agricium, { places: 'sell', at: 27 }), { game: 'playing', form: 'narrow' }); assert.match(small.region('right'), /Grim HEX/); assert.match(small.region('right'), /Takes stolen goods/);
 });
 test('buying goes by the amount one wants', { skip }, async () => {
-  const page = await open(at(ID.agricium, { places: 'buy' }), { game: 'playing' }); assert.match(page.big, /^6,840 aUEC for 1 SCU at Endgame/); await page.type('I want', 3); assert.match(page.big, /^8,978 aUEC for 1 SCU at HUR-L1/); assert.equal(String(page.went.want), '3'); assert.match(page.region('left'), /2,138 more than at Endgame, but without a jump/); await page.type('I want', 46); assert.doesNotMatch(page.region('left'), /more than at/); assert.match(page.big, /^8,379 aUEC for 1 SCU at Levski/); await page.press('Show the way'); assert.deepEqual(page.went.buy, [{ id: ID.agricium, count: 46 }]);
+  const page = await open(at(ID.agricium, { places: 'buy' }), { game: 'playing' }); assert.match(page.big, /^6,840 aUEC for 1 SCU at the Admin office, Endgame/); await page.type('I want', 3); assert.match(page.big, /^8,978 aUEC for 1 SCU at [^,]+, HUR-L1/); assert.equal(String(page.went.want), '3'); assert.match(page.region('left'), /2,138 more than at Endgame, but without a jump/); await page.type('I want', 46); assert.doesNotMatch(page.region('left'), /more than at/); assert.match(page.big, /^8,379 aUEC for 1 SCU at Levski/); await page.press('Show the way'); assert.deepEqual(page.went.buy, [{ id: ID.agricium, count: 46 }]);
   const gun = await open(at(ID.gun, { places: 'buy' }), { game: 'playing' }); assert.match(gun.region('left'), /^BR-2 Shotgun.* 4,994 aUEC right here in Area 18, at CenterMass 5 days old 485 more than at Pyro Gateway \(Stanton\) Show the way to CenterMass In IO North Tower/); // the way counts too, and the page says so
   const boxes = await open(at('commodity|atlasium', { places: 'buy', want: 5 }), { game: 'playing' }); assert.match(boxes.region('left'), /577,712 for 8 SCU The smallest box there has 8 SCU/);
 });
@@ -283,7 +283,7 @@ test('what was looked at last stands there as buttons, the newest first, and lea
 
 // --- What a second pair of eyes found ---
 test('a price beside the answer says its age in words once the report is old', { skip }, async () => {
-  for (const [id, words] of [[ID.arclight, /430 at Terra Gateway \(Stanton\), 3 min \d+ days old/], [ID.helmet, /11,148 at Everus Harbor \d+ days old/], [ID.cambio, /20,155 at Everus Harbor \d+ days old/], ['commodity|quantainium', /Then it brings 55,000\. \d+ days old/]]) assert.match((await open(at(id), { game: 'playing' })).text, words);
+  for (const [id, words] of [[ID.arclight, /430 at Terra Gateway \(Stanton\), 3 min \d+ days old/], [ID.helmet, /11,148 at Cargo Center Supplies, Everus Harbor \d+ days old/], [ID.cambio, /20,155 at [^,]+, Everus Harbor \d+ days old/], ['commodity|quantainium', /Then it brings 55,000\. \d+ days old/]]) assert.match((await open(at(id), { game: 'playing' })).text, words);
   const nova = await open(at(ID.nova), { game: 'playing' }); const [old] = nova.root.querySelectorAll('.answer .age.late'); assert.match(old.textContent, /\d+ days old$/, 'only the age is in the color of care'); assert.match(nova.region('left'), /The only shop that buys it|the only shop that buys it/);
   assert.match((await open(at(ID.cambio, { places: 'buy' }), { game: 'playing' })).region('left'), /1,045 less at Everus Harbor, but reported \d+ days ago/);
 });

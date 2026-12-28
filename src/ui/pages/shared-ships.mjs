@@ -107,8 +107,6 @@ export function counter(o, view) {
   const name = shop(o); const here = o.here && !longAgo(view); if (!name) return here || !o.here ? where(o) : `in ${short(o)}`;
   return here ? `here at ${name}` : o.here || o.minutes == null ? `at ${name} in ${short(o)}` : `at ${name}, ${where(o)}`;
 }
-/** The same in fewer words, for what stands far away: only the place, "at Levski, 9 min and one jump away". */
-export const spot = (o, view) => (o.here && !longAgo(view) ? counter(o, view) : o.here || o.minutes == null ? `in ${short(o)}` : `at ${where(o)}`);
 const longAgo = (view) => !!view?.me.place?.at && !view.me.live && now() - view.me.place.at > 30 * 60000;
 /** From where the flights are counted, when that is no longer sure: "Counted from Area 18, where you were 10 h ago." */
 export const counted = (view) => (longAgo(view) ? note({ words: countedFrom(view.me), buttons: [{ words: 'Somewhere else?', key: 'elsewhere', go: (e) => view.ask('place', e.currentTarget) }] }) : null);

@@ -1,6 +1,6 @@
 // One thing, the side "Get it": how one comes by it and whether it is any good. The large line is howToGet() of the service, the shops stand under it by price. At the right it stands beside the others of its kind, then the other ways to get it, and folded what nobody needs at first. The side "Sell it" belongs to Sell and trade.
-import { a, and, answer, block, button, buttons, card, chooser, empty, facts, fold, gauges, h, howOld, info, link, links, liters, main, note, num, numberField, OPEN_JOB, picture, plural, rows, sceneFor, shops, short, small, tabs, tag, where, who } from '../parts/index.mjs';
-import { at, behind, chance, choose, counter, drawn, FIND, free, inYour, known, leads, listed, onlyHere, per, toShop, turnsUp, whereIs } from './shared-gear.mjs';
+import { a, and, answer, block, button, buttons, buyAt, buyWay, card, chooser, empty, facts, fold, gauges, h, howOld, info, link, links, liters, main, note, num, numberField, OPEN_JOB, picture, plural, rows, sceneFor, short, small, start, tabs, tag, where, who } from '../parts/index.mjs';
+import { at, behind, chance, choose, counter, drawn, FIND, free, inYour, known, leads, listed, near, onlyHere, per, toShop, turnsUp, whereIs } from './shared-gear.mjs';
 import { NUMBERS, SLOT_OF, written as ofPart } from './shared-ships.mjs';
 
 export const title = (d) => (d?.e ? `Is the ${d.e.name} any good, and how do I get it?` : 'How do I get it?');
@@ -69,7 +69,7 @@ function advice(view, d) {
   const { e, how: g, offers } = d; const { o, id, as } = d.shop; const unit = e.kind === 'commodity' ? 'aUEC for 1 SCU' : 'aUEC'; const trade = (t) => main({ words: 'See the trade', sign: 'swap', go: ['progress', { tab: 'trade', id: t.uuid }] });
   if (o) return { words: 'Buy it for', number: num(o.price), unit, rest: at(o), lines: [known(o.updatedAt), as && `Sold there as ${color(as)}, only the color differs.`, view.me.money != null && o.price > view.me.money && `${num(o.price - view.me.money)} aUEC are missing.`], button: toShop(o, id) };
   switch (g.how) {
-    case 'soldout': { const last = offers.find((x) => x.group === 'shut'); return { words: 'Sold out everywhere', lines: [last && `${short(last)} had it last, for ${num(last.price)} aUEC. That is ${howOld(last.updatedAt)}.`], button: tell(view, e, 'Tell me when a shop has it') }; }
+    case 'soldout': { const last = offers.find((x) => x.group === 'shut'); return { words: 'Sold out everywhere', lines: [last && `${start(buyAt(last))} had it last, for ${num(last.price)} aUEC. That is ${howOld(last.updatedAt)}.`], button: tell(view, e, 'Tell me when a shop has it') }; }
     case 'listed': return { words: 'In shops, price not known', lines: ['CStone lists it. No player has reported a price.'], button: tell(view, e, 'Tell me when that changes') };
     case 'old': { const last = g.offer; return { words: 'Buy it for about', number: num(last.price), unit, rest: at(last), lines: [`The report is ${howOld(last.updatedAt).replace(', old', ' old')}, so expect a different price.`], button: toShop(last, e.id) }; }
     case 'trade': return { words: 'Trade it with Wikelo', lines: [`He gives ${g.trade.gives > 1 ? `all ${num(g.trade.gives)} pieces` : 'it'} for the trade "${g.trade.title}".`], button: trade(g.trade) };
@@ -109,7 +109,7 @@ function mine(view, { e, own }) {
 /** What one should know before one buys: what is there already, who wants it, that it is forbidden. */
 function notes(view, d) {
   const { e, line, goal, own, kind } = d; const [w] = e.wanted; const g = goal ?? (e.goal?.id === d.how.goal?.id ? null : e.goal);
-  return facts([own.length > 0 && mine(view, d), line?.ammo && { sign: 'magazine', words: `A magazine ${line.ammo.pick ? `costs ${num(line.ammo.pick.price)}, ${line.ammo.pick.here ? 'here' : where(line.ammo.pick, { how: 'row' })}, ${howOld(line.ammo.pick.updatedAt)}` : 'is not sold'}`, go: ['gear', { id: line.ammo.id }] }, kind?.yours && { sign: 'ship', words: `It is in your ${view.me.ship?.name ?? 'ship'}` }, g && { sign: 'goal', words: `You need it for ${goal ? 'your' : 'the'} goal: ${g.title}`, go: ['progress', { tab: 'goal', id: g.id }] },
+  return facts([own.length > 0 && mine(view, d), line?.ammo && { sign: 'magazine', words: `A magazine ${line.ammo.pick ? `costs ${num(line.ammo.pick.price)}, ${buyWay(line.ammo.pick, 'row')}, ${howOld(line.ammo.pick.updatedAt)}` : 'is not sold'}`, go: ['gear', { id: line.ammo.id }] }, kind?.yours && { sign: 'ship', words: `It is in your ${view.me.ship?.name ?? 'ship'}` }, g && { sign: 'goal', words: `You need it for ${goal ? 'your' : 'the'} goal: ${g.title}`, go: ['progress', { tab: 'goal', id: g.id }] },
     w && { sign: 'swap', words: `Wikelo wants ${w.scu ? `${num(w.scu)} SCU` : num(w.count ?? 1)} for ${w.prize === 'a random prize' || !w.prize ? w.prize ?? `the trade "${w.title}"` : a(w.prize)}`, go: ['progress', { tab: 'trade', id: w.uuid }] },
     e.illegal && { sign: 'forbidden', tone: 'care', words: h('span', 'Guards fine you for it. ', e.risks.length > 0 && info({ about: 'the fines', title: 'Guards fine you for it', lines: e.risks })) },
     e.usedIn.count > 0 && good(view, d) && { sign: 'blueprint', words: `${plural(e.usedIn.count, 'blueprint')} ${e.usedIn.count === 1 ? 'uses' : 'use'} it`, go: ['blueprints', { material: e.usedIn.key }] }].filter(Boolean), { key: 'know' });
@@ -126,16 +126,18 @@ function quiet(view, d) {
 
 // --- The shops ---
 const go = (o, id) => leads(o, id).go;
+const shopRow = (o, id) => ({ id: o.terminalId, name: short(o), line: [counter(o), where(o, { how: 'row' }).split(', ').slice(1).join(', ')].filter(Boolean).join(', '), number: num(o.price), age: o.updatedAt, here: o.here, go: go(o, id) });
 function ladder(view, d) {
   const { e, offers } = d; const it = d.shop.as ? 'the plain one' : 'it'; const open = offers.filter((o) => o.group === 'open'); const old = offers.filter((o) => o.group === 'old').length; if (offers.length < 2) return null; const all = { words: `${open.length === 2 ? 'Both' : `All ${num(open.length)}`} shops${old ? `, ${plural(old, 'old report')}` : ''}`, key: 'all shops', go: () => view.set({ shops: 'best' }) };
   if (open.length < 2) return links([{ ...all, words: open.length ? `${plural(offers.length - 1, 'old report')}` : `All ${plural(offers.length, 'old report')}` }]);
-  const steps = () => shops({ offers: open, dear: false, most: 4, home: view.me.place?.system ?? null, word: `${plural(open.length, 'shop')} sell ${it}`, go: ([o]) => go(o, e.id), all });
+  // each with the name over its door: whoever flies there has to find the shop as well
+  const steps = () => block({ title: view.form === 'narrow' ? null : `${plural(open.length, 'shop')} sell ${it}`, key: 'ladder', parts: [rows({ about: 'Shops that sell it', key: 'ladder', rows: [...open].sort(ORDERS.cheap[1]).slice(0, 4).map((o) => shopRow(o, e.id)) })], link: all });
   return view.form === 'narrow' ? fold({ words: `${plural(open.length, 'shop')} sell ${it}`, key: 'ladder' }, steps) : steps();
 }
 const ORDERS = { best: ['Best for you', () => 0], cheap: ['Cheapest', (x, y) => x.price - y.price || x.total - y.total], near: ['Nearest', (x, y) => (x.jumps ?? 9) - (y.jumps ?? 9) || (x.minutes ?? 999) - (y.minutes ?? 999) || x.price - y.price] };
 /** All shops in three orders. Reports of over 60 days ago stand at the end, folded. */
 function shopList(view, { e, offers }) {
-  const by = ORDERS[view.params.shops] ? view.params.shops : 'best'; const row = (o) => ({ id: o.terminalId, name: short(o), line: [counter(o), where(o, { how: 'row' }).split(', ').slice(1).join(', ')].filter(Boolean).join(', '), number: num(o.price), age: o.updatedAt, here: o.here, go: go(o, e.id) });
+  const by = ORDERS[view.params.shops] ? view.params.shops : 'best'; const row = (o) => shopRow(o, e.id);
   const open = offers.filter((o) => o.group === 'open').sort(ORDERS[by][1]); const shut = offers.filter((o) => o.group === 'shut'); const old = offers.filter((o) => o.group === 'old');
   const part = (list, key, about) => rows({ about, key, rows: list.map(row), first: view.form === 'tall' ? 10 : 6 });
   return card({ key: 'shops', parts: [block({ title: open.length ? `${plural(open.length, 'shop')} ${open.length === 1 ? 'sells' : 'sell'} it` : 'Only old reports', end: button({ kind: 'sign', sign: 'close', ear: 'Close', key: 'close shops', go: () => view.set({ shops: null }) }) }),
@@ -203,7 +205,7 @@ function numbers({ e, line, more }) {
 }
 function folds(view, d) {
   const { e, line, looks, more, kind } = d; const all = numbers(d); const said = prose(more?.description); const first = kind?.numbers.length || line?.kind === 'medicine' ? null : said?.split('\n')[0]; const rest = first ? said.slice(first.length).trim() : said;
-  const at = (l) => (l.sold ? { number: num(l.pick.price), unit: l.pick.here ? 'here' : short(l.pick), age: l.pick.updatedAt } : { line: l.inShops ? 'in shops, price not known' : l.loot ? 'found as loot' : l.blueprintId ? 'only crafted' : 'nobody knows where' });
+  const at = (l) => (l.sold ? { number: num(l.pick.price), unit: near(l.pick), age: l.pick.updatedAt } : { line: l.inShops ? 'in shops, price not known' : l.loot ? 'found as loot' : l.blueprintId ? 'only crafted' : 'nobody knows where' });
   return block({ key: 'rest', parts: [
     looks.length > 1 && fold({ words: plural(looks.length, 'color'), key: 'colors' }, () => [h('p.quiet', line.kind === 'food' || line.kind === 'drink' ? 'The same values under other names.' : 'The same numbers, only the colors differ.'), rows({ look: 'one', about: 'Colors', key: 'colors', first: 8, rows: looks.map((l) => ({ id: l.name, name: l.color ?? 'Plain', ...at(l), here: l.id === e.id, go: l.id && l.id !== e.id ? ['gear', { id: l.id }] : null })) })]),
     all.length > 0 && fold({ words: 'All numbers', key: 'numbers' }, () => facts(all, { across: true })),

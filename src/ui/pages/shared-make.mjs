@@ -1,6 +1,6 @@
 // What the pages of making say in the same words: make it or buy it, what one part has over another, what goes in, how one comes by the blueprint.
 // Every rule and every number comes from the service (data/blueprints.js there). Here nothing is worked out again, it only gets its words.
-import { a, age, and, bars, besides, block, few, filled, h, howOld, note, num, oldest, OPEN_JOB, plural, rows, short, start, thingOf, UNKNOWN, way, wayTo, where, who } from '../parts/index.mjs';
+import { a, age, and, bars, besides, block, buyAt, buyWay, counter, few, filled, h, howOld, note, num, oldest, OPEN_JOB, plural, rows, start, thingOf, UNKNOWN, way, wayTo, where, who } from '../parts/index.mjs';
 import { at } from './shared-gear.mjs';
 import { shipOf, SLOT_OF } from './shared-ships.mjs';
 
@@ -96,14 +96,14 @@ export function answerOf(m, { name = false, sum = false, brief = sum, money = nu
 }
 /** No shop has one with a price that counts: which reason, and what else there is. */
 function noShop({ get, make }) {
-  const how = { old: () => `The only report from a shop is ${howOld(get.offer.updatedAt).replace(/, old$/, ' old')}: ${num(get.offer.price)} at ${short(get.offer)}.`, listed: () => 'Shops have it, but nobody has reported a price.', soldout: () => 'The shops that had it are sold out.', find: () => 'No shop sells it. You can also find one as loot.', job: () => `No shop sells it. ${get.job?.from ?? 'A job'} also gives one for a job.`, trade: () => 'No shop sells it. Wikelo also trades one.' }[get?.how];
+  const how = { old: () => `The only report from a shop is ${howOld(get.offer.updatedAt).replace(/, old$/, ' old')}: ${num(get.offer.price)} at ${buyAt(get.offer)}.`, listed: () => 'Shops have it, but nobody has reported a price.', soldout: () => 'The shops that had it are sold out.', find: () => 'No shop sells it. You can also find one as loot.', job: () => `No shop sells it. ${get.job?.from ?? 'A job'} also gives one for a job.`, trade: () => 'No shop sells it. Wikelo also trades one.' }[get?.how];
   return [how ? how() : 'No shop sells it.', make == null && 'No materials are listed for it.'].filter(Boolean).join(' ');
 }
 /** What is missing first, as a press: the job that gives the blueprint, the material that lies nearest, the fabricator. Null when all of it is there. */
 export function first({ first: f }) {
   if (!f) return null;
   if (f.what === 'blueprint') return f.job ? { words: `See the ${trade(f.job) ? 'trade' : 'job'} that gives it`, sign: trade(f.job) ? 'swap' : 'job', go: jobPage(f.job) } : null;
-  if (f.what === 'fabricator') return f.offer ? { ...shopOf(f.offer, f.id), words: f.offer.here ? 'Show the shop' : `Buy a fabricator at ${short(f.offer)}` } : null;
+  if (f.what === 'fabricator') return f.offer ? { ...shopOf(f.offer, f.id), words: f.offer.here ? 'Show the shop' : `Buy a fabricator at ${buyAt(f.offer)}` } : null;
   return f.offer ? shopOf(f.offer, f.entryId, f.load ?? f.count) : mine(f);
 }
 /** A material that no shop has: where it is mined, else its page. */
@@ -113,7 +113,7 @@ export const mine = ({ name, ore, entryId }) => (ore ? { words: `See where to mi
 function comeBy(get, { name, entryId }) {
   const open = { words: `Open the ${name}`, sign: 'right', go: ['gear', { id: entryId }] }; const { how, offer, job, find, trade } = get ?? {};
   if (how === 'old') return { words: 'Buy it for about', number: num(offer.price), unit: 'aUEC', rest: spot(offer), lines: [`The report is ${howOld(offer.updatedAt).replace(/, old$/, ' old')}, so expect a different price.`], main: shopOf(offer, entryId) };
-  if (how === 'soldout') return { words: 'Sold out everywhere', lines: [`${short(offer)} had it for ${num(offer.price)}.`], main: shopOf(offer, entryId) };
+  if (how === 'soldout') return { words: 'Sold out everywhere', lines: [`${start(buyAt(offer))} had it for ${num(offer.price)}.`], main: shopOf(offer, entryId) };
   if (how === 'listed') return { words: UNKNOWN.price, lines: ['Shops have it, but nobody has reported what it costs.'], main: open };
   if (how === 'trade') return { words: 'Trade it with Wikelo', lines: [`He gives it for the trade "${trade.title}".`], main: { words: 'See the trade', sign: 'swap', go: ['progress', { tab: 'trade', id: trade.uuid }] } };
   if (how === 'chance') return { words: 'Trade for a chance at it', lines: [`Wikelo draws 1 of ${num(trade.gives)} things for the trade "${trade.title}".`], main: { words: 'See the trade', sign: 'swap', go: ['progress', { tab: 'trade', id: trade.uuid }] } };
@@ -180,7 +180,7 @@ export function sums(m, { why: tell = true } = {}) {
   return [
     bars({ about: 'Make it or buy it', rows: [
       { id: 'make', value: makes, words: [`make ${a(m.name)}`, ...old(oldest([m.old, machine ? m.fabricator?.offer : null]))], tone: make ? 'best' : 'plain', go: tell ? ['blueprints', { id: m.uuid }] : null, pieces: machine ? [{ value: m.make, words: 'materials' }, { value: machine, words: 'a fabricator, once' }] : null },
-      { id: 'buy', value: shop.price, words: [`buy ${a(other?.name ?? m.name)}${tell ? `, ${shop.here ? 'here' : `${short(shop)}${way(shop, 'row') ? `, ${way(shop, 'row')}` : ''}`}` : ''}`, ...old(shop)], tone: make ? 'plain' : 'best', go: (other?.id ?? m.entryId) ? ['gear', { id: other?.id ?? m.entryId }] : null },
+      { id: 'buy', value: shop.price, words: [`buy ${a(other?.name ?? m.name)}${tell ? `, ${buyWay(shop, 'row')}` : ''}`, ...old(shop)], tone: make ? 'plain' : 'best', go: (other?.id ?? m.entryId) ? ['gear', { id: other?.id ?? m.entryId }] : null },
     ] }),
     makes > shop.price ? besides({ words: `The shop asks ${num(gap)} less`, line: machine ? `A fabricator costs ${num(machine)} once.` : null })
       : DEALS.includes(m.answer) ? besides({ words: `The ${other?.name ?? m.name} costs ${num(gap)} more`, line: [m.answer === 'better' && `It is ${one ? 'better' : 'as good'}.`, counted].filter(Boolean).join(' ') || null }) // the answer says to buy, so what is said here is not what making saves
@@ -192,7 +192,7 @@ export function sums(m, { why: tell = true } = {}) {
  */
 export const materials = ({ buy, own, missing }) => [
   ...own.map((i) => ({ ...held(i, CRATES.find((n) => n >= i.scu) ?? 1), number: 'yours', line: `${amount(i)} from ${i.at[0]?.place}`, from: `yours, in ${i.at[0]?.place}`, go: ['sell', { tab: 'left' }] })),
-  ...buy.map((i) => ({ ...held(i, i.box ?? 1), number: num(i.cost), age: i.offer, amount: `${amount(i)}${i.scu != null ? `, ${crateOf(i).replace(/^a /, '')}` : ''}`, line: [i.scu != null ? `${num(i.scu)} SCU, ${crateOf(i).replace(/^a /, '')}` : amount(i), i.offer.here ? where(i.offer) : [short(i.offer), flight(i.offer)].filter(Boolean).join(', ')], from: i.offer.here ? `${num(i.cost)} here` : `${num(i.cost)} at ${short(i.offer)}`, far: i.offer.here ? null : flight(i.offer), go: i.entryId && ['sell', { tab: 'worth', id: i.entryId, places: 'buy' }] })),
+  ...buy.map((i) => ({ ...held(i, i.box ?? 1), number: num(i.cost), age: i.offer, amount: `${amount(i)}${i.scu != null ? `, ${crateOf(i).replace(/^a /, '')}` : ''}`, line: [i.scu != null ? `${num(i.scu)} SCU, ${crateOf(i).replace(/^a /, '')}` : amount(i), [buyAt(i.offer, counter(i.offer)), !i.offer.here && flight(i.offer)].filter(Boolean).join(', ')], from: `${num(i.cost)} at ${buyAt(i.offer)}`, far: i.offer.here ? null : flight(i.offer), go: i.entryId && ['sell', { tab: 'worth', id: i.entryId, places: 'buy' }] })),
   ...missing.map((i) => ({ ...held(i, 1), number: amount(i), line: `no shop, ${dig(i)}`, from: `no shop, ${dig(i)}`, go: i.ore ? ['mine', { tab: 'ore', id: i.ore.key }] : i.entryId ? ['gear', { id: i.entryId }] : null })),
 ];
 /** "a box of 4", "2 boxes of 8": what one has to buy for it. */

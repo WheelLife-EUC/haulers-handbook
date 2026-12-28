@@ -15,7 +15,7 @@ const untick = async (api) => { for (const name of Object.values(IDS)) await api
 test('the running job decides what to pack', { skip }, async () => {
   const hauling = await open('gear', { game: 'playing' });
   assert.equal(hauling.big, 'For your hauling job Pack these 5 things for 2,287 aUEC all at Cubby Blast, here in Area 18'); assert.equal(hauling.main, 'Show the shop');
-  const none = await open('gear', { who: 'new' }); assert.match(none.big, /^Your first hours on foot Pack these 5 things for 2,442 aUEC all at Refinery Shop, Pyro Gateway \(Stanton\)$/); assert.match(none.region('left'), /Where are you\?/); assert.equal(none.main, 'Show the way');
+  const none = await open('gear', { who: 'new' }); assert.match(none.big, /^Your first hours on foot Pack these 5 things for 2,442 aUEC all at the Refinery Shop, Pyro Gateway \(Stanton\)$/); assert.match(none.region('left'), /Where are you\?/); assert.equal(none.main, 'Show the way');
 });
 test('the sum is the sum of the rows without a tick', { skip }, async () => {
   const sum = (page) => page.data.list.things.filter((x) => !x.ticked && x.is === 'here').reduce((s, x) => s + x.price * x.count, 0);
@@ -43,7 +43,7 @@ test('the words behind the shop say the rule the service counts by', { skip }, a
 });
 test('what is missing is named, never left out', { skip }, async () => {
   const page = await open('gear?trip=kit-worm', { game: 'playing' }); assert.match(page.big, /9 things for 63,365 aUEC 6 at the shop "Armor" and 3 at Cargo Center Supplies, Pyro Gateway \(Stanton\), 2 min away/);
-  assert.deepEqual(page.rows('not there'), ['FS-9 LMG Orbituary, 7 min and one jump away 7,029 20 h']); assert.match(page.region('cards'), /56 days old/);
+  assert.deepEqual(page.rows('not there'), ['FS-9 LMG Guns, Orbituary, 7 min and one jump away 7,029 20 h']); assert.match(page.region('cards'), /56 days old/);
 });
 test('another color counts as the same thing', { skip }, async () => {
   const page = await open('gear?trip=kit-bunkers', { game: 'playing' }); assert.match(page.big, /these 11 things for 18,787 aUEC 10 at Cubby Blast and 1 at CenterMass, both here in Area 18/); assert.equal(page.data.list.top.n, page.data.list.of);
@@ -51,12 +51,12 @@ test('another color counts as the same thing', { skip }, async () => {
   assert.match(page.region('cards'), /At Cubby Blast .* At CenterMass/);
 });
 test('one dear extra does not blow up the sum', { skip }, async () => {
-  const page = await open('gear?trip=kit-rescue', { game: 'playing' }); assert.match(page.big, /14 things for 20,542/); assert.match(page.rows('apart').join(), /Pancea MedGel Canister nice to have, here in Area 18 100,000/);
+  const page = await open('gear?trip=kit-rescue', { game: 'playing' }); assert.match(page.big, /14 things for 20,542/); assert.match(page.rows('apart').join(), /Pancea MedGel Canister nice to have, Empire Hospital Pharmacy, here 100,000/);
   const bounty = await open('gear?trip=kit-bounties', { game: 'playing' }); const rifle = (p) => p.data.list.things.find((x) => /P4-AR Rifle/.test(x.name)); assert.equal(rifle(bounty).is, 'here'); assert.equal(rifle(bounty).price, 4757);
   const bare = await open('gear?trip=kit-bounties', { game: 'playing', before: untick }); assert.equal(rifle(bare).is, 'here');
 });
 test('another thing in the place of one', { skip }, async () => {
-  const page = await open('gear', { game: 'playing' }); await page.press('Take something else instead of the TruHold Tractor Beam Attachment'); assert.match(page.small, /MaxLift Tractor Beam here in Area 18 19,175 5 days/);
+  const page = await open('gear', { game: 'playing' }); await page.press('Take something else instead of the TruHold Tractor Beam Attachment'); assert.match(page.small, /MaxLift Tractor Beam Dumper's Depot, here 19,175 5 days/);
   await page.press('MaxLift Tractor Beam'); await page.news('book'); assert.match(page.big, /5 things for 21,012 aUEC/); assert.ok(!page.rows('pack 0').some((r) => r.includes('TruHold'))); assert.equal(page.said, 'MaxLift Tractor Beam is on the list.');
   await page.note.undo(); await page.news('book'); assert.match(page.big, /2,287/);
 });
@@ -101,9 +101,9 @@ test('three distances, and each gun in exactly one', { skip }, async () => {
   const page = await open(weapons, { game: 'playing' }); const by = Object.groupBy(page.data.rows, (r) => r.band ?? 'none');
   assert.deepEqual([by.close, by.middle, by.far, by.none].map((l) => l.length), [14, 14, 20, 2]); assert.equal(page.data.rows.length, 50);
   assert.match(page.region('right'), /^How far away do you fight\? under 30 m Close LH86 Pistol, 857 30 to 120 m Middle CQ7 Rifle, 4,282 over 120 m Far Atzkav Sniper Rifle, 9,029 Prices up to .+ old$/);
-  assert.equal(page.big, 'Hits hardest at middle distance Carry a CQ7 Rifle for 4,282 aUEC at Pyro Gateway (Stanton), 2 min away'); assert.equal(page.main, 'Show the way');
+  assert.equal(page.big, 'Hits hardest at middle distance Carry a CQ7 Rifle for 4,282 aUEC at the shop "Armor", Pyro Gateway (Stanton), 2 min away'); assert.equal(page.main, 'Show the way');
   await page.press('under 30 m'); assert.equal(page.big, 'Hits hardest up close Carry an LH86 Pistol for 857 aUEC at CenterMass, here in Area 18'); assert.equal(page.main, 'Show the shop');
-  await page.press('over 120 m'); assert.equal(page.big, 'Hits hardest from far away Carry an Atzkav Sniper Rifle for 9,029 aUEC at Orbituary, 7 min and one jump away'); assert.equal(page.main, 'Show the way to Orbituary');
+  await page.press('over 120 m'); assert.equal(page.big, 'Hits hardest from far away Carry an Atzkav Sniper Rifle for 9,029 aUEC at the shop "Guns", Orbituary, 7 min and one jump away'); assert.equal(page.main, 'Show the way to Orbituary');
 });
 test('the answer is sold, fresh and within the money', { skip }, async () => {
   for (const money of [500, 5000, 214500]) {
@@ -115,9 +115,9 @@ test('the answer is sold, fresh and within the money', { skip }, async () => {
 });
 test('a gun far away must be worth the way', { skip }, async () => {
   const close = await open(`${weapons}&band=close`, { game: 'playing' }); assert.equal(carry(close, 'close').gun.name, 'LH86 Pistol'); assert.equal(carry(close, 'close').gun.pick.here, true);
-  assert.deepEqual(carry(close, 'close').stronger.map((k) => named(close, k)), ['Yubarev Pistol']); assert.match(close.region('cards'), /prices up to 5 days old Yubarev Pistol stronger, but far away, up to 20 m 239 840 Orbituary/);
+  assert.deepEqual(carry(close, 'close').stronger.map((k) => named(close, k)), ['Yubarev Pistol']); assert.match(close.region('cards'), /prices up to 5 days old Yubarev Pistol stronger, but far away, up to 20 m 239 840 Guns, Orbituary/);
   const far = carry(close, 'far'); assert.equal(far.gun.pick.jumps, 1); assert.equal(far.nearer.name, 'Gallant Rifle'); assert.ok(far.gun.value > far.nearer.value * 1.25);
-  const guided = await open(`${weapons}&band=far`, { game: 'playing', guided: true }); assert.match(guided.big, /Carry a Gallant Rifle for 4,480 aUEC at Pyro Gateway \(Stanton\)/); assert.match(guided.region('left'), /Only Stanton, because Guide me is on/); await guided.press('Look everywhere'); assert.match(guided.big, /Atzkav/);
+  const guided = await open(`${weapons}&band=far`, { game: 'playing', guided: true }); assert.match(guided.big, /Carry a Gallant Rifle for 4,480 aUEC at Live Fire Weapons, Pyro Gateway \(Stanton\)/); assert.match(guided.region('left'), /Only Stanton, because Guide me is on/); await guided.press('Look everywhere'); assert.match(guided.big, /Atzkav/);
 });
 test('only the stronger gun says why it is not the answer, and the list is short where the page asks for the place', { skip }, async () => {
   const guns = (page) => page.root.querySelectorAll('.bars li').map((li) => li.textContent.replace(/\s+/g, ' ').trim());
@@ -130,18 +130,18 @@ test('far away nobody is sent off with a submachine gun', { skip }, async () => 
 });
 test('the magazine has the name of the gun', { skip }, async () => {
   const page = await open(weapons, { game: 'playing' }); for (const x of Object.values(page.data.carry.at)) if (x.gun.ammo) assert.ok(x.gun.ammo.name.startsWith(x.gun.name.split(' ')[0]), `${x.gun.ammo.name} for ${x.gun.name}`);
-  assert.deepEqual(page.rows('with'), ['LH86 Pistol for the belt, here 857 5 days', 'CQ7 Rifle Magazine (40 Cap) here 293 5 days']);
-  await page.press('Coda Pistol'); assert.match(page.big, /^Pistol, size 1, ballistic Carry a Coda Pistol for 946 aUEC at CRU-L4/); assert.deepEqual(page.rows('with').map((r) => r.slice(0, 20)), ['Coda Pistol Magazine']);
+  assert.deepEqual(page.rows('with'), ['LH86 Pistol for the belt, CenterMass, here 857 5 days', 'CQ7 Rifle Magazine (40 Cap) Cubby Blast, here 293 5 days']);
+  await page.press('Coda Pistol'); assert.match(page.big, /^Pistol, size 1, ballistic Carry a Coda Pistol for 946 aUEC at the shop "Armor", CRU-L4/); assert.deepEqual(page.rows('with').map((r) => r.slice(0, 20)), ['Coda Pistol Magazine']);
   await page.press('Coda Pistol'); assert.equal(page.went.screen, 'gear'); assert.ok(page.went.id);
 });
 test('a gun without a number never wins and is not hidden', { skip }, async () => {
-  const page = await open(weapons, { game: 'playing' }); assert.doesNotMatch(page.region('cards'), /Killshot/); await page.press('2 more'); assert.match(page.region('cards'), /FS-9 LMG .* Killshot Rifle up to 60 m not known 4,074 Levski Fewer/);
+  const page = await open(weapons, { game: 'playing' }); assert.doesNotMatch(page.region('cards'), /Killshot/); await page.press('2 more'); assert.match(page.region('cards'), /FS-9 LMG .* Killshot Rifle up to 60 m not known 4,074 Conscientious Objects, Levski Fewer/);
   await page.press('7 not in shops'); assert.match(page.region('cards'), /^Not in shops .*F55 LMG up to 30 m 200 S71 Rifle/); await page.press('2 more'); assert.match(page.region('cards'), /Arlington Rifle up to 50 m, only as loot 113/); assert.match(page.region('cards'), /Salvo Frag Pistol up to 30 m not known Fewer What shops sell/);
   await page.press('F55 LMG'); assert.match(page.big, /^Machine gun, size 4, ballistic Carry an F55 LMG No shop sells it$/); assert.equal(page.main, 'How to get it');
-  const old = await open(`${weapons}&band=far`, { game: 'playing' }); await old.press('5 more'); assert.match(old.region('cards'), /P6-LR Sniper Rifle up to 550 m 100 10,501 Checkmate 3 months old/); assert.match(old.region('cards'), /All kinds prices up to (\d+ h|1 day|\d+ days) old Atzkav/);
+  const old = await open(`${weapons}&band=far`, { game: 'playing' }); await old.press('5 more'); assert.match(old.region('cards'), /P6-LR Sniper Rifle up to 550 m 100 10,501 Sharp Shooters, Checkmate 3 months old/); assert.match(old.region('cards'), /All kinds prices up to (\d+ h|1 day|\d+ days) old Atzkav/);
 });
 test('where only another look is sold, the line says so and opens that one', { skip }, async () => {
-  const page = await open(weapons, { game: 'playing' }); assert.match(page.region('cards'), /P4-AR Rifle up to 40 m, sold as Nightstalker 162 4,757 here/);
+  const page = await open(weapons, { game: 'playing' }); assert.match(page.region('cards'), /P4-AR Rifle up to 40 m, sold as Nightstalker 162 4,757 Cubby Blast, here/);
   await page.press('P4-AR Rifle'); assert.match(page.region('left'), /Sold there as P4-AR "Nightstalker" Rifle/); await page.press('Show the shop'); assert.equal(page.went.screen, 'way'); await boughtOn(page, 'P4-AR');
   const far = await open(`${weapons}&band=far&gun=8bc41f99-ad80-4050-99ff-958c0b54c973`, { game: 'playing' }); await far.press('Show the way'); const sold = await far.api.entry(far.went.buy); assert.equal(sold.name, 'Gallant "Boneyard" Rifle');
 });
@@ -161,9 +161,9 @@ test('all filters and orders of today are there', { skip }, async () => {
 const thing = (id, params = {}) => ['gear', { id, ...params }];
 /** One real thing for each answer: id, what the service says, the large line, the main button. */
 const CASES = [
-  ['item|cq7 rifle', 'buy', 'Buy it for 4,282 aUEC at Pyro Gateway (Stanton), 2 min away', 'Show the way'],
+  ['item|cq7 rifle', 'buy', 'Buy it for 4,282 aUEC at the shop "Armor", Pyro Gateway (Stanton), 2 min away', 'Show the way'],
   ['item|deadrig shotgun', 'listed', 'In shops, price not known', 'Tell me when that changes'],
-  ['01f2b88a-9752-4cd8-9f73-d151b4b2ca61', 'old', 'Buy it for about 10,501 aUEC at Checkmate, 6 min and one jump away', 'Show the way to Checkmate'],
+  ['01f2b88a-9752-4cd8-9f73-d151b4b2ca61', 'old', 'Buy it for about 10,501 aUEC at Sharp Shooters, Checkmate, 6 min and one jump away', 'Show the way to Checkmate'],
   ['item|ana helmet endro', 'trade', 'Trade it with Wikelo', 'See the trade'],
   ['b6560a92-d608-40d9-ba56-3207a71c0948', 'job', 'A job gives it', 'Open the job'],
   ['item|quartz energy smg', 'find', 'Find it on weapon racks', 'Where are Hathor sites?'],
@@ -229,8 +229,8 @@ test('the typical one of its kind has as many below as above', { skip }, async (
 });
 test('Guide me keeps the shop in the own star system and says so', { skip }, async () => {
   const gun = 'ecac1df2-4f6f-49df-9cce-f188d118a789'; const pyro = { before: (api) => api.setSettings({ at: { place: 'Checkmate, Monox', name: 'Checkmate', system: 'Pyro', by: 'you', seen: Date.now() } }), guided: true };
-  const page = await open(thing(gun), pyro); assert.equal(page.big, 'Buy it for 96,110 aUEC at Nyx Gateway (Pyro), 5 min away'); assert.match(page.region('left'), /Only Pyro, because Guide me is on/);
-  await page.press('Look everywhere'); assert.match(page.big, /for 81,694 aUEC at New Babbage, 10 min and one jump away/); assert.doesNotMatch(page.region('left'), /Guide me is on/);
+  const page = await open(thing(gun), pyro); assert.equal(page.big, 'Buy it for 96,110 aUEC at the shop "Ship Weapons", Nyx Gateway (Pyro), 5 min away'); assert.match(page.region('left'), /Only Pyro, because Guide me is on/);
+  await page.press('Look everywhere'); assert.match(page.big, /for 81,694 aUEC at [^,]+, New Babbage, 10 min and one jump away/); assert.doesNotMatch(page.region('left'), /Guide me is on/);
   // Where the guide changes nothing it says nothing.
   const same = await open(thing('item|cq7 rifle'), { game: 'playing', guided: true }); assert.match(same.big, /4,282/); assert.doesNotMatch(same.region('left'), /Guide me is on/);
 });
@@ -240,7 +240,7 @@ test('own ones stand at the top and can be taken away again', { skip }, async ()
   await page.press('More'); await page.press('Write down where I leave it'); await page.press('Write it down'); await page.news('book'); assert.deepEqual(page.calls('addStash').at(-1), ['P4-AR Rifle', 'Area 18', 1, P4]); assert.match(page.region('left'), /You have 4: 3 in Area 18 and 1 in your Cutlass Black/); assert.equal(page.said, 'Area 18 is written down.');
 });
 test('nothing of today is gone', { skip }, async () => {
-  const page = await open(thing(P4), { game: 'playing' }); await page.press('10 colors'); assert.match(page.region('cards'), /Plain 4,852 HUR-L2 34 days old Blacklist found as loot Boneyard 4,159/); await page.press('All numbers'); await page.press('More about it');
+  const page = await open(thing(P4), { game: 'playing' }); await page.press('10 colors'); assert.match(page.region('cards'), /Plain 4,852 Live Fire Weapons, HUR-L2 34 days old Blacklist found as loot Boneyard 4,159 Live Fire Weapons/); await page.press('All numbers'); await page.press('More about it');
   for (const said of [/12 Damage a shot/, /810 Shots a minute/, /162 Damage a second/, /40 Magazine/, /40 m Full damage up to/, /10 Damage far away/, /25 liters Room it takes/, /as long as you hold the trigger/, /Behring Applied Technology Maker/, /collapsible stock/, /The blueprint Wiki page CStone page/]) assert.match(page.region('cards'), said);
   await page.press('Wiki page'); assert.match(page.opened.at(-1), /star-citizen\.wiki|starcitizen\.tools/); await page.press('Watch the price'); assert.deepEqual(page.calls('pin').at(-1), [P4, true]); await page.news('book'); assert.match(page.region('left'), /Watching/);
   await page.press('More'); await page.press('Add to goals'); assert.equal(page.said, 'Added to your goals.'); await page.news('book'); assert.match(page.region('left'), /You need it for your goal: Get P4-AR Rifle/);
@@ -288,7 +288,7 @@ test('the class says what it takes off', { skip }, async () => {
 });
 test('a changed piece changes the sum, the range and the room', { skip }, async () => {
   const page = await open(armor, { game: 'playing' }); assert.match(page.region('cards'), /This suit −55 to 85/); await page.press('Helmet'); assert.match(page.region('cards'), /^Medium helmets in shops Press one to put it into your suit\. The bars show the cold and heat it bears\. Prices up to \d+ days,? old/); await page.press('Aril Helmet');
-  assert.equal(page.big, 'Your suit, from two counters Wear medium armor for 7,566 aUEC 3 at Cubby Blast and 1 at Baijini Point, under 1 min away'); assert.match(page.region('right'), /Helmet Aril Hazard 2,924/); assert.equal(paid(page.data.suit), 7566);
+  assert.equal(page.big, 'Your suit, from two counters Wear medium armor for 7,566 aUEC 3 at Cubby Blast, here and 1 at Cargo Center Supplies, Baijini Point, under 1 min away'); assert.match(page.region('right'), /Helmet Aril Hazard 2,924/); assert.equal(paid(page.data.suit), 7566);
   await page.press('Torso'); const other = page.data.all.rows.find((r) => r.kind === 'torso' && r.weight === 'medium' && r.sold && r.store !== 8500); await page.press(other.name); assert.notEqual(page.data.suit.liters, 23.4); assert.match(page.region('left'), new RegExp(`Its pockets hold ${n(page.data.suit.liters)} liters`));
   await page.press('Legs'); const weak = page.data.all.rows.filter((r) => r.kind === 'legs' && r.weight === 'medium' && r.sold).sort((x, y) => y.cold - x.cold)[0]; assert.ok(weak.cold > -55); await page.press('1 more').catch(() => {}); await page.press(weak.name); await page.press('Close'); assert.match(page.region('cards'), new RegExp(`This suit ${weak.cold.toString().replace('-', '−')} to ${weak.hot}`));
   const again = await open(armor, { game: 'playing' }); await again.press('Change the colors'); await again.press('Color of the torso: Purple'); assert.match(again.small, /Purple Plain 479 aUEC more Aqua 479 aUEC more/); await again.press('Aqua'); assert.match(again.big, /for 7,555 aUEC at Cubby Blast/); await again.press('Close'); assert.match(again.region('right'), /Torso ORC-mkV Aqua 3,200/);
@@ -324,7 +324,7 @@ test('each trouble has one pen that a shop sells', { skip }, async () => {
   const gone = await open('gear?tab=meds&trouble=Adrenaline', { game: 'playing', answers: { cures: () => none } }); assert.equal(gone.big, 'Aim shaky, moving slowly? No shop sells an AdrenaPen right now'); assert.match(gone.region('left'), /It turns up in loot\. Up to 38% per crate at Hathor sites\./); assert.equal(gone.main, 'Where are Hathor sites?'); assert.match(gone.region('right'), /Shaky aim AdrenaPen not sold/);
 });
 test('the pens that no shop sells are named in the list', { skip }, async () => {
-  const page = await open(meds, { game: 'playing' }); await page.press('All medicine, food and drinks'); await page.press('Medicine'); const cards = () => page.region('cards'); assert.match(cards(), /Food 90 Drinks 43 Medicine 14/); assert.match(cards(), /MedPen \(Hemozal\) .* 30 265 here/); assert.doesNotMatch(cards(), /BoostPen \(/);
+  const page = await open(meds, { game: 'playing' }); await page.press('All medicine, food and drinks'); await page.press('Medicine'); const cards = () => page.region('cards'); assert.match(cards(), /Food 90 Drinks 43 Medicine 14/); assert.match(cards(), /MedPen \(Hemozal\) .* 30 265 Empire Hospital Pharmacy, here/); assert.doesNotMatch(cards(), /BoostPen \(/);
   await page.press('7 not in shops'); await page.press('2 more'); const out = (await page.api.gear({ tab: 'meds', kind: 'medicine' })).rows.filter((r) => !r.inShops); assert.equal(out.length, 7); for (const r of out) assert.match(cards(), new RegExp(`${r.name.replace(/[()]/g, '\\$&')} .{0,170}${r.loot ? 'only as loot' : 'nobody knows where'} ${r.drug ?? ''}`), r.name); assert.doesNotMatch(cards(), /not sold/);
   await page.press('What shops sell'); assert.match(cards(), /7 not in shops$/); await page.press('Close the list'); assert.match(cards(), /^Hungry or thirsty\?/);
 });
@@ -333,14 +333,14 @@ test('the drug level shows its limit', { skip }, async () => {
   const drug = (name) => page.data.rows.find((r) => r.name.startsWith(name)).drug; assert.deepEqual(['MedPen', 'OpioPen', 'AdrenaPen', 'CorticoPen', 'DeconPen'].map(drug), [30, 15, 15, 15, 15]);
 });
 test('the three meals are here, fresh and cheap', { skip }, async () => {
-  const page = await open(meds, { game: 'playing' }); assert.match(page.region('cards'), /Take your helmet off to eat or drink\. .* Hunger prices 5 days old ReadyMeal 60 14 here CRUZ Flow 30 5 here Thirst prices 5 days old Vestal Water 44 4 here CRUZ Flow 34 5 here/);
+  const page = await open(meds, { game: 'playing' }); assert.match(page.region('cards'), /Take your helmet off to eat or drink\. .* Hunger prices 5 days old ReadyMeal 60 14 Cubby Blast, here CRUZ Flow 30 5 Dumper's Depot, here Thirst prices 5 days old Vestal Water 44 4 Cubby Blast, here CRUZ Flow 34 5 Dumper's Depot, here/);
   assert.equal(page.data.meals.length, 3); for (const m of page.data.meals) assert.ok(m.offer.here && m.offer.price < 20 && m.offer.days < 60, m.name); await page.press('ReadyMeal'); assert.equal(page.went.id, page.data.meals.find((m) => m.most === 'food').id);
 });
 test('all 147 things can be found', { skip }, async () => {
   const page = await open(meds, { game: 'playing' }); await page.press('All medicine, food and drinks'); const cards = () => page.region('cards'); const all = (await page.api.gear({ tab: 'meds' })).rows; assert.equal(all.length, 147); assert.equal(90 + 43 + 14, 147);
-  assert.match(cards(), /Hunger prices up to 5 days old Nomo Grub Packet .* 80 18 Orbituary/); const sold = all.filter((r) => r.kind === 'food' && r.inShops); assert.match(cards(), new RegExp(`${sold.length - 6} more ${90 - sold.length} not in shops$`)); await page.press(`${sold.length - 6} more`); const [bare] = sold.filter((r) => !r.pick); assert.match(cards(), new RegExp(`${bare.name} .*price not known`)); const old = sold.find((r) => r.pick && !r.sold); assert.match(cards(), new RegExp(`${old.name} .{0,60} ${n(old.pick.price)} here \\d months old`)); await page.press('Fewer');
-  await page.press('Sorted by: Fills most'); assert.match(page.small, /Fills most Cheapest Nearest/); await page.press('Cheapest'); assert.match(cards(), /Buster's Chocolate Bar .* 10 2 here/); await page.press('Where from: From anywhere'); await page.press('Can be crafted'); assert.match(cards(), /Nothing fits all of this Take away a filter or check the spelling\. Clear the filter/); await page.press('Clear the filter'); assert.match(cards(), new RegExp(`${90 - sold.length} not in shops$`));
-  await page.press('Drinks'); assert.match(cards(), /Thirst prices .* Vestal Water Thirsty later 44 4 here/); await page.press('Vestal Water'); assert.equal(page.went.screen, 'gear');
+  assert.match(cards(), /Hunger prices up to 5 days old Nomo Grub Packet .* 80 18 Station Convenience, Orbituary/); const sold = all.filter((r) => r.kind === 'food' && r.inShops); assert.match(cards(), new RegExp(`${sold.length - 6} more ${90 - sold.length} not in shops$`)); await page.press(`${sold.length - 6} more`); const [bare] = sold.filter((r) => !r.pick); assert.match(cards(), new RegExp(`${bare.name} .*price not known`)); const old = sold.find((r) => r.pick && !r.sold); assert.match(cards(), new RegExp(`${old.name} .{0,60} ${n(old.pick.price)} [^\\d]+, here \\d months old`)); await page.press('Fewer');
+  await page.press('Sorted by: Fills most'); assert.match(page.small, /Fills most Cheapest Nearest/); await page.press('Cheapest'); assert.match(cards(), /Buster's Chocolate Bar .* 10 2 [^\d]+, here/); await page.press('Where from: From anywhere'); await page.press('Can be crafted'); assert.match(cards(), /Nothing fits all of this Take away a filter or check the spelling\. Clear the filter/); await page.press('Clear the filter'); assert.match(cards(), new RegExp(`${90 - sold.length} not in shops$`));
+  await page.press('Drinks'); assert.match(cards(), /Thirst prices .* Vestal Water Thirsty later 44 4 Cubby Blast, here/); await page.press('Vestal Water'); assert.equal(page.went.screen, 'gear');
   const names = async (text) => (await page.find(text)).map((r) => r.name); assert.deepEqual(await names('readymeal'), ['ReadyMeal', 'ReadyMeal (Chicken Dinner)']); assert.ok((await names('stronger muscles')).includes('Nomo Grub Packet')); assert.deepEqual((await names('shaky aim')).sort(), ['AdrenaPen (Demexatrine)', 'AdrenaPen Xtra'].filter((x) => all.some((r) => r.name === x)).slice(0, 1)); assert.equal((await names('e')).length > 100, true);
 });
 test('the page says that a pen does not heal an injury', { skip }, async () => {
@@ -377,7 +377,7 @@ test('the sum is tool plus head plus what it needs to run', { skip }, async () =
   for (const [task, sum] of Object.entries(SUMS)) { await page.press(task, { inside: page.root.querySelector('.r-right') }); assert.match(page.big, new RegExp(`${n(sum)} aUEC`), task); assert.equal(rows.find((r) => r.task === task && r.head).pieces.reduce((all, p) => all + p.price, 0), sum); }
   await page.press('Mine by hand'); assert.match(page.region('left'), /You need a backpack too: the gems need room\./); await page.press('Find a backpack'); assert.deepEqual([page.went.tab, page.went.kind], ['armor', 'backpack']); await page.back();
   await page.press('Strip and repair hulls'); assert.match(page.region('left'), /at (Dumper's Depot and Cubby Blast|Cubby Blast and Dumper's Depot), here in Area 18 5 days old Multi-Tool at Cubby Blast, scraper and canister at Dumper's Depot\./); assert.equal(page.main, 'Show both shops'); await page.press('Heal others', { inside: page.root.querySelector('.r-right') }); assert.match(page.region('left'), /Multi-Tool at Cubby Blast, medical head and refill at Empire Hospital Pharmacy\./); assert.doesNotMatch(page.region('left'), /How do I use it/);
-  const fresh = await open(tools, { who: 'new' }); assert.equal(fresh.big, 'To move crates Take a Multi-Tool with a tractor beam for 889 aUEC both at Refinery Shop, Pyro Gateway (Stanton)'); assert.match(fresh.region('left'), /1 day old .* Where are you\? Then you see how far each shop is\. Pick a place/); await fresh.press('Strip and repair hulls'); assert.match(fresh.big, /all three at Refinery Shop/); assert.match(fresh.region('left'), /Multi-Tool, scraper and canister\./);
+  const fresh = await open(tools, { who: 'new' }); assert.equal(fresh.big, 'To move crates Take a Multi-Tool with a tractor beam for 889 aUEC both at the Refinery Shop, Pyro Gateway (Stanton)'); assert.match(fresh.region('left'), /1 day old .* Where are you\? Then you see how far each shop is\. Pick a place/); await fresh.press('Strip and repair hulls'); assert.match(fresh.big, /all three at the Refinery Shop/); assert.match(fresh.region('left'), /Multi-Tool, scraper and canister\./);
   assert.match((await open(tools, { game: 'rough' })).big, /for 935 aUEC both at Covalex Shipping, Orison, under 1 min away$/); assert.equal((await open(tools, { game: 'playing', lists: 'down' })).big, 'To move crates Take a Multi-Tool with a tractor beam for 863 aUEC both at Cubby Blast, here in Area 18');
 });
 test('who has the Multi-Tool pays only for the head', { skip }, async () => {
@@ -397,7 +397,7 @@ test('knives, grenades, parts of guns and gadgets each have a list', { skip }, a
     }
     await page.press('Close the list'); assert.match(cards(), /^Made for one thing/);
   }
-  await page.press('Gadgets for mining'); assert.match(cards(), /Sabir 13,815 here Waveshift 19,125 here .* Okunis 22,088 Pyro Gateway \(Stanton\)/); await page.press('Sabir'); assert.equal(page.went.screen, 'gear'); await page.back(); assert.match(cards(), /^Gadgets for mining/);
+  await page.press('Gadgets for mining'); assert.match(cards(), /Sabir 13,815 Dumper's Depot, here Waveshift 19,125 Dumper's Depot, here .* Okunis 22,088 Refinery Shop, Pyro Gateway \(Stanton\)/); await page.press('Sabir'); assert.equal(page.went.screen, 'gear'); await page.back(); assert.match(cards(), /^Gadgets for mining/);
   const names = async (text) => (await page.find(text)).map((r) => r.name); assert.equal((await names('knives')).length, 25); assert.deepEqual((await names('maxlift')).slice(0, 1), ['MaxLift Tractor Beam']); assert.ok((await names('coda magazine')).includes('Coda Pistol Magazine (6 Cap)')); assert.ok((await names('truhold')).length);
   const slim = await open(`${tools}&list=guns`, { game: 'playing', form: 'narrow' }); assert.match(slim.region('right'), /^Sights, barrels, lights, magazines/); await slim.press('Back to the tools'); assert.match(slim.region('right'), /^One tool, five heads/);
 });

@@ -35,7 +35,7 @@ async function start(t, { line = true, placed = true, best = { key: 'agricium', 
   const asked = []; a.rockWorth = (how, system) => { asked.push([how, system]); return [{ key: 'boom', name: 'Boomite', go: DAYMAR_ROCKS, best: SELLER, share: 50, volatility: 3 }, { ...best, go: DAYMAR_ROCKS, best: SELLER, share: 40, volatility: null }]; };
   a.refine = () => ({ station: { station: 'Port Tressler', system: 'Stanton' }, methods: [{ name: 'Dinyx Solventation' }], sell: { ...SELLER, shop: 'TDD - Trade and Development Division - Area 18', place: 'Area 18, ArcCorp' } });
   a.ore = (key) => ({ key, name: best.name, refinedName: best.name, signature: 3885 });
-  a.coachWay = (id) => { const w = coachWay(id); const ship = id !== 'hand-mined-gems' && (w.need.things.find((x) => x.how === 'rent')?.name ?? w.ships[0]?.name); return { ...w, need: { ...w.need, things: ship ? [{ id: ship, name: ship, how: 'rent', price: RENTS[ship] ?? 20000, place: 'Area 18, ArcCorp', system: 'Stanton', updatedAt: NOW - DAY }] : [{ id: 'tool', name: 'Pyro RYT Multi-Tool', how: 'buy', price: 400, place: 'Area 18, ArcCorp', system: 'Stanton', updatedAt: NOW }] } }; };
+  a.coachWay = (id) => { const w = coachWay(id); const ship = id !== 'hand-mined-gems' && (w.need.things.find((x) => x.how === 'rent')?.name ?? w.ships[0]?.name); return { ...w, need: { ...w.need, things: ship ? [{ id: ship, name: ship, how: 'rent', price: RENTS[ship] ?? 20000, shop: 'Traveler Rentals - Area 18', place: 'Area 18, ArcCorp', system: 'Stanton', updatedAt: NOW - DAY }] : [{ id: 'tool', name: 'Pyro RYT Multi-Tool', how: 'buy', price: 400, place: 'Area 18, ArcCorp', system: 'Stanton', updatedAt: NOW }] } }; };
   let sequence = 0; let last = { place: AREA18, money: 400000, landed: true };
   /** Six seconds of the game with them at this place, with this money. */
   function play(more = {}) {
@@ -85,7 +85,7 @@ test('on every way each step says what, how and what comes next, in at most eigh
 test('mining by ship: rent, fly to the best ore, scan, crack, refine, pick up, sell', async (t) => {
   const { a, to, has, asked, play } = await start(t); a.follow({ kind: 'earn', id: 'ship-mining-rented' });
   assert.deepEqual(asked[0], ['ship', 'Stanton'], 'for a ship, in the star system they are in');
-  let c = a.stepCard(); assert.deepEqual([c.title, c.way, c.then], ['Rent a Golem', 'Area 18: you are here', 'Fly to Daymar']); assert.ok(has('Golem: 15,000 aUEC a day, reported 1 day ago.') && has('Confirm and pay'));
+  let c = a.stepCard(); assert.deepEqual([c.title, c.way, c.then], ['Rent a Golem', 'Area 18: you are here', 'Fly to Daymar']); assert.ok(has('Golem: 15,000 aUEC a day, reported 1 day ago.') && has('Shop: Traveler Rentals, Area 18.') && has('Confirm and pay'));
   c = to('Fly to Daymar'); assert.deepEqual([c.doneBy, c.then], ['place', 'Find the rocks']); assert.ok(has('About 40 of 100 rocks there have Agricium.') && has('click Daymar and press R')); assert.ok(!has('Boomite'), 'what explodes in the hold is nothing to begin with');
   play({ place: DAYMAR, landed: false }); c = a.stepCard(); assert.deepEqual([c.title, c.way], ['Find the rocks', 'Daymar: you are here']); assert.ok(has('shows 3,885 on your scanner') && has('Hold Tab'));
   c = to('Crack, then collect'); assert.ok(has('keep the power in the green') && has('ease off') && has('purple pieces')); assert.ok(c.keys.some((k) => k.keys === 'M'));

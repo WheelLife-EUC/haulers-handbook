@@ -9,7 +9,7 @@ export const quoted = (text) => { const all = String(text ?? '').trim().replace(
 /** What the sum is for: "for 1 SCU", "aUEC for 2". */
 const unit = (p) => (p.per ? `for 1 ${p.per}` : p.count > 1 ? `aUEC for ${num(p.count)}` : 'aUEC');
 /** "at Orison", "here in Area 18", "at Endgame in Pyro". A gate has its system in its name; somebody who has not said where he is starts in Stanton. */
-export const at = (p, home = null) => (!p.place ? '' : p.here ? `here in ${p.place}` : `at ${p.place}${p.system && p.system !== (home ?? 'Stanton') && !p.place.includes(`(${p.system})`) ? ` in ${p.system}` : ''}`);
+export const at = (p, home = null) => (!p.place ? '' : p.here ? `${p.shop ? `at ${p.shop}, ` : ''}here in ${p.place}` : `at ${p.shop ? `${p.shop}, ` : ''}${p.place}${p.system && p.system !== (home ?? 'Stanton') && !p.place.includes(`(${p.system})`) ? ` in ${p.system}` : ''}`);
 const large = (p, home) => [h('p.big', h('small', `${p.label} `), num(p.price), h('small', ` ${unit(p)}`)), h('p.aged', h('span', at(p, home)), age(p))];
 const small = (p, home) => h('p.aged', h('span', `${p.label} `, h('b', num(p.price)), p.per || p.count > 1 ? ` ${unit(p).replace('aUEC ', '')}` : '', ` ${at(p, home)}`), age(p));
 
@@ -65,7 +65,7 @@ export function sure(c, { home = null, call = () => {}, size = null, wrong = nul
 /** "Only Stanton, because Guide me is on", or nothing where the answer would be the same without it. */
 const guided = (c) => (typeof c.guided === 'string' ? onlyIn(c.guided) : '');
 /** The same in one sentence, for the ear: "Arclight Pistol. Personal weapon. Shops pay 430 at Terra Gateway. Where to sell it". */
-export const aloud = (c) => [c.name, c.sub, c.slip, ...list(c.prices).filter((p) => p.price != null).map((p) => `${p.label} ${num(p.price)}${p.place ? ` at ${p.place}` : ''}`), ...list(c.lines), guided(c), c.label].filter(Boolean).join('. ');
+export const aloud = (c) => [c.name, c.sub, c.slip, ...list(c.prices).filter((p) => p.price != null).map((p) => `${p.label} ${num(p.price)}${p.place ? ` at ${p.shop ? `${p.shop}, ` : ''}${p.place}` : ''}`), ...list(c.lines), guided(c), c.label].filter(Boolean).join('. ');
 
 /** Screens whose answer Guide me changes. After "Look everywhere" whatever leads there tells them so: the page has to say the same as the card or the row that was pressed. */
 const GUIDED = new Set(['sell', 'jobs', 'mine', 'myship', 'parts', 'ships', 'gear', 'blueprints', 'progress', 'places', 'search']);

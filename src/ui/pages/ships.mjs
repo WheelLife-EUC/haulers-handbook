@@ -1,7 +1,7 @@
 // Which ship should I get next? One ship for each kind of work, and with `list` in the address the list of them all.
-import { a, age, and, answer, besides, block, button, buttons, card, empty, h, kept, late, links, main, more, num, numberField, outlines, pick, place, plural, rows, sceneFor, short, small, steps, table, tag, texts, tiles, toggle, tray, who } from '../parts/index.mjs';
+import { a, age, and, answer, besides, block, button, buttons, buyAt, card, empty, h, kept, late, links, main, more, num, numberField, outlines, pick, place, plural, rows, sceneFor, short, small, steps, table, tag, texts, tiles, toggle, tray, who } from '../parts/index.mjs';
 import { patchName } from './shared-home.mjs';
-import { carries, clause, counted, counter, crew, earn, getting, guideOf, hold, makeMine, onlyHere, PADS, reach, reasoned, saving, seen, shipOf, spot, STARTERS, toShop, traded, unfolded, without } from './shared-ships.mjs';
+import { carries, clause, counted, counter, crew, earn, getting, guideOf, hold, makeMine, onlyHere, PADS, reach, reasoned, saving, seen, shipOf, STARTERS, toShop, traded, unfolded, without } from './shared-ships.mjs';
 
 /** The kinds of work as the service calls them: the word, its drawing, what the own ship does, and the role that the list of all ships has for it. The same words in the same order on all pages. */
 const WORK = {
@@ -48,7 +48,7 @@ function take(view, { ship: own, best, lent }, { at, chosen, open, showing }) {
   const sub = at.does && own ? `Your ${own.name} ${does} already${at.work === 'hauling' && own.cargo ? `, ${num(own.cargo)} SCU` : ''}` : chosen !== at ? 'Another ship for it' : `${cheapest ? 'Cheapest' : 'A good'} way into ${view.params.work ? 'it' : 'new work'}`;
   const reason = () => besides({ words: clause(opens), line: rides ? carries(rides, own?.name, ship.name) : at.does ? null : why });
   return [
-    () => answer({ at: 'column', over: who({ picture: drawing, name: word, sub }), words: kind === 'save' ? `Save up for ${a(ship.name)}` : `${rent ? 'Rent' : 'Buy'} ${a(ship.name)} for`, number: num(o.price), unit: rent ? 'aUEC a day' : 'aUEC', rest: spot(o, view), lines: [age(o, { look: 'full' })] }),
+    () => answer({ at: 'column', over: who({ picture: drawing, name: word, sub }), words: kind === 'save' ? `Save up for ${a(ship.name)}` : `${rent ? 'Rent' : 'Buy'} ${a(ship.name)} for`, number: num(o.price), unit: rent ? 'aUEC a day' : 'aUEC', rest: counter(o, view), lines: [age(o, { look: 'full' })] }),
     ...reasoned(view, () => main(kind === 'save' ? earn(missing) : toShop(o, ship.id, { rent })), () => kind === 'save' && saving(view, o.cost, missing), reason),
     () => links([{ words: `Open the ${ship.name}`, sign: 'ship', key: 'open', go: ['ships', { id: ship.id, how: rent ? 'rent' : 'buy' }] }, kind !== 'save' && { words: showing ? 'Close the steps' : rent ? 'How renting works' : 'How buying works', sign: showing ? 'up' : 'list', key: 'steps', go: () => { open.value = !open.value; view.redraw(); if (open.value) unfolded('how to'); } }, !showing && allFor(at.work, ship.id)].filter(Boolean)),
   ];
@@ -78,7 +78,7 @@ const begin = (view, { coach, starters }) => { const first = starters.find((s) =
 ]; };
 /** The money does not even rent the cheapest one. */
 const firstRental = (view, { best: { first: { ship, offer: o, short: missing } } }) => [
-  () => answer({ at: 'column', over: who({ picture: 'ship', name: ship.name, sub: 'Cheapest ship to rent' }), words: 'Save up for your first rental', number: num(o.price), unit: 'aUEC a day', rest: spot(o, view), lines: [age(o, { look: 'full' })] }),
+  () => answer({ at: 'column', over: who({ picture: 'ship', name: ship.name, sub: 'Cheapest ship to rent' }), words: 'Save up for your first rental', number: num(o.price), unit: 'aUEC a day', rest: counter(o, view), lines: [age(o, { look: 'full' })] }),
   ...reasoned(view, () => main(earn(missing, 'Quick ways to earn that')), () => saving(view, o.cost, missing)), () => links([{ words: `Open the ${ship.name}`, sign: 'ship', go: ['ships', { id: ship.id }] }]),
 ];
 
@@ -96,7 +96,7 @@ const works = (view, best, at) => tiles(best.tiles.map((t) => { const [word, dra
 
 /** From the counter to the pad. */
 function howTo(view, { kind, offer: o, ship }, longest) {
-  const at = o.here ? counter(o, view) : `at ${short(o)}`; const rent = kind === 'rent';
+  const at = o.here ? counter(o, view) : `at ${buyAt(o)}`; const rent = kind === 'rent';
   return card({ title: `How to ${rent ? 'rent' : 'buy'} it`, key: 'how to', parts: [
     steps({ key: 'how', about: `How to ${kind} the ${ship.name}`, warning: rent ? 'Your ship is missing there? In 5.0, restarting the router helped some players.' : 'There are no refunds, so rent the ship first if you can.', rows: rent
       ? [{ title: `Go to the rental screen ${at}`, state: 'now' }, { title: `Choose the ${ship.name}` }, { title: 'Choose the number of days', line: 'More days cost less per day. The clock runs while you are offline.' }, { title: 'Confirm and pay' }, { title: 'Call it at a Fleet Manager terminal' }]
@@ -199,7 +199,7 @@ function marked(view, data, { tick, comparing }) {
   const way = getting(s, side) ?? getting(s); const o = way?.offer; const price = (r) => (way.rent ? r.rentPick : r.buyPick); const dearer = !!o && !params.pick && data.rows.some((r) => price(r) && !price(r).old && price(r).price < o.price); // the marked one is not the cheapest: then a line says why
   const none = without(s, trades.get(s.id), patch); const has = held.some((x) => x.id === s.id); const over = who({ picture: outlines({ ships: [s], size: 'tile', high: 64 }), name: s.name, sub: s.what });
   return [
-    () => (o ? answer({ at: 'column', over, words: way.kind === 'save' ? 'Save up for it' : `${way.rent ? 'Rent' : 'Buy'} it for`, number: num(o.price), unit: way.rent ? 'aUEC a day' : 'aUEC', rest: spot(o, view), lines: [age(o, { look: 'full' }), !side && way.rent && s.buyPick && `Or buy it for ${num(s.buyPick.price)} aUEC`] }) : answer({ at: 'column', over, words: none[1], lines: [none[2]] })),
+    () => (o ? answer({ at: 'column', over, words: way.kind === 'save' ? 'Save up for it' : `${way.rent ? 'Rent' : 'Buy'} it for`, number: num(o.price), unit: way.rent ? 'aUEC a day' : 'aUEC', rest: counter(o, view), lines: [age(o, { look: 'full' }), !side && way.rent && s.buyPick && `Or buy it for ${num(s.buyPick.price)} aUEC`] }) : answer({ at: 'column', over, words: none[1], lines: [none[2]] })),
     ...reasoned(view, () => main(way ? (way.kind === 'save' ? earn(way.short) : toShop(o, s.id, { rent: way.rent })) : { words: `Open the ${s.name}`, sign: 'ship', go: opened(s, side) }), () => way?.kind === 'save' && saving(view, o.cost, way.short), () => (g ? besides({ words: clause(g.opens), line: [g.carried, dearer && (data.fresh ? 'It is new work for you.' : g.why)].filter(Boolean).join(' ') || null }) : dearer && s.id === data.best && view.me.place && texts(['Cheaper ones are farther away.']))),
     () => links([way && { words: `Open the ${s.name}`, sign: 'ship', key: 'open', go: opened(s, side) }, { words: has ? 'Take it out again' : 'Compare it', sign: has ? 'close' : 'table', key: 'compare it', go: () => tick(s.id, !has) }].filter(Boolean)),
     () => (params.tick && !held.some((x) => x.id === params.tick) ? texts(['Three fit side by side. Take one out first.']) : comparing && !held.length && texts(['Tick two or three ships.'])), () => onlyHere(view, s.guided), () => counted(view),
@@ -207,7 +207,7 @@ function marked(view, data, { tick, comparing }) {
 }
 /** The same in one line, over a table that needs the whole width. */
 const oneLine = (view, { ship: s, side, trades, patch }) => { const way = s && (getting(s, side) ?? getting(s)); const o = way?.offer; return !s ? [] : [
-  () => answer({ at: 'page', words: !o ? s.name : way.kind === 'save' ? `Save up ${num(o.price)} aUEC for ${a(s.name)}` : `${way.rent ? 'Rent' : 'Buy'} ${a(s.name)} for ${num(o.price)} aUEC${way.rent ? ' a day' : ''}`, rest: o ? spot(o, view) : without(s, trades.get(s.id), patch)[1], lines: [o && age(o, { look: 'full' })] }),
+  () => answer({ at: 'page', words: !o ? s.name : way.kind === 'save' ? `Save up ${num(o.price)} aUEC for ${a(s.name)}` : `${way.rent ? 'Rent' : 'Buy'} ${a(s.name)} for ${num(o.price)} aUEC${way.rent ? ' a day' : ''}`, rest: o ? counter(o, view) : without(s, trades.get(s.id), patch)[1], lines: [o && age(o, { look: 'full' })] }),
   () => buttons([main(!way ? { words: `Open the ${s.name}`, sign: 'ship', go: opened(s, side) } : way.kind === 'save' ? earn(way.short) : toShop(o, s.id, { rent: way.rent })), { words: `Open the ${s.name}`, sign: 'ship', key: 'open', go: opened(s, side) }]),
 ]; };
 

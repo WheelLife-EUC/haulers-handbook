@@ -178,7 +178,8 @@ function counterOf({ shop, place, source }) {
   return { counter: name === 'Admin' ? 'Admin office' : name, inside: spelled ? null : inside };
 }
 /** "Go to the Admin office", but "Go to CenterMass". */
-const withThe = (counter) => (/^(?!.*'s\b).*\b(?:office|shop|store|terminal|kiosk|refinery|pharmacy|bar|sales|services|center|clinic|hospital)$/i.test(counter) ? `the ${counter}` : counter);
+const KINDS_OF = /^(Armor|Guns|Hot Dogs|Noodles|Personal Weapons|Pizza|Rust|Ship Parts|Ship Weapons|Sundries|Tools & Supplies|Weapons and Armor)$/; // named after what they sell: "Go to the shop "Armor""
+const withThe = (counter) => (KINDS_OF.test(counter) ? `the shop "${counter}"` : /^(?!.*'s\b).*\b(?:office|shop|store|terminal|kiosk|refinery|pharmacy|bar|sales|services|center|clinic|hospital)$/i.test(counter) ? `the ${counter}` : counter);
 
 const IN = { Station: ['in the station', 'at'], City: ['in the city', 'in'], Outpost: ['at the outpost', 'at'] };
 /** One step in the form that the page and the card over the game share. `way` is the counter in one line, `lines` what stands on the receipt, and `doneBy` what the game has to show for it to be ticked, else the player does that. */
@@ -241,7 +242,8 @@ function dealStep(does, lines, { kind = null, here = false, walk = null, photo =
   const [building, other] = [...new Set(lines.map((l) => l.inside))];
   const led = lines.length > 0 && (here || kind === 'Station' || kind === 'City');
   const where = [...Map.groupBy(lines, (l) => l.counter)].map(([counter, l]) => `${counter ? `${counter}: ` : ''}${l.map(thingWords).join(', ')}`).join('. ');
-  return step(does, `${{ sell: 'Sell', buy: 'Buy', rent: 'Rent' }[does]} ${IN[kind]?.[0] ?? 'there'}`, [
+  const shops = does === 'sell' ? [] : [...new Set(lines.map((l) => l.counter))]; // whoever buys has to find the shop: with one alone its name is the title
+  return step(does, `${{ sell: 'Sell', buy: 'Buy', rent: 'Rent' }[does]} ${shops.length === 1 && shops[0] ? `at ${withThe(shops[0])}` : IN[kind]?.[0] ?? 'there'}`, [
     ...(walk?.how ?? [building && !other && `It is in ${building}.`]), led && LED.words, ...(gone ? [gone] : how),
   ], help, [...(led ? LED.keys : []), ...keys.filter((k) => /^Use /.test(k.action))], { way: where || null, lines, photo, plan });
 }

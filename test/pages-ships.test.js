@@ -201,7 +201,7 @@ test('for each work one ship that does this work', { skip }, async () => {
   const page = await open('ships', { game: 'playing' }); const { tiles, work } = page.data.best; assert.deepEqual(page.root.querySelectorAll('.tiles .tile b').map((b) => b.textContent.trim()), WORKS);
   const kinds = { mining: 'mining', salvage: 'salvage', rescue: 'medical', hauling: 'cargo', 'ship combat': 'military', racing: 'racing' };
   for (const t of tiles) { const s = await page.api.ship(t.ship.id); assert.ok(s.roles.includes(kinds[t.work]), `${t.work}: ${t.ship.name} ${s.roles}`); assert.ok(tile(page, WORKS[tiles.indexOf(t)]).textContent.includes(t.ship.name)); }
-  assert.equal(work, 'mining'); assert.equal(page.big, 'Mining Cheapest way into new work Rent a ROC for 2,468 aUEC a day at Pyro Gateway (Stanton), 2 min away'); assert.equal(page.main, 'Show the way'); assert.equal(mains(page), 1);
+  assert.equal(work, 'mining'); assert.equal(page.big, 'Mining Cheapest way into new work Rent a ROC for 2,468 aUEC a day at Vantage Rentals, Pyro Gateway (Stanton), 2 min away'); assert.equal(page.main, 'Show the way'); assert.equal(mains(page), 1);
 });
 test('the money decides between rent, buy and save up', { skip }, async () => {
   const at = async (money, work) => { const page = await open('ships', { before: (api) => api.coachMoney(money) }); await page.press(work); return page; };
@@ -243,7 +243,7 @@ test('the price in a tile is the price on the page of the ship', { skip }, async
 test('outlines are true to scale', { skip }, async () => {
   const page = await open('ships?work=salvage', { game: 'playing' }); const [person, ...ships] = page.root.querySelectorAll('.to-scale .stand').map((s) => s.firstElementChild); const all = [page.data.one, ...page.data.one.other].map((x) => x.ship).slice(0, 4); const drawn = ships.map((s, i) => [Number(s.getAttribute('height')), all[i].length]);
   const scale = drawn[0][0] / drawn[0][1]; for (const [high, long] of drawn.filter(([, long]) => long)) assert.ok(Math.abs(high - long * scale) <= 1, `${high} for ${long} m`); const you = person.matches('svg') ? person : person.querySelector('svg'); assert.ok(Math.abs(Number(you.getAttribute('height')) - 1.8 * scale) <= 1);
-  const [i, none] = [all.findIndex((s) => !s.length), 'size not known']; assert.ok(i > 0 && page.part('Ships for salvage, to scale').includes(none)); await page.press('Vulture', { inside: page.root.querySelector('.to-scale') }); assert.match(page.big, /Another ship for it Rent a Vulture for 69,457 aUEC a day at Levski, 9 min and one jump away/); await page.press('MISC Fortune', { inside: page.root.querySelector('.to-scale') }); assert.match(page.big, /Rent a MISC Fortune/);
+  const [i, none] = [all.findIndex((s) => !s.length), 'size not known']; assert.ok(i > 0 && page.part('Ships for salvage, to scale').includes(none)); await page.press('Vulture', { inside: page.root.querySelector('.to-scale') }); assert.match(page.big, /Another ship for it Rent a Vulture for 69,457 aUEC a day at Teach's Rentals, Levski, 9 min and one jump away/); await page.press('MISC Fortune', { inside: page.root.querySelector('.to-scale') }); assert.match(page.big, /Rent a MISC Fortune/);
 });
 test('choosing a work here does not change my wishes', { skip }, async () => {
   const page = await open('ships', { game: 'playing' }); const before = (await page.api.coach()).me.likes; for (const word of WORKS) { await page.press(word); assert.ok(page.big.startsWith(word), page.big); }
@@ -369,7 +369,7 @@ test('what nobody has written down is not called none', { skip }, async () => {
   assert.ok(seen > 40, String(seen));
 });
 test('buying chosen in the list opens the ship on buying', { skip }, async () => {
-  for (const form of ['tall', 'wide']) { const list = await open('ships?list=buy&work=mining&pick=' + ID.roc, { game: 'playing', form }); assert.match(list.big, /Buy it for 98,753 aUEC at Lorville/); await list.press('Open the ROC'); assert.deepEqual(list.went, { screen: 'ships', id: ID.roc, how: 'buy' }); const page = await open(['ships', { id: ID.roc, how: 'buy' }], { game: 'playing', form }); assert.match(page.big, /Buy it for 98,753 aUEC at Lorville/); assert.match(page.part('Or rent it'), /2,468 aUEC a day/); }
+  for (const form of ['tall', 'wide']) { const list = await open('ships?list=buy&work=mining&pick=' + ID.roc, { game: 'playing', form }); assert.match(list.big, /Buy it for 98,753 aUEC at New Deal, Teasa Spaceport, Lorville/); await list.press('Open the ROC'); assert.deepEqual(list.went, { screen: 'ships', id: ID.roc, how: 'buy' }); const page = await open(['ships', { id: ID.roc, how: 'buy' }], { game: 'playing', form }); assert.match(page.big, /Buy it for 98,753 aUEC at New Deal, Teasa Spaceport, Lorville/); assert.match(page.part('Or rent it'), /2,468 aUEC a day/); }
   assert.match((await open(['ships', { id: ID.idris, how: 'buy' }], { game: 'playing' })).big, /No shop sells or rents it|Not in the game yet|Wikelo/);
 });
 test('the photo carries its credit, and only the wiki is asked', { skip }, async () => {

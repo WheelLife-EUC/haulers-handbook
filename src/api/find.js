@@ -10,6 +10,7 @@ const { ONLY_MAP } = require('../data/places');
 const { newest } = require('../data/stops');
 const { whatIs } = require('../data/labels');
 const { norm, glue, closeTo } = require('../data/text');
+const { counterOf } = require('../data/travel');
 const { options } = require('./shape');
 
 const TROUBLE = /\b(?:cant|cannot|wont|doesnt|dont|not|no|isnt|stuck|gone|lost|missing)\b/; // whoever types this has a problem and wants no lesson
@@ -196,8 +197,9 @@ module.exports = (ctx) => {
 
   // --- Cards ---
   const card = (rule, kind, name, more) => ({ rule, kind, id: null, name, sub: null, near: false, lines: [], prices: [], guided: null, slip: null, label: null, go: null, more: [], ...more });
+  const BUYS = /^(Costs|New|A day costs)$/; // for these one has to find the shop, so it is named
   /** A price with its place and the time of the report. The page writes the age beside it. */
-  const price = (label, o, more) => (o ? [{ label, price: o.price, per: null, count: 1, place: o.short ?? ctx.shop.short(o.place), system: o.system, here: !!o.here, updatedAt: o.updatedAt, ...more }] : []);
+  const price = (label, o, more) => (o ? [{ label, shop: BUYS.test(label) ? counterOf(o).counter : null, price: o.price, per: null, count: 1, place: o.short ?? ctx.shop.short(o.place), system: o.system, here: !!o.here, updatedAt: o.updatedAt, ...more }] : []);
   const shipWord = (e) => { const what = whatIs(e); return /(?:fighter|bomber|ship|corvette|frigate|destroyer|tank|carrier|interceptor)$/i.test(what) ? what : `${what} ship`; };
 
   /** What a thing brings and where, before what a new one costs. With `want` only what was asked for. */

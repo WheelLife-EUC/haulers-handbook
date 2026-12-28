@@ -6,7 +6,7 @@ const { shipKey } = require('../data/catalog');
 const { repPlan } = require('../data/rep');
 const { gainsOf, searchMissions, titleFor, canTake, needsOf, kindOf, waitOf, comesOnce, CAN } = require('../data/missions');
 const {
-  LEVELS, KINDS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, thingOf, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at,
+  LEVELS, KINDS, samePlace, answersFrom, followPath, homesIn, stepNow, moneyLog, mostOf, milestones, nextMilestone, payOfJobs, standOf, jobRows, giverOf, costOf, rateWays, wayRow, within, pickWays, shortSteps, thingOf, upTo, firstShip, advise, planFor, helpRows, findHelp, commonIn, answerFrom, num, at, bought,
 } = require('../data/coach');
 const { wayWords } = require('../data/steps');
 const { DEFAULTS } = require('../settings');
@@ -540,7 +540,7 @@ module.exports = (ctx, content = (texts ??= readTexts())) => {
     return { me, all, list: pickWays(all, { kind: kinds.length ? kinds : null, minutes: picked.minutes, risk: me.risk, openOnly: openOnly === true }) };
   }
   const flownTo = (to) => wayWords(ctx.shop.flight(to));
-  const whereIs = (o) => (o.flight?.here ? `here in ${at(o)}` : [at(o), wayWords(o.flight)].filter(Boolean).join(', '));
+  const whereIs = (o) => (o.flight?.here ? `${bought(o).split(', ').slice(0, -1).map((x) => `${x}, `).join('')}here in ${at(o)}` : [bought(o), wayWords(o.flight)].filter(Boolean).join(', '));
   /** The sentences of a way that are about getting a ship, if they have one that can do it, and what to say instead. */
   const yoursOf = ({ way: w, mine }) => (mine && aboutShip[w.id]?.length ? { steps: aboutShip[w.id], text: `Your ${mine} can do it` } : null);
   /** The sentences of a way. Whoever has a ship that carries the vehicle reads about that one and not of another to rent. */

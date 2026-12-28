@@ -1,5 +1,5 @@
 // Gear: what to take along. The running job picks one of the twelve packing lists; the answer counts what is not ticked yet, all of it from one place.
-import { a, age, ages, and, answer, block, button, buttons, card, empty, h, howOld, info, kept, late, link, main, num, oldest, OPEN_JOB, plural, rows, sceneFor, several, short, start, way, where } from '../parts/index.mjs';
+import { a, age, ages, and, answer, block, button, buttons, buyWay, card, empty, h, howOld, info, kept, late, link, main, num, oldest, OPEN_JOB, plural, rows, sceneFor, several, short, start, way, where } from '../parts/index.mjs';
 import { at, behind, choose, dated, door, drawn, free, inYour, known, leads, oneOf, onlyHere, sources } from './shared-gear.mjs';
 
 export const title = 'What should I take along?';
@@ -45,12 +45,12 @@ export function draw(view, { list, all, guns, suit, tool }) {
   // The other places for the whole list, and what does the same as one thing of it: small windows at what was pressed
   const elsewhere = (e) => choose(e.currentTarget, { title: 'Other places for this list', rows: list.others.map((o) => ({ id: o.place, name: short(o), line: [way(o, 'row'), o.n < list.of && `${num(o.n)} of ${num(list.of)} things`].filter(Boolean), number: num(o.cost), age: o.oldest, go: leads(o).go })) });
   const swap = (x, id, name) => async () => { await view.call('setSwap', x.entryId, id === x.entryId ? null : id); view.toast(`${name} is on the list.`, { undo: () => view.call('setSwap', x.entryId, x.of ? x.id : null) }); };
-  const instead = (x) => (e) => choose(e.currentTarget, { title: `Instead of the ${x.plain}`, rows: x.instead.map((o) => ({ id: o.id, name: o.name, picture: drawn(o), line: o.offer ? where(o.offer) : 'not sold', number: o.offer && num(o.offer.price), age: o.offer?.updatedAt, go: swap(x, o.id, o.name) })) });
+  const instead = (x) => (e) => choose(e.currentTarget, { title: `Instead of the ${x.plain}`, rows: x.instead.map((o) => ({ id: o.id, name: o.name, picture: drawn(o), line: o.offer ? buyWay(o.offer) : 'not sold', number: o.offer && num(o.offer.price), age: o.offer?.updatedAt, go: swap(x, o.id, o.name) })) });
   const row = (x) => ({ id: x.entryId, go: x.id ? ['gear', { id: x.id }] : null, picture: drawn(x), name: [counted(x.count, x.plain), x.color && `, in ${x.color}`].filter(Boolean).join(''), line: [x.why, !x.must && 'nice to have'].filter(Boolean).join(', '), number: x.price != null ? num(x.price * x.count) : null, age: same ? null : x.updatedAt,
     tick: { on: x.ticked, words: `I have it: ${x.plain}`, onturn: turn(x.entryId) }, button: x.instead.length > 0 && !x.ticked ? button({ kind: 'sign', sign: 'swap', ear: `Take something else instead of the ${x.plain}`, key: `swap ${x.entryId}`, go: instead(x) }) : null });
-  const beside = (x, words) => ({ ...row(x), line: [words, x.offer && where(x.offer)].filter(Boolean).join(', '), number: x.offer ? num(x.offer.price * x.count) : null, age: x.offer?.updatedAt });
+  const beside = (x, words) => ({ ...row(x), line: [words, x.offer && buyWay(x.offer)].filter(Boolean).join(', '), number: x.offer ? num(x.offer.price * x.count) : null, age: x.offer?.updatedAt });
   const mine = (x) => ({ ...row(x), number: null, age: null, tone: 'quiet', line: x.start ? 'Yours from the start, look in your room' : x.stash.length ? start(inYour(short(x.stash[0]))) : 'You have it' });
-  const car = (c) => ({ id: c.id, go: ['ships', { id: c.id }], picture: 'roc', name: c.name, line: [c.rent ? `to rent for a day, ${where(c.rent)}` : c.buy && `to buy, ${where(c.buy)}`, c.rent && c.buy && `${num(c.buy.price)} to buy it`].filter(Boolean), number: c.rent ? num(c.rent.price) : c.buy ? num(c.buy.price) : null });
+  const car = (c) => ({ id: c.id, go: ['ships', { id: c.id }], picture: 'roc', name: c.name, line: [c.rent ? `to rent for a day, ${buyWay(c.rent)}` : c.buy && `to buy, ${buyWay(c.buy)}`, c.rent && c.buy && `${num(c.buy.price)} to buy it`].filter(Boolean), number: c.rent ? num(c.rent.price) : c.buy ? num(c.buy.price) : null });
   const packed = [
     ...counters.map(({ shop }, i) => rows({ look: 'tall', key: `pack ${i}`, about: 'What to pack', heads: counters.length > 1 ? { name: `At ${door({ ...top, shop })}` } : null, rows: inIt.filter((x) => x.shop === shop).map(row) })),
     rows({ look: 'tall', key: 'not there', about: 'What this place does not have', heads: sure ? { name: 'Not there' } : null, rows: of(open, 'rest').map((x) => (x.id ? beside(x, x.offer ? null : 'not sold') : row(x))) }),

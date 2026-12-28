@@ -1,5 +1,5 @@
 // What should I change on my ship first?
-import { a, age, answer, bars, block, buttons, card, facts, gauges, kept, links, main, minutes, num, outlines, picture, place, rows, short, slots, tag, toggle, who } from '../parts/index.mjs';
+import { a, age, answer, bars, block, buttons, buyAt, card, facts, gauges, kept, links, main, minutes, num, outlines, picture, place, rows, slots, tag, toggle, who } from '../parts/index.mjs';
 import { stranger } from './shared-make.mjs';
 import { askShip, bare, better, claiming, claimOf, counted, counter, earn, fit, fitting, kindOf, makeMine, much, NUMBERS, onlyHere, otherShops, pieces, planOf, reasoned, saving, seen, shipOf, STARTERS, unfolded, whole as wholly, written } from './shared-ships.mjs';
 
@@ -71,7 +71,7 @@ const nothing = (view, { ship, plan }) => [
   () => main(plan.trade ? { words: 'See the trades', sign: 'swap', go: ['parts', { ship: ship.id, slot: plan.trade.slots[0] }] } : comes()), () => plan.trade && links([comes()]), ...below(view, plan),
 ];
 const keep = (view, { ship }) => { const o = ship.buyPick; return [
-  () => answer({ at: 'column', over: top(ship, 'You rent it'), words: 'Rented ships keep the parts they came with', lines: [`So leave it as it is. To change parts you need a ship of your own${o?.price ? `: ${num(o.price)} aUEC in ${short(o)}` : ''}.`] }), () => main(comes()), () => stranger(view),
+  () => answer({ at: 'column', over: top(ship, 'You rent it'), words: 'Rented ships keep the parts they came with', lines: [`So leave it as it is. To change parts you need a ship of your own${o?.price ? `: ${num(o.price)} aUEC at ${buyAt(o)}` : ''}.`] }), () => main(comes()), () => stranger(view),
 ]; };
 const early = (view, { ship }) => [() => answer({ at: 'column', over: top(ship, 'Your ship'), words: `Looking up what your ${ship.name} is fitted with`, lines: ['That takes a few seconds.'] }), () => stranger(view)];
 const unlisted = (view, { ship, plan }) => [

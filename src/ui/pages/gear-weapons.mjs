@@ -1,5 +1,5 @@
 // Weapons: which gun to carry. Three distances stand side by side, each with its answer from the service (carry); the one picked is told at the left, and below it stand the guns one could take instead, as bars. A filter leaves the distances and goes through all of them.
-import { a, answer, bars, block, button, buttons, card, empty, facts, h, info, inline, kept, main, num, pick, rows, sceneFor, tiles, where } from '../parts/index.mjs';
+import { a, answer, bars, block, button, buttons, buyWay, card, empty, facts, h, info, inline, kept, main, num, pick, rows, sceneFor, tiles, where } from '../parts/index.mjs';
 import { at, behind, choose, dated, free, known, named, near, oneOf, onlyHere, paid, since, toShop } from './shared-gear.mjs';
 
 export const title = 'Which gun should I carry?';
@@ -20,7 +20,7 @@ const color = (name) => /["'](.+)["']/.exec(name)?.[1] ?? name;
 
 export function find(text, view, { rows: all }) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.length ? all.filter((r) => words.every((w) => r.name.toLowerCase().includes(w))).map((r) => ({ name: r.name, sign: 'gun', line: [r.what, r.sold && `${num(r.pick.price)}, ${where(r.pick, { how: 'row' })}`].filter(Boolean).join(', '), address: ['gear', { id: r.id }] })) : null;
+  return words.length ? all.filter((r) => words.every((w) => r.name.toLowerCase().includes(w))).map((r) => ({ name: r.name, sign: 'gun', line: [r.what, r.sold && `${num(r.pick.price)}, ${buyWay(r.pick, 'row')}`].filter(Boolean).join(', '), address: ['gear', { id: r.id }] })) : null;
 }
 
 export function draw(view, { rows: all, loaded, carry, kinds, sizes, ammo }) {

@@ -1,5 +1,5 @@
 // Medicine and food: what helps right now. Who comes here is often in trouble, so the page asks for what is wrong and not for the name of a pen: six troubles stand as tiles, the pen for the pressed one is the answer. Below them stands what fills hunger and thirst; the steps to a healed injury and the list of all 147 things open in its place.
-import { ages, answer, bars, block, button, card, empty, h, info, inline, kept, links, main, num, pick, sceneFor, start, tabs, tiles, where } from '../parts/index.mjs';
+import { ages, answer, bars, block, button, buyWay, card, empty, h, info, inline, kept, links, main, num, pick, sceneFor, start, tabs, tiles, where } from '../parts/index.mjs';
 import { at, behind, cost, free, howTo, known, named, oneOf, onlyHere, paid, since, toShop, turnsUp, whereIs } from './shared-gear.mjs';
 
 export const title = 'What helps me right now?';
@@ -34,7 +34,7 @@ export async function find(text, view) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean); if (!words.length) return null;
   const { rows: all } = await view.call('gear', { tab: 'meds', ...free(view) });
   const said = (r) => `${r.name} ${r.what} ${r.does.join(' ')} ${TROUBLE[r.cure]?.[1] ?? ''}`.toLowerCase();
-  return all.filter((r) => r.id && words.every((w) => said(r).includes(w))).map((r) => ({ name: r.name, sign: SIGN[r.kind], line: [r.does[0]?.replace(/\.$/, ''), r.sold ? `${num(r.pick.price)}, ${where(r.pick, { how: 'row' })}` : r.inShops ? 'in shops' : 'not sold'].filter(Boolean).join(', '), address: ['gear', { id: r.id }] }));
+  return all.filter((r) => r.id && words.every((w) => said(r).includes(w))).map((r) => ({ name: r.name, sign: SIGN[r.kind], line: [r.does[0]?.replace(/\.$/, ''), r.sold ? `${num(r.pick.price)}, ${buyWay(r.pick, 'row')}` : r.inShops ? 'in shops' : 'not sold'].filter(Boolean).join(', '), address: ['gear', { id: r.id }] }));
 }
 
 // --- What helps, and what else can be wrong ---
@@ -42,7 +42,7 @@ const HEALS = 'A medical bed heals the injury itself.';
 function head({ now: r }) {
   const [, , asks, does] = TROUBLE[r.cure]; const find = r.get?.find;
   if (!r.offer) return answer({ at: 'column', by: asks, words: `No shop sells ${an(r)} right now`, lines: [find ? `It turns up in loot. ${turnsUp(find, []).words}` : 'Nobody has written down where it comes from.', r.cure !== 'Oxygen' && HEALS] });
-  return answer({ at: 'column', by: asks, words: `Use ${an(r)} for`, number: num(r.offer.price), unit: 'aUEC', rest: at(r.offer, true), lines: [known(r.offer.updatedAt), does, r.cure === 'OverdoseRevival' ? 'So does a medical bed, which heals the injury itself too.' : r.cure !== 'Oxygen' && HEALS] });
+  return answer({ at: 'column', by: asks, words: `Use ${an(r)} for`, number: num(r.offer.price), unit: 'aUEC', rest: at(r.offer), lines: [known(r.offer.updatedAt), does, r.cure === 'OverdoseRevival' ? 'So does a medical bed, which heals the injury itself too.' : r.cure !== 'Oxygen' && HEALS] });
 }
 /** The beds of the place one is at, or the way to the nearest ones. */
 const bed = (view, { bed: b }) => (!b ? { sign: 'clinic', words: 'Where is a medical bed?', go: ['places', { tab: 'list', services: 'clinic' }] }

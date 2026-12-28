@@ -1,5 +1,5 @@
 // Tools: which one for this task. One tool takes five heads, so it stands in the middle with all of them around it; the pressed one is the answer, with what the tool, its head and one filling cost together. Below stand the tools that do one single job and the three lists of small things that no other page has.
-import { ages, and, answer, block, button, card, empty, few, h, info, late, link, links, main, num, rows, short, slots, start, tabs, toggle, where } from '../parts/index.mjs';
+import { ages, and, answer, block, button, buyAt, buyWay, card, empty, few, h, info, late, link, links, main, num, rows, slots, start, tabs, toggle, where } from '../parts/index.mjs';
 import { at, counter, door, free, howTo, known, moreGear, named, near, onlyHere, since, toShop, turnsUp } from './shared-gear.mjs';
 
 export const title = 'Which tool do I need?';
@@ -30,7 +30,7 @@ export async function load(view) {
   return { ...t, heads, now, alone: t.rows.filter((r) => !r.head), help, open: open && { ...open, kinds } };
 }
 
-const from = (r) => (r.sold ? `${num(r.pick.price)}, ${where(r.pick, { how: 'row' })}` : r.inShops ? 'in shops' : r.lootable ? 'only as loot' : 'not in shops');
+const from = (r) => (r.sold ? `${num(r.pick.price)}, ${buyWay(r.pick, 'row')}` : r.inShops ? 'in shops' : r.lootable ? 'only as loot' : 'not in shops');
 export async function find(text, view) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean); if (!words.length) return null;
   const { lists: all, rows: tools } = await view.call('tools', free(view)); const kinds = all.flatMap((l) => l.kinds); const has = (said) => words.every((w) => said.toLowerCase().includes(w));
@@ -46,7 +46,7 @@ function head({ now: r }) {
   if (gone) return answer({ at: 'column', by: label, words: gone.get.how === 'nobody' ? `No shop sells the ${called[gone.role]}` : `No shop has the ${called[gone.role]} right now`, lines: [gone.get.find ? `It turns up in loot. ${turnsUp(gone.get.find, []).words}` : gone.get.how === 'nobody' && 'Nobody has written down where it comes from.'] });
   const { top } = r; const n = wanted.length; const own = piece(r, 'tool').ticked; if (!top) return answer({ at: 'column', by: label, words: own ? `Take the ${word}` : `Take a Multi-Tool with ${withIt}`, lines: [`No shop is known that sells ${n > 1 ? 'them' : 'it'}.`, tip] }); const counters = top.shops; const those = (s) => and(wanted.filter((p) => p.shop === s.shop).map((p) => called[p.role]));
   return answer({ at: 'column', by: label, words: own ? `Take the ${word} for` : `Take a Multi-Tool with ${withIt} for`, number: num(r.cost), unit: 'aUEC',
-    rest: counters.length > 1 ? `at ${and(counters.map((s) => door({ ...top, shop: s.shop })))}, ${where(top)}` : `${n === 2 ? 'both ' : n > 2 ? `all ${few(n)} ` : ''}${at({ ...top, shop: counters[0].shop }, true)}`,
+    rest: counters.length > 1 ? `at ${and(counters.map((s) => door({ ...top, shop: s.shop })))}, ${where(top)}` : `${n === 2 ? 'both ' : n > 2 ? `all ${few(n)} ` : ''}${at({ ...top, shop: counters[0].shop })}`,
     lines: [known(top.oldest), counters.length > 1 ? `${start([...counters].reverse().map((s) => `${those(s)} at ${counter({ ...top, shop: s.shop })}`).join(', '))}.` : n > 2 && `${start(and(wanted.map((p) => called[p.role])))}.`, tip] });
 }
 /** What leads on: to the counter, to the page of what no shop has, and to the steps when everything is there. */
@@ -64,7 +64,7 @@ function heads(view, { heads: all, now, multi, first }) {
 
 // --- Tools for one job, and the doors to the small things ---
 function alone(view, { alone: all }) {
-  return card({ key: 'alone', title: 'Made for one thing', line: ['They need no head.', start(ages(all.map((r) => r.top && { updatedAt: r.top.oldest })))], side: rows({ look: 'tall', about: 'Tools for one job', key: 'alone', rows: all.map((r) => { const [p] = r.pieces; return { id: r.tool, sign: ALONE[r.task] ?? 'tool', name: r.task, line: [r.tool, !p.ticked && !r.sold && (p.id ? 'not sold' : 'no shop known')].filter(Boolean).join(', '), number: p.ticked ? 'yours' : r.sold ? num(r.cost) : null, unit: r.sold && !p.ticked && !r.top.here ? short(r.top) : null, go: p.id ? ['gear', { id: p.id }] : null }; }) }) });
+  return card({ key: 'alone', title: 'Made for one thing', line: ['They need no head.', start(ages(all.map((r) => r.top && { updatedAt: r.top.oldest })))], side: rows({ look: 'tall', about: 'Tools for one job', key: 'alone', rows: all.map((r) => { const [p] = r.pieces; return { id: r.tool, sign: ALONE[r.task] ?? 'tool', name: r.task, line: [r.tool, !p.ticked && !r.sold && (p.id ? 'not sold' : 'no shop known')].filter(Boolean).join(', '), number: p.ticked ? 'yours' : r.sold ? num(r.cost) : null, unit: r.sold && !p.ticked && !r.top.here ? buyAt({ ...r.top, shop: r.top.shops?.[0]?.shop }, counter({ ...r.top, shop: r.top.shops?.[0]?.shop })) : null, go: p.id ? ['gear', { id: p.id }] : null }; }) }) });
 }
 const doors = (view, { lists }) => { const all = lists.filter((l) => l.count); return all.length > 0 && card({ key: 'doors', title: 'Small things and parts', side: rows({ look: 'tall', about: 'Small things and parts', key: 'doors', rows: all.map((l) => ({ id: heap(l), sign: HEAPS[l.kinds[0]]?.[1] ?? 'part', name: l.label, number: num(l.count), unit: 'kinds' /* the numbers above them are prices */, go: () => view.set({ list: heap(l), steps: null }) })) }) }); };
 

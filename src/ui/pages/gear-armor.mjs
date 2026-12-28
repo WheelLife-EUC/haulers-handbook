@@ -1,5 +1,5 @@
 // Armor: what to wear. The answer is a whole suit from one counter; its five pieces stand on the body, the three classes as bars under the answer, and on one scale how much cold and heat it bears beside the two suits for worlds where it is not enough. A pressed piece shows what could take its place, "All 411 pieces" everything there is.
-import { a, ages, and, answer, bars, block, button, card, empty, h, info, inline, kept, link, liters, main, num, pick, price, ranges, rows, sceneFor, short, slots, small, start, where } from '../parts/index.mjs';
+import { a, ages, and, answer, bars, block, button, buyAt, buyWay, card, empty, h, info, inline, kept, link, liters, main, num, pick, price, ranges, rows, sceneFor, slots, small, start, where } from '../parts/index.mjs';
 import { at, behind, cost, counter, dated, door, free, inYour, known, moreGear, named, near, oneOf, onlyHere, paid, since, toShop } from './shared-gear.mjs';
 
 export const title = 'Which armor should I wear?';
@@ -31,7 +31,7 @@ const model = (s) => s.parts.find((p) => p.slot === 'undersuit').plain.replace(/
 /** Where all of it is bought: one counter, or two of them with what each one has. */
 function counters(s) {
   if (s.shops.length < 2) return at(s, true);
-  const together = s.shops.every((x) => x.place === s.shops[0].place); const each = s.shops.map((x) => `${num(x.n)} at ${together || x.here ? counter(x) : short(x)}`);
+  const together = s.shops.every((x) => x.place === s.shops[0].place); const each = s.shops.map((x) => `${num(x.n)} at ${together ? counter(x) : buyAt(x, counter(x))}`);
   return together ? `${and(each)}, ${where(s.shops[0])}` : `${and(each)}, ${where(s.shops.find((x) => !x.here)).split(', ').slice(1).join(', ')}`;
 }
 
@@ -89,7 +89,7 @@ function worlds(view, { suit: s, of }) {
 }
 function backpack(view, { suit: s, all }) {
   const p = s?.pack; const count = all.rows.filter((r) => r.kind === 'backpack').length; if (!p) return null;
-  return card({ key: 'pack', size: 's', title: 'A backpack', number: num(Math.round(p.liters)), unit: 'liters more', line: [p.name, p.have ? 'You have it.' : inline([price(p.offer), where(p.offer)])], link: [!p.have && { sign: 'search', words: 'How to get it', go: ['gear', { id: p.id }] }, { sign: 'list', words: `All ${num(count)} backpacks`, key: 'all packs', go: () => view.set({ list: 'all', kind: 'backpack', weight: null, from: null, by: null, out: null }) }], side: 'pack' });
+  return card({ key: 'pack', size: 's', title: 'A backpack', number: num(Math.round(p.liters)), unit: 'liters more', line: [p.name, p.have ? 'You have it.' : inline([price(p.offer), buyWay(p.offer)])], link: [!p.have && { sign: 'search', words: 'How to get it', go: ['gear', { id: p.id }] }, { sign: 'list', words: `All ${num(count)} backpacks`, key: 'all packs', go: () => view.set({ list: 'all', kind: 'backpack', weight: null, from: null, by: null, out: null }) }], side: 'pack' });
 }
 
 // --- All 411 pieces ---
@@ -100,7 +100,7 @@ const WRITTEN = { less: (r) => `${num(r.less)}%`, store: (r) => liters(r.store),
 const unknown = (r, el) => small({ at: el, title: r.name, content: h('p', 'The shop and wiki lists know nothing about this one yet.') });
 export function find(text, view, { all }) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean);
-  return words.length ? all.rows.filter((r) => r.id && words.every((w) => r.name.toLowerCase().includes(w))).map((r) => ({ name: r.name, sign: 'helmet', line: [r.what, r.sold && `${num(r.pick.price)}, ${where(r.pick, { how: 'row' })}`].filter(Boolean).join(', '), address: ['gear', { id: r.id }] })) : null;
+  return words.length ? all.rows.filter((r) => r.id && words.every((w) => r.name.toLowerCase().includes(w))).map((r) => ({ name: r.name, sign: 'helmet', line: [r.what, r.sold && `${num(r.pick.price)}, ${buyWay(r.pick, 'row')}`].filter(Boolean).join(', '), address: ['gear', { id: r.id }] })) : null;
 }
 function everything(view, { all }) {
   const { out = null } = view.params; const kind = oneOf(view.params.kind, KINDS); const weight = oneOf(view.params.weight, WEIGHTS); const from = oneOf(view.params.from, FROM); const by = oneOf(view.params.by, BY) ?? (kind === 'backpack' ? 'store' : 'price'); const bar = by === 'price' ? (kind === 'backpack' ? 'store' : 'less') : by; const more = kept('more armor', false); const value = VALUE[by];

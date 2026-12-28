@@ -165,6 +165,8 @@ export function where(o, { home = null, how = 'line' } = {}) {
   const far = way(o, how);
   return `${short(o)}${!far && home && o.system && o.system !== home ? ` in ${o.system}` : ''}${far ? `, ${far}` : ''}`;
 }
+/** The same for what one buys or rents, with the shop before it: "CenterMass, Area 18, 3 min away", "CenterMass, here". */
+export const buyWay = (o, how = 'line') => [counter(o), o?.here ? 'here' : where(o, { how })].filter(Boolean).join(', ');
 /** "Show the way to ARC-L4"; under a gate's name, which is long and stands right above, only "Show the way"; where the player stands already `there` ("Show the shop"). */
 export const wayTo = (o, there = 'Show the way there') => (o?.here ? there : /Gateway/.test(short(o)) || !short(o) ? 'Show the way' : `Show the way to ${short(o)}`);
 /** Several places in few letters: "CRU-L1, L2 and HUR-L3". More than four: two of them "and 3 more". */
@@ -193,6 +195,11 @@ export function shop(o) {
 }
 /** The name over the door, without the floor and the city: "CenterMass" for "CenterMass - IO North Tower - Area 18". */
 export const counter = (o) => (o?.counter !== undefined ? o.counter ?? '' : shop(o).split(', ')[0]);
+/** The same within a sentence. Some shops are called by what they sell: "6 at the shop "Armor"", else nobody takes it for a name. */
+const PLAIN = /^(Admin|Armor|Guns|Hot Dogs|Noodles|Personal Weapons|Pizza|Rust|Ship Parts|Ship Weapons|Sundries|Tools & Supplies|Weapons and Armor)$|^(Admin office|Bar|Burrito Bar|Cargo Services|Clothing Shop|FPS Shop|Juice Bar|Medical Shop|Noodle Bar|Pharmacy|Refinery Shop|Shop|Shop Terminal)$/;
+export const door = (o) => { const name = counter(o); const [, is, does] = PLAIN.exec(name) ?? []; return is ? `the shop "${name}"` : does ? `the ${name}` : name; };
+/** Where one buys or rents, always with the shop, also from far away: "CenterMass, Area 18", in a sentence "the shop "Armor", Bloom"; where one stands "CenterMass, here". Only the place where the shop is not known. */
+export const buyAt = (o, name = door(o)) => [name, o?.here ? 'here' : short(o)].filter(Boolean).join(', ');
 
 // --- Keys of the game. No text of the service marks them; in brackets, [F1], withKeys() and steps() draw them as caps ---
 const HOLD = /^(?:(?:press|hold) and (?:hold|release)|double[- ](?:tap|press)|hold|tap|press)(?: down)?\s+/i;

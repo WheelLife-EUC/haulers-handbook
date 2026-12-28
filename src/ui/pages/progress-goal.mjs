@@ -1,6 +1,6 @@
 // One goal: what one has to do now, how it is done, what to bring. A goal nobody has begun says first what it is.
 import { findFold } from './shared-foot.mjs';
-import { answer, block, button, buttons, card, empty, facts, h, kept, link, links, main, num, numberField, pick, picture, plural, rows, shop, small, steps, stones, texts, textField, tiles, way, wayTo } from '../parts/index.mjs';
+import { and, answer, block, button, buttons, buyAt, buyWay, card, door, empty, facts, h, kept, link, links, main, num, numberField, pick, picture, plural, rows, shop, small, steps, stones, textField, texts, tiles, way, wayTo } from '../parts/index.mjs';
 import { backAStep, toMap } from './shared-earn.mjs';
 import { drawn } from './shared-gear.mjs';
 import { doneOf, goalBy, headOf, isOver, isOwn, looksOf, needs, nthOf, opening, pathOf, sizeOf, sourceOf, tickOff, tooLong, wantsOf } from './shared-progress-2.mjs';
@@ -62,15 +62,16 @@ const gets = (goal, { size = 'l', title = 'What you get' } = {}) => goal.rewards
 const NONE = { '': 'No shop has it', coming: 'Prices are on their way', never: 'The prices could not be loaded' };
 function packs(view, goal, pack, missing) {
   const { top, things } = pack; const open = view.params.show === 'pack'; const sum = (t) => (t.price ?? t.offer?.price ?? 0) * t.count;
-  const row = (t) => ({ id: t.entryId ?? t.name, go: t.id && ['gear', { id: t.id }], name: t.count > 1 ? `${num(t.count)} ${t.plain}` : t.plain, line: !t.ticked && !t.shop && (t.offer ? `${t.offer.short}, ${way(t.offer, 'row')}` : !missing && 'No shop known'), number: sum(t) ? num(sum(t)) : null, age: t.updatedAt ?? t.offer?.updatedAt, tick: t.entryId && { on: t.ticked, words: `I have it: ${t.plain}`, onturn: (on) => view.call('setHave', t.entryId, on) } });
+  const row = (t) => ({ id: t.entryId ?? t.name, go: t.id && ['gear', { id: t.id }], name: t.count > 1 ? `${num(t.count)} ${t.plain}` : t.plain, line: !t.ticked && !t.shop && (t.offer ? buyWay(t.offer, 'row') : !missing && 'No shop known'), number: sum(t) ? num(sum(t)) : null, age: t.updatedAt ?? t.offer?.updatedAt, tick: t.entryId && { on: t.ticked, words: `I have it: ${t.plain}`, onturn: (on) => view.call('setHave', t.entryId, on) } });
+  const doors = top?.shops?.length < 3 ? and(top.shops.map((s) => door({ ...top, shop: s.shop }))) : ''; // more of them stand in the opened list
   const open1 = things.filter((t) => !t.ticked); const from = (name, some) => some.length > 0 && block({ title: name, level: 3, parts: rows({ about: name, look: 'one', key: `pack ${name}`, rows: some.map(row) }) });
   const list = () => [...(top?.shops ?? []).map((s) => from(`At ${shop({ shop: s.shop, place: top.place, short: top.short })}`, open1.filter((t) => t.shop === s.shop))), from(top ? 'Not sold there' : 'What to bring', open1.filter((t) => !t.shop)), from('You have it', things.filter((t) => t.ticked))];
   const dearest = () => tiles([...(open1.length ? open1 : things)].sort((a, b) => sum(b) - sum(a)).slice(0, 3).map((t) => ({ id: t.id ?? t.name, picture: drawn(t), number: sum(t) ? num(sum(t)) : null, name: t.plain })), { look: 'counts', across: 3 });
   const apart = top ? open1.filter((t) => !t.shop) : []; const [one] = apart; // what the sum leaves out is said beside it
-  const elsewhere = open || !one ? [] : [apart.length > 1 ? { sign: 'shop', words: `${num(apart.length)} more things are not sold there` } : { sign: 'shop', words: one.offer ? `${one.plain}: ${num(sum(one))} at ${one.offer.short}` : `No shop sells the ${one.plain}`, more: one.offer && way(one.offer, 'row') }];
+  const elsewhere = open || !one ? [] : [apart.length > 1 ? { sign: 'shop', words: `${num(apart.length)} more things are not sold there` } : { sign: 'shop', words: one.offer ? `${one.plain}: ${num(sum(one))} at ${buyAt(one.offer)}` : `No shop sells the ${one.plain}`, more: one.offer && way(one.offer, 'row') }];
   return card({
     title: 'Pack for it', size: open ? 'fill' : 's', key: 'pack', side: open ? list() : dearest(), parts: [facts(elsewhere), open && texts(goal.bring, { kind: 'dots' })],
-    ...(top ? { number: num(top.cost), unit: 'aUEC', line: top.here ? `${plural(top.n, 'thing')} here in ${top.short}` : [`${plural(top.n, 'thing')} at ${top.short}`, way(top)], age: top.oldest } : { says: open1.length ? NONE[missing] : 'You have all of it' }),
+    ...(top ? { number: num(top.cost), unit: 'aUEC', line: top.here ? `${plural(top.n, 'thing')}${doors ? ` at ${doors},` : ''} here in ${top.short}` : [`${plural(top.n, 'thing')} at ${doors ? `${doors}, ` : ''}${top.short}`, way(top)], age: top.oldest } : { says: open1.length ? NONE[missing] : 'You have all of it' }),
     link: [
       top && !top.here && { sign: 'route', words: wayTo(top), go: ['way', { place: top.place, system: top.system, buy: top.got.map((x) => ({ id: x.entryId, count: x.count })) }] },
       missing === 'never' && open1.length > 0 && { sign: 'undo', words: 'Try again', key: 'prices again', go: () => view.call('refresh') },

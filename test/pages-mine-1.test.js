@@ -198,7 +198,7 @@ test('start: a price always has its age', { skip }, async () => {
 });
 test('start: what it takes to start is enough', { skip }, async () => {
   const page = await open('mine', playing); for (const w of await digs(page)) { const one = await way(w.id); const { need } = one.data.way; assert.ok(need.total >= need.things.reduce((sum, t) => sum + t.price, 0), w.id); if (need.total) assert.ok(one.part('You need').includes(`${comma(takes(need))} aUEC to `), w.id); }
-  const hand = await way('hand-mined-gems'); assert.equal(hand.data.way.need.total, 2107); assert.match(hand.part('You need'), /1 Buy the tools here in Area 18/); assert.ok(hand.data.way.need.things.every((t) => /Area 18/.test(t.place)), 'not 1,520 from a shop in Orison');
+  const hand = await way('hand-mined-gems'); assert.equal(hand.data.way.need.total, 2107); assert.match(hand.part('You need'), /1 Buy the tools Cubby Blast, here in Area 18/); assert.ok(hand.data.way.need.things.every((t) => /Area 18/.test(t.place)), 'not 1,520 from a shop in Orison');
 });
 test('start: every way has its short steps', { skip }, async () => {
   const { DOINGS, THINGS } = await import('../src/ui/parts/index.mjs'); const drawn = (name) => name === 'crate' || DOINGS.includes(name) || THINGS.includes(name);
@@ -232,7 +232,7 @@ test('start: nothing of a way is lost', { skip }, async () => {
 });
 test('start: followed, the step that counts stands in full, and the end leads on', { skip }, async () => {
   const page = await way('roc-mining', { before: () => {} }); await page.press('Show it over the game'); assert.deepEqual(page.calls('setSettings'), [[{ strip: true }]]); assert.equal(page.said, 'Run the game in borderless window mode, or Windows will not draw it there.'); await page.again();
-  assert.match(page.big, /^Step 1 of 6 Mine gems with a ROC/); assert.equal(page.main, "Done, what's next?"); assert.match(page.part('You need'), /1 Now Rent a ROC Pyro Gateway \(Stanton\), 2 min Rent a ROC\. Show the way 2 /); sane(page);
+  assert.match(page.big, /^Step 1 of 6 Mine gems with a ROC/); assert.equal(page.main, "Done, what's next?"); assert.match(page.part('You need'), /1 Now Rent a ROC Vantage Rentals, Pyro Gateway \(Stanton\), 2 min Rent a ROC\. Show the way 2 /); sane(page);
   await page.press('Shown over the game'); assert.equal(page.said, 'Your next step stands over the game while it runs.'); assert.equal((await page.api.settings()).strip, true); assert.equal((await page.api.followed()).id, 'roc-mining'); // a second press takes nothing away
   await page.press("Done, what's next?"); assert.equal(page.said, 'Step 1 is done.'); await page.again(); assert.match(page.big, /^Step 2 of 6/); await page.note.undo(); await page.again(); assert.match(page.big, /^Step 1 of 6/);
   await Promise.all([page.press("Done, what's next?"), page.press("Done, what's next?")]); await page.again(); assert.match(page.big, /^Step 2 of 6/, 'two quick presses are one step'); await page.note.undo(); await page.again(); assert.match(page.big, /^Step 1 of 6/);

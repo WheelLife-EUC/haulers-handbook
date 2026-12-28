@@ -80,8 +80,9 @@ module.exports = (ctx) => {
   function facts(f, row) {
     if (row.at === 'get') {
       const things = thingsOf(f).filter((t) => t.price != null);
-      const apart = (t) => (things[0].place === t.place ? '' : ` at ${ctx.shop.short(t.place)}`);
-      return things.length ? [`${things.map((t) => `${t.name}: ${say(t.price)} aUEC${unit(t)}${apart(t)}`).join('. ')}${aged(Math.min(...things.map((t) => t.updatedAt ?? ctx.now())))}.`] : [];
+      const at = (t) => [counterOf(t).counter, ctx.shop.short(t.place)].filter(Boolean).join(', '); // the shop as well: a city has many
+      const one = things.every((t) => at(t) === at(things[0]));
+      return things.length ? [one && counterOf(things[0]).counter && `Shop: ${at(things[0])}.`, `${things.map((t) => `${t.name}: ${say(t.price)} aUEC${unit(t)}${one ? '' : ` at ${at(t)}`}`).join('. ')}${aged(Math.min(...things.map((t) => t.updatedAt ?? ctx.now())))}.`].filter(Boolean) : [];
     }
     if (row.at === 'rocks') {
       const s = stopFor(f, 'rocks');

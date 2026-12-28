@@ -291,10 +291,10 @@ test('buying names the counter and what it costs, for gear, for a ship and for a
   const to = (buy) => w.api.way({ stops: [{ place: AT.arc, system: S, buy }], from: w.here });
   const helmet = to({ id: idIn(w, 'Helmet'), count: 2 });
   assert.deepEqual([kinds(helmet), helmet.title, step(helmet, 'buy').lines.map((l) => [l.kind, l.counter, l.amount, l.price, l.sum])], [['route', 'fly', 'land', 'buy'], 'Fly to ARC-L1 and buy 2 Helmets for 500 aUEC', [['buy', 'Admin office', 2, 250, 500]]]);
-  assert.deepEqual([step(helmet, 'buy').title, step(helmet, 'buy').help, helmet.sum], ['Buy in the station', 'buy-in-shop', 0], 'what is bought brings nothing');
+  assert.deepEqual([step(helmet, 'buy').title, step(helmet, 'buy').help, helmet.sum], ['Buy at the Admin office', 'buy-in-shop', 0], 'what is bought brings nothing');
   assert.deepEqual([to({ id: 'hauler' }).title, step(to({ id: 'hauler' }), 'buy').help], ['Fly to ARC-L1 and buy the Hauler for 900,000 aUEC', 'buy-ship']);
   const rented = to({ id: 'barge', rent: true });
-  assert.deepEqual([kinds(rented).at(-1), rented.title, step(rented, 'rent').help, step(rented, 'rent').title], ['rent', 'Fly to ARC-L1 and rent the Barge for 3,000 aUEC a day', 'rent-ship', 'Rent in the station']);
+  assert.deepEqual([kinds(rented).at(-1), rented.title, step(rented, 'rent').help, step(rented, 'rent').title], ['rent', 'Fly to ARC-L1 and rent the Barge for 3,000 aUEC a day', 'rent-ship', 'Rent at the Admin office']);
 });
 
 test('the large line says by its name what is bought, because on Home it is all there is to read about it', () => {
