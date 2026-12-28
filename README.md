@@ -154,7 +154,7 @@ Where the helper knows how long something takes, there is a button for it: on th
 
 ## The hover panel
 
-Rest the mouse on an item, cargo, a ship or a job for half a second. A small panel shows what it is worth and where to sell it, or what a ship costs and where to buy it. Cargo prices are for a whole SCU. For gems, plants and gifts the panel also says what a single piece should bring, going by its size in the game files. That is worked out, nobody has confirmed it.
+Rest the mouse on an item, cargo, a ship or a job for a moment. A small panel shows what it is worth and where to sell it, or what a ship costs and where to buy it. Cargo prices are for a whole SCU. For gems, plants and gifts the panel also says what a single piece should bring, going by its size in the game files. That is worked out, nobody has confirmed it.
 
 The panel stays for as long as the mouse is on the thing, also while it moves about there. It goes when the mouse leaves it.
 

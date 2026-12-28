@@ -2,9 +2,11 @@
 const { PROBLEMS } = require('./hover');
 const KEEP = 8;
 const SOON = 500; // some names fade in late, and one look can misread
+const RESTING = [220, SOON]; // the reader looks so soon after the mouse has stopped that the game may still be fading the name in
 const WALKING = [SOON, 1200, 2500]; // the mouse can be still while the player walks up to a thing, so that takes a few looks more
 const STILL_THERE = 1000; // how often to check on the name while the panel is up
 const THINGS = ['item', 'commodity'];
+const EARLY = 350; // the inventory can still show the box of the item before, so the first check on that comes sooner
 const FOLLOW = 100; // while the mouse moves about on a thing it looks this soon whether it is still on it
 const MANY = 7; // rows of a list over the game
 const CALLED = 12000; // what the key brought up stays this long, wherever the mouse goes
@@ -33,6 +35,7 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
   let misses = 0; // looks in a row without a name
   let look = null; // the one that is going on: why it began and where, and what the box says if nothing is known about that
   let second = false; // it is at its second place
+  let fresh = false; // the mouse has just come to rest, and no name has been read there yet
   let looking = false; // another look has been asked for
   let following = false; // a look where the mouse has gone has been asked for
   let lost = 0; // looks like that in a row without the thing
@@ -65,12 +68,12 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
     return service.identifyAll(lines, spot).find(({ id, box: b }) => id === on.id && b.x < name.x + name.w && b.x + b.w > name.x && b.y < name.y + name.h && b.y + b.h > name.y) ? { id: on.id, score: 1, box: name } : null;
   }
   /** The mouse is on the thing that the panel shows, at this spot. */
-  function stay(hit, cursor, box) {
+  function stay(hit, cursor, box, early = false) {
     lost = misses = 0;
     if (hit.box && !cursor.aims) on = around(hit, cursor, on);
     const place = box ? { ...hit.box, own: true } : hit.box;
     if (panel.keep?.(cursor, place)) where = [cursor, place];
-    lookIn(STILL_THERE, box);
+    lookIn(early ? EARLY : STILL_THERE, box);
   }
 
   /** `aims`: the game hides the mouse, so this is the middle of the view, and `cursor` too. `box`: this is where the inventory opens the box of an item. */
@@ -81,7 +84,7 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
     looking = false;
     if (why === 'follow') return following ? followed({ aims, box, cursor, spot, lines }) : undefined;
     following = false;
-    if (why !== 'again') second = false;
+    if (why !== 'again') [second, fresh] = [false, why === 'rest' && !itself()];
     if (!second) look = { why, cursor, text: false, unknown: '', left };
     const hit = (box ? service.identifyBox(lines) : service.identify(lines, spot)) ?? (itself() && !box && !aims && look.why !== 'key' ? between(lines, spot) : null);
     let card = hit?.id ? service.card(hit.id) : null;
@@ -94,13 +97,14 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
       second = !second && !aims && lookIn(0, !box); // nobody has the inventory open while the game hides the mouse
       return second ? undefined : nothing(look);
     }
-    second = false;
+    second = fresh = false;
     misses = 0;
+    const early = box && look.why === 'rest';
     if (isCalled() && card.id === pinned) return look.why === 'key' ? (press?.up === pinned ? away() : answered()) : undefined; // it is up already
     if (isCalled() && look.why === 'rest') { lookIn(SOON, box); return; } // what the key brought up gives way only to a thing the mouse stays on
     if (look.why === 'key' || card.id !== shown || (look.why === 'rest' && isCalled())) remember(card);
-    else if (shopHere(card) === drawnAt) return stay(hit, cursor, box); // otherwise they have come to another place meanwhile
-    await present(card, cursor, hit.box, box, look.why === 'key');
+    else if (shopHere(card) === drawnAt) return stay(hit, cursor, box, early); // otherwise they have come to another place meanwhile
+    await present(card, cursor, hit.box, box, look.why === 'key', early);
   }
 
   /** The mouse went on, and this is what stands where it is now. Only the thing itself keeps the panel up: what the mouse passes comes up once it rests there. */
@@ -125,7 +129,7 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
       await note(lacking() ?? (unknown ? notKnown(unknown) : text ? 'No item, cargo or job name found here' : 'No text found here'), cursor);
       return;
     }
-    const next = cursor.aims ? WALKING[misses] : misses === 0 && SOON;
+    const next = (cursor.aims ? WALKING : fresh ? RESTING : [SOON])[misses];
     misses++;
     if (next) lookIn(next);
     if (misses === 1 && (why === 'again' || itself())) return; // the panel stays for one more look
@@ -168,7 +172,7 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
   }
 
   /** `name` is the text that was recognised, which the panel leaves in view. `box`: it is the box of an item, and the panel stands beside it. `stays`: the key asked for it. */
-  async function present(card, cursor, name, box, stays) {
+  async function present(card, cursor, name, box, stays, early = false) {
     const place = box ? { ...name, own: true } : name;
     const mine = ++turn;
     [called, pinned] = stays ? [now() + CALLED, card.id] : [0, null];
@@ -181,7 +185,7 @@ function createWatch({ service, panel, again = () => {}, follow = () => false, w
     const waits = await show({ ...card, ...(stays && { stays: CALLED }) }, cursor, place) === false;
     if (mine !== turn) return;
     if (waits) [shown, called] = [null, 0]; // the next look at the same thing draws it, or the next press of the key
-    if (!stays) lookIn(STILL_THERE, box);
+    if (!stays) lookIn(early ? EARLY : STILL_THERE, box);
     if (waits || !card.more) return;
     const more = await service.entryMore(card.id).catch(() => null);
     if (mine !== turn || !more || (stays && !isCalled())) return; // the mouse has moved on

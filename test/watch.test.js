@@ -154,7 +154,7 @@ test('with no name at the mouse it looks at once for the box that the inventory 
   const { watch, log, looks, names } = make();
   const look = (why, inBox, box = false) => watch.read({ why, ms: 1, box, cursor: at, lines: [line('40 / 40')], inBox });
   await look('rest', ['box Gun']);
-  assert.deepEqual([log, names, looks], [[['show', 'gun', 0]], [{ x: 50, y: 50, w: 10, h: 10, own: true }], ['1000 box']], 'the panel stands beside that box, and the check begins there');
+  assert.deepEqual([log, names, looks], [[['show', 'gun', 0]], [{ x: 50, y: 50, w: 10, h: 10, own: true }], ['350 box']], 'the panel stands beside that box, and the check begins there');
   await look('again', ['box Gun'], true);
   assert.deepEqual([log.length, looks.length], [1, 2]);
   await look('again', [], true);
@@ -165,7 +165,24 @@ test('with no name at the mouse it looks at once for the box that the inventory 
   log.length = looks.length = 0;
   await look('rest', ['box Something new']);
   await look('again', ['box Something new']);
-  assert.deepEqual([[...new Set(log.map(([what]) => what))], looks], [['hide'], [500]], 'what is not known brings nothing up by itself');
+  assert.deepEqual([[...new Set(log.map(([what]) => what))], looks], [['hide'], [220, 500]], 'what is not known brings nothing up by itself');
+});
+test('a mouse that has just come to rest gets two quick looks more, since the game may still be fading the name in', async () => {
+  const { watch, log, looks } = make(); const look = reads(watch);
+  await look('rest', '40 / 40'); assert.deepEqual(looks, [220]);
+  await look('again', 'Gun'); assert.deepEqual([log.at(-1), looks], [['show', 'gun', 0], [220, 1000]]);
+  await look('again', '...'); assert.deepEqual([log.at(-1), looks.at(-1)], [['show', 'gun', 0], 500], 'once the panel is up one bad look is not taken for more than that');
+  const second = make(); const other = reads(second.watch);
+  for (const why of ['rest', 'again', 'again', 'again']) await other(why, '40 / 40');
+  assert.deepEqual(second.looks, [220, 500], 'and then it leaves the spot alone');
+});
+test('the inventory may still show the box of the item before, so a mouse that has just come to rest is checked on early', async () => {
+  const { watch, log, looks } = make({ titles: (t) => (t === 'Next' ? 'next' : null) });
+  const look = (why, inBox, box = false) => watch.read({ why, ms: 1, box, cursor: at, lines: [], inBox });
+  await look('rest', ['box Gun']); assert.deepEqual([log.at(-1)[1], looks.at(-1)], ['gun', '350 box']);
+  await look('again', ['box Gun'], true); assert.equal(looks.at(-1), '1000 box', 'it is still the same: now and then is enough');
+  await look('rest', ['box Gun']); assert.equal(looks.at(-1), '350 box', 'the mouse rests on the next one, and the old box is still open');
+  await look('again', ['box Next'], true); assert.deepEqual([log.at(-1)[1], looks.at(-1)], ['next', '1000 box']);
 });
 test('the key says so when nothing is known about the thing in that box, and names nothing else then', async () => {
   let asked = 0;
@@ -220,20 +237,20 @@ test('names of ships and jobs that fly through the middle of the view bring no p
   await reads(watch)('rest', 'Ship');
   assert.deepEqual(log.at(-1), ['show', 'Ship', 0], 'under the mouse it was meant');
 });
-test('a name that fades in late gets one second look, not an endless string of them', async () => {
+test('a name that fades in late gets two further looks, not an endless string of them', async () => {
   const { watch, log, looks } = make();
   const read = reads(watch);
   await read('rest', '...');
-  await read('again', '...');
-  assert.equal(looks.length, 1);
+  for (let i = 0; i < 4; i++) await read('again', '...');
+  assert.equal(looks.length, 2);
   watch.moved();
   await read('rest', '...');
-  assert.equal(looks.length, 2);
+  assert.equal(looks.length, 3);
   await read('again', 'Gun');
   assert.deepEqual(log.at(-1), ['show', 'gun', 0]);
   watch.moved();
   await read('key', '...');
-  assert.equal(looks.length, 3, 'the key asks once and gets one answer');
+  assert.equal(looks.length, 4, 'the key asks once and gets one answer');
 });
 test('while the panel is up it keeps checking that the name is still there, without drawing it again', async () => {
   const { watch, log, looks } = make();

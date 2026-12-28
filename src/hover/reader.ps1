@@ -10,7 +10,8 @@
 # "keys scan:3:75 page:3:82" names the helper's own keys. A game can keep Windows from handing those out, so while it is in front this looks whether one of them is down, and says "key" with its name. It looks at no other key.
 param(
   [string]$ProcessName = 'StarCitizen',
-  [int]$Delay = 500,
+  [int]$Delay = 500,  # how long the view has to rest while the game hides the mouse: a head stops all the time
+  [int]$Quick = 180,  # and how long the mouse has to rest while it can be seen
   [switch]$AutoOff,
   [string]$Image = '',  # test mode: read one picture file, print the result, stop
   [int]$ScreenHeight = 2160  # test mode: how tall the screen was that the picture came from
@@ -143,6 +144,11 @@ public static class Screenside {
   }
   public static string End() { return "[" + json + (firstLine ? "" : "]") + "]"; }
 
+  // The picture as plain bytes, which saves the way through a file format in memory.
+  public static byte[] Raw(Bitmap picture) {
+    var data = picture.LockBits(new Rectangle(0, 0, picture.Width, picture.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
+    try { var all = new byte[picture.Width * picture.Height * 4]; Marshal.Copy(data.Scan0, all, 0, all.Length); return all; } finally { picture.UnlockBits(data); }
+  }
   static int[] Pixels(Bitmap picture) {
     var data = picture.LockBits(new Rectangle(0, 0, picture.Width, picture.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppRgb);
     var px = new int[picture.Width * picture.Height];
@@ -243,7 +249,6 @@ public static class Screenside {
 '@
 
 [void][Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
-[void][Windows.Graphics.Imaging.BitmapDecoder, Windows.Foundation, ContentType = WindowsRuntime]
 [void][Windows.Graphics.Imaging.SoftwareBitmap, Windows.Foundation, ContentType = WindowsRuntime]
 [void][Windows.Globalization.Language, Windows.Foundation, ContentType = WindowsRuntime]
 $asTask = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
@@ -256,21 +261,17 @@ if ($null -eq $engine) { [Console]::Out.WriteLine('{"type":"error","message":"Wi
 
 # Reads a picture and gives back its words with their place on the real screen.
 function Read-Picture([System.Drawing.Bitmap]$picture, [double]$zoom, [int]$left, [int]$top) {
-  $memory = New-Object System.IO.MemoryStream
+  $bytes = [System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBufferExtensions]::AsBuffer([Screenside]::Raw($picture))
+  $soft = [Windows.Graphics.Imaging.SoftwareBitmap]::CreateCopyFromBuffer($bytes, [Windows.Graphics.Imaging.BitmapPixelFormat]::Bgra8, $picture.Width, $picture.Height, [Windows.Graphics.Imaging.BitmapAlphaMode]::Ignore)
   try {
-    $picture.Save($memory, [System.Drawing.Imaging.ImageFormat]::Bmp)
-    $memory.Position = 0
-    $decoder = Wait-Result ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync([System.IO.WindowsRuntimeStreamExtensions]::AsRandomAccessStream($memory))) ([Windows.Graphics.Imaging.BitmapDecoder])
-    $soft = Wait-Result ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
     $found = Wait-Result ($engine.RecognizeAsync($soft)) ([Windows.Media.Ocr.OcrResult])
-    $soft.Dispose()
     [Screenside]::Begin()
     foreach ($line in $found.Lines) {
       [Screenside]::Line()
       foreach ($word in $line.Words) { $r = $word.BoundingRect; [Screenside]::Word($word.Text, $left + $r.X / $zoom, $top + $r.Y / $zoom, $r.Width / $zoom, $r.Height / $zoom) }
     }
     [Screenside]::End()
-  } finally { $memory.Dispose() }
+  } finally { $soft.Dispose() }
 }
 
 # Small text reads better enlarged. Screens below 4K get up to twice the size.
@@ -436,7 +437,7 @@ function Read-Whole($at) {
 }
 
 while ($true) {
-  Start-Sleep -Milliseconds $(if ($answers -gt 0) { $answers--; 10 } else { 60 })
+  Start-Sleep -Milliseconds $(if ($answers -gt 0) { $answers--; 10 } elseif ($null -ne $view -and $auto -and -not $done -and -not $aims) { 15 } else { 60 }) # it must not miss when the mouse stops
   $now = [Screenside]::Cursor(); $time = $clock.ElapsedMilliseconds
   $inFront = [Screenside]::FrontProgram() -eq $ProcessName
   [Screenside]::Playing($inFront)
@@ -473,7 +474,7 @@ while ($true) {
   if ([Screenside]::Apart($now, $anchor, 3)) { $anchor = $now; $restSince = $time; $done = $false; continue }
   # In another program one look is all that was asked for.
   if ($null -ne $lookAt -and $time -ge $lookAt) { if ($inFront) { Read-Spot $spot 'again' $lookBox } else { Clear-Reading }; continue }
-  if ($done -or -not $auto -or ($time - $restSince) -lt $Delay) { continue }
+  if ($done -or -not $auto -or ($time - $restSince) -lt $(if ($aims) { $Delay } else { $Quick })) { continue }
   $done = $true
   if ($aims) { Read-Spot ([Screenside]::Middle($view)) 'rest' }
   elseif ($inFront -and [Screenside]::Inside($now, $view)) { Read-Spot $now 'rest' } # a mouse on another screen is not in the game
