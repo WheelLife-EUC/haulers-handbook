@@ -134,11 +134,11 @@ const PARTS = [
   ['panel', 'Hover panel', 'over', (s, { hover }) => (hover.state === 'stopped' ? 'stopped' : !s.hover ? 'switched off' : hover.keys.scan === false ? 'on' : `${said(s.keys.scan)} shows it`)],
   ['game', 'Connect to the game', 'plug', (s, { game }) => lineOf(game).row],
   ['step', 'Step over the game', 'step', (s) => `${s.stripAt ? 'where you put it' : CORNERS[s.stripCorner]}${s.strip ? '' : ', switched off'}`],
-  ['keys', 'Keys of the helper', 'keyboard', (s, d) => { const bad = taken(d); return bad.length > 1 ? `${few(bad.length)} don't work` : bad.length ? `${said(s.keys[bad[0]])} doesn't work` : 'all seven work'; }],
+  ['keys', 'Keys of the helper', 'keyboard', (s, d) => { const bad = taken(d); return bad.length > 1 ? `${few(bad.length)} don't work` : bad.length ? `${said(s.keys[bad[0]])} doesn't work` : 'all eight work'; }],
   ['window', 'This window', 'window', (s, d, view) => `letters ${percent(sizeOf(view))}`],
   ['auto', 'What updates by itself', 'again', (s, { game }) => (game.on ? 'lists and what the game tells' : 'lists, more with the game')],
   ['data', 'Where the data comes from', 'globe', (s, { sources, versions }) => (here(sources) < sources.length ? `${num(here(sources))} of ${plural(sources.length, 'list')} are here` : `game data from ${patchOf(versions)}`)],
-  ['share', 'Share prices with UEX', 'coin', (s, { saved }) => (saved.some((r) => r.kind === 'share' && r.count) ? 'your key is saved' : 'not set up')],
+  ['share', 'Share prices with UEX', 'coin', (s, { saved }) => { const is = saved.find((r) => r.kind === 'share'); return is?.half ? 'one code is missing' : is?.count ? 'your codes are saved' : 'not set up'; }],
   ['saved', 'What is saved', 'folder', (s, { saved }) => `${bytes(saved.reduce((sum, r) => sum + (r.bytes ?? 0), 0))} in one folder`],
 ];
 const to = (part) => (part ? ['settings', { tab: part[0] }] : null);
@@ -162,7 +162,7 @@ const NAMES = [
   ['window', 'This window', 'look'], ['window', 'Letter size', 'text size font bigger larger zoom scale letters'], ['window', 'Your own picture behind the pages', 'background wallpaper screenshot'], ['window', 'Keep this window on top of other windows', 'always on top'],
   ['auto', 'What updates by itself', 'automatic auto update refresh last updated'],
   ['data', 'Where the data comes from', 'sources sites prices update refresh old version patch'], ['data', 'Get everything again', 'refresh update reload'], ['data', 'Thanks to', 'credits uex cstone wiki'],
-  ['panel', 'Note prices I see at a cargo kiosk', 'read terminal report shop'], ['share', 'Share prices with UEX', 'report send key datarunner'], ['share', 'Forget the key for UEX', 'delete remove'],
+  ['panel', 'Note prices I see at a cargo kiosk', 'read terminal report shop'], ['share', 'Share prices with UEX', 'report send key datarunner'], ['share', 'Forget the codes for UEX', 'delete remove'],
   ['saved', 'What is saved', 'data folder files backup'], ['saved', 'Delete your notes', 'erase remove goals ranks timers'], ['saved', 'Set everything back to how it came', 'reset default'], ['saved', 'Take the helper off this PC', 'uninstall remove delete'],
   [null, 'Legal only', 'illegal outlaw contraband smuggling stolen'],
 ];

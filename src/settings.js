@@ -7,6 +7,7 @@ const DEFAULTS = {
   readRanks: true, // read the ranks by itself while the page with them is open in the game. Like the panel only as long as `hover` is on
   readStore: true, // read what lies in a store by itself while the Freight Manager is open in the game. As the ranks, and only while the game says where the player is
   notePrices: true, // note the prices of a cargo kiosk or a shop for gear by itself while it is open in the game. On this PC, and again only as long as `hover` is on
+  autoSend: false, // send the prices of a shop to UEX by themselves once the player has said which shop it was. Off with the key
   readRefinery: true, // start the timer of an order at a refinery by itself while its page is open in the game. Again only as long as `hover` is on
   look: 'slim', // what that panel looks like
   scanTold: 0, scanPressed: 0, // how many cards have named the key for more, and how often it was pressed, see hover/hint.js

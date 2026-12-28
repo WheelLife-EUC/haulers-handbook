@@ -2,11 +2,11 @@
 const fs = require('node:fs');
 const { readFile, saveFile, patiently } = require('../data/store');
 
-const ACCEPTED = /^[\x20-\x7e]{1,128}$/; // what the game takes as a passphrase
+const PLAIN = /^[\x20-\x7e]+$/; const LONGEST = 128; // what the game takes as a passphrase
 /** What was pasted, without what stands around it. Null if that can be no passphrase. */
-function cleaned(text) {
+function cleaned(text, longest = LONGEST) {
   const inside = typeof text === 'string' ? text.trim() : '';
-  return ACCEPTED.test(inside) ? inside : null;
+  return inside.length <= longest && PLAIN.test(inside) ? inside : null;
 }
 
 /** What is said when something goes wrong. The key for UEX has words of its own. */
@@ -20,7 +20,7 @@ const PASSPHRASE = {
  * Keeps the passphrase of the game, sealed by Windows for the account of the player. `lock` does the sealing. Without one, or when Windows refuses, it counts
  * until the helper closes, and `kept` is false. What goes wrong is said in fixed words: an error of the lock could have the passphrase in it.
  */
-function createVault({ file, lock = null, words = PASSPHRASE }) {
+function createVault({ file, lock = null, words = PASSPHRASE, longest = LONGEST }) {
   let key = null;
   let kept = true;
   let turn = 0; // whoever types or forgets one while Windows is still at work has the last word
@@ -55,13 +55,13 @@ function createVault({ file, lock = null, words = PASSPHRASE }) {
         if (!sealed || !await lock?.ready()) return;
         const { text, stale } = await lock.open(Buffer.from(sealed, 'base64'));
         if (mine !== turn) return;
-        key = cleaned(text);
+        key = cleaned(text, longest);
         kept = true;
         if (key && stale) await save(key, mine);
       } catch { console.error(words.unopened); }
     },
     async set(text) {
-      const next = cleaned(text);
+      const next = cleaned(text, longest);
       if (!next) throw new Error(words.wrong);
       const mine = ++turn;
       [key, kept] = [next, true];

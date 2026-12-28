@@ -1,22 +1,22 @@
 'use strict';
-// "Prices you saw" and "Share prices with UEX", over the real service: what the player reads there, what a press does, and that nothing goes out without one. UEX is a stand-in in this file and the key is made up.
+// "Prices you saw" and "Share prices with UEX", over the real service: what the player reads there, what a press does, and that nothing goes out without one, unless the switch for it is on and the shop was named. UEX is a stand-in in this file and the key is made up.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const stage = require('./ui/stage.cjs');
 const raise = stage.stage; let up = null; const sent = []; let answer = null;
-const share = { user: async (key) => { sent.push(['user', key]); return answer; }, submit: async (key, body) => { sent.push(['submit', key, body]); return answer ?? { ok: true, data: { ids_reports: body.prices.map((_, i) => String(i + 1)) } }; } };
+const share = { user: async (key) => { sent.push(['user', key]); return answer; }, submit: async (key, token, body) => { sent.push(['submit', key, body]); return answer ?? { ok: true, data: { ids_reports: body.prices.map((_, i) => String(i + 1)) } }; } };
 stage.stage = async (o) => { up = await raise({ ...o, share }); return up; };
 const { open: begin, skip } = require('./page.cjs');
 
-const KEY = 'made-up-kettle-of-soup'; // no real one
+const KEY = 'made-up-kettle-of-soup'; const TOKEN = 'made-up-lamp-of-tin'; // no real ones
 const SEEN = 'sell?tab=seen'; const SHARE = 'settings?tab=share';
 const FACTS = [['commodity|party favors', 'Party Favors', 5000, 100, 3], ['commodity|laranite', 'Laranite', 8500, 831, null], ['commodity|marok gem', 'Marok Gem', 60000, 0, 1]].map(([id, name, price, scu, status]) => ({ id, name, side: 'sell', price, scu, status, about: false, sizes: null }));
 const JPG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(400, 7)]).toString('base64');
 let turn = 0;
 /** A page after the player looked at a kiosk. */
-async function open(address, { key = false, facts = FACTS, picture = false, lines = [], ...o } = {}) {
+async function open(address, { key = false, app = key, facts = FACTS, picture = false, lines = [], ...o } = {}) {
   sent.length = 0; answer = null;
-  const page = await begin(address, { ...o, settings: { ...o.settings, budget: 100000 + ++turn }, async before(api) { if (key) await api.setShareKey(KEY); if (facts.length) { const id = up.service.takeKiosk(facts, { began: up.now(), lines: lines.map((text) => ({ text })) }); if (picture) assert.ok(up.service.kioskPicture(id, JPG)); } } });
+  const page = await begin(address, { ...o, settings: { ...o.settings, budget: 100000 + ++turn }, async before(api) { if (key) await api.setShareKey(KEY); if (app) await api.setShareToken(TOKEN); if (key && o.settings?.autoSend) api.setSettings({ autoSend: true }); if (facts.length) { const id = up.service.takeKiosk(facts, { began: up.now(), lines: lines.map((text) => ({ text })) }); if (picture) assert.ok(up.service.kioskPicture(id, JPG)); } } });
   page.follows = true; return page;
 }
 
@@ -99,16 +99,40 @@ test('two shops, two pictures: each stands with its own prices and is left out b
 test('settings: the key goes in, is checked, is nowhere to be seen, and is forgotten after a question', { skip }, async () => {
   const page = await open(SHARE, { facts: [] }); assert.match(page.text, /You have to be 18 or older/); assert.match(page.text, /datarunner/); assert.equal(page.main, 'Save the key');
   answer = { ok: true, data: { username: 'somebody', is_datarunner: 0 } }; const field = page.root.querySelector('input'); assert.equal(field.type ?? field.getAttribute('type'), 'password'); field.value = KEY; await page.press('Save the key');
-  assert.deepEqual(sent.map(([what]) => what), ['user']); assert.match(page.big, /^UEX hasn't accepted you as a reporter yet/); assert.equal(page.main, 'Check my key');
-  answer = { ok: true, data: { username: 'somebody', is_datarunner: 1 } }; await page.press('Check my key'); assert.match(page.big, /^You can send prices/); assert.equal(page.main, 'Prices you saw');
-  const all = `${page.ear} ${JSON.stringify(page.data)} ${page.root.querySelectorAll('*').map((x) => `${x.value ?? ''} ${JSON.stringify([...(x.attributes ?? [])])} ${JSON.stringify(x.dataset ?? {})}`).join(' ')}`; assert.ok(!all.includes(KEY));
-  await page.press('Forget it'); assert.match(page.text, /Forget the key\?/); assert.equal((await page.api.seen()).share.set, true); await page.press('Forget it'); assert.equal((await page.api.seen()).share.set, false); assert.match(page.big, /^Send the prices you see/);
+  assert.deepEqual(sent.map(([what]) => what), ['user']); assert.match(page.big, /^UEX wants a second code/); assert.match(page.text, /My Apps/); assert.match(page.text, /nor is your secret key/); assert.equal(page.main, 'Save the token'); assert.match(page.text, /Share prices with UEX one code is missing/); assert.doesNotMatch(page.text, /You can send prices/);
+  const second = page.root.querySelector('input'); assert.equal(second.type ?? second.getAttribute('type'), 'password'); second.value = TOKEN; await page.press('Save the token'); assert.match(page.big, /^UEX hasn't accepted you as a reporter yet/); assert.equal(page.main, 'Check my codes');
+  answer = { ok: true, data: { username: 'somebody', is_datarunner: 1 } }; await page.press('Check my codes'); assert.match(page.big, /^You can send prices/); assert.equal(page.main, 'Prices you saw');
+  const all = `${page.ear} ${JSON.stringify(page.data)} ${page.root.querySelectorAll('*').map((x) => `${x.value ?? ''} ${JSON.stringify([...(x.attributes ?? [])])} ${JSON.stringify(x.dataset ?? {})}`).join(' ')}`; assert.ok(!all.includes(KEY) && !all.includes(TOKEN));
+  await page.press('Forget my codes'); assert.match(page.text, /Forget your codes\?/); assert.equal((await page.api.seen()).share.set, true); await page.press('Forget my codes'); assert.deepEqual([(await page.api.seen()).share.set, (await page.api.seen()).share.app], [false, false]); assert.match(page.big, /^Send the prices you see/);
+});
+test('with the key alone the page asks for the second code instead of letting a press fail', { skip }, async () => {
+  const page = await open(SEEN, { key: true, app: false }); await page.type('Which shop was it?', 'HUR-L2'); await page.press('Admin - HUR-L2');
+  assert.equal(page.main, 'Add the second code for UEX'); assert.match(page.text, /UEX takes no prices without it/); await page.press('Add the second code for UEX'); assert.equal(page.went.tab, 'share'); assert.match(page.big, /^UEX wants a second code/); assert.equal(sent.length, 0);
+});
+test('a token UEX does not know is found out as soon as it is saved, and the field for another one stands right there', { skip }, async () => {
+  const page = await open(SHARE, { key: true, app: false, facts: [] }); const put = async (text, said) => { answer = said; page.root.querySelector('input').value = text; await page.press('Save the token'); };
+  await put('not-this-one', { ok: false, code: 'access_denied', reached: false }); assert.match(page.big, /^UEX doesn't know this access token/); assert.equal(page.main, 'Save the token'); assert.match(page.text, /My Apps/); assert.doesNotMatch(page.text, /You can send prices|Check my codes/);
+  await put(TOKEN, { ok: true, data: { username: 'somebody', is_datarunner: 1 } }); assert.match(page.big, /^You can send prices/); assert.match(page.text, /UEX knows both codes/); answer = null;
+});
+test('the switch: off at first, and once it is on a named shop says that its prices go in a moment, with a way to stop them', { skip }, async () => {
+  const set = await open(SHARE, { key: true, facts: [] }); assert.match(set.text, /Send prices once I named the shop/); assert.equal((await set.api.seen()).auto.on, false); await set.press('Send prices once I named the shop'); assert.equal((await set.api.seen()).auto.on, true); assert.match(set.text, /20 seconds later/);
+  const page = await open(SEEN, { key: true, picture: true, settings: { autoSend: true }, facts: [['commodity|party favors', 'Party Favors', 5000, 100, 3]].map(([id, name, price, scu, status]) => ({ id, name, side: 'sell', price, scu, status, about: false, sizes: null })) });
+  await page.type('Which shop was it?', 'HUR-L2'); await page.press('Admin - HUR-L2'); const goes = () => page.data.visits[0].goes; assert.equal(goes(), 1, JSON.stringify(page.data.visits[0].rows)); assert.match(page.text, /1 price goes to UEX in a moment\./); assert.equal(sent.length, 0);
+  await page.press('Fix Party Favors'); assert.equal(goes(), null, 'not while they look at it'); await page.press('Done'); assert.equal(goes(), 1);
+  await page.press('Stop'); assert.equal(goes(), null); assert.match(page.text, /1 ticked price waits for your press/); assert.doesNotMatch(page.text, /in a moment/);
+  await page.press('Send to UEX'); assert.equal(sent.length, 1); assert.deepEqual([sent[0][2].id_terminal, sent[0][2].screenshot], [45, JPG]);
+});
+test('one press names the shop: those on the screen and those named lately stand as buttons, and a shop the screen gave away says so', { skip }, async () => {
+  const page = await open(SEEN, { key: true }); const [v] = page.data.visits; const row = { ...page.api.removeSeen(v.id) };
+  page.api.restoreSeen({ ...row, id: 7, shop: 45, filled: false, reads: [] }); page.api.restoreSeen({ ...row, id: 8, shop: null, filled: null, reads: [] }); page.view.again(); await page.settled?.();
+  assert.match(page.text, /Which shop was it\?/); await page.press('Admin - HUR-L2'); const named = (id) => page.data.visits.find((x) => x.id === id); assert.deepEqual([named(8).shop.id, named(8).filled], [45, false]); assert.doesNotMatch(page.text, /off the screen/);
+  page.api.restoreSeen({ ...row, id: 9, shop: 45, filled: true, reads: [45] }); page.view.again(); await page.settled?.(); assert.match(page.text, /The helper read the shop off the screen/);
 });
 // --- Gear ---
 const armed = (page) => page.api.search('Omnisky III Cannon').then?.((r) => r[0]) ?? page.api.search('Omnisky III Cannon')[0];
 /** The page after the player looked at the screen of a shop for gear. `cost` makes the price from the one others report. */
 async function gearPage({ key = false, cost = (n) => n, ...o } = {}) {
-  let thing; const page = await begin(SEEN, { ...o, settings: { ...o.settings, budget: 200000 + ++turn }, async before(api) { sent.length = 0; if (key) await api.setShareKey(KEY); thing = await armed({ api }); const usual = up.service.shopUsual({ id: thing.id, side: 'buy' }); up.service.takeShop([{ id: thing.id, name: thing.name, side: 'buy', price: cost(usual), unsure: false }], { began: up.now() }); } });
+  let thing; const page = await begin(SEEN, { ...o, settings: { ...o.settings, budget: 200000 + ++turn }, async before(api) { sent.length = 0; if (key) { await api.setShareKey(KEY); await api.setShareToken(TOKEN); } thing = await armed({ api }); const usual = up.service.shopUsual({ id: thing.id, side: 'buy' }); up.service.takeShop([{ id: thing.id, name: thing.name, side: 'buy', price: cost(usual), unsure: false }], { began: up.now() }); } });
   page.follows = true; return { page, thing };
 }
 test('gear: the page asks for the shop, the price is the newest one there, and the picture and the press are those of a kiosk', { skip }, async () => {
@@ -125,5 +149,5 @@ test('gear: a price far from the others waits for a word of the player', { skip 
   for (const form of ['wide', 'tall', 'narrow']) { const { page: other } = await gearPage({ key: true, form, cost: (n) => n * 10 }); assert.ok(other.count <= 225, `${form}: ${other.count} words`); assert.doesNotMatch(other.text, /undefined|NaN|\[object|null/); }
 });
 test('both pages fit: few words, in every form of the window', { skip }, async () => {
-  for (const form of ['wide', 'tall', 'narrow']) for (const [address, o] of [[SEEN, { key: true, picture: true }], [SHARE, { facts: [] }], [SHARE, { key: true, facts: [] }]]) { const page = await open(address, { ...o, form }); assert.ok(page.count <= 225, `${address} ${form}: ${page.count} words`); assert.doesNotMatch(page.text, /undefined|NaN|\[object|null/); }
+  for (const form of ['wide', 'tall', 'narrow']) for (const [address, o] of [[SEEN, { key: true, picture: true }], [SHARE, { facts: [] }], [SHARE, { key: true, facts: [] }], [SHARE, { key: true, app: false, facts: [] }], [SHARE, { key: true, facts: [], settings: { autoSend: true } }], [SEEN, { key: true, app: false }], [SEEN, { key: true, picture: true, settings: { autoSend: true } }]]) { const page = await open(address, { ...o, form }); assert.ok(page.count <= 225, `${address} ${form}: ${page.count} words`); assert.doesNotMatch(page.text, /undefined|NaN|\[object|null/); }
 });

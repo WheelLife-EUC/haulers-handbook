@@ -30,6 +30,6 @@ test('it has its own switch', { skip }, async () => {
 });
 test('a price for raw ore says why it does not go to UEX', { skip }, async () => {
   const row = (more) => ({ key: 'sell:x', id: 'commodity|gold ore', name: 'Gold (Ore)', side: 'sell', price: 2400, about: false, scu: null, status: null, level: null, updatedAt: NOW - HOUR + 0.5, on: true, sent: null, maybe: null, lack: 'raw', was: null, ...more });
-  const seen = { on: true, panel: true, ready: 0, share: { set: true, kept: true, who: null }, visits: [{ id: 1, updatedAt: NOW - HOUR + 0.5, shop: { id: 301, name: 'Refinery Ore Sales - ARC-L1', short: 'ARC-L1', place: 'ARC-L1', system: 'Stanton' }, own: null, reads: [], rows: [row()], ready: 0, picture: false }] };
+  const seen = { on: true, panel: true, ready: 0, share: { set: true, app: true, kept: true, who: null }, auto: { on: false, said: null }, visits: [{ id: 1, updatedAt: NOW - HOUR + 0.5, shop: { id: 301, name: 'Refinery Ore Sales - ARC-L1', short: 'ARC-L1', place: 'ARC-L1', system: 'Stanton' }, own: null, reads: [], rows: [row()], ready: 0, picture: false }] };
   const page = await open('sell?tab=seen', { answers: { seen: () => seen } }); assert.match(page.text, /2,400 aUEC/); assert.match(page.text, /shop buys it, UEX takes no prices for raw ore/); assert.doesNotMatch(page.text, /null|undefined|level not read/);
 });

@@ -1,6 +1,7 @@
 'use strict';
-// The one door to UEX through which something goes out: the key of the player, to ask who it belongs to, and the prices they press "Send to UEX" for.
-// The key stands in the header alone, never in an address, an error or a line of the console. Nothing here runs by itself.
+// The one door to UEX through which something goes out: the key of the player, to ask who it belongs to, and the prices they press "Send to UEX" for, or let go by themselves.
+// For prices UEX wants a second code, the access token of an app the player makes there: https://uexcorp.space/api/documentation/id/post_data_submit/
+// Both stand in the header alone, never in an address, an error or a line of the console. Nothing here runs by itself.
 const SITE = 'https://api.uexcorp.uk/2.0';
 const TIMEOUT_MS = 30000;
 const LONGEST = 1e6; // letters of an answer that are read
@@ -21,12 +22,12 @@ function createUex({ site = SITE, fetch: ask = (...args) => fetch(...args), time
    * → { ok, data } or { ok: false, code, reached }. `code` is the word of the site, or 'offline', 'timeout', 'odd', 'busy' and 'limit' for what it can't say itself.
    * `reached`: did the question go out, so that it may have been taken although no answer came?
    */
-  async function talk(path, key, body = null) {
+  async function talk(path, key, { token = null, body = null } = {}) {
     let res; let text;
     try {
       res = await ask(`${site}${path}`, {
         method: body ? 'POST' : 'GET', redirect: 'error', credentials: 'omit', signal: AbortSignal.timeout(timeout),
-        headers: { 'User-Agent': 'StarCitizenHelper/1.0', Accept: 'application/json', 'secret-key': key, ...(body && { 'Content-Type': 'application/json' }) }, ...(body && { body: JSON.stringify(body) }),
+        headers: { 'User-Agent': 'StarCitizenHelper/1.0', Accept: 'application/json', 'secret-key': key, ...(token && { Authorization: `Bearer ${token}` }), ...(body && { 'Content-Type': 'application/json' }) }, ...(body && { body: JSON.stringify(body) }),
       });
       text = (await res.text()).slice(0, LONGEST);
     } catch (err) {
@@ -40,8 +41,8 @@ function createUex({ site = SITE, fetch: ask = (...args) => fetch(...args), time
     return { ok: false, code, reached: res.ok || res.status >= 500 };
   }
   return {
-    user: (key) => talk('/user/', key),
-    submit: (key, body) => talk('/data_submit', key, body),
+    user: (key, token = null) => talk('/user/', key, { token }), // UEX looks at the token first, so one question checks both
+    submit: (key, token, body) => talk('/data_submit', key, { token, body }),
   };
 }
 

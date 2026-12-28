@@ -10,6 +10,7 @@ const { createService } = require('../src/service');
 
 const MIN = 60000;
 const KEY = 'made-up-kettle-of-soup'; // no real one
+const TOKEN = 'made-up-lamp-of-tin'; // nor is this
 const LOCK = { ready: async () => true, seal: async (text) => Buffer.from([...text].reverse().join('')), open: async (sealed) => ({ text: [...sealed.toString()].reverse().join(''), stale: false }) };
 const JPG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(400, 7)]).toString('base64');
 const RIFLE = 'item|plain rifle';
@@ -21,7 +22,7 @@ const THINGS = () => [
 function start(more = {}) {
   const clock = { at: NOW };
   const sent = [];
-  const share = { user: async () => ({ ok: true, data: {} }), submit: async (key, body) => { sent.push(body); return { ok: true, data: { ids_reports: body.prices.map((_, i) => String(i + 1)) } }; } };
+  const share = { user: async () => ({ ok: true, data: {} }), submit: async (key, token, body) => { sent.push(body); return { ok: true, data: { ids_reports: body.prices.map((_, i) => String(i + 1)) } }; } };
   const m = market({ prices: [price('Gold', 'hur', { sell: 1300, room: 900, days: 4 })], things: THINGS(), now: () => clock.at, lock: LOCK, net: { share }, ...more });
   return { ...m, clock, sent, seen: () => m.api.seen() };
 }
@@ -89,7 +90,7 @@ test('cargo and gear stay apart, also when both are looked at in one go', () => 
 });
 test('to UEX goes the number UEX has, what the player pays, the shop they picked, and nothing without the press', async () => {
   const m = start({ more: { uexVersion: { live: '5.0.0', ptu: null } } }); typed(m);
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(RIFLE, 900), fact(HELM, 310)]);
   const [v] = m.seen().visits;
   assert.deepEqual([v.own.id, (await m.api.sendSeen()).sent, m.sent.length], [idOf.hur, 0, 0], 'the shop the helper guessed is no reason to send');
@@ -101,7 +102,7 @@ test('to UEX goes the number UEX has, what the player pays, the shop they picked
 });
 test('a doubtful price goes only after the player confirmed it, and one UEX has no number for never does', async () => {
   const m = start({ more: { cstoneIndex: [{ id: 'cccccccc-0000-4000-8000-000000000001', name: 'Rare Knife', Sold: 1 }] } });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const knife = m.s.api.search('Rare Knife').find((r) => r.name === 'Rare Knife').id;
   look(m, [fact(RIFLE, 10500), fact(knife, 650)]);
   const [v] = m.seen().visits;
@@ -116,7 +117,7 @@ test('the picture of the shop goes along just as that of a kiosk, for a day at m
   look(m, [fact(RIFLE, 900)]);
   const { id } = m.seen().visits[0];
   assert.deepEqual([m.s.wantsPicture(), m.s.kioskPicture(id, JPG)], [false, false], 'none without a key');
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   assert.equal(m.s.kioskPicture(id, JPG), true);
   assert.deepEqual([m.seen().visits[0].picture, m.api.seenPicture(id).jpg], [true, JPG]);
   m.api.setSeenShop(id, idOf.arc);
@@ -145,7 +146,7 @@ test('two shops for gear, one after the other, never end up in one report', () =
 test('what UEX says about gear is told in plain words', async () => {
   let code = '';
   const m = start({ net: { share: { user: async () => ({ ok: true, data: {} }), submit: async () => ({ ok: false, code, reached: false }) } } });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(RIFLE, 900)]);
   m.api.setSeenShop(m.seen().visits[0].id, idOf.arc);
   for (code of ['no_items_found', 'invalid_id_item', 'missing_id_category', 'id_item_or_name_not_provided', 'has_both_price_buy_and_price_sell', 'invalid_game_version', 'max_rows_exceeded', 'image_upload_error', 'not_allowed_player_terminal']) {

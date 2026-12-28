@@ -76,7 +76,7 @@ test("the first page says so when a key doesn't work", { skip }, async () => {
   const one = await open('settings', { answers: panel({ keys: { step: false } }) }); assert.match(one.big, /^Ctrl \+ Alt \+ N doesn't work Another program already uses these keys/); await one.press('Pick another key'); assert.deepEqual(one.went, { screen: 'settings', tab: 'keys' });
   assert.ok(one.rows('settings').some((r) => r === "Keys of the helper Ctrl + Alt + N doesn't work"));
   const two = await open('settings', { answers: panel({ keys: { step: false, page: false } }) }); assert.ok(two.rows('settings').includes("Keys of the helper two don't work"));
-  const fine = await open('settings'); assert.ok(fine.rows('settings').includes('Keys of the helper all seven work'));
+  const fine = await open('settings'); assert.ok(fine.rows('settings').includes('Keys of the helper all eight work'));
 });
 
 // --- Hover panel ---
@@ -322,7 +322,7 @@ test('every part of Settings is found by its name and by what a player calls it'
   const data = await open('settings?tab=data'); assert.equal(data.find('fuel')[0].name, 'Fuel prices'); assert.equal(data.find('zzz').none, 'No kind of data is called that.');
 });
 test('the names say what each part stands at, and lead there', { skip }, async () => {
-  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all seven work', 'This window letters 100%', 'What updates by itself lists and what the game tells', 'Where the data comes from game data from 5.0', 'Share prices with UEX not set up', 'What is saved 25 MB in one folder']);
+  const page = await open('settings', { game: 'playing' }); assert.deepEqual(page.rows('settings'), ['Hover panel Ctrl + Alt + K shows it', 'Connect to the game connected', 'Step over the game bottom left, switched off', 'Keys of the helper all eight work', 'This window letters 100%', 'What updates by itself lists and what the game tells', 'Where the data comes from game data from 5.0', 'Share prices with UEX not set up', 'What is saved 25 MB in one folder']);
   for (const [words, tab] of [['Hover panel', 'panel'], ['Connect to the game', 'game'], ['Step over the game', 'step'], ['Keys of the helper', 'keys'], ['This window', 'window'], ['What updates by itself', 'auto'], ['Where the data comes from', 'data'], ['Share prices with UEX', 'share'], ['What is saved', 'saved']]) {
     page.root.querySelectorAll('[data-key="settings"] .row').find((r) => r.textContent.startsWith(words)).querySelector('.go').click(); await page.settled(); assert.deepEqual(page.went, { screen: 'settings', tab }, words); assert.ok(page.big, words); await page.back(); assert.deepEqual(page.went, { screen: 'settings' });
   }

@@ -13,6 +13,7 @@ const { createService } = require('../src/service');
 const MIN = 60000;
 const HOUR = 60 * MIN;
 const KEY = 'made-up-kettle-of-soup'; // no real one
+const TOKEN = 'made-up-lamp-of-tin'; // nor is this
 const GOLD = 'commodity|gold';
 const TIN = 'commodity|tin';
 const JPG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(400, 7)]).toString('base64');
@@ -57,7 +58,7 @@ async function site(t, says) {
   const server = http.createServer((req, res) => {
     let text = '';
     req.on('data', (d) => { text += d; }).on('end', () => {
-      got.push({ method: req.method, url: req.url, key: req.headers['secret-key'], body: text ? JSON.parse(text) : null });
+      got.push({ method: req.method, url: req.url, key: req.headers['secret-key'], token: req.headers.authorization, body: text ? JSON.parse(text) : null });
       const [status, body, more] = says(got.at(-1), got.length);
       if (status === 0) { res.socket.destroy(); return; }
       res.writeHead(status, { 'content-type': 'application/json', ...more }).end(typeof body === 'string' ? body : JSON.stringify(body));
@@ -151,7 +152,7 @@ test('of two shops in one place the goods or the name on the screen decide, else
     await m.line.at('Stanton', 'Hurston', 'HUR-L1 Green Glade Station');
     return m;
   };
-  const own = (m) => m.seen().visits[0].own?.id ?? null;
+  const own = (m) => { const [v] = m.seen().visits; return (v.own ?? v.shop)?.id ?? null; };
   let m = await both('Silk'); look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]); assert.equal(own(m), idOf.hur, 'the other one never had gold');
   m = await both('Gold', 'Silk'); look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]); assert.equal(own(m), null);
   m = await both('Gold', 'Silk'); look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)], { lines: ['Locker Room - HUR-L1'] }); assert.equal(own(m), 299);
@@ -174,7 +175,7 @@ test('nothing goes out without a key, a shop the player picked and the press', a
   await m.line.at('Stanton', 'Hurston', 'HUR-L1 Green Glade Station');
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   assert.equal((await m.api.sendSeen()).to, 'key');
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   m.s.api.seen(); m.s.card(GOLD);
   assert.deepEqual([(await m.api.sendSeen()).sent, m.seen().ready, got.length], [0, 0, 0], 'the game knows the place, and that is no reason to send it');
   m.api.setSeenShop(m.seen().visits[0].id, idOf.arc);
@@ -184,7 +185,7 @@ test('nothing goes out without a key, a shop the player picked and the press', a
 test('a report has the shop the player picked and never the place from the game', async (t) => {
   const { got, share } = await site(t, taken);
   const m = start({ net: share, more: { uexVersion: { live: '5.0.0', ptu: null } } });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   await m.line.at('Stanton', 'Hurston', 'HUR-L1 Green Glade Station');
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4), fact(TIN, 'TIN', 'sell', 311, 7, 2)]);
   const [v] = m.seen().visits;
@@ -193,13 +194,14 @@ test('a report has the shop the player picked and never the place from the game'
   const said = await m.api.sendSeen();
   assert.deepEqual([said.ok, said.sent, said.shops, said.words], [true, 2, ['ARC-L1'], null]);
   assert.equal(got.length, 1);
-  const [{ method, url, key, body }] = got;
+  const [{ method, url, key, token, body }] = got;
+  assert.equal(token, `Bearer ${TOKEN}`, 'UEX wants both codes');
   assert.ok(method === 'POST' && url === '/2.0/data_submit' && key === KEY, 'the key stands in the header');
   assert.deepEqual(body, {
     id_terminal: idOf.arc, type: 'commodity', is_production: 1, date_added: Math.floor(m.clock.at / 1000), game_version: '5.0.0',
     prices: [{ id_commodity: numberOf('Gold'), price_sell: 2600, scu_sell: 400, status_sell: 4 }, { id_commodity: numberOf('Tin'), price_sell: 311, scu_sell: 7, status_sell: 2 }],
   });
-  const text = JSON.stringify(got.map(({ key: _, ...rest }) => rest));
+  const text = JSON.stringify(got.map(({ key: _, token: __, ...rest }) => rest));
   assert.ok(!text.includes(String(idOf.hur)) && !/HUR-L1|Hurston|Green Glade|Record_/.test(text) && !text.includes(KEY));
   assert.deepEqual(m.seen().visits[0].rows.map((r) => [r.name, !!r.sent]), [['Gold', true], ['Tin', true]]);
   assert.deepEqual([(await m.api.sendSeen()).sent, got.length], [0, 1], 'the same one not twice');
@@ -207,7 +209,7 @@ test('a report has the shop the player picked and never the place from the game'
 test('only ticked rows go that are whole, and a row that was put right can go again', async (t) => {
   const { got, share } = await site(t, taken);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, null), { ...fact(TIN, 'TIN', 'sell', 311, 7, 2), about: true }, fact('commodity|gold', 'GOLD', 'buy', 990, 3, 2)].slice(0, 2));
   const [{ id }] = m.seen().visits;
   m.api.setSeenShop(id, idOf.hur);
@@ -230,11 +232,11 @@ test('each answer of the site is told in plain words, and what to do', async (t)
   let answer = [400, { status: 'x' }];
   const { got, share } = await site(t, () => answer);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   m.api.setSeenShop(m.seen().visits[0].id, idOf.hur);
   for (const [code, words, to] of [
-    ['missing_secret_key', /didn't get your key/, 'key'], ['invalid_secret_key', /doesn't know this key/, 'key'], ['no_api_found', /didn't let the helper in/, 'key'], ['user_not_found', /no account/, 'key'], ['user_not_allowed', /doesn't take prices from you/, 'page'],
+    ['missing_secret_key', /didn't get your key/, 'key'], ['invalid_secret_key', /doesn't know this key/, 'key'], ['no_api_found', /doesn't know this access token/, 'key'], ['access_denied', /doesn't know this access token/, 'key'], ['user_not_found', /no account/, 'key'], ['user_not_allowed', /doesn't take prices from you/, 'page'],
     ['user_disabled', /switched off/, 'page'], ['screenshot_required', /wants a picture/, null], ['screenshot_length_exceeds_limit', /too large/, null], ['too_many_reports', /too many reports/, null],
     ['ptu_reports_not_allowed', /test version/, null], ['terminal_not_found', /doesn't know this shop/, null], ['no_commodities_found', /doesn't know these goods/, null], ['invalid_status_sell', /how full a shelf/, null], ['service_unavailable', /taking no prices/, null], ['something_nobody_knows', /turned this down/, null],
   ]) {
@@ -252,7 +254,7 @@ test('each answer of the site is told in plain words, and what to do', async (t)
 test('when UEX had some of them already, part of the report may have arrived, so the next press does not send it again', async (t) => {
   const { got, share } = await site(t, () => [400, { status: 'duplicated_report' }]);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   const [{ id }] = m.seen().visits;
   m.api.setSeenShop(id, idOf.hur);
@@ -268,7 +270,7 @@ test('when UEX had some of them already, part of the report may have arrived, so
 test('when nobody knows whether it arrived, the prices are not sent again by the next press', async (t) => {
   const { got, share } = await site(t, () => [0]);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   const [{ id }] = m.seen().visits;
   m.api.setSeenShop(id, idOf.hur);
@@ -284,7 +286,7 @@ test('when nobody knows whether it arrived, the prices are not sent again by the
 test('two presses at once are one, and rows without a number of their own were not taken', async (t) => {
   const { got, share } = await site(t, () => [200, { status: 'ok', data: { ids_reports: ['77', null] } }]);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4), fact(TIN, 'TIN', 'sell', 311, 7, 2)]);
   m.api.setSeenShop(m.seen().visits[0].id, idOf.hur);
   const [a, b] = await Promise.all([m.api.sendSeen(), m.api.sendSeen()]);
@@ -294,6 +296,19 @@ test('two presses at once are one, and rows without a number of their own were n
   assert.deepEqual(m.seen().visits[0].rows.map((r) => !!r.sent), [true, false]);
 });
 
+test('without the second code nothing goes out, and the helper says what is missing', async (t) => {
+  const { got, share } = await site(t, taken);
+  const m = start({ net: share });
+  await m.api.setShareKey(KEY);
+  look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
+  m.api.setSeenShop(m.seen().visits[0].id, idOf.hur);
+  const said = await m.api.sendSeen();
+  assert.deepEqual([said.sent, said.to, got.length, m.seen().share.app, m.seen().ready], [0, 'key', 0, false, 1]);
+  assert.match(said.words, /second code/);
+  await m.api.setShareToken(TOKEN);
+  assert.equal((await m.api.sendSeen()).sent, 1);
+});
+
 // --- The key ---
 test('the key is sealed, never shown and never said, and "Forget it" takes everything along', async (t) => {
   const said = [];
@@ -301,7 +316,12 @@ test('the key is sealed, never shown and never said, and "Forget it" takes every
   const { got, share } = await site(t, ({ url }) => (url === '/2.0/user/' ? [200, { status: 'ok', data: [{ username: 'somebody', is_datarunner: 1, is_datarunner_banned: 0, email: 'x@example.org' }] }] : [500, 'broken']));
   const m = start({ net: share });
   await assert.rejects(m.api.setShareKey('  '), /can't be the key/);
-  const set = await m.api.setShareKey(` ${KEY}\n`);
+  await m.api.setShareKey(` ${KEY}\n`);
+  await assert.rejects(m.api.setShareToken(' '), /can't be the access token/);
+  await assert.rejects(m.api.setShareToken(KEY), /This is your secret key/);
+  await m.api.setShareToken('x'.repeat(900)); // some tokens are long
+  await assert.rejects(m.api.setShareToken('x'.repeat(5000)), /can't be the access token/);
+  const set = await m.api.setShareToken(` Bearer ${TOKEN}\n`);
   const all = (x) => JSON.stringify(x);
   const checked = await m.api.checkShare();
   assert.deepEqual([set.set, checked.who.state, checked.who.name], [true, 'yes', 'somebody']);
@@ -310,23 +330,25 @@ test('the key is sealed, never shown and never said, and "Forget it" takes every
   m.api.setSeenShop(m.seen().visits[0].id, idOf.hur);
   assert.ok(m.s.kioskPicture(m.seen().visits[0].id, JPG));
   const outs = [set, checked, await m.api.sendSeen(), m.seen(), m.api.saved(), m.api.boot(), said];
-  assert.ok(!outs.some((x) => all(x).includes(KEY) || all(x).includes('example.org')));
+  assert.ok(!outs.some((x) => [KEY, TOKEN, 'example.org'].some((word) => all(x).includes(word))));
   const files = fs.readdirSync(m.dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => fs.readFileSync(path.join(f.parentPath, f.name), 'latin1'));
-  assert.ok(!files.some((x) => x.includes(KEY)));
+  assert.ok(!files.some((x) => x.includes(KEY) || x.includes(TOKEN)));
   await m.api.forgetShare();
-  assert.deepEqual([m.seen().share, m.api.seenPicture(m.seen().visits[0].id), fs.readdirSync(m.dir).filter((f) => /uex|kiosk/.test(f))], [{ set: false, kept: true, who: null }, null, []]);
+  assert.deepEqual([m.seen().share, m.api.seenPicture(m.seen().visits[0].id), fs.readdirSync(m.dir).filter((f) => /uex|kiosk/.test(f))], [{ set: false, app: false, kept: true, who: null }, null, []]);
   assert.equal(m.seen().visits.length, 1, 'the prices stay');
 });
-test('"Check my key" says in plain words what is missing', async (t) => {
+test('"Check my codes" says in plain words what is missing', async (t) => {
   let answer;
   const { share } = await site(t, () => answer);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const check = async (status, body) => { answer = [status, body]; const { who } = await m.api.checkShare(); return [who.state, who.words]; };
   assert.deepEqual(await check(200, { status: 'ok', data: { is_datarunner: 0 } }), ['wait', "UEX hasn't accepted you as a reporter yet"]);
   assert.deepEqual(await check(200, { status: 'ok', data: { is_datarunner: 1, is_datarunner_banned: 1 } }), ['no', 'UEX has stopped taking prices from you']);
   assert.deepEqual(await check(200, { status: 'ok', data: {} }), ['odd', 'UEX knows this key']);
   assert.deepEqual(await check(400, { status: 'invalid_secret_key' }), ['no', "UEX doesn't know this key."]);
+  assert.deepEqual(await check(403, { status: 'access_denied', message: 'Invalid bearer token.' }), ['token', "UEX doesn't know this access token."]);
+  await m.api.setShareToken(`${TOKEN}s`); assert.equal(m.seen().share.who, null, 'a new one is another question');
   assert.deepEqual(await check(200, '<html>'), ['away', 'UEX said something the helper does not understand']);
   assert.deepEqual(await check(0), ['away', 'UEX gave no answer']);
 });
@@ -334,8 +356,10 @@ test('the real door leads to UEX alone, over a safe line, and follows nobody els
   assert.equal(SITE, 'https://api.uexcorp.uk/2.0');
   const asked = [];
   const uex = createUex({ fetch: async (url, o) => { asked.push([url, o]); throw Object.assign(new TypeError(`no ${KEY}`), { cause: { code: 'ENOTFOUND' } }); } });
-  assert.deepEqual([await uex.user(KEY), await uex.submit(KEY, { a: 1 })], Array(2).fill({ ok: false, code: 'offline', reached: false }));
+  assert.deepEqual([await uex.user(KEY), await uex.submit(KEY, TOKEN, { a: 1 })], Array(2).fill({ ok: false, code: 'offline', reached: false }));
   assert.deepEqual(asked.map(([url, o]) => [url, o.method, o.redirect]), [['https://api.uexcorp.uk/2.0/user/', 'GET', 'error'], ['https://api.uexcorp.uk/2.0/data_submit', 'POST', 'error']]);
+  assert.deepEqual(asked.map(([, o]) => o.headers.Authorization), [undefined, `Bearer ${TOKEN}`]);
+  assert.ok(asked.every(([url, o]) => !url.includes(TOKEN) && !(o.body ?? '').includes(TOKEN)));
   assert.ok(asked.every(([url, o]) => !url.includes(KEY) && !(o.body ?? '').includes(KEY) && o.headers['secret-key'] === KEY));
 });
 
@@ -347,7 +371,7 @@ test('a picture is kept only while sharing is set up, the last one of each kiosk
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   const id = m.seen().visits[0].id;
   assert.deepEqual([m.s.wantsPicture(), m.s.kioskPicture(id, JPG), files()], [false, false, []]);
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   assert.equal(m.s.wantsPicture(), true);
   assert.deepEqual([m.s.kioskPicture(id, 'bm90IGEganBn'), m.s.kioskPicture(12345, JPG), files().length], [false, false, 0]);
   m.s.kioskPicture(id, JPG); m.clock.at += 5; m.s.kioskPicture(id, JPG);
@@ -381,7 +405,7 @@ test('several shops go with one press, each with its own picture and no other', 
   let answer = taken;
   const { got, share } = await site(t, (req, n) => answer(req, n));
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const [a, b, c, d] = tour(m, 4);
   assert.deepEqual(m.seen().visits.map((v) => [v.id, v.picture]), [d, c, b, a].map((id) => [id, true]));
   assert.deepEqual([a, b, c, d].map((id) => m.api.seenPicture(id).jpg), [0, 1, 2, 3].map(jpgOf));
@@ -398,7 +422,7 @@ test('several shops go with one press, each with its own picture and no other', 
 });
 test('the pictures of the 12 newest visits are kept, and each goes with its visit', async () => {
   const m = start();
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const ids = tour(m, 14);
   assert.deepEqual(onDisk(m), ids.slice(2));
   m.api.removeSeen(ids[5]);
@@ -412,7 +436,7 @@ test('the pictures of the 12 newest visits are kept, and each goes with its visi
 test('while the visit still has prices to send, its picture stays for them', async (t) => {
   const { share } = await site(t, () => [200, { status: 'ok', data: { ids_reports: ['77', null] } }]);
   const m = start({ net: share });
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const id = look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4), fact(TIN, 'TIN', 'sell', 311, 7, 2)]);
   m.s.kioskPicture(id, JPG);
   m.api.setSeenShop(id, idOf.hur);
@@ -421,7 +445,7 @@ test('while the visit still has prices to send, its picture stays for them', asy
 });
 test('pictures that belong to no visit are gone after the start', async () => {
   const m = start();
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   const [id] = tour(m, 1);
   const file = (name) => fs.writeFileSync(path.join(m.dir, name), 'x');
   file(`kiosk-999-${m.clock.at}.jpg`); file(`kiosk-${id}-${m.clock.at}.jpg.tmp`); file('kiosk-mine.jpg');
@@ -433,7 +457,7 @@ test('pictures that belong to no visit are gone after the start', async () => {
 // --- What is saved ---
 test('the prices, the key and the places of the game can each be deleted alone', async () => {
   const m = start();
-  await m.api.setShareKey(KEY);
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN);
   await m.line.at('Stanton', 'Hurston', 'HUR-L1 Green Glade Station');
   look(m, [fact(GOLD, 'GOLD', 'sell', 2600, 400, 4)]);
   const count = (kind) => m.api.saved().find((r) => r.kind === kind).count;

@@ -5,7 +5,7 @@
 export const AREAS = [
   { id: 'home', name: 'Home', sign: 'home', go: ['home', {}], tabs: [] },
   { id: 'activities', name: 'Activities', sign: 'star', tabs: [['Something for me now', ['activities', {}]], ['Top tier', ['activities', { tab: 'top' }]], ['Second tier', ['activities', { tab: 'second' }]], ['Third tier', ['activities', { tab: 'third' }]], ['Wikelo', ['progress', { tab: 'wikelo' }]]] },
-  { id: 'sell', name: 'Sell and trade', sign: 'trade', tabs: [['What is it worth', ['sell', { tab: 'worth' }]], ['Sell what I have', ['sell', { tab: 'have' }]], ['Trade runs', ['sell', { tab: 'routes' }]], ['Prices over time', ['sell', { tab: 'time' }]], ['Where I left things', ['sell', { tab: 'left' }]]] },
+  { id: 'sell', name: 'Sell and trade', sign: 'trade', tabs: [['What is it worth', ['sell', { tab: 'worth' }]], ['Sell what I have', ['sell', { tab: 'have' }]], ['Trade runs', ['sell', { tab: 'routes' }]], ['Prices you saw', ['sell', { tab: 'seen' }]], ['Prices over time', ['sell', { tab: 'time' }]], ['Where I left things', ['sell', { tab: 'left' }]]] },
   { id: 'jobs', name: 'Jobs', sign: 'job', tabs: [['Open to you', ['jobs', { tab: 'can' }]], ['One step away', ['jobs', { tab: 'near' }]], ['Not known yet', ['jobs', { tab: 'ask' }]], ['All', ['jobs', { tab: 'all' }]], ['Ways to earn', ['jobs', { tab: 'ways' }]]] },
   { id: 'mine', name: 'Mining and salvage', sign: 'ore', tabs: [['Start', ['mine', { tab: 'start' }]], ['Scanner', ['mine', { tab: 'scanner' }]], ['Ores', ['mine', { tab: 'ores' }]], ['Places', ['mine', { tab: 'places' }]], ['Refine', ['mine', { tab: 'refine' }]], ['Wrecks', ['mine', { tab: 'wrecks' }]], ['Claims', ['mine', { tab: 'claims' }]], ['Sell', ['mine', { tab: 'sell' }]], ['Gear', ['mine', { tab: 'gear' }]]] },
   { id: 'ships', name: 'Ships and gear', sign: 'ship', tabs: [['My ship', ['myship', {}]], ['Ships', ['ships', {}]], ['Gear', ['gear', {}]], ['Blueprints', ['blueprints', {}]]] },
@@ -46,7 +46,7 @@ export const VIEWS = [
   { page: 'sell-routes', screen: 'sell', tab: 'routes', area: 'sell', under: 'Trade runs' },
   { page: 'sell-runs', screen: 'sell', tab: 'runs', area: 'sell', under: 'Trade runs' },
   { page: 'sell-time', screen: 'sell', tab: 'time', area: 'sell', under: 'Prices over time' },
-  { page: 'sell-seen', screen: 'sell', tab: 'seen', area: 'sell', under: 'Trade runs', up: ['Trade runs', ['sell', { tab: 'routes' }]] },
+  { page: 'sell-seen', screen: 'sell', tab: 'seen', area: 'sell', under: 'Prices you saw' },
   { page: 'sell-log', screen: 'sell', tab: 'log', area: 'sell', under: 'Trade runs', up: ['Trade runs', ['sell', { tab: 'routes' }]] },
   { page: 'sell-left', screen: 'sell', tab: 'left', area: 'sell', under: 'Where I left things' },
 

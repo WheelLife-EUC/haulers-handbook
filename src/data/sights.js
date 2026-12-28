@@ -3,8 +3,8 @@
 //
 // Where a kiosk stood has two sources that never mix:
 //   where  { terminalId, by: 'game' | 'you' }  what the game told, or the place the player typed in a short time ago. For their own runs only. It stays on this PC, and no report is ever made from it
-//   shop   the terminal the player picked for these prices by hand. Only this goes into a report
-// `reads` are the shops whose name stood on the screen. They are offered to the player, never taken without them.
+//   shop   the terminal the player picked for these prices by hand, or, with `filled`, the one that the names and the goods on the screen left over. Only this goes into a report
+// `reads` are the shops whose name stood on the screen. Where they leave a doubt they are offered to the player. `filled` is false once the player has spoken: then nothing on the screen changes it any more.
 const { readFile, saveFile } = require('./store');
 const { highFirst, lowFirst, usualOf } = require('./catalog');
 
@@ -36,12 +36,15 @@ const numberOr = (x, other = null) => (Number.isInteger(x) ? x : other);
 /** What stands in the file, as far as it can be used. */
 function fit(got) {
   const visits = (Array.isArray(got?.visits) ? got.visits : []).filter((v) => v && Number.isFinite(v.id) && Number.isFinite(v.last) && Array.isArray(v.rows)).map((v) => ({
-    id: v.id, kind: kindOf(v), last: v.last, where: Number.isInteger(v.where?.terminalId) && ['game', 'you'].includes(v.where.by) ? { terminalId: v.where.terminalId, by: v.where.by } : null, shop: numberOr(v.shop),
+    id: v.id, kind: kindOf(v), last: v.last, where: Number.isInteger(v.where?.terminalId) && ['game', 'you'].includes(v.where.by) ? { terminalId: v.where.terminalId, by: v.where.by } : null, shop: numberOr(v.shop), filled: v.filled === true ? true : v.filled === false || numberOr(v.shop) !== null ? false : null,
     reads: (Array.isArray(v.reads) ? v.reads : []).filter(Number.isInteger),
     rows: v.rows.filter((r) => isRow(r, kindOf(v))).map((r) => ({ id: r.id, name: r.name, side: r.side, price: r.price, scu: r.scu, status: r.status, at: r.at, about: r.about === true, off: r.off === true, doubt: r.doubt === true, sent: Number.isFinite(r.sent) ? r.sent : null, maybe: Number.isFinite(r.maybe) ? r.maybe : null })),
   }));
   return { visits };
 }
+
+/** Of two looks at one shop: what both say, or everything where they agree on nothing. */
+const both = (was, now) => { const same = was.filter((x) => now.includes(x)); return same.length ? same : [...new Set([...was, ...now])]; };
 
 function createSights({ file, now = Date.now }) {
   let all = { visits: [] };
@@ -66,17 +69,21 @@ function createSights({ file, now = Date.now }) {
       const time = now();
       const known = (v) => !!where && v.where?.terminalId === where.terminalId && (v.shop === null || v.shop === where.terminalId);
       const same = all.visits.find((v) => v.kind === kind && (v.last >= began || (known(v) && time - v.last < TOGETHER.known) || (kind === 'cargo' && !where && !v.where && v.shop === null && time - v.last < TOGETHER.unknown))) ?? null;
-      const v = same ?? { id: all.visits.some((x) => x.id === time) ? time + 1 : time, kind, last: time, where: null, shop: null, reads: [], rows: [] };
+      const v = same ?? { id: all.visits.some((x) => x.id === time) ? time + 1 : time, kind, last: time, where: null, shop: null, filled: null, reads: [], rows: [] };
       const counts = (f) => v.rows.some((o) => keyOf(o) === keyOf(f) && !o.doubt); // a doubtful one doesn't take its place
       const rows = facts.filter((f) => !f.doubt || !counts(f)).map(({ id, name, side, price, scu = null, status = null, about = false, doubt = false }) => ({ id, name, side, price, scu, status, at: time, about, off: false, doubt, sent: null, maybe: null }));
       /** The very same as before, seen again: it was sent already. */
       const kept = (r) => { const was = v.rows.find((o) => keyOf(o) === keyOf(r)); return was && was.price === r.price && was.scu === r.scu && (was.status === r.status || r.status === null) ? { ...was, at: r.at } : r; };
-      const next = { ...v, last: time, where: v.where ?? where, reads: [...new Set([...v.reads, ...reads])], rows: [...v.rows.filter((o) => !rows.some((r) => keyOf(r) === keyOf(o))), ...rows.map(kept)] };
+      const next = { ...v, last: time, where: v.where ?? where, reads: both(v.reads, reads), rows: [...v.rows.filter((o) => !rows.some((r) => keyOf(r) === keyOf(o))), ...rows.map(kept)] };
       save(settled([next, ...all.visits.filter((x) => x !== same)], next));
       return next.id;
     },
-    /** The player says which shop it was, or takes that back with null. */
-    shop: (id, terminalId) => change(id, (v) => ({ ...v, shop: numberOr(terminalId) })) && (save(settled(all.visits, visit(id) ?? { shop: null })), true),
+    /** The player says which shop it was, or takes that back with null. With `filled` it is the screen that says it, or no longer does: that never goes over the word of the player, nor changes what was sent. */
+    shop(id, terminalId, { filled = false } = {}) {
+      const v = visit(id);
+      if (filled && (!v || v.filled === false || v.shop === terminalId || v.rows.some((r) => r.sent || r.maybe))) return false;
+      return change(id, (x) => ({ ...x, shop: numberOr(terminalId), filled: filled ? (terminalId === null ? null : true) : false })) && (save(settled(all.visits, visit(id) ?? { shop: null })), true);
+    },
     /** The player puts a row right, or ticks it off. One that was put right is another report than the one that was sent. */
     row: (id, key, patch) => change(id, (v) => ({
       ...v, rows: v.rows.map((r) => {
@@ -175,6 +182,19 @@ function shopAmong(there, facts, reads = []) {
   return one && !more ? one : null;
 }
 
+const missing = (v, s) => v.rows.filter((r) => !r.doubt && !s[r.side].has(r.id)).length;
+/**
+ * The shop that the screen alone gives away, or null. A name only one shop has is enough, if it trades at least half of what was seen. Where several shops have the name, it has to trade all of it, and
+ * each of the others has to lack two things: the reports have gaps, and one thing that is only missing there would name the wrong shop up to once in ten times.
+ */
+function provenBy(v, shops) {
+  const rows = v.rows.filter((r) => !r.doubt).length; const named = v.reads.map((id) => shops.get(id)).filter(Boolean);
+  if (!rows || !named.length) return null;
+  if (named.length === 1) return missing(v, named[0]) * 2 <= rows && missing(v, named[0]) < rows ? named[0].terminalId : null;
+  const one = named.find((s) => !missing(v, s));
+  return one && named.every((s) => s === one || missing(v, s) >= 2) ? one.terminalId : null;
+}
+
 // --- For UEX ---
 /** Why a row can't be sent, or null. */
 function lacks(row, now, kind = 'cargo') {
@@ -187,7 +207,7 @@ function lacks(row, now, kind = 'cargo') {
   return row.status === null ? 'level' : null;
 }
 /**
- * The report about one visit, made from the shop the player picked and from nothing else that says where they were. Null without that shop or without a row to send.
+ * The report about one visit, made from the shop the player picked or the screen gave away, and from nothing else that says where they were. Null without that shop or without a row to send.
  * `numberOf` gives the number UEX has for a thing.
  */
 function reportOf({ shop, rows, kind }, { numberOf, version, picture = null, now }) {
@@ -204,4 +224,4 @@ function reportOf({ shop, rows, kind }, { numberOf, version, picture = null, now
   };
 }
 
-module.exports = { createSights, shopsOf, countersOf, newestOf, lay, shopAmong, lacks, reportOf, keyOf, stamp, isSight, KEPT };
+module.exports = { createSights, shopsOf, countersOf, newestOf, lay, shopAmong, provenBy, missing, both, lacks, reportOf, keyOf, stamp, isSight, KEPT };

@@ -94,7 +94,7 @@ const PAGES = [
   ['set-keys', 'Settings', 'Keys of the helper', ['settings', { tab: 'keys' }], 'The keys that work while you are in the game.', 'shortcut|shortcuts|helper keys|change key|change keys|keys of the helper'],
   ['set-auto', 'Settings', 'What updates by itself', ['settings', { tab: 'auto' }], 'What fills in by itself, from where, and when it last did.', 'what updates by itself|automatic|automatic updates|auto update|auto updates|updates by itself|does it update|last updated'],
   ['set-data', 'Settings', 'Where the data comes from', ['settings', { tab: 'data' }], 'How old each list is, and "Get everything again now".', 'data|update|updates|refresh|reload|sources|source|old prices|version|get everything again|where the data comes from'],
-  ['set-share', 'Settings', 'Share prices with UEX', ['settings', { tab: 'share' }], 'Your key for the price site, and what goes out with it.', 'share prices|share prices with uex|uex key|secret key|datarunner|become a reporter'],
+  ['set-share', 'Settings', 'Share prices with UEX', ['settings', { tab: 'share' }], 'Your codes for the price site, and what goes out with them.', 'share prices|share prices with uex|uex key|secret key|access token|uex token|my apps|datarunner|become a reporter'],
   ['set-saved', 'Settings', 'What is saved', ['settings', { tab: 'saved' }], 'What the helper keeps, with a button to delete each part.', 'saved|saved data|what is saved|my data|delete|delete my data|delete everything|erase|folder|backup|uninstall|remove'],
   // What has no switch, or one that needs its page around it
   ['set-look', 'Settings', 'How the panel looks', ['settings', { tab: 'panel' }], 'A slim strip, a card with prices, or a card with a drawing.', 'panel look|look of the panel|slim strip|price card|card with a drawing'],
@@ -116,7 +116,7 @@ const SWITCHES = [
     ['hoverMissions', 'Recognize job names too', null, 'recognize jobs|panel for jobs'],
     ['readRanks', 'Read my ranks when I open Rep', 'By itself, as soon as the mouse rests on that page of the mobiGlas.', 'automatic ranks|ranks by itself|ranks by themselves|automatic rank reading'],
     ['readStore', 'Read my storage when I open the Freight Manager', 'By itself at a freight elevator, while the helper is connected to the game.', 'freight manager|freight elevator|read my storage|storage by itself|automatic storage'],
-    ['notePrices', 'Note prices I see at a cargo kiosk or in a shop', 'They count for you alone. Nothing is sent by itself.', 'note prices|read prices|kiosk|cargo kiosk|shop prices|gear prices'],
+    ['notePrices', 'Note prices I see at a cargo kiosk or in a shop', 'They count for you alone until you share them.', 'note prices|read prices|kiosk|cargo kiosk|shop prices|gear prices'],
     ['readRefinery', 'Start a timer when I look at a refinery order', 'By itself, as soon as the mouse rests on the terminal.', 'automatic refinery timer|refinery timer by itself|read the refinery terminal|refinery terminal'],
     ['hoverFollow', 'Also open it in this window', null, 'open in window|window follows the panel'],
     ['panelLetters', 'Letters of the hover panel', null, 'letters of the panel|panel letters|panel size'],
@@ -141,6 +141,9 @@ const SWITCHES = [
     ['letters', 'Letter size', 'Everything grows with it. The window gets larger if it has to.', 'letter|letters|letter size|text size|text small|text too small|letters too small|font|font size|bigger|bigger text|bigger letters|make the letters bigger|make the text bigger|zoom|scale|this window'],
     ['onTop', 'Keep this window on top of other windows', null, 'on top|always on top'],
     ['background', 'Your own picture behind the pages', 'It stays on this PC. The helper keeps a small, dark copy.', 'background|picture|own picture|wallpaper'],
+  ]],
+  ['set-send', 'Send prices to UEX by themselves', 'share', [
+    ['autoSend', 'Send prices once I named the shop', 'You have 20 seconds to stop it. Works while your two codes for UEX are saved.', 'auto send|send automatically|automatic reports|send by itself|send prices by themselves'],
   ]],
   ['set-legal', 'Legal only', null, [
     ['legalOnly', 'Legal only', 'Leaves out outlaw jobs, banned goods and buyers of stolen cargo.', 'legal only|illegal jobs|illegal goods|outlaw|outlaws|outlaw jobs|contraband|smuggling|smuggler|black market'],

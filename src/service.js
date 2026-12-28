@@ -259,7 +259,7 @@ function createService({ dir, now = Date.now, net = {}, lock = null, dial = crea
       row('notes', inside('', /^book\.json$/), { count: COUNT.book(), ...back('book'), stuck: why.book }),
       { kind: 'told', bytes: null, count: told.length, at: told.length && times.length ? Math.max(...times) : null, restorable: null, what: told },
       row('key', key, { count: key.length || context.vault.has ? 1 : 0 }),
-      row('seen', own.seen, { count: context.sights.count() }), row('share', own.key, { count: own.key.length || context.sights.hasKey() ? 1 : 0 }),
+      row('seen', own.seen, { count: context.sights.count() }), row('share', own.key, { count: own.key.length || context.sights.hasKey() ? 1 : 0, ...(context.sights.lacksCode() && { half: true }) }),
       row('settings', inside('', /^settings\.json$/), { count: COUNT.settings(), ...back('settings'), stuck: why.settings }),
       row('lists', lists, { count: SOURCES.filter((s) => lists.includes(path.join(dir, 'cache', `${s.name}.json`))).length, of: SOURCES.length }), row('pages', inside('details', OURS)), row('prices', inside('history', OURS)),
       ...(copies.length ? [row('damaged', copies, { at: Math.max(...copies.map((file) => Number(DAMAGED.exec(path.basename(file))[1]))) })] : []),

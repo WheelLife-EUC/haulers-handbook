@@ -19,15 +19,17 @@ What the helper shows over the game is left out of screenshots, streams and reco
 
 This is off until you set it up yourself. UEX is a site where players report prices, and it is not ours.
 
-- **What goes there:** the prices you ticked, the shop you picked, when you saw them, the version of the game, and your own key of UEX, so that UEX knows who reports. In your first 90 days UEX wants a picture too: the part of your screen with those prices. You see each picture before you send, and can leave it out.
-- **When:** only when you press **Send to UEX**. Nothing is sent by itself.
+- **What goes there:** the prices you ticked, the shop, when you saw them, the version of the game, and your own two codes of UEX (your secret key and the access token of your app there), so that UEX knows who reports. In your first 90 days UEX wants a picture too: the part of your screen with those prices. You can see each picture under **Prices you saw**, and leave it out, until it goes.
+- **When:** when you press **Send to UEX**. If you turn on **Send prices once I named the shop**, also by itself, 20 seconds after you named the shop, unless you press **Stop**. That switch is off until you turn it on. Prices far from what others reported, or without a picture, always wait for your press.
+- **Which shop:** you pick it. If the screen of the shop itself gives it away, the helper fills it in. Before such prices go by themselves, a word comes up over the game, and you have 20 seconds from there.
+- **When you save a code or check them:** the helper asks UEX whether it knows your codes and has accepted you as a reporter.
 - **What never goes there:** the place that the game tells, your money, your ship, or anything else the game says.
 - **Who sees it:** everybody can see your reports and pictures on UEX. To have one removed there, ask UEX.
-- **How long it stays here:** the key is locked with your Windows account until you remove it. While a key is saved, the helper keeps a picture of the 12 newest kiosks and shops at most, until its prices are sent, for a day at most.
+- **How long it stays here:** both codes are locked with your Windows account until you remove them. While a key is saved, the helper keeps a picture of the 12 newest kiosks and shops at most, until its prices are sent, for a day at most.
 
 ## What the internet sees
 
-The helper asks these sites for their lists and pages: UEX, CStone, the Star Citizen Wiki and its API, the RSI status page and GitHub. It asks GitHub also for new versions of itself. They see your internet address, as with every web page, and that a helper like this one asks. If you open the page of a ship, a job or another thing, the wiki may be asked about that one thing. If you open the old prices of a cargo, UEX is asked for the reports about it at the five best places and at a place you press. Nothing about you or your game goes along. The only exception is what you send to UEX yourself, as said above.
+The helper asks these sites for their lists and pages: UEX, CStone, the Star Citizen Wiki and its API, the RSI status page and GitHub. It asks GitHub also for new versions of itself. They see your internet address, as with every web page, and that a helper like this one asks. If you open the page of a ship, a job or another thing, the wiki may be asked about that one thing. If you open the old prices of a cargo, UEX is asked for the reports about it at the five best places and at a place you press. Nothing about you or your game goes along. The only exception is what goes to UEX once you set up sharing, as said above.
 
 ## Delete it
 
