@@ -102,11 +102,11 @@ function run() {
   /** While there is no data every name is unknown, and that has nothing to do with what the player points at. */
   const lacking = () => (api.sources().some((s) => s.loading && s.savedAt == null) ? 'The helper is still getting its data. Try again in a moment.' : api.boot().hasData ? null : 'The helper has no data yet. Its window says why.');
   const watch = createWatch({
-    service, panel: { show: (card, cursor, name) => panel.show(card, inView(cursor), name, inCorner()), hide: panel.hide },
-    again: inGame((ms, box) => hover.again(ms, box)), whole: inGame(() => hover.whole()), lacking, onSeen: () => tell('hover', hoverStatus()),
+    service, panel: { show: (card, cursor, name) => panel.show(card, inView(cursor), name, inCorner()), hide: panel.hide, keep: (cursor, name) => panel.keep(inView(cursor), name) },
+    again: inGame((ms, box) => hover.again(ms, box)), follow: inGame((ms, box) => hover.follow(ms, box)), whole: inGame(() => hover.whole()), lacking, onSeen: () => tell('hover', hoverStatus()),
   });
   const hover = createHover({
-    auto: settings.hover, onRead: (r) => { watch.read(r).catch(complain('panel')); if (playing) { rankReader.saw(r.lines); freightReader.saw(r.lines); kioskReader.saw(r.lines); shopReader.saw(r.lines); refineryReader.saw(r.lines); } }, onMoved: () => { watch.moved()?.catch(complain('panel')); }, onFront: atFront, onKey: (name) => press(name, 'reader'),
+    auto: settings.hover, onRead: (r) => { watch.read(r).catch(complain('panel')); if (playing) { rankReader.saw(r.lines); freightReader.saw(r.lines); kioskReader.saw(r.lines); shopReader.saw(r.lines); refineryReader.saw(r.lines); } }, onMoved: (near) => { watch.moved(near)?.catch(complain('panel')); }, onFront: atFront, onKey: (name) => press(name, 'reader'),
     onStatus: ({ state, message }) => { tell('hover', hoverStatus()); if (message || NO_READER[state]) watch.failed(NO_READER[state] ?? message, eye()).catch(complain('panel')); },
   });
   const keysOk = {};

@@ -209,3 +209,23 @@ test('pictures of the screen show it or not, as the player wants', async (t) => 
   panel.veil(); await panel.show(CARGO, MOUSE); const seen = () => win().told.filter(([n]) => n === 'picture').map(([, on]) => on);
   assert.deepEqual([seen(), opened.length], [[false], 1]); veiled = true; panel.veil(); assert.deepEqual(seen(), [false, true]);
 });
+test('a card that is up makes room for the mouse when that goes on over the thing, and is not drawn anew', async (t) => {
+  const { panel, win } = paper(t);
+  const name = { x: 700, y: 560, w: 180, h: 20 };
+  assert.equal(panel.keep(MOUSE, name), false, 'nothing is up');
+  await panel.show(CARGO, MOUSE, name);
+  const was = win().getBounds();
+  assert.equal(panel.keep({ x: 790, y: 575 }, name), false);
+  assert.deepEqual(win().getBounds(), was);
+  const under = { x: was.x + 30, y: was.y + 30 };
+  assert.equal(panel.keep(under, name), true);
+  const is = win().getBounds();
+  assert.ok(under.x < is.x || under.x > is.x + is.width || under.y < is.y || under.y > is.y + is.height, JSON.stringify(is));
+  assert.deepEqual([is.width, is.height, win().cards.length, win().shown], [was.width, was.height, 1, true]);
+  panel.hide(true);
+  assert.equal(panel.keep(under, name), false);
+  await panel.show(CARGO, MOUSE, name, { corner: 'top-right', display: 1 });
+  const corner = win().getBounds();
+  panel.keep({ x: corner.x + 5, y: corner.y + 5 }, name);
+  assert.deepEqual(win().getBounds(), corner, 'who wants it in a corner has it there');
+});

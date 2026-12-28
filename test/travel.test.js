@@ -4,9 +4,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { readMap, createMap, driveTime } = require('../src/data/travel');
-const { sellAll } = require('../src/data/stops');
+const stops = require('../src/data/stops');
 const { make, world } = require('./world.cjs');
 const { NOW } = require('./fixture.cjs');
+
+/** On the day of the made-up reports, whatever day it is: a report steps back once it is two weeks old. */
+const sellAll = (catalog, hold, more) => stops.sellAll(catalog, hold, { now: NOW, ...more });
 
 const near = (got, want, off) => assert.ok(Math.abs(got - want) <= off, `${got} is not within ${off} of ${want}`);
 

@@ -341,3 +341,19 @@ test("a reader that is started again hears of the helper's own windows too", asy
   const { h, made } = setup(); h.start(); h.setOwn([12, 34]); await wait(5); assert.ok(made[0].sent.includes('own 12 34'));
   made[0].emit('exit'); await wait(30); assert.ok(made[1].sent.includes('own 12 34')); h.stop();
 });
+
+test('word that only the mouse went on is told apart from a reading that counts no more, and a look there can be asked for', async () => {
+  const near = [];
+  const { h, made, reads } = setup({ onMoved: (n) => near.push(n) });
+  const say = () => made[0].say({ type: 'read', why: 'follow', ms: 1, cursor: { x: 1, y: 1 }, words: [] });
+  h.start();
+  await made[0].say({ type: 'moved', near: true }, { type: 'moved' });
+  assert.deepEqual(near, [true, false]);
+  h.follow(100); h.follow(1, true);
+  await say();
+  assert.deepEqual([made[0].sent, reads.map((r) => r.why)], [['follow 100', 'follow 1 box'], ['follow']]);
+  h.setAuto(false);
+  await say(); // it was on its way when the panel went off
+  assert.equal(reads.length, 1);
+  h.stop();
+});

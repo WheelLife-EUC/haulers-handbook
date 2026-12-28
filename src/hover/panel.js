@@ -1,6 +1,6 @@
 'use strict';
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
-const { placeCard } = require('./place');
+const { placeCard, mayStay } = require('./place');
 const { placeStrip } = require('../strip');
 const { load, lock } = require('../bridge');
 const STAYS = { page: 9000, timer: 12000 }; // what was read off a page takes longer to look through
@@ -21,6 +21,7 @@ function createPanel({ preload, quiet = false, onGone = () => {}, look = () => '
   let up = null; // id of the card that is up
   let told = false; // and whether it has named the key
   let aside = null; // says where a card in a corner stands, clear of the guide's step
+  let drawn = null; // and where one beside the mouse stands: its size, and the name it leaves in view
   let leaving = false; // while the helper ends, a page that no longer comes is no fault
   const waiting = new Map(); // turn -> what to do once its size is known
 
@@ -51,10 +52,24 @@ function createPanel({ preload, quiet = false, onGone = () => {}, look = () => '
 
   let held = 0; // until then only another card takes this one away, not the mouse moving on
   let alarm = 0; // until then a timer or what was read off a page has the panel for itself. Whoever plays rests the mouse on something all the time
-  function hide(now = false) { if (!now && Date.now() < held) return; held = 0; up = aside = null; turn++; win?.hide(); }
+  function hide(now = false) { if (!now && Date.now() < held) return; held = 0; up = aside = drawn = null; turn++; win?.hide(); }
+
+  const inDip = (name, { scaleFactor }) => name && { ...screen.screenToDipPoint({ x: name.x, y: name.y }), w: name.w / scaleFactor, h: name.h / scaleFactor, own: name.own };
 
   return {
     open, hide,
+    /** The mouse went on over the thing whose card is up. That stays where it is, unless it is in the way there. Says whether it had to go elsewhere. */
+    keep(cursor, name = null) {
+      if (!win || !drawn) return false;
+      const at = screen.screenToDipPoint(cursor);
+      const display = screen.getDisplayNearestPoint(at);
+      const [text, is] = [inDip(name, display), win.getBounds()];
+      if (screen.getDisplayMatching(is).id !== display.id || mayStay({ panel: is, at, name: text, before: drawn.name, aims: cursor.aims })) return false;
+      const { x, y } = placeCard({ at, size: drawn.size, area: display.bounds, name: text, aims: cursor.aims });
+      win.setBounds({ x: Math.round(x), y: Math.round(y), ...drawn.size });
+      drawn.name = text;
+      return true;
+    },
     /** The guide's step came into view or was drawn anew: a card in the same corner makes room. */
     clear() { if (win && aside) win.setBounds(aside()); },
     /**
@@ -84,11 +99,12 @@ function createPanel({ preload, quiet = false, onGone = () => {}, look = () => '
       if (mine !== turn || !win) return;
       if (!size.width) { hide(true); return false; } // without its stylesheet
       if (named && !told) { told = true; onNamed(); }
-      const text = name && screen.screenToDipPoint({ x: name.x, y: name.y });
+      const text = inDip(name, display);
       aside = corner && (() => ({ ...placeStrip(corner.corner, size, display.workArea, display.bounds, corner.step?.()), ...size }));
       const spot = corner ? aside()
-        : placeCard({ at, size, area: display.bounds, name: text && { ...text, w: name.w / display.scaleFactor, h: name.h / display.scaleFactor, own: name.own }, aims: cursor.aims, note: card.kind === 'note' });
+        : placeCard({ at, size, area: display.bounds, name: text, aims: cursor.aims, note: card.kind === 'note' });
       const place = { x: Math.round(spot.x), y: Math.round(spot.y), ...size };
+      drawn = corner ? null : { size, name: text };
       win.setBounds(place);
       const { width, height } = win.getBounds();
       if (width !== size.width || height !== size.height) win.setBounds(place); // on the way to a screen with another scale Windows stretches it

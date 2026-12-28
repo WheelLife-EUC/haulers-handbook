@@ -156,6 +156,8 @@ Where the helper knows how long something takes, there is a button for it: on th
 
 Rest the mouse on an item, cargo, a ship or a job for half a second. A small panel shows what it is worth and where to sell it, or what a ship costs and where to buy it. Cargo prices are for a whole SCU. For gems, plants and gifts the panel also says what a single piece should bring, going by its size in the game files. That is worked out, nobody has confirmed it.
 
+The panel stays for as long as the mouse is on the thing, also while it moves about there. It goes when the mouse leaves it.
+
 Or press **Ctrl + Alt + K** whenever you want the panel. It comes up at once and stays for 12 seconds, and the same key puts it away. If there is no name where you point, it lists up to seven things it knows on the whole screen, or says that it found nothing. You can pick another key under **Settings**, **Hover panel**.
 
 A panel that comes up by itself keeps to what counts most, so that you still see the game: the price, the place and how old the report is. Your key opens the rest, such as how much a shop takes, the usual price, or more about a job. The first panels name that key. After you have pressed it three times, or after 30 of them, they stop.

@@ -563,3 +563,98 @@ test('a list says how many it left out', async () => {
   await press();
   assert.equal(cards[1].more, 0);
 });
+
+/** The panel is up by itself, and the mouse goes about. `follows`: the looks at the mouse that were asked for. `on` and `off`: what such a look reads there. */
+function moving(options = {}) {
+  const follows = []; const kept = [];
+  const service = {
+    identify: (lines, spot) => { if (lines.some((x) => x.text === 'hole')) return null; const l = lines.find((x) => Math.abs(x.x + 5 - spot.x) < 50 && ['Gun', 'Ore'].includes(x.text)); return l ? { id: l.text, score: 1, box: l } : null; },
+    identifyBox: (lines) => { const l = lines.find((x) => x.text.startsWith('box ')); return l ? { id: l.text === 'box Gun' ? 'Gun' : null, title: l.text.slice(4), score: 1, box: l } : null; },
+    identifyAll: (lines) => lines.filter((l) => ['Gun', 'Ore'].includes(l.text)).map((l) => ({ id: l.text, score: 1, box: l })),
+    card: (id) => ({ id, kind: 'item', name: id, stats: [], more: false }), entryMore: async () => null,
+  };
+  const log = []; const looks = [];
+  const panel = { show: async (card) => { log.push(`show ${card.name}`); }, hide: () => { log.push('hide'); }, keep: (cursor) => { kept.push(cursor.x); } };
+  const watch = createWatch({ service, panel, again: (ms, box = false) => { looks.push(`${ms}${box ? ' box' : ''}`); }, follow: (ms, box = false) => { follows.push(`${ms}${box ? ' box' : ''}`); }, whole: () => false, now: () => 42, ...options });
+  const words = (...text) => text.map((t) => (typeof t === 'string' ? line(t) : { ...line(t[0]), x: t[1] }));
+  const look = (why, x, ...text) => watch.read({ why, ms: 1, cursor: { x, y: 5 }, lines: words(...text) });
+  const boxed = (why, ...text) => watch.read({ why, ms: 1, box: true, cursor: { x: 900, y: 5 }, lines: words(...text) });
+  return { watch, log, looks, follows, kept, look, boxed };
+}
+test('the panel stays as long as the mouse moves about on the thing, and is not drawn again', async () => {
+  const { watch, log, looks, follows, kept, look } = moving();
+  await look('rest', 5, 'Gun');
+  for (const x of [20, 35, 50, 30]) { watch.moved(true); await look('follow', x, 'Gun'); }
+  await look('rest', 30, 'Gun'); // then it rests somewhere on it
+  assert.deepEqual(log, ['show Gun']);
+  assert.equal(follows.length, 4);
+  assert.deepEqual(kept, [20, 35, 50, 30, 30], 'the panel hears where the mouse is, so that it can make room');
+  assert.equal(looks.at(-1), '1000', 'and it goes on checking');
+});
+test('off the thing the panel goes: at once where something else is, after a second look where nothing is, however much the mouse moves', async () => {
+  const one = moving();
+  await one.look('rest', 5, 'Gun');
+  one.watch.moved(true);
+  await one.look('follow', 200, 'Gun', ['Ore', 200]);
+  assert.deepEqual(one.log, ['show Gun', 'hide'], 'what the mouse only passes brings nothing up');
+  await one.look('rest', 200, 'Gun', ['Ore', 200]);
+  assert.deepEqual(one.log, ['show Gun', 'hide', 'show Ore']);
+  const none = moving();
+  await none.look('rest', 5, 'Gun');
+  none.watch.moved(true);
+  await none.look('follow', 300, 'Gun');
+  assert.deepEqual(none.log, ['show Gun'], 'one look can misread');
+  none.watch.moved(true);
+  await none.look('follow', 400, 'Gun');
+  assert.deepEqual(none.log, ['show Gun', 'hide']);
+  none.watch.moved(true);
+  assert.equal(none.follows.length, 3, 'with nothing up there is nothing to follow');
+});
+test('a single misread while the mouse moves is forgotten once the thing is read again', async () => {
+  const { watch, log, look, boxed } = moving();
+  await look('rest', 5, 'Gun');
+  for (const text of ['...', 'Gun', '...', 'Gun']) { watch.moved(true); await look('follow', 20, text); }
+  assert.deepEqual(log, ['show Gun']);
+  const both = async (why) => { await look(why, 20, '...'); await boxed('again'); }; // each look at rest is at the mouse and at that box
+  await both('rest');
+  assert.deepEqual(log, ['show Gun'], 'the look at rest may misread as well');
+  await both('again');
+  assert.deepEqual(log, ['show Gun', 'hide']);
+});
+test('a spot between two where the thing was read is still on it, as long as its name stands where it stood', async () => {
+  const { watch, log, look } = moving();
+  await look('rest', 5, 'Gun');
+  watch.moved(true);
+  await look('follow', 54, 'Gun');
+  for (let i = 0; i < 4; i++) { watch.moved(true); await look('follow', 30, 'Gun', 'hole'); }
+  await look('rest', 30, 'Gun', 'hole');
+  await look('again', 30, 'Gun', 'hole');
+  assert.deepEqual(log, ['show Gun']);
+  for (let i = 0; i < 2; i++) { watch.moved(true); await look('follow', 30, ['Gun', 80], 'hole'); } // the list was scrolled
+  assert.deepEqual(log, ['show Gun', 'hide']);
+});
+test('in the inventory it looks at the box of the item while the mouse moves, since its name is only there', async () => {
+  const { watch, log, follows, boxed } = moving();
+  await boxed('key', 'box Gun');
+  await watch.over(); // no longer because of the key
+  await boxed('rest', 'box Gun');
+  log.length = 0;
+  for (let i = 0; i < 3; i++) { watch.moved(true); await boxed('follow', 'box Gun'); }
+  assert.deepEqual([log, follows], [[], ['100 box', '100 box', '100 box']]);
+  watch.moved(true);
+  await boxed('follow');
+  await boxed('follow');
+  assert.deepEqual(log, ['hide']);
+});
+test('it goes at once when the game leaves the front or a page is closed, and a look from before brings nothing back', async () => {
+  const { watch, log, look } = moving();
+  await look('rest', 5, 'Gun');
+  watch.moved(true);
+  watch.moved();
+  await look('follow', 5, 'Gun');
+  assert.deepEqual(log, ['show Gun', 'hide']);
+  const away = moving({ follow: () => false }); // outside the game nobody can look
+  await away.look('rest', 5, 'Gun');
+  away.watch.moved(true);
+  assert.deepEqual(away.log, ['show Gun', 'hide']);
+});

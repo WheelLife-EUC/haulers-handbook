@@ -63,4 +63,10 @@ function placeCard({ at, size, area, name = null, aims = false, note = false }) 
   return placePanel(at, size, area, name);
 }
 
-module.exports = { placePanel, placeAside, placeCard };
+/** May a panel stay where it is (`panel`) while the mouse goes on over the thing? Not on the mouse, not on the name, and not if that stands elsewhere now: the same thing can be in a list twice. */
+function mayStay({ panel, at, name = null, before = null, aims = false }) {
+  const on = (box) => touches(panel, panel, box);
+  return !on({ ...at, w: 1, h: 1 }) && !on(name) && (aims || !name || !before || Math.abs(name.y - before.y) < Math.max(name.h, before.h) * 2);
+}
+
+module.exports = { placePanel, placeAside, placeCard, mayStay };

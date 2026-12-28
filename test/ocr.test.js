@@ -65,10 +65,10 @@ function standIn(picture = '$g.Clear([System.Drawing.Color]::Black)', more = [])
 }
 
 /** Plays with such a reader. `told` makes a word of each of its lines, or null of one that doesn't matter. */
-async function played(script, told, play) {
+async function played(script, told, play, delay = 150) {
   const dir = require('./temp.cjs')();
   fs.writeFileSync(path.join(dir, 'reader.ps1'), script);
-  const p = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(dir, 'reader.ps1'), '-AutoOff', '-Delay', '150'], { windowsHide: true });
+  const p = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(dir, 'reader.ps1'), '-AutoOff', '-Delay', String(delay)], { windowsHide: true });
   const news = [];
   readline.createInterface({ input: p.stdout }).on('line', (line) => { const word = told(JSON.parse(line)); if (word !== null) news.push(word); });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -89,7 +89,7 @@ async function played(script, told, play) {
     fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
   }
 }
-const spots = (m) => (m.type === 'front' ? null : m.type === 'read' ? `${m.why}${m.aims ? ', aiming' : ''} at ${m.cursor.x}` : m.message ?? m.type);
+const spots = (m) => (m.type === 'front' ? null : m.type === 'read' ? `${m.why}${m.aims ? ', aiming' : ''} at ${m.cursor.x}` : m.message ?? (m.near ? 'near' : m.type));
 
 test('a reading counts until the mouse moves on or another window comes to the front', { skip: process.platform !== 'win32' }, async () => {
   await played(standIn(), spots, async (say) => {
@@ -97,13 +97,13 @@ test('a reading counts until the mouse moves on or another window comes to the f
     await say('scan', 'key at 500');
     await say('again 50', 'again at 500');
     await say('mouse 508 500, again 50', 'again at 500'); // a hand is never quite still
-    await say('mouse 600 500', 'moved');
+    await say('mouse 600 500', 'near');
     await say('again 50'); // there is nothing to look at again
     await say('scan', 'key at 600');
     await say('front 2', 'moved');
     await say('auto on', 'rest at 600');
-    await say('mouse 700 500', 'moved', 'rest at 700');
-    await say('mouse 800 500', 'moved', 'rest at 800');
+    await say('mouse 700 500', 'near', 'rest at 700');
+    await say('mouse 800 500', 'near', 'rest at 800');
     await say('program Notepad, mouse 900 500', 'moved');
     await say('mouse 950 500'); // not in the game
     await say('program StarCitizen, auto off, mouse 990 500');
@@ -116,9 +116,9 @@ test('while the game hides the mouse, the middle of its window counts, where the
     await say('scan', 'key at 100'); // by now it is listening
     await say('pointer hidden', 'moved', 'rest, aiming at 500'); // they have closed their inventory, say
     await say('mouse 130 120, again 50', 'again, aiming at 500'); // nobody holds their head quite still
-    await say('mouse 900 700', 'moved', 'rest, aiming at 500'); // it wanders about where nobody sees it
+    await say('mouse 900 700', 'near', 'rest, aiming at 500'); // it wanders about where nobody sees it
     await say('scan', 'key, aiming at 500');
-    await say('window 1000 0 2000 800, mouse 990 700', 'moved', 'rest, aiming at 1500');
+    await say('window 1000 0 2000 800, mouse 990 700', 'near', 'rest, aiming at 1500');
     await say('window 0 0 1000 800, pointer shown', 'moved', 'rest at 990'); // a page of the game is open
     await say('pointer hidden', 'moved', 'rest, aiming at 500');
     await say('program Notepad', 'moved');
@@ -126,15 +126,37 @@ test('while the game hides the mouse, the middle of its window counts, where the
   });
 });
 
+test('while the mouse goes on it looks where that is by then, once for each wish, and says so when it has left the game', { skip: process.platform !== 'win32' }, async () => {
+  await played(standIn(), spots, async (say) => {
+    await say('mouse 500 500', 'ready');
+    await say('auto on', 'rest at 500');
+    await say('mouse 520 500', 'near');
+    await say('follow 10', 'follow at 520', 'rest at 520');
+    await say('follow 0 box', 'follow at 520');
+    await say('mouse 560 500', 'near');
+    await say('follow 900', 'rest at 560'); // the look at rest is the better one, and does for both
+    await say('mouse 562 500');
+    await say('mouse 600 500', 'near');
+    await say('follow 900, front 2', 'moved', 'rest at 600');
+    await say('pointer hidden', 'moved', 'rest, aiming at 500');
+    await say('mouse 900 500', 'near');
+    await say('follow 10', 'follow, aiming at 500', 'rest, aiming at 500');
+    await say('pointer shown, mouse 700 500', 'moved', 'rest at 700');
+    await say('mouse 720 500', 'near');
+    await say('follow 50, mouse 1400 500', 'moved'); // on another screen
+    await say('auto off, mouse 700 500, follow 10');
+  }, 600);
+});
+
 test('what another screen shows is none of its business, although the game is still in front', { skip: process.platform !== 'win32' }, async () => {
   await played(standIn(), spots, async (say) => {
     await say('mouse 500 500, auto on', 'ready');
     await say('scan', 'key at 500');
-    await say('mouse 700 500', 'moved', 'rest at 700');
+    await say('mouse 700 500', 'near', 'rest at 700');
     await say('mouse 1400 500', 'moved');
     await say('mouse 1500 300');
     await say('scan', 'key at 1500'); // unless the player asks for it
-    await say('mouse 700 300', 'moved', 'rest at 700');
+    await say('mouse 700 300', 'near', 'rest at 700');
   });
 });
 

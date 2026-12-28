@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { placePanel, placeAside, placeCard } = require('../src/hover/place');
+const { placePanel, placeAside, placeCard, mayStay } = require('../src/hover/place');
 const panel = { width: 360, height: 240 };
 const inside = (p, a) => p.x >= a.x && p.y >= a.y && p.x + panel.width <= a.x + a.width && p.y + panel.height <= a.y + a.height;
 const overlaps = (p, c) => c.x >= p.x && c.x <= p.x + panel.width && c.y >= p.y && c.y <= p.y + panel.height;
@@ -89,4 +89,14 @@ test('while the game hides the mouse a note stands at the top, where it is seen 
   assert.ok(p.y > area.y + 100 && p.y < area.y + 300, String(p.y));
   assert.deepEqual(placeCard({ at: middle, size: panel, area, aims: true }), placeAside(middle, panel, area));
   assert.deepEqual(placeCard({ at: { x: -2000, y: 800 }, size: small, area, note: true }), placePanel({ x: -2000, y: 800 }, small, area));
+});
+test('while the mouse goes on over the thing the panel stays put, unless it would lie on the mouse or the name, or that is elsewhere now', () => {
+  const up = { x: 500, y: 500, ...panel };
+  const name = { x: 100, y: 480, w: 200, h: 20 };
+  const say = (at, more = {}) => mayStay({ panel: up, at, name, before: name, ...more });
+  assert.deepEqual([say({ x: 300, y: 490 }), say({ x: 490, y: 700 }), say({ x: 520, y: 520 })], [true, true, false]);
+  assert.equal(say({ x: 300, y: 490 }, { name: { ...name, w: 500, h: 30 } }), false, 'it would lie on the name');
+  assert.equal(say({ x: 300, y: 700 }, { name: { ...name, y: 690 } }), false, 'the same thing further down the list');
+  assert.equal(say({ x: 300, y: 700 }, { name: { ...name, y: 690 }, aims: true }), true, 'the view turns all the time');
+  assert.equal(say({ x: 300, y: 490 }, { name: null, before: null }), true);
 });

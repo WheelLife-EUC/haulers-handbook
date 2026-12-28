@@ -101,7 +101,7 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     try { m = JSON.parse(line); } catch { return; } // PowerShell can print warnings of its own
     if (m.type === 'ready') tell('watching');
     else if (m.type === 'key') { if (Object.hasOwn(keys, m.name)) onKey(m.name); }
-    else if (m.type === 'moved') { keyed = false; onMoved(); }
+    else if (m.type === 'moved') { keyed = false; onMoved(m.near === true); }
     else if (m.type === 'front') setFront({ game: m.game === true, aims: m.aims === true, at: Number.isFinite(m.x) && Number.isFinite(m.y) ? { x: m.x, y: m.y } : null });
     else if (m.type === 'read' && Array.isArray(m.words) && (auto || ['key', 'whole'].includes(m.why) || (keyed && m.why === 'again'))) {
       if (m.why === 'key') keyed = true; // word that the mouse has left the last place can come after the key was pressed
@@ -152,6 +152,8 @@ function createHover({ onRead, onMoved = () => {}, onStatus = () => {}, onFront 
     scanNow(at = null) { keyed = true; send(at ? `scan ${Math.round(at.x)} ${Math.round(at.y)}` : 'scan'); return !!child; },
     /** Read the whole window of the game, for whoever pressed the key where no name is. */
     whole() { send('whole'); },
+    /** Look where the mouse is after that while, although it moves. The answer comes as "follow". */
+    follow(ms, box = false) { send(`follow ${ms}${box ? ' box' : ''}`); },
     /** Read the same spot once more after a while, unless the mouse has moved on by then. With `box` the place where the inventory opens the box of an item. */
     again(ms, box = false) { send(`again ${ms}${box ? ' box' : ''}`); },
     /**

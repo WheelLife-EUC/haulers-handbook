@@ -2,9 +2,9 @@
 # While somebody walks or flies the game hides the mouse. What counts then is the middle of its window, where the player looks: readings of that say "aims".
 # The inventory doesn't write the name of an item beside the mouse, but in a box beside the character, near the middle of the window: readings of that say "box".
 # It only looks at the picture on screen, and by itself only at that part of the game's window: it never opens the game's process, memory or files, and never sends input.
-# Pictures stay in memory, and nothing here writes them down. Only "crop" hands a part of the last page out, and only of one that was read with "keep". One JSON line goes out per event: "read", "moved" once that reading no longer counts, and "front" when the game comes
+# Pictures stay in memory, and nothing here writes them down. Only "crop" hands a part of the last page out, and only of one that was read with "keep". One JSON line goes out per event: "read", "moved" once that reading no longer counts ("near" if only the mouse went on, inside the game), and "front" when the game comes
 # to the front, leaves it, moves to another screen (with the middle of that screen), or hides the mouse or shows it again ("aims").
-# These come in: "scan" (or "scan x y" for another spot), "again 500" (read the same spot once more after 500 ms), "again 0 box" (or that box),
+# These come in: "scan" (or "scan x y" for another spot), "again 500" (read the same spot once more after 500 ms), "again 0 box" (or that box), "follow 100" (read where the mouse is after 100 ms, although it moves, and "box" goes behind that too),
 # "whole" (read all of the game's window once, answered by one reading), "page" (read the whole screen the game is on, answered by one "page" line), "page game" (the same, but only the game's window and only while it is in front; "keep" behind it holds on to the picture for ten seconds, until the next page, or until the game leaves the front, and "small" reads in another size),
 # "crop x y w h" (that part of the kept picture as a JPG, answered by one "crop" line, and then the picture is gone), "auto on", "auto off" and "quit".
 # "keys scan:3:75 page:3:82" names the helper's own keys. A game can keep Windows from handing those out, so while it is in front this looks whether one of them is down, and says "key" with its name. It looks at no other key.
@@ -416,12 +416,13 @@ $anchor = [Screenside]::Cursor(); $restSince = 0; $done = $true
 $view = $null; $aims = $false # the game's window while it is in front, and whether it hides the mouse
 # The last reading: its spot, where the mouse was, whether the game hid it, and which window was in front. It counts until one of them changes.
 $spot = $null; $mouse = $null; $aimed = $false; $front = 0; $lookAt = $null; $lookBox = $false; $size = 1
+$followAt = $null; $followBox = $false # a look where the mouse is by then
 $answers = 0 # a reading is often answered by a wish for the next one, so for a moment it listens more often
 
-function Clear-Reading { $script:spot = $null; $script:lookAt = $null; [Console]::Out.WriteLine('{"type":"moved"}') }
+function Clear-Reading([bool]$near) { $script:spot = $null; $script:lookAt = $null; $script:followAt = $null; if ($near) { $script:answers = 8 }; [Console]::Out.WriteLine($(if ($near) { '{"type":"moved","near":true}' } else { '{"type":"moved"}' })) }
 function Read-Spot($at, [string]$why, [bool]$box) {
-  if ($why -ne 'again') { $script:size = 1 }
-  $script:answers = 8; $script:lookAt = $null; $script:mouse = [Screenside]::Cursor(); $script:aimed = $aims; $script:front = [Screenside]::FrontWindow()
+  if ($why -notin 'again', 'follow') { $script:size = 1 }
+  $script:answers = 8; $script:lookAt = $null; $script:followAt = $null; $script:mouse = [Screenside]::Cursor(); $script:aimed = $aims; $script:front = [Screenside]::FrontWindow()
   try { Read-Around $at $why $box; $script:spot = $at }
   catch { Clear-Reading; [Console]::Out.WriteLine('{"type":"problem","message":"The screen could not be read."}') }
 }
@@ -448,10 +449,11 @@ while ($true) {
   while ($null -ne ($command = [Screenside]::Next())) {
     $now = [Screenside]::Cursor() # the command before may have taken a while
     if ($command -eq 'auto on') { $auto = $true; $done = $false }
-    elseif ($command -eq 'auto off') { $auto = $false; $spot = $null; $lookAt = $null }
+    elseif ($command -eq 'auto off') { $auto = $false; $spot = $null; $lookAt = $null; $followAt = $null }
     elseif ($command -match '^again (\d+)( box)?$') {
       if ($null -ne $spot) { $lookAt = $time + [int]$Matches[1]; $lookBox = [bool]$Matches[2]; if ($lookAt -gt $time) { $size = if ($size -eq 1) { 0.8 } else { 1 } } }
     }
+    elseif ($command -match '^follow (\d+)( box)?$') { if ($auto) { $followAt = $time + [int]$Matches[1]; $followBox = [bool]$Matches[2]; $size = if ($size -eq 1) { 0.8 } else { 1 } } }
     elseif ($command -eq 'whole') { Read-Whole $(if ($aims) { [Screenside]::Middle($view) } else { $now }) }
     elseif ($command -match '^scan(?: (-?\d+) (-?\d+))?$') {
       $at = if ($aims) { [Screenside]::Middle($view) } else { $now }
@@ -464,7 +466,10 @@ while ($true) {
     elseif ($command -match '^keys((?: \w+:\d+:\d+)*)$') { [Screenside]::Keys($Matches[1]) }
   }
   # A hand is never quite still, and a head even less.
-  if ($null -ne $spot -and ($aims -ne $aimed -or [Screenside]::Apart($now, $mouse, $(if ($aimed) { 60 } else { 14 })) -or [Screenside]::FrontWindow() -ne $front)) { Clear-Reading }
+  $within = $inFront -and ($aims -or [Screenside]::Inside($now, $view))
+  if (($null -ne $spot -or $null -ne $followAt) -and ($aims -ne $aimed -or [Screenside]::FrontWindow() -ne $front)) { Clear-Reading }
+  elseif ($null -ne $spot -and [Screenside]::Apart($now, $mouse, $(if ($aimed) { 60 } else { 14 }))) { Clear-Reading $within }
+  if ($null -ne $followAt -and $time -ge $followAt) { if ($within) { Read-Spot $(if ($aims) { [Screenside]::Middle($view) } else { $now }) 'follow' $followBox } else { Clear-Reading }; continue }
   if ([Screenside]::Apart($now, $anchor, 3)) { $anchor = $now; $restSince = $time; $done = $false; continue }
   # In another program one look is all that was asked for.
   if ($null -ne $lookAt -and $time -ge $lookAt) { if ($inFront) { Read-Spot $spot 'again' $lookBox } else { Clear-Reading }; continue }
