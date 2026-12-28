@@ -33,7 +33,7 @@ const VEIL_MS = 120; // until Windows has taken a window out of the pictures of 
 const after = (ms) => new Promise((r) => setTimeout(r, ms));
 const SAMPLE_STEP = { id: 'sample', title: 'Your next step stands here', how: ['It comes up by itself with the job you track.', 'Put it where it hides nothing you need.'] };
 const ONCE_MS = 12000; // "Show it once" in Settings
-const COPIED = 200; // letters: a name or an address, no more is ever put on the clipboard
+const COPIED = 1500; // letters: a name, an address or who gets what of twelve people, no more is ever put on the clipboard
 const LAST_MS = 1000; // so long the window waits at most for what was typed a moment before it is shut
 const HELP_MS = 10 * 60000; // so long the help after an accident stays on the card at most
 const JUST_MS = 60000; // an accident from before the helper was open is no news
@@ -209,7 +209,7 @@ function run() {
     return sees ? { ...next, step: { ...next.step, ticks: `Done by itself ${sees}` } } : next;
   }
   /** A key that another program has is not promised. */
-  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', backKey: keysOk.back && !hand().lent && !hand().job && !hand().idea && api.backTo() ? settings.keys.back : '', at: settings.stripAt });
+  const stepKeys = () => ({ doneKey: keysOk.step ? settings.keys.step : '', hideKey: keysOk.strip ? settings.keys.strip : '', moveKey: keysOk.move ? settings.keys.move : '', backKey: keysOk.back && !hand().lent && !hand().job && !hand().idea && api.backTo() ? settings.keys.back : '', swapKey: keysOk.swap && hand().step?.swap ? settings.keys.swap : '', at: settings.stripAt });
   let lent = false; // was it an answer of Help, a tracked job or an idea that stood there last
   /** Shows the step there is now, or nothing. Asking again when nothing changed does nothing. An answer comes whether the card is switched on or not. */
   function showStep() {
@@ -281,7 +281,7 @@ function run() {
   function held(name) {
     const before = pressed[name];
     pressed[name] = performance.now();
-    return pressed[name] - before < ({ step: 1200, back: 1200, scan: 300 }[name] ?? 600);
+    return pressed[name] - before < ({ step: 1200, back: 1200, swap: 1200, scan: 300 }[name] ?? 600);
   }
   const actions = {
     window() { if (win?.isFocused()) return win.minimize(); front(); tell('find'); },
@@ -315,6 +315,11 @@ function run() {
       const to = api.stepBack();
       if (!to) return note(now.step ? 'This is the first step' : 'There is no step to go back to');
       note(`Back to: ${to.title}`);
+    },
+    /** From the loop they fly to the better one that the card names. */
+    swap() {
+      const got = api.swapLoop();
+      note(got ? `Your loop is now ${got.name}` : 'There is no better loop to change over to right now');
     },
     strip() {
       const now = hand();

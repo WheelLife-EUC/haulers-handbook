@@ -1,6 +1,7 @@
 // Home: what to do now, what is coming up, what pays best. The service says what comes first (src/data/first.js holds the order), and what became the answer stands here only once.
-import { answer, ASK, block, button, buttons, buyAt, card, clock, countedFrom, crates, empty, facts, few, gauge, gauges, h, howOld, kept, left, lights, link, main, minutes, note, now, num, onlyIn, OPEN_JOB, picture, plural, range, room, rows, short, sign, small, span, start, steps, stock, table, textField, timeline, toggle, trip, way, when, withKeys } from '../parts/index.mjs';
+import { answer, ASK, block, button, buttons, buyAt, card, clock, countedFrom, crates, empty, facts, few, gauge, gauges, h, howOld, kept, left, lights, link, links, main, minutes, note, now, num, onlyIn, OPEN_JOB, picture, plural, range, room, rows, short, sign, small, span, start, steps, stock, table, textField, timeline, toggle, trip, way, when, withKeys } from '../parts/index.mjs';
 import { backAStep } from './shared-earn.mjs';
+import { where } from './shared-sell-loop.mjs';
 import { worlds } from './shared-sell-run.mjs';
 import { putAway } from './shared-mine-2.mjs';
 import { newTimer } from './shared-progress-2.mjs';
@@ -107,7 +108,7 @@ function followed(view, d, { follow: f }) {
   const at = /^(Fly|Go) /.test(f.headline) ? f.headline.search(/ and (?=(?:sell|buy|rent|hand) )/) : -1; const { step: s, flight: far } = f; const jumps = far?.jumps ? ` and ${far.jumps > 1 ? `${far.jumps} jumps` : 'one jump'}` : ''; const flown = far && !far.here; const more = at < 0 ? null : f.headline.slice(at + 1);
   if (f.point) return onMap(view, f);
   return {
-    head: [() => answer({ words: at < 0 ? f.headline : f.headline.slice(0, at), rest: more ?? (flown ? `${minutes(far.minutes)} of quantum travel${jumps}, plus take-off and landing` : null) }), () => crates({ have: s.n - 1, of: s.of, unit: 'steps', look: 'squares', lines: [h('b', `Step ${s.n} of ${s.of}`), more && flown && [h('b', minutes(far.minutes)), `${jumps || ' of quantum travel'}`]].filter(Boolean) }), () => h('p', withKeys(once(s), { names: s.keys }))],
+    head: [() => answer({ words: at < 0 ? f.headline : f.headline.slice(0, at), rest: more ?? (flown ? `${minutes(far.minutes)} of quantum travel${jumps}, plus take-off and landing` : null) }), () => crates({ have: s.n - 1, of: s.of, unit: 'steps', look: 'squares', lines: [h('b', `${f.loop ? `${where(f.loop)}, step` : 'Step'} ${s.n} of ${s.of}`), more && flown && [h('b', minutes(far.minutes)), `${jumps || ' of quantum travel'}`]].filter(Boolean) }), () => h('p', withKeys(once(s), { names: s.keys }))],
     main: { words: 'Go on', sign: 'route', go: [f.go.screen, f.go.params] },
     under: [() => buttons([{ words: 'Done', ear: `Done, ${s.title}`, sign: 'check', key: 'done', go: async () => { await view.call('stepDone', { n: s.n }); view.toast(`Done: ${s.title}.`, { undo: () => view.call('stepDone', { undo: true }) }); } }, link({ words: 'Stop this way', sign: 'close', key: 'stop', go: () => stop(view, f) })])],
   };
@@ -136,7 +137,7 @@ function ready(view, d, { timer: t }) {
   return { head: [() => answer({ words: `${t.text}: time is up`, rest: `Since ${when(t.until)}.${d.way ? ` ${place} is ${d.way.here ? 'where you are' : way(d.way)}.` : ''}` })], main: { words: 'Done, remove it', sign: 'check', key: `gone ${t.id}`, go: () => gone(view, t) }, under: [() => link({ words: 'What can I sell there?', sign: 'trade', go: HAVE })], beside: [() => onTheWay(d)] };
 }
 
-const toRun = (run) => ['sell', { tab: 'runs', run: run.key }]; const RUNS = ['sell', { tab: 'routes' }]; const CAN = ['jobs', { tab: 'can' }];
+const toRun = (run) => ['sell', { tab: 'runs', run: run.key }]; const RUNS = ['sell', { tab: 'routes' }]; const CAN = ['jobs', { tab: 'can' }]; const most = (view) => (view.me.live || !view.me.place) && { words: 'Best money now', sign: 'coin', key: 'most', go: ['jobs', { tab: 'money' }] }; // the line about the place one was in last needs the room
 /** Where the helper counts from while the game does not say where one is. */
 const from = (view, run = null) => { const { place, live } = view.me; const words = live && place ? null : countedFrom({ place, live }) || (run && `Starts at ${run.from.place}.`); return words && note({ sign: 'pin', key: 'from', words, buttons: [{ words: place ? 'Somewhere else?' : 'Say where you are', key: 'where', go: (e) => view.ask('place', e.currentTarget) }] }); };
 const HAVE = ['sell', { tab: 'have' }];
@@ -144,12 +145,12 @@ const onTheWay = ({ to }) => to && note({ sign: 'quantum', key: 'way', words: `$
 /** What it costs of what one has. */
 const costs = (d, run) => { const have = d.hold?.money; return crates({ have: run.cost, of: have || run.cost, unit: 'aUEC', lines: [[h('b', `Costs ${num(run.cost)}`), have ? ` of your ${num(have)}` : ' aUEC']] }); };
 const money = (view, d, { run }) => ({
-  head: [() => answer({ words: `${num(run.profit)} profit with one run`, rest: `${num(run.scu)} SCU of ${run.name}${run.byHand?.length ? `, ${boxes(run)} to move by hand` : ''}` }), () => costs(d, run), () => facts([warning(run)].filter(Boolean))], main: { words: 'Show me this run', sign: 'route', go: toRun(run) }, under: [() => link({ words: 'All runs', sign: 'list', go: RUNS })], beside: [() => from(view, run), () => onTheWay(d)],
+  head: [() => answer({ words: `${num(run.profit)} profit with one run`, rest: `${num(run.scu)} SCU of ${run.name}${run.byHand?.length ? `, ${boxes(run)} to move by hand` : ''}` }), () => costs(d, run), () => facts([warning(run)].filter(Boolean))], main: { words: 'Show me this run', sign: 'route', go: toRun(run) }, under: [() => links([{ words: 'All runs', sign: 'list', go: RUNS }, most(view)].filter(Boolean))], beside: [() => from(view, run), () => onTheWay(d)],
   cards: [(size) => card({ key: 'the way', size, parts: [trip({ stops: [run.way && view.me.place ? { name: short(view.me.place), line: view.me.live ? 'You are here' : null, here: view.me.live } : null, { name: run.from.place, line: priced('buy', run.from, view.form !== 'narrow' && stock(run.from, run.scu)), minutes: run.way?.minutes, jumps: run.way?.jumps, go: at(run.from) }, { name: run.to.place, line: priced('sell', run.to, view.form !== 'narrow' && room(run.to, run.scu)), minutes: run.flight && run.flight.seconds / 60, jumps: run.flight?.jumps, go: at(run.to) }].filter(Boolean) })], side: worlds(run) })],
 });
 const at = (o) => ['places', { tab: 'place', id: o.placeId }]; const priced = (how, o, holds) => [`${how} at ${num(o.price)}`, howOld(o.updatedAt, 'said'), o.stockCode && holds].filter(Boolean).map((words, i) => (i ? words.replace(/ /g, '\u00a0') : words)).join(', '); // the age breaks as a whole, and so does what is there
 const boxes = (run) => plural(run.boxCount, 'box', 'boxes');
-const work = (view, d, { work: j }) => ({ head: [() => answer({ words: `${pay(j)} for ${length(j)} of work`, rest: [j.title, jobAt(j, view.me.place?.system)].filter(Boolean).join(', in ') }), () => facts(jobIn(j, view.me.place?.system).slice(1))], main: { words: 'Show me this job', sign: 'job', go: toJob(j) }, under: [() => link({ words: `All ${plural(d.can, 'job')} open to you`, sign: 'list', go: CAN })], beside: [() => from(view), () => onTheWay(d)] });
+const work = (view, d, { work: j }) => ({ head: [() => answer({ words: `${pay(j)} for ${length(j)} of work`, rest: [j.title, jobAt(j, view.me.place?.system)].filter(Boolean).join(', in ') }), () => facts(jobIn(j, view.me.place?.system).slice(1))], main: { words: 'Show me this job', sign: 'job', go: toJob(j) }, under: [() => links([{ words: `All ${plural(d.can, 'job')} open to you`, sign: 'list', go: CAN }, most(view)].filter(Boolean))], beside: [() => from(view), () => onTheWay(d)] });
 const earning = (w) => (['mining', 'salvage'].includes(w.kind) ? ['mine', { tab: 'start', way: w.id }] : ['jobs', { tab: 'ways', way: w.id }]); const wayPay = ({ pays: p, minutes: m }) => (p ? `${range(p.low, p.high, p)} aUEC in about ${minutes(m)}` : `about ${minutes(m)}, pay not known`); // the pay is missing while the jobs are
 const earn = (view, d, { way: w }) => ({ head: [() => answer({ words: w.name, rest: wayPay(w).replace(/^a/, 'A') }), () => facts([{ sign: 'shield', words: w.riskName }, ...w.fits.slice(0, 1).map((words) => ({ sign: 'check', tone: 'good', words })), w.once && { sign: 'once', words: 'Only once' }].filter(Boolean), { across: true })], main: { words: 'Show me how', sign: 'coin', go: earning(w) }, beside: [() => onTheWay(d)] });
 /** Somebody the helper knows nothing about is asked, not guessed at. */
@@ -204,6 +205,7 @@ const gone = async (view, t) => { const back = await putAway(view, t); view.toas
 
 /** What to know before one buys, the weightiest first: the words of the page Trade runs. That it takes nearly all the money stands beside the costs already. */
 const WARNS = {
+  marked: (w) => w.words,
   banned: (w) => `Illegal around ${w.lands.join(' and ')}`, pads: (w, run) => `The pads at ${short(run[w.ends[0]])} are reported too small for your ship`, unsafe: (w, run) => { const [o, p] = w.ends.map((end) => run[end]); return o.system !== 'Stanton' ? `In ${o.system} nobody protects you` : `No safe zone reported at ${p ? 'either place' : short(o)}`; }, high: (w, run) => `${short(run.to)} usually pays ~${num(Math.round(w.usual / 100) * 100)}`,
   stock: (w) => `${num(w.scu)} of ${num(w.stock)} in stock: somebody may be quicker`, age: (w) => `A report is ${w.days} days old`, byHand: (w, run) => `${boxes(run)} to move by hand`, room: (w, run) => `Room for ${num(w.room)} in ${short(run.to)}, you bring ${num(w.scu)}`, jump: () => 'Your ship has no jump module, and the tunnel needs one', unknown: (w) => `Nobody has reported how much ${w.ends[0] === 'from' ? 'is in stock' : 'room there is'}`,
 };

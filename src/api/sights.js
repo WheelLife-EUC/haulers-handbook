@@ -206,7 +206,8 @@ module.exports = (ctx) => {
     patiently(() => fs.renameSync(`${file}.tmp`, file));
     dropPicture((p) => p.visit === visit && p.file !== file);
     tidyPictures();
-    if (sights.visit(visit)?.filled) plan(visit);
+    const v = sights.visit(visit);
+    if (v.shop !== null) plan(visit, { later: !v.filled });
     ctx.emit('book', null);
     return true;
   }
@@ -226,15 +227,15 @@ module.exports = (ctx) => {
   const lackOf = (r, terminalId, kind) => (shopBy(terminalId)?.raw ? 'raw' : lacks(r, ctx.now(), kind) ?? (numberOf(r.id) === null ? 'number' : null)); // UEX has no kind of report for a counter that buys ore as it is
   function stop(id) { clearTimeout(waits.get(id)?.timer); return waits.delete(id); }
   const stopAll = () => { for (const id of [...waits.keys()]) stop(id); };
-  /** One that was filled in goes in two steps: when nothing new was seen for a while, a word over the game, and then the whole wait once more. */
-  function plan(id, told = false) {
+  /** One that was filled in, or that got more prices after the player named the shop (`later`), goes in two steps: when nothing new was seen for a while, a word over the game, and then the whole wait once more. */
+  function plan(id, { told = false, later = false } = {}) {
     stop(id);
     const v = sights.visit(id);
     if (held.has(id) || !isAuto() || !v || v.shop === null || !pictureFor(id)) return;
     const rows = new Map(v.rows.filter((r) => !r.off && !lackOf(r, v.shop, v.kind) && !isUnsure(v, r)).map((r) => [keyOf(r), r.price]));
     if (!rows.size) return;
     const timer = setTimeout(() => {
-      if (v.filled && !told) { if (plan(id, true)) ctx.emit('note', `${rows.size} ${rows.size > 1 ? 'prices go' : 'price goes'} to UEX in ${WAIT / 1000} seconds, from ${whole(shopLine(shopBy(v.shop, v.kind)))}. "Prices you saw" stops it.`); return; }
+      if ((v.filled || later) && !told) { if (plan(id, { told: true })) ctx.emit('note', `${rows.size} ${rows.size > 1 ? 'prices go' : 'price goes'} to UEX in ${WAIT / 1000} seconds, from ${whole(shopLine(shopBy(v.shop, v.kind)))}. "Prices you saw" stops it.`); return; }
       goOut(id).catch((err) => console.error('The prices could not be sent by themselves:', err.message));
     }, WAIT);
     timer.unref?.();
@@ -244,7 +245,8 @@ module.exports = (ctx) => {
   /** What the names and the goods on the screen say about the shop. Where the game sees the player plays no part. */
   function fillIn(id) {
     const v = sights.visit(id);
-    if (!v || v.filled === false) return;
+    if (!v) return;
+    if (v.filled === false) { if (v.shop !== null) plan(id, { later: true }); return; } // the player said which shop: what is read there later goes along
     sights.shop(id, provenBy(v, shopsFor(v.kind)), { filled: true });
     if (sights.visit(id)?.filled) plan(id); else stop(id);
   }

@@ -384,7 +384,7 @@ test('a ship without photo shows its outline', { skip }, async () => {
   page.root.querySelector('.r-right img').dispatch('error'); assert.match(page.region('right'), /Photo not loaded/); assert.doesNotMatch(page.region('right'), /Star Citizen Wiki|No picture/); // the wiki has one, but it does not come
 });
 test('every press on the page of a ship says what it did', { skip }, async () => {
-  const page = await open('ships?id=' + ID.vulture, { game: 'playing', before: () => {} }); await page.press('Add to goals'); assert.equal(page.said, 'Added to your goals.'); await page.press('In your goals'); assert.equal(page.went.tab, 'goal'); await page.back();
+  const page = await open('ships?id=' + ID.vulture, { game: 'playing', before: () => {} }); await page.press(page.presses.find((x) => /^Save for it/.test(x))); assert.equal(page.said, 'Added to your goals.'); await page.press('In your goals'); assert.equal(page.went.tab, 'goal'); await page.back();
   await page.press('Watch the price'); assert.equal(page.said, 'It is on your Home page now.'); await page.press('Watching the price'); assert.equal(page.said, 'Vulture is no longer watched.');
   await page.press('5 shops sell it'); assert.match(page.small, /5 shops sell the Vulture .*Best for you.*Cheapest.*Nearest.*2,513,700/); await page.key('Escape');
   const counted = async () => { const { settings } = await page.api.boot(); return [settings.shipId, settings.scu, (await page.api.runs({})).with.scu]; }; const was = await counted(); assert.equal(was[1], 46);

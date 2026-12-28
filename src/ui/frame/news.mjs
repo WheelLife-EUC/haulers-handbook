@@ -14,6 +14,8 @@ export function watch(began = now()) {
 }
 /** "You died at 11:58 PM, near Daymar." here: the place of game() at that moment, which has its name as it is spelled on every page; the game itself says "Area18". */
 export const accident = ({ what, at, path, near = null }, here = null) => { const spelled = near ?? (here?.path === path && !here?.around ? here?.at : null) ?? path; return `You ${what === 'dead' ? 'died' : 'were knocked out'} at ${clock(at)}${spelled ? `, near ${spelled.split(', ')[0]}` : ''}.`; };
+/** The button beside "What to do" that marks the place, see api/danger.js. Only where the game told an exact place: "near" a moon says nothing about a spot on it. */
+export const attacked = ({ what, at, near = null, system = null }, call, toast) => (near && system ? { words: `Somebody ${what === 'dead' ? 'killed' : 'attacked'} me`, go: async () => { const got = await call('addDanger', { place: near, system, how: what === 'dead' ? 'killed' : 'attacked', at, fromGame: true }); toast(`${got.short} is marked. Runs that stop there warn you for ${got.days ?? 7} days.`, { undo: () => call('dropDanger', got.id) }); } } : null);
 /** '"Start up and leave the hangar" is done, and the 4 steps before it.' */
 export const ticked = (steps) => { if (steps.at(-1).says) return steps.at(-1).says; const before = steps.length - 1; return `"${steps.at(-1).title}" is done${before ? `, and the ${before > 1 ? `${num(before)} steps` : 'step'} before it` : ''}.`; };
 /** "Not yet": what the helper ticked off by itself is open again. The guide goes back to each of its steps, so the first one comes last; if it stood even before that one, it stays there. A way or a job knows only its last step. */

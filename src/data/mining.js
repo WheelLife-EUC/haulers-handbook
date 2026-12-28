@@ -292,4 +292,4 @@ function buildOres(raw, catalog, areas) {
   return [...ores.values()].sort((a, b) => (b.refinedPrice ?? -1) - (a.refinedPrice ?? -1) || a.name.localeCompare(b.name));
 }
 
-module.exports = { slimCommodity, slimMiningGear, miningMetrics, miningGear, gearFor, byHelp, buildOres, refineEstimate, refineRating, refineryFor, spotsOf, oreName, rockWorth, rockValue, rockSpots, COMES_BACK };
+module.exports = { slimCommodity, slimMiningGear, miningMetrics, miningGear, gearFor, byHelp, buildOres, refineEstimate, refineRating, refineryFor, spotsOf, oreName, rockWorth, rockValue, rockSpots, boils, COMES_BACK };

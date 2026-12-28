@@ -82,6 +82,7 @@ module.exports = (ctx) => {
     const t = ctx.api.addTimer(text, (until - now) / MINUTE, false, loadOf(goods)).find((x) => !all.some((y) => y.id === x.id));
     if (!t) return null;
     own.set(t.id, { until, place, goods });
+    ctx.next?.refining(!!offer);
     ctx.refined.add({ key: t.id, goods: goods ?? [], place, ...(offer && { cost: offer.cost, time: offer.time, method: offer.method }) });
     readAt = now;
     taken.add(t.id);

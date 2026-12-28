@@ -7,6 +7,8 @@ const { read: session, KEEP: SESSIONS } = require('./sessions');
 const { read: cargo, readAsk } = require('./hold');
 const { read: trade } = require('./trades');
 const { read: refined } = require('./refined');
+const { read: split, readDone, KEEP: SPLITS } = require('./split');
+const { read: danger } = require('./danger');
 
 const COACH = () => ({
   on: true, asked: false, level: null, home: null, shipId: null, money: null, minutes: null, crew: null, likes: [], risk: null, // the player's answers
@@ -34,6 +36,9 @@ const EMPTY = () => ({
   hold: [], holdAsk: null, // the cargo aboard their ships, worked out from the money, and the one question about it, see hold.js
   trades: [], // what was bought and sold, with what it brought, see trades.js
   refined: [], // orders at a refinery, see refined.js
+  split: null, splits: [], // the money that is being split, with who came along, and the last finished ones, the newest first, see split.js
+  danger: [], // places where the player was attacked, as they marked them, see danger.js
+  digs: {}, // how many minutes the player takes to fill the hold of a ship, { shipId: { set, seen } }: what they said, and their last rounds
   coach: COACH(),
 });
 const READS = 10; // readings to keep
@@ -115,8 +120,10 @@ function understand(raw, now) {
     if (!got?.place) return drop();
     return got.from == null || got.from.place ? got : { ...got, from: drop() };
   }
+  /** The trade loop a run belongs to: which flight of it, in which round, and what the flights before brought. */
+  const loop = (x) => (text(x.key) && Number.isInteger(x.n) && x.n >= 0 && amount(x.lap) ? { key: text(x.key), n: x.n, lap: amount(x.lap), made: number(x.made) ?? 0, ...(amount(x.was) && { was: amount(x.was) }), ...(text(x.last) && { last: text(x.last) }) } : drop());
   const under = (w) => (maybe(w, (x) => named(x) && Array.isArray(x.stops)) ? {
-    ...w, stops: list(w.stops, stop), amounts: maybe(w.amounts, isObject) && each(w.amounts, (n) => amount(n) || null), run: text(w.run), ...(w.plan !== undefined && { plan: amount(w.plan) || null }),
+    ...w, stops: list(w.stops, stop), amounts: maybe(w.amounts, isObject) && each(w.amounts, (n) => amount(n) || null), run: text(w.run), ...(w.plan !== undefined && { plan: amount(w.plan) || null }), ...(w.loop !== undefined && { loop: maybe(w.loop, isObject) && loop(w.loop) }),
     done: list(w.done, (d) => (typeof d === 'string' || Number.isFinite(d) ? d : drop())), since: time(w.since),
   } : null);
   /** What is followed and the way in hand. Without a place to go to nobody can follow a way or a run, and what waited comes in its place. */
@@ -146,6 +153,8 @@ function understand(raw, now) {
     ...inHand(book.follow, book.way), fitted: each(book.fitted, (slots) => (isObject(slots) ? each(slots, text) : drop())), rented: list(book.rented, text), modules: each(book.modules, text), have: list(book.have, text), swaps: each(book.swaps, text), shelves: each(book.shelves, time),
     watched: each(book.watched, known), spots: each(book.spots, (x) => (isObject(x) && isId(x.step) && Number.isInteger(x.n) && x.n >= 0 ? { step: x.step, n: x.n } : drop())), started: each(book.started, amount), touched: each(book.touched, (v) => (v === 0 ? null : time(v))), reading: page(book.reading), events: each(book.events, time), stores: each(book.stores, store), sessions: list(book.sessions, (x) => session(x, now) ?? drop()).slice(-SESSIONS),
     hold: list(book.hold, (x) => cargo(x, now) ?? drop()), holdAsk: book.holdAsk == null ? null : readAsk(book.holdAsk, now) ?? drop(), trades: list(book.trades, (x) => trade(x, now) ?? drop()), refined: list(book.refined, (x) => refined(x, now) ?? drop()),
+    split: book.split == null ? null : split(book.split) ?? drop(), splits: list(book.splits, (x) => readDone(x, now) ?? drop()).slice(0, SPLITS), danger: list(book.danger, (x) => danger(x, now) ?? drop()),
+    digs: each(book.digs, (x) => (isObject(x) ? { set: amount(x.set) || null, seen: list(x.seen ?? [], (n) => amount(n) || drop()).slice(-10) } : drop())),
     told: Object.fromEntries(Object.entries(book.told).map(([k, v]) => [k, Object.hasOwn(marks, k) ? marks[k](v) : v]).filter(([, v]) => v !== null)),
     coach: {
       ...coach, money: amount(coach.money), done: list(coach.done, text), skipped: list(coach.skipped, text), at: text(coach.at), start: text(coach.start), last: maybe(coach.last, isObject) && fields(coach.last, { id: text, what: text, at: time, others: (ids) => list(ids, text), from: text }), // the answers are checked where they are used
@@ -276,9 +285,11 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     touch(goalId, at) { touch(goalId, at); return save(); },
     /** So many waypoints of this step are behind the player. Null: they stand at the first one of the step that is next. */
     setSpot(goalId, spot) { put(book.spots, goalId, spot?.n >= 0 && isId(spot.step) ? { step: spot.step, n: Math.floor(spot.n) } : null); return save(); },
+    /** `x` is { set, seen }, see EMPTY. */
+    setDig(shipId, x) { put(book.digs, shipId, x.set || x.seen.length ? x : null); return save(); },
     setFollow(f) { book.follow = f ? { kind: f.kind, id: f.id ?? null, since: f.since ?? now(), before: f.before ?? null } : null; return save(); },
     forgetPlace() { Object.assign(book, placeless(book)); return save(); },
-    setWay(w) { book.way = w ? { kind: w.kind, stops: w.stops ?? [], amounts: w.amounts ?? null, run: w.run ?? null, ...(w.plan && { plan: w.plan }), done: w.done ?? [], since: w.since ?? now() } : null; return save(); },
+    setWay(w) { book.way = w ? { kind: w.kind, stops: w.stops ?? [], amounts: w.amounts ?? null, run: w.run ?? null, ...(w.plan && { plan: w.plan }), ...(w.loop && { loop: w.loop }), done: w.done ?? [], since: w.since ?? now() } : null; return save(); },
     /** One part goes into all these slots. Null: they are as the ship came. */
     setFitted(shipId, slotIds, partId) {
       if (!isId(shipId) || (partId != null && !isId(partId))) return book;
@@ -338,6 +349,8 @@ function createBook(file, { now = Date.now, onFail = () => {} } = {}) {
     setHold(list) { book.hold = list; return save(); },
     setTrades(list) { book.trades = list; return save(); },
     setRefined(list) { book.refined = list; return save(); },
+    setSplit(split, done) { book.split = split; book.splits = done; return save(); },
+    setDanger(list) { book.danger = list; return save(); },
     /** Null: nothing is open. */
     setHoldAsk(q) { book.holdAsk = q; return save(); },
     forgetSessions() { book.sessions = []; return save(); },

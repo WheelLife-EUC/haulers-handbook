@@ -13,7 +13,7 @@ const inOrder = (text, list) => { let at = -1; for (const x of list) { const nex
 test('every way to earn of today is still there', { skip }, async () => {
   for (const [who, open_, later] of [['sample', 20, 7], ['new', 3, 25]]) {
     const page = await open('jobs?tab=ways', { who, game: who === 'sample' ? 'playing' : 'off' }); const { rows, answer, openCount } = await page.api.coachWays({});
-    assert.equal(rows.length, 28); assert.equal(openCount, open_); assert.match(page.tabs.join(), /^Open to you \d+,One step away \d+,Not known yet \d+,All \d+,Ways to earn$/, 'the tabs say here what they say on the others'); const best = rows.find((w) => w.id === answer); assert.ok(page.big.includes(best.name));
+    assert.equal(rows.length, 28); assert.equal(openCount, open_); assert.match(page.tabs.join(), /^Open to you \d+,One step away \d+,Not known yet \d+,All \d+,Ways to earn,Best money$/, 'the tabs say here what they say on the others'); const best = rows.find((w) => w.id === answer); assert.ok(page.big.includes(best.name));
     assert.match(page.region('right'), new RegExp(`^${open_ - 1} more are open to you`)); const open1 = await names(page); inOrder(open1, rows.filter((w) => w.open && w !== best).map((w) => w.name));
     await page.press(`${later} need something first`); const rest = await names(page); for (const w of rows.filter((x) => !x.open)) assert.ok(rest.includes(w.over ? `You are past this one: ${w.name}` : w.name), w.name); assert.equal(rows.filter((w) => !w.open && !w.over).length, later);
     await page.press('Show what is open'); assert.match(page.region('right'), /more are open to you/);
@@ -77,7 +77,7 @@ test('after a job it says what it earned', { skip }, async () => {
   const off = await open('jobs?tab=ways&crew=either'); await off.press('What you earned'); assert.match(off.region('left'), /Type in your money after a job, and you see here what it earned you\. Tell me Read it off my screen$/); await off.press('Tell me'); assert.deepEqual(off.asks, ['money']); await off.press('Read it off my screen'); assert.equal(off.went.read, true);
 });
 test('ways to earn stays at about 200 words in two columns and under 200 in one, for every player', { skip }, async () => {
-  for (const o of [{ game: 'playing' }, {}, { game: 'rough' }, { who: 'new' }, { who: 'new', guided: true }, { game: 'playing', guided: true }, { game: 'playing', lists: 'down' }, { game: 'playing', before: (api) => api.coachMoney(226800) }]) { const page = await open('jobs?tab=ways&crew=alone', o); for (const [form, most] of [['tall', 224], ['wide', 224], ['narrow', 204]]) { await page.turn(form); /* four of them are the numbers in the tabs */ assert.ok(page.count + FRAME < most, `${JSON.stringify(o)} ${form}: ${page.count + FRAME}`); } }
+  for (const o of [{ game: 'playing' }, {}, { game: 'rough' }, { who: 'new' }, { who: 'new', guided: true }, { game: 'playing', guided: true }, { game: 'playing', lists: 'down' }, { game: 'playing', before: (api) => api.coachMoney(226800) }]) { const page = await open('jobs?tab=ways&crew=alone', o); for (const [form, most] of [['tall', 224], ['wide', 224], ['narrow', 206]]) { await page.turn(form); /* four of them are the numbers in the tabs, two the tab Best money */ assert.ok(page.count + FRAME < most, `${JSON.stringify(o)} ${form}: ${page.count + FRAME}`); } }
 });
 
 // --- One way ---

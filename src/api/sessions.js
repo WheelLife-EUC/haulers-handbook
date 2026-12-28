@@ -39,6 +39,7 @@ module.exports = (ctx) => {
     const { follow: f } = book.get();
     if (!f || Math.abs(now() - (f.since ?? 0)) >= DAY) return null;
     if (f.kind === 'run') return RUNS;
+    if (f.kind === 'dig') return ctx.digs.what(f.id) === 'salvage' ? { key: 'dig|salvage', work: 'Salvage loops' } : { key: 'dig|mining', work: 'Mining loops' };
     const { id = null } = (f.kind === 'earn' ? f : f.kind === 'way' && f.before?.kind === 'earn' && f.before) || {}; // on the way to the shop for what they have mined
     const way = id && ctx.coach.way(id);
     return way ? { key: `earn|${way.id}`, work: way.name } : null;

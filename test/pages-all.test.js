@@ -17,7 +17,7 @@ test('every page opens, with one answer and at most one main button, and everyth
 });
 test('no page has a search field of its own', { skip }, () => none('own search'));
 test('under 200 words', { skip }, async () => { // in two columns 250, of which the frame has 25. What is more folds away by itself (fit() in frame/page.mjs), but a page that leaves that to it hides something the player came for
-  assert.deepEqual((await all()).filter((p) => p.count > (p.page === 'sell-routes' ? 400 : p.page === 'progress-goal' ? 260 : 250) - 25) /* the player asked for all trade runs side by side, with every number, and for the name of the shop wherever something is bought */.map((p) => `${p.name}: ${p.count}`), []);
+  assert.deepEqual((await all()).filter((p) => p.count > (['sell-routes', 'sell-loops', 'sell-along', 'mine-loops', 'jobs-money', 'ships-pays'].includes(p.page) ? 400 : p.page === 'progress-goal' ? 260 : 250) - 25) /* the player asked for all trade runs side by side, with every number, and for the name of the shop wherever something is bought */.map((p) => `${p.name}: ${p.count}`), []);
 });
 test('every price has its age', { skip }, () => none('ageless'));
 test('nothing says 0 or null for not known', { skip }, () => none('junk'));

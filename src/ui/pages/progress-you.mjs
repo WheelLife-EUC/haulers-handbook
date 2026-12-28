@@ -60,7 +60,7 @@ export function draw(view, d) {
   // A reading that got something wrong is taken back here. Its line stays and says so.
   const read = () => reads.length > 0 && block({ title: 'Read so far', parts: rows({ about: 'Read so far', key: 'reads', first: LATELY[0], rows: reads.slice(0, LATELY[1]).map((r) => { const ago = howOld(r.at, 'ago'); const [first, ...more] = r.lines;
     return { id: r.at, name: first, line: r.undone ? 'taken back' : [...more.slice(0, LINES), more.length > LINES && `${num(more.length - LINES)} more`].filter(Boolean).join(', ') || null, age: h('span.quiet', ago), button: r.undone ? null : { words: 'Undo', ear: `Undo what was read ${ago}: ${first}`, go: () => view.call('undoRead', r.at) } }; }) }) });
-  const sessions = () => sessionList(d.played, view.params.part === 'sessions');
+  const sessions = () => sessionList(view, d.played, view.params.part === 'sessions');
   const early = () => waits ?? (!ranks.of && h('p.quiet', 'You can already say what stands here. Your ranks and jobs follow as soon as their lists are there.')); // why they are not there says the line of the frame
   const connect = () => !view.settings.game && note({ sign: 'plug', words: [crime, money, d.ship].every((x) => x != null) ? 'Not connected to the game.' : 'Connect the game, and money, CrimeStat and ship fill in by themselves.', buttons: [{ words: 'Connect it', key: 'connect', go: ['settings', { tab: 'game' }] }] });
   return {

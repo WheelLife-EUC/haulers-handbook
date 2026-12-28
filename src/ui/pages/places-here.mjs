@@ -1,6 +1,7 @@
 // What can I do here? The step of the tracked job first, then what the load brings, what was left here, and what the place is for.
 import { and, answer, card, howOld, link, main, now, num, OPEN_JOB, reported, services, span, tiles, start, way } from '../parts/index.mjs';
-import { about, blind, buying, desks, forWhat, guided, leftThere, much, pick, read, rest, sameAs, sceneOf, sells, SIGNS, signs, taken, wholeList, yours } from './shared-places.mjs';
+import { about, blind, buying, desks, forWhat, guided, leftThere, much, pick, read, rest, sameAs, sceneOf, sells, SIGNS, signs, taken, wholeList, yours, inFull } from './shared-places.mjs';
+import { aboutPlace, marker } from './shared-danger.mjs';
 
 export const title = (d) => (d.place ? `What can I do in ${d.place.name}?` : 'What can I do here?');
 export const lists = ['places', 'cargo'];
@@ -20,8 +21,9 @@ export async function load(view) {
   const p = at ? at.id && await view.call('place', at.id, { guided: guided(view) }) : told && await view.call('place', { place: told.place, system: told.system }, { guided: guided(view) });
   if (!p && (at || told)) return { lost: at?.name ?? told.name, near: at?.around ? at.at : null, by: await nearest(view) };
   if (!p) { const [{ rows: cities }, starts] = await Promise.all([view.call('places', { kind: 'City' }), view.call('starts')]); return { cities: cities.map(({ name, system, around }) => ({ name, system, around, place: starts.find((s) => s.name.split(',')[0] === name)?.name ?? name })).sort((a, b) => (b.system === 'Stanton') - (a.system === 'Stanton')) }; }
-  const [by, d, done] = await Promise.all([nearest(view, p.services), read(view, { ...p, here: true }), p.step?.left === 0 ? finished(view) : null]);
-  return { ...d, by, done, told: at ? null : { by: told.by, seen: told.seen } };
+  const spot = { place: inFull(p), system: p.system, placeId: p.id, fromGame: !!at };
+  const [by, d, done, mark] = await Promise.all([nearest(view, p.services), read(view, { ...p, here: true }), p.step?.left === 0 ? finished(view) : null, view.call('dangerAt', spot)]);
+  return { ...d, spot, mark, by, done, told: at ? null : { by: told.by, seen: told.seen } };
 }
 
 /** Nobody knows where the player is. The five cities are where one wakes up. */
@@ -61,7 +63,7 @@ export function draw(view, d) {
   if (d.whole) return wholeList(view, d);
   const it = first(view, d); const { told } = d; const wide = view.form === 'wide'; const has = () => signs(view, d, d.by, { flat: wide }); const trade = [() => sells(view, d, { said: it.is === 'load' }), () => buying(view, d)];
   const press = [() => main(it.press), () => about(view, d, { more: told && now() - told.seen > HALF && { sign: 'clock', words: `${told.by === 'you' ? 'You picked it' : 'You were here'} ${howOld(told.seen, 'ago')}` } })];
-  const change = [() => told && link({ words: 'Change the place', sign: 'pin', go: (e) => view.ask('place', e?.currentTarget) }), () => leftThere(view, d, { named: it.is === 'left' })]; const more = () => rest(view, d); const kiosk = () => desks(view, d);
+  const change = [() => told && link({ words: 'Change the place', sign: 'pin', go: (e) => view.ask('place', e?.currentTarget) }), () => leftThere(view, d, { named: it.is === 'left' }), () => d.mark && aboutPlace(view, d.mark)]; const more = () => rest(view, d, () => !d.mark && marker(view, [d.spot], 'Attacked here? Mark it')); const kiosk = () => desks(view, d);
   return {
     scene: sceneOf(d.place), low: true, about: { about: 'What stands here', lines: ['Prices are what players reported, for 1 SCU.', 'The nearest places are counted by flight time from here.'] },
     head: [() => answer(it.say)],

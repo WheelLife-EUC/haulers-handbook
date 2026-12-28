@@ -162,3 +162,13 @@ export async function fit(view, ship, part, had = null) {
   await view.call('setFitted', ship.id, part.slots, part.id);
   view.toast(`Noted: your ${ship.name} has ${part.count > 1 ? pieces(part) : a(bare(part.name, part.type))}.`, { undo: () => view.call('setFitted', ship.id, part.slots, had) });
 }
+
+// --- Does it pay for itself? ---
+/** Hours of play, never more exact than they are: "~6 h". */
+export const hours = (h) => (h == null ? null : h < 1 ? 'under 1 h' : `~${num(Math.round(h))} h`);
+const DOES = { loop: 'Trade loops', mining: 'Mining loops', salvage: 'Salvage loops' };
+export const kindName = (kind) => DOES[kind];
+/** What is smarter, in a word or two, the best news first. */
+export const ADVICE = { buy: ['Buy it', 'good'], rent: ['Rent it', 'good'], lease: ['Save for the rent', null], save: ['Save for it', null], fill: ['First money for goods', null], slow: ['Wait', null], no: ['Keep yours', null] };
+/** What everything on the page is held against. */
+export const nowWords = ({ now: n, ship }) => `You make ~${num(Math.round(n.perHour / 1000) * 1000)} aUEC an hour now: ${n.by === 'own' ? `your own rate${n.work ? ` in ${n.work.replace(/^./, (x) => x.toLowerCase())}` : ''}, over ${minutes(n.minutes)} of play` : n.by === 'reckoned' ? `worked out for ${DOES[n.work].toLowerCase()} with your ${ship.name}` : `worked out for "${n.work}"`}.`;

@@ -39,7 +39,7 @@ module.exports = (now = Date.now()) => ({
       trip: { to: 'Port Tressler', at: 'Port Tressler, microTech', arrives: now + 2 * MIN },
       job: { id: null, title: 'A job nobody has written down', from: null, step: null, done: 0, total: 0, endsAt: null },
       low: [{ what: 'water', share: 0.15, help: 'hungry-or-thirsty' }, { what: 'jump fuel', share: 0.1, help: 'refuel-repair-restock' }], // food, water, fuel or jump fuel
-      happened: { what: 'dead', at: now - 4 * MIN, path: 'Daymar, Crusader, Stanton', near: null, help: 'lost-things-after-dying' }, // or down, with the help "unconscious"
+      happened: { what: 'dead', at: now - 4 * MIN, path: 'Daymar, Crusader, Stanton', near: null, system: 'Stanton', help: 'lost-things-after-dying' }, // or down, with the help "unconscious"
     },
   },
 });

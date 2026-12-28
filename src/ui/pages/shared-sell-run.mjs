@@ -81,14 +81,14 @@ export function wayMap(map, { from, via = null, to, then = null, about, go = nul
  * id: the thing in hand, steps: as they stood before the tick, last: with it the thing is over and no longer in hand, so that tick has to go first.
  */
 let ended = null;
-export function untick(view, { id, steps, step, line = null, last = false }) {
+export function untick(view, { id, steps, step, line = null, last = false, loop = false }) {
   ended = last ? id : null;
   const first = steps.find((s) => !s.done) ?? step; const some = first.lines?.some((l) => l.done);
   const open = first.n === step.n && line != null ? [{ n: step.n, line }] : some ? first.lines.flatMap((l, i) => (l.done ? [] : [{ n: first.n, line: i }])) : [{ n: first.n }];
   return async () => {
     if (ended === id) await view.call('stepDone', { undo: true }); ended = null;
     if ((await view.call('followed'))?.id === id) for (const o of open) await view.call('stepDone', { ...o, on: false });
-    view.stay({ over: null, won: null }); view.again();
+    view.stay({ over: null, won: null, ...(loop && last && { run: id }) }); view.again();
   };
 }
 
@@ -120,6 +120,7 @@ export function thinks(run, ship = null, { cost = null } = {}) {
     age: (w) => ({ sign: 'clock', tone: w.red ? 'bad' : null, words: `A report is ${plural(w.days, 'day')} old` }),
     byHand: (w) => ({ sign: 'hand', words: `${plural(w.boxes, 'box', 'boxes')} to move by hand`, go: HELP('use-tractor-beam') }),
     room: (w) => ({ sign: 'crate', words: `Room for ${num(w.room)} in ${short(run.to)}, you bring ${num(w.scu)}: ${quick}` }),
+    marked: (w) => ({ sign: 'warn', tone: 'bad', words: `${w.words}${w.own ? ` (${w.own})` : ''}`, go: ['places', { tab: 'danger' }] }), // the player's own mark, see shared-danger.mjs
     jump: () => ({ sign: 'gate', tone: 'care', words: `Your ${ship ?? 'ship'} has no jump module, and this way needs one`, go: HELP('fly-to-another-system') }),
     unknown: (w) => ({ sign: 'question', words: `Nobody has reported ${and(w.ends.map((end) => (end === 'from' ? 'how much is in stock' : 'how much room there is')))}` }),
   };

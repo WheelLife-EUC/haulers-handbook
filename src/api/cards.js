@@ -1,7 +1,7 @@
 'use strict';
 // The card over the game for what the player follows: the step of a way to earn, a trade run or a way in full, as somebody needs it who never did it. Where it is done, how one gets there, what to press, and what comes next.
 // The pages keep their short steps: only the card asks here. Where nobody can say where the player is, it says less.
-const { DOING, TRADE, GROUND, BEAM, readOut } = require('../data/doing');
+const { DOING, ROUNDS, TRADE, GROUND, BEAM, readOut } = require('../data/doing');
 const { waySpot, wayInside } = require('../data/inside');
 const { counterOf, goSteps, landStep, say, LED } = require('../data/travel');
 const { wayWords } = require('../data/steps');
@@ -60,8 +60,8 @@ module.exports = (ctx) => {
     const key = f?.kind === 'earn' && DOING[f.id]?.steps[f.step.n - 1]?.first ? `first:${f.step.n}` : null;
     return key && !f.way?.done.includes(key) ? key : null;
   }
-  const rowOf = (f) => { const row = DOING[f.id]?.steps[f.step.n - 1]; return part(f) ? row.first : row ?? null; };
-  const thingsOf = (f) => ctx.api.coachWay(f.id)?.need.things ?? [];
+  const rowOf = (f) => { if (f.kind === 'dig') return ROUNDS[ctx.digs.what(f.id)]?.[f.step.key] ?? null; const row = DOING[f.id]?.steps[f.step.n - 1]; return part(f) ? row.first : row ?? null; };
+  const thingsOf = (f) => (f.kind === 'dig' ? [] : null) ?? ctx.api.coachWay(f.id)?.need.things ?? [];
   /** The place of a step as { place, system }, or null when nobody knows it. */
   function targetOf(f, row) {
     if (row.at !== 'get') { const s = row.at && stopFor(f, row.at); return s ? { ...s, place: s.place, system: s.system } : (row.go || row.at === 'buyer') && f.step.go?.screen === 'way' ? { place: f.step.go.params.place, system: f.step.go.params.system } : null; }
@@ -213,9 +213,10 @@ module.exports = (ctx) => {
     const f = ctx.next.hand();
     if (!f || f.kind === 'path') return null;
     const { key, optional, ...step } = f.step;
-    const more = f.kind === 'earn' ? earns(f) : f.kind === 'job' ? { then: nextOf(f) } : trades(f);
-    const how = unique([ctx.better(f, aged), ...(more.how ?? step.how)].filter(Boolean)).slice(0, MOST); // a run that no longer pays is said before anything else
-    return { ...step, ...more, how, keys: keyed(more.keys ?? step.keys), id: [f.kind, f.id, step.n, more.phase].filter((x) => x != null && x !== '').join(':') };
+    const more = f.kind === 'earn' || f.kind === 'dig' ? earns(f) : f.kind === 'job' ? { then: nextOf(f) } : trades(f);
+    const how = unique([ctx.watch.words(f, aged) ?? ctx.better(f, aged), ctx.danger?.warn(f), ...(more.how ?? step.how)].filter(Boolean)).slice(0, MOST); // a run that no longer pays is said before anything else
+    if (f.kind === 'dig') { more.way = [`Round ${f.way.loop.lap}`, more.way].filter(Boolean).join('. '); more.then ??= 'The next round'; } else if (f.way?.loop) { const { n, lap, key } = f.way.loop; const of = key.split('-').length; more.way = [`Loop, round ${lap}, flight ${n + 1} of ${of}`, more.way].filter(Boolean).join('. '); more.then ??= 'The next flight of the loop'; }
+    return { ...step, ...more, ...(ctx.watch.better(f) && { swap: true }), how, keys: keyed(more.keys ?? step.keys), id: [f.kind, f.id, step.n, more.phase].filter((x) => x != null && x !== '').join(':') };
   }
 
   // --- What the game shows to be done ---

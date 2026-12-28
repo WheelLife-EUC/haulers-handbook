@@ -280,6 +280,7 @@ function applyUpdate(raw, update) {
     wikiFactions: [...(raw.wikiFactions ?? []).map((f) => ({ ...f, ranks: (f.ranks ?? []).map(moved).map((r) => ({ name: r.name, min: r.min })) })), ...update.newFactions],
     wikiJobs: { ...raw.wikiJobs, ...Object.fromEntries(Object.entries(update.trades).map(([id, t]) => [id, { ...raw.wikiJobs?.[id], ...t }])) },
     wikiPlaces: [...(raw.wikiPlaces ?? []), ...update.newPlaces],
+    copied: (raw.wikiMissions ?? []).filter((m) => copies.has(m.uuid)), // their code names say around which planets a haul can go
     ladders: update.ladders, pieces: update.pieces ?? {}, applied: update,
   };
 }

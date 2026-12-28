@@ -1,6 +1,7 @@
 // How do I get there, and is it worth it? The flight as the large line, what the own load brings there, then the same cards as on Here.
 import { a, age, and, answer, button, card, flight, h, howOld, link, main, num, short, start, trip, way } from '../parts/index.mjs';
 import { about, buying, desks, guided, inFull, leftThere, noted, noWay, ONLY_MAP, read, rest, sameAs, sceneOf, sells, signs, wasAt, wholeList, youHere, yours } from './shared-places.mjs';
+import { aboutPlace, marker } from './shared-danger.mjs';
 
 export const title = (d) => (d.place ? `How do I get to ${d.place.short}?` : 'That place is gone');
 export const lists = ['places', 'cargo'];
@@ -8,9 +9,9 @@ export const lists = ['places', 'cargo'];
 export async function load(view) {
   const { id, system } = view.params; const p = id && await view.call('place', system ? { place: id, system } : id, { guided: guided(view) }); if (!p) return { gone: true };
   const { place: at, ship } = view.me; const was = p.here ? wasAt(view) : null; if (was) p.here = false; // the game was closed long ago: the page is one of a place that is somewhere, and says when one was there
-  const [d, fly] = await Promise.all([read(view, p), at && !p.here && !was ? view.call('flight', { place: at.place, system: at.system }, { place: inFull(p), system: p.system }, ship?.id ?? null) : null]);
+  const [d, mark, fly] = await Promise.all([read(view, p), view.call('dangerAt', { place: inFull(p), system: p.system, placeId: p.id }), at && !p.here && !was ? view.call('flight', { place: at.place, system: at.system }, { place: inFull(p), system: p.system }, ship?.id ?? null) : null]);
   const near = fly && !fly.seconds ? sameAs(await view.call('nearestWith', null, { limit: 1 }))({ near: true, moon: p.moon }) : null; // the flight has no time on the own planet
-  return { ...d, was, near, full: inFull(p), from: at ? { name: short(at.place), ball: at.place.split(', ')[1] ?? at.place } : null, fly: fly && { seconds: fly.seconds, jumps: fly.jumps, distance: fly.distance, legs: fly.legs, missing: fly.missing, own: fly.own } };
+  return { ...d, mark, was, near, full: inFull(p), from: at ? { name: short(at.place), ball: at.place.split(', ')[1] ?? at.place } : null, fly: fly && { seconds: fly.seconds, jumps: fly.jumps, distance: fly.distance, legs: fly.legs, missing: fly.missing, own: fly.own } };
 }
 
 /** The minutes of the flights so that they add up to the whole: the longest one takes the rounding. */
@@ -54,7 +55,7 @@ export function draw(view, d) {
   return {
     scene: sceneOf(d.place), low: true, thing,
     head: [() => answer(it.say)],
-    left: [() => main(it.press), () => d.load && !d.here && button({ sign: 'coin', words: 'Sell my load', go: ['sell', { tab: 'have', stop: d.place.id }] }), () => about(view, d, { named: !d.fly && !d.was, told: !!it.full }), () => d.fly && !d.fly.own && !view.me.ship && link({ words: 'Pick your ship', sign: 'ship', go: (e) => view.ask('ship', e?.currentTarget) }), () => d.left.length > 0 && leftThere(view, d), () => rest(view, d)],
+    left: [() => main(it.press), () => d.load && !d.here && button({ sign: 'coin', words: 'Sell my load', go: ['sell', { tab: 'have', stop: d.place.id }] }), () => about(view, d, { named: !d.fly && !d.was, told: !!it.full }), () => d.fly && !d.fly.own && !view.me.ship && link({ words: 'Pick your ship', sign: 'ship', go: (e) => view.ask('ship', e?.currentTarget) }), () => d.left.length > 0 && leftThere(view, d), () => d.mark && aboutPlace(view, d.mark), () => rest(view, d, () => !d.mark && marker(view, [{ place: d.full, system: d.place.system, placeId: d.place.id }], 'Attacked there? Mark it'))],
     cards: sell ? [sale, way, kiosk, has, worth] : buy ? [worth, way, kiosk, has, sale] : [way, kiosk, has, sale, worth], // from a price the page starts at that part
   };
 }

@@ -110,6 +110,12 @@ async function hidden() {
     return width > (small ? room.wide : room.width) + 2 || height > (small ? room.most : room.height) + 2;
   }
 
+  { // a loop with a better one beside it: four keys at the bottom
+    await strip.show({ ...SHORT, id: 'loop', how: ["This loop brings about 116,000 aUEC an hour now, it was 204,000 when you began. Better: Rat's Nest, Starlight Service, Orbituary, about 255,000 aUEC an hour, reported 5 days ago.", 'Buy 38 SCU of Diamond at 5,484 aUEC per SCU, 208,392 in all, reported today.'] }, { ...KEYS, backKey: 'Control+Alt+B', moveKey: 'Control+Alt+M', swapKey: 'Control+Alt+L' });
+    const win = strip.window(); const see = await ask(win, LOOK);
+    check('a better loop has its key on the card, all four keys fit, and the one for moving makes room', !see.scrolls && !see.cut && see.ours.join() === 'Ctrl Alt N Done,Ctrl Alt L Change loop,Ctrl Alt B Step back,Ctrl Alt G Hide' && !tooLarge(win.getBounds(), see), see);
+    await picture(win, 'loop');
+  }
   for (const step of [SHORT, USUAL, LONG]) {
     await strip.show(step, { ...KEYS });
     const win = strip.window();

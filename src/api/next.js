@@ -22,6 +22,7 @@ const LITTLE = 0.1; // of what the whole load costs. Less than that was fuel or 
 const LATE = 60000; // so long after the last tick the money for a run may come
 const DEAR = 1.5; // times the reported price. Whoever pays more has bought something else, too
 const NEARLY = 0.1; // a price moves a little between the report and the counter
+const FILLED = 300000; // nobody fills a hold in less
 const LEADS = ['way', 'run']; // what is followed from place to place
 const PAYS = { buy: -1, rent: -1, sell: 1 };
 /** What somebody can do who has told the helper nothing yet. */
@@ -295,6 +296,25 @@ module.exports = (ctx) => {
       const extra = (s) => ({ keys: [], ...(s && { small: s.small, keys: s.keys, sign: signOf(s), go: s.go }) });
       return { title: g.title, goal: g.id, steps: g.steps.map((s, i) => ({ id: s.id, title: s.head, how: [...(s.tips ?? []), ...(s.finds?.length === 1 && !pointsOf(routeOf(g.id, w?.id), s.id, i + 1).length ? s.finds[0].how : [])], ...extra(short.get(s.text)), ...ctx.cards?.moved(w?.id, i, way), done: s.done, optional: !!s.optional })), go };
     },
+    /** One round of mining or salvage. What was refined is sold every few rounds, and on the first one there is nothing yet. */
+    dig({ id, way }) {
+      const what = ctx.digs.what(id);
+      const stop = (how) => way?.stops.find((s) => s.how === how) ?? null;
+      const [rocks, refinery, buyer] = ['rocks', 'refinery', 'buyer'].map(stop);
+      if (!what || !rocks || !buyer) return null;
+      const { lap } = way.loop;
+      const sells = what === 'salvage' || (lap > 1 && (lap - 1) % (buyer.every || 1) === 0);
+      const [field, shop] = [rocks.name ?? ctx.shop.short(rocks.place), ctx.shop.short(buyer.place)];
+      const at = (s) => ({ screen: 'way', params: { place: s.place, system: s.system } });
+      const steps = [
+        { key: 'go', title: `Fly to ${field}`, sign: 'route', how: [], go: at(rocks) },
+        { key: 'fill', title: what === 'mining' ? 'Fill your ship with ore' : 'Scrape hulls until your hold is full', sign: what === 'mining' ? 'ore' : 'wreck', how: [], go: null },
+        refinery && { key: 'refine', title: `Have it refined at ${ctx.shop.short(refinery.place)}`, sign: 'refinery', how: [], go: at(refinery) },
+        refinery && sells && { key: 'collect', title: 'Pick up what is refined by now', sign: 'crateup', how: ['Orders that are not done yet stay for a later round.'], go: null },
+        sells && { key: 'sell', title: `Sell it at ${shop}`, sign: 'trade', how: refinery ? [`${(buyer.goods ?? [buyer.key]).join(', ')}: this shop buys all of them.`] : [], go: at(buyer) },
+      ].filter(Boolean).map((s) => ({ keys: [], ...s, done: way.done.includes(s.key) }));
+      return { title: `${what === 'mining' ? 'Mining' : 'Salvage'} loop at ${field}`, steps, go: { screen: 'mine', params: { tab: 'loops', dig: id } } };
+    },
     /** Whoever changes the star system gets a flight more or less, so a tick belongs to what the step is and not to its number. */
     job({ id, way }) {
       const m = ctx.api.mission(id);
@@ -357,7 +377,7 @@ module.exports = (ctx) => {
     if (!f) return null;
     const since = f.kind === 'path' ? null : Math.max(f.since ?? 0, f.goal ? book.get().touched[f.goal] ?? 0 : 0) || null; // null as well when nobody can say
     return {
-      kind: f.kind, id: f.id, title: f.title, headline: f.headline ?? f.title, to: f.to ?? null, flight: f.flight ?? null, sold: f.sold ?? null, money: LEADS.includes(f.kind) ? moneyOn(f) : null, ...(f.kind === 'run' && { plan: f.plan }), ...(f.goal && { goal: f.goal }), ...(f.tracked && { tracked: true }),
+      kind: f.kind, id: f.id, title: f.title, headline: f.headline ?? f.title, to: f.to ?? null, flight: f.flight ?? null, sold: f.sold ?? null, money: LEADS.includes(f.kind) ? moneyOn(f) : null, ...(f.kind === 'run' && { plan: f.plan }), ...(f.way?.loop && { loop: { ...f.way.loop, of: f.kind === 'dig' ? 1 : f.way.loop.key.split('-').length } }), ...(f.goal && { goal: f.goal }), ...(f.tracked && { tracked: true }),
       step: plain(f.step), ...((p) => p && { point: { ...p.points[p.n], n: p.n + 1, of: p.points.length } })(pointsNow(f)), ...((r) => r && { map: r.id.replace(/^way:/, '') })(f.kind === 'earn' && routeOf(f.goal, f.id)), ...((to) => to && f.kind === 'earn' && { back: to.title })(backTo()), n: f.step.n, of: f.step.of, steps: f.kind === 'path' ? null : f.steps.map(plain), go: f.go,
       since, ask: since !== null && ctx.now() - since >= DAY, waits: waits ? { kind: waits.kind, id: waits.id, title: waits.title } : null,
     };
@@ -465,16 +485,17 @@ module.exports = (ctx) => {
   const changed = () => { ctx.emit('book', null); return followed(); };
 
   /** What `follow` was asked for, as a note without ticks. Null if nobody knows that. Of a way and a run it keeps what way() says is to be kept, and where it began with the first stop, so that the steps stay the same. */
-  function wanted({ kind, id: asked, stops, amounts = null }) {
+  function wanted({ kind, id: asked, stops, amounts = null, from: at = null, again = false }) {
     const id = typeof asked === 'string' ? asked : null;
     const way = (more) => ({ kind, stops: [], amounts: null, run: null, done: [], since: ctx.now(), ...more });
     if (kind === 'path') return { kind, id: null };
     if (kind === 'earn') { const g = goalOf(id); const w = wayOfGoal(g) ?? ctx.coach.way(id); return g || w ? { kind, id: w?.id ?? g.id, way: (w && ctx.cards?.plan(w.id)) || null } : null; }
+    if (kind === 'dig') { const { id: is, ...own } = ctx.digs.way(id) ?? {}; return is ? { kind, id: is, way: own } : null; }
     if (kind === 'job') return id && { kind, id, way: way() };
     if (kind !== 'way' && (kind !== 'run' || !id)) return null;
     const run = kind === 'run' ? id : null;
-    const bought = !!run && [...inHand(), stopped].some((x) => x?.kind === 'run' && x.id === run && x.way?.done.some((key) => /:buy:\d+$/.test(key))); // then the amount is what lies in the hold, whatever the shelf says
-    const { follow: kept, from } = ctx.api.way?.({ stops, amounts, run, bought }) ?? {};
+    const bought = !!run && !again && [...inHand(), stopped].some((x) => x?.kind === 'run' && x.id === run && x.way?.done.some((key) => /:buy:\d+$/.test(key))); // then the amount is what lies in the hold, whatever the shelf says
+    const { follow: kept, from } = ctx.api.way?.({ stops, amounts, run, bought, from: at }) ?? {};
     if (!kept) return id && { kind, id, way: null };
     const [first, ...rest] = kept.stops;
     return { kind, id: id ?? kept.id, way: way({ stops: [from ? { ...first, from } : first, ...rest], amounts: kept.amounts, run }) };
@@ -490,12 +511,15 @@ module.exports = (ctx) => {
   function follow(o) {
     const { kind, id } = options(o);
     if (kind === 'answer') { if (ctx.api.coachAnswer(id)) lend(id); return lent(); }
-    const want = wanted(options(o));
+    const round = kind === 'run' && options(o).loop ? ctx.loops.begin(options(o).loop) : null; // a trade loop is one run after the other
+    if (options(o).loop && !round) return followed();
+    const want = wanted(round ? { kind, id: round.run, amounts: round.amounts } : options(o));
     if (!want) return followed();
     const now = inHand();
     const old = [...now, stopped].find((x) => x && x.kind === want.kind && (x.id === want.id || x.kind === 'path'));
     const [before = null] = now.filter((x) => x !== old && x.kind !== 'path');
-    const next = { ...want, since: ctx.now(), way: want.way && old?.way && want.kind !== 'earn' ? { ...want.way, done: old.way.done, since: old.way.since } : (want.kind === 'earn' && old?.way) || (want.way ?? old?.way ?? null) }; // a way to earn goes on to the places it began with
+    const next = { ...want, since: ctx.now(), way: want.way && old?.way && want.kind !== 'earn' ? { ...want.way, done: old.way.done, since: old.way.since, ...(want.kind === 'dig' && old.way.loop && { loop: old.way.loop }) } : (want.kind === 'earn' && old?.way) || (want.way ?? old?.way ?? null) }; // a way to earn goes on to the places it began with
+    if (want.kind === 'run' && next.way && (round || old?.way?.loop)) next.way = { ...next.way, loop: round?.loop ?? old.way.loop };
     if (want.kind === 'path' ? !before || !ctx.coach.step() : want.kind !== 'earn' && (LEADS.includes(want.kind) && !next.way || !seen(next))) return followed();
     undos.length = 0;
     if (!next.way?.done.length) purses.delete(next.id);
@@ -660,15 +684,35 @@ module.exports = (ctx) => {
     const next = { ...f, since: ctx.now(), way: f.way && { ...f.way, done: f.kind === 'earn' ? [] : done } }; // the ticks of a way to earn stand at its goal
     const live = ctx.game?.money() != null; // then what is ticked now is in that sum, too
     if (LEADS.includes(f.kind) && (live || purseOf(f).of !== moneyTold())) purses.set(f.id, { of: moneyTold(), holds: new Set(receipt(f.steps, live ? isDone : undefined).filter((l) => l.done).map((l) => l.key)) });
+    const then = f.way?.loop && on && !seen(next) ? (f.kind === 'dig' ? roundAfter(f) : flightAfter(f, paid)) : null;
+    const forget = f.kind === 'dig' && on && s.key === 'fill' && f.way.done.includes('go') ? ctx.digs.filled(f.id, ctx.now() - f.since) : null; // since they were there
     let aboard = null;
     const spot = f.goal ? book.get().spots[f.goal] ?? null : null;
-    canUndo(() => { mark?.(!on); sell(f, sales, !on); aboard?.(); book.setFollow(was); book.setWay(way); if (f.goal) book.setSpot(f.goal, spot); }, on ? mineOf(f) : null); // before it is saved: with a full disk it counts all the same
+    canUndo(() => { forget?.(); mark?.(!on); sell(f, sales, !on); aboard?.(); book.setFollow(was); book.setWay(way); if (f.goal) book.setSpot(f.goal, spot); }, on ? mineOf(f) : null); // before it is saved: with a full disk it counts all the same
     book.once(() => {
       mark?.(on);
       sell(f, sales, on);
       aboard = ctx.hold?.ticked(cargo, on, paid?.sum ?? null);
-      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else { over = { back: undos.at(-1), title: s.title }; note(waits && waits.kind !== 'path' ? waits : null); if (f.kind === 'run') sold = { f, at: ctx.now() }; }
+      if (f.kind !== 'path') if (seen(next)) note(next, waits?.kind === 'path' ? null : waits); else { over = { back: undos.at(-1), title: s.title }; note(then ?? (waits && waits.kind !== 'path' ? waits : null), then && waits?.kind !== 'path' ? waits : null); if (f.kind === 'run') sold = { f, at: ctx.now() }; }
     });
+  }
+  /** The next round of mining or salvage, as a note: the same places with the prices of today. */
+  function roundAfter(f) {
+    const { id, ...way } = ctx.digs.way(f.id) ?? {};
+    const loop = { ...f.way.loop, lap: f.way.loop.lap + 1 };
+    return { kind: 'dig', id: id ?? f.id, since: ctx.now(), way: { ...(id ? way : f.way), done: [], since: ctx.now(), loop: { ...loop, key: id ?? f.id } } };
+  }
+  /** The next flight of the loop, once this one is sold, as a note. It begins where they stand. Null when no flight of it pays any more: then the loop is over. */
+  function flightAfter(f, paid) {
+    const sums = (kind) => f.steps.filter((s) => s.kind === kind).reduce((n, s) => n + sumOf(s.lines), 0);
+    const money = paid ? moneyTold() : moneyOn(f)?.end ?? moneyTold(); // of a tick by hand the money is still to come
+    const { key, n, lap, made } = f.way.loop;
+    const next = ctx.loops.onward({ key, n, lap, made: made + sums('sell') - sums('buy'), run: f.id }, { money });
+    const { place, system, placeId = null } = f.stops.at(-1);
+    const want = next && wanted({ kind: 'run', id: next.run, amounts: next.amounts, from: { place, system, placeId }, again: true });
+    if (!want?.way) return null;
+    purses.delete(want.id);
+    return { ...want, since: ctx.now(), way: { ...want.way, loop: { ...next.loop, ...(f.way.loop.was && { was: f.way.loop.was }) } } };
   }
   let sold = null; // the run whose last step was ticked last, { f, at }: the money for it can come after that
   const taken = new Map(); // the key of a sale -> what it took off the lists
@@ -718,6 +762,8 @@ module.exports = (ctx) => {
     const hand = inHand();
     const [f] = hand;
     if (f?.kind === 'earn') return ctx.cards?.arrived(f, here) ? pass(hand, f.step) : ahead(here);
+    if (f?.kind === 'dig' && f.step.key === 'sell' && partly === roundOf(f)) return here.landed === false || !isAt(f.way.stops.find((x) => x.how === 'buyer'), here) ? pass(hand, f.step) : [];
+    if (f?.kind === 'dig') return (here.landed !== true && ctx.cards?.arrived(f, here)) || (f.step.key === 'fill' && here.landed === true && ctx.now() - f.since >= FILLED && f.way.stops.some((x) => x.how !== 'rocks' && isAt(x, here))) ? pass(hand, f.step) : []; // landed at the refinery or the shop their hold is full. A field and a station can have the same name
     if (here.off && tookOff(f, here.off)) return pass(hand, f.step);
     const next = f?.steps.find((s) => !s.done && s.doneBy);
     if (!next || !system) return [];
@@ -757,9 +803,12 @@ module.exports = (ctx) => {
     return isAt(to, here) || (here.around && here.system === to.system && to.place.split(', ').slice(1).map(keyOf).includes(keyOf(here.at.split(', ')[0])));
   }
   /** So much money is gone at once. Is it about what one of the things costs that are bought or rented at the stop where they are, or all that is left of them, they have it. */
+  let partly = null; // the round on which some of the ore is sold already
+  const roundOf = (f) => `${f.id}|${f.way.loop.lap}`;
   function spent(sum) {
     const hand = inHand();
     const [f] = hand;
+    if (f?.kind === 'dig') { const last = f.way.stops.find((x) => x.how === 'buyer'); if (f.step.key !== 'sell' || !ctx.cards?.paid(f, sum)) return []; if (last.goods?.length > 1) { partly = roundOf(f); return []; } return pass(hand, f.step); } // one ore after the other is sold: the round is over when they leave
     if (f?.kind === 'earn') return ctx.cards?.paid(f, sum) ? pass(hand, f.step) : [];
     if (sum < 0) return earned(hand, -sum);
     if (!(sum > 0)) return [];
@@ -819,7 +868,8 @@ module.exports = (ctx) => {
    */
   function deal(change) {
     const [now] = inHand();
-    const f = now?.kind === 'run' ? now : sold && Math.abs(ctx.now() - sold.at) < LATE ? sold.f : null;
+    const late = sold && Math.abs(ctx.now() - sold.at) < LATE ? sold.f : null;
+    const f = now?.kind === 'run' && !(late && change > 0 && now.way.loop && !now.way.done.length) ? now : late; // in a loop the next flight is on already when the money comes
     const of = (kind) => f?.steps.find((x) => x.kind === kind);
     const s = of(change < 0 ? 'buy' : 'sell');
     const [l] = s?.lines ?? [];
@@ -888,6 +938,10 @@ module.exports = (ctx) => {
 
   ctx.next = {
     passed, see, spent, deal, done, isAt,
+    /** An order was started at a refinery, or a new one was seen on its list. On a round of mining that is the step they are at. If it was `begun` just now, the hold was full, too. */
+    refining(begun) {
+      for (const key of begun ? ['fill', 'refine'] : ['refine']) { const hand = inHand(); if (hand[0]?.kind === 'dig' && hand[0].step.key === key) pass(hand, hand[0].step); }
+    },
     /** The waypoints of the step that is next, for the card. */
     points: pointsNow, canBack: () => !!backTo(), goalOf,
     /** Where the player is on the way of a goal, { step, n }: `n` of its waypoints are behind them. Null at its end. */

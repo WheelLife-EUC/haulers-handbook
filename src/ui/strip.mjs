@@ -20,9 +20,9 @@ const marked = (text, keys) => findKeys(text, [...keys, ...ALWAYS]).map((p) => (
 const row = (word, kind, ...kids) => h('section', { class: kind }, h('b', word), h('div', kids));
 
 /** What the helper's own keys do with it. A step the game sees done needs none, and an answer of Help is not ticked off: it goes, and the step under it is back. Of an idea there is another one. */
-const foot = ({ lent, idea, back, ticks }, doneKey, hideKey, moveKey, backKey) => h('footer', h('div',
+const foot = ({ lent, idea, back, ticks }, doneKey, hideKey, moveKey, backKey, swapKey) => h('footer', h('div',
   lent ? (back && doneKey ? ours(doneKey, 'Back to my step') : !hideKey && h('span', 'Put it away in the window')) : idea ? doneKey && ours(doneKey, 'Another idea') : ticks ? h('span', ticks) : doneKey ? ours(doneKey, 'Done') : h('span', 'Tick it off in the window'),
-  backKey && ours(backKey, 'Step back'), hideKey && ours(hideKey, 'Hide'), moveKey && ours(moveKey, 'Move')));
+  swapKey && ours(swapKey, 'Change loop'), backKey && ours(backKey, 'Step back'), hideKey && ours(hideKey, 'Hide'), !swapKey && moveKey && ours(moveKey, 'Move'))); // four keys are the most that fit
 
 /** While the player moves it: all of it can be grabbed, and this says so. */
 const grip = (moveKey) => h('section.grip', h('b', 'MOVE'), h('div', h('p', 'Drag me where you want me.'), h('p', 'No mouse? Press ', h('kbd', 'F1'), ' in the game first.'),
@@ -32,7 +32,7 @@ const moving = (now) => now.moves && grip(now.moveKey);
 /** Where they are on their way: the waypoint that is behind them, the one to go to and the next ones. The line runs through the narrow column. */
 const trail = (all, { n, of }) => h('section.trail', { ariaLabel: `Waypoint ${n} of ${of}` }, h('ol', all.map(({ at, state }) => h('li', { class: state }, h('i'), h('span', at)))));
 
-function card({ step, doneKey, hideKey, moveKey, backKey, at, moves }, shown, extra) {
+function card({ step, doneKey, hideKey, moveKey, backKey, swapKey, at, moves }, shown, extra) {
   if (!step) return h('div.card.bye', h('header', h('p'), h('div', h('h1', BYE[0]), h('p', BYE[1]))));
   const { n, of, how, keys, way, elsewhere, lent, idea, job, why, then, about, point } = step;
   const rest = how.length - shown;
@@ -49,7 +49,7 @@ function card({ step, doneKey, hideKey, moveKey, backKey, at, moves }, shown, ex
     way ? row('PLACE', 'way', bound(way)) : elsewhere && row('PLACE', 'rest', DEPENDS),
     then && !step.trail && row('NEXT', 'way', bound(then)),
     others.length > 0 && row('KEYS', 'keys', h('ul', others.map((k) => h('li', keyCaps(k.keys), k.action)))),
-    !moves && foot(step, doneKey, hideKey, !at && moveKey, backKey));
+    !moves && foot(step, doneKey, hideKey, !at && moveKey, backKey, swapKey));
 }
 
 /** As large as it fits into the usual height. What is long even in small letters may get taller, then wider, and only then something is left out: first the keys that no action names, then the last actions. */

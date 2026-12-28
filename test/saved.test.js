@@ -22,6 +22,8 @@ const BOOK = () => ({
   goals: [{ id: 'g1', title: 'Buy a Vulture', from: null, steps: [{ id: 's1', text: 'Save up', need: null, have: 0, unit: '', done: false }] }], ticks: { worm: ['data'] }, owned: ['bp2'], pins: [O3], hangar: 5, notes: 'mine alone',
   timers: [{ id: 't1', text: 'Refinery', until: NOW + DAY, told: false, load: { id: 'commodity|gold', scu: 15.4, more: [{ id: 'commodity|tin', scu: 2 }] } }], stash: [{ id: 'k1', what: 'Spare pens', entryId: null, place: 'Lorville', amount: 8, at: NOW - DAY }],
   rep: { 'Headhunters|FactionReputation': 700 }, repAt: { 'Headhunters|FactionReputation': NOW - DAY }, repIn: { 'Headhunters|FactionReputation': { name: 'Neutral', min: 0 } }, repAll: false, did: { m1: NOW - DAY },
+  split: { came: 5000, holder: 'Kai', cut: null, people: [{ name: 'Kai', paid: 0, share: 1 }] }, splits: [{ id: 'sp1', at: NOW - DAY, came: 900, holder: 'Kai', cut: null, people: [{ name: 'Kai', paid: 0, share: 1 }, { name: 'Rhea', paid: 0, share: 1 }] }],
+  danger: [{ id: 'd1', at: NOW - DAY, place: 'Rustville, Pyro I', system: 'Pyro', placeId: null, how: 'attacked', words: 'by hand', keep: false }, { id: 'd2', at: NOW - DAY, place: 'Port Tressler, microTech', system: 'Stanton', placeId: null, how: 'killed', words: '', keep: true, fromGame: true }],
   crime: 2, told: { money: NOW - 5, crime: NOW - 5, law: 'Crusader', ship: NOW - 5, shipId: GLADIUS, scu: 77 },
   trades: [{ key: 'k', way: 'buy', id: 'commodity|agricium', scu: 12, sum: 33456, cost: null, place: 'Port Tressler, microTech', system: 'Stanton', from: null, at: NOW - DAY, by: 'money' }],
   reads: [{ at: NOW - 9, page: 'rep', lines: ['Headhunters: Neutral', '214,567 aUEC', 'CrimeStat 2'], was: { rep: { 'Headhunters|FactionReputation': 5 }, money: { money: 200123, budget: 200123 }, moneyAt: NOW - 9, crime: 1 } }],
@@ -73,7 +75,7 @@ test('each part says how large it is, how much is in it and from when it is', ()
   assert.deepEqual(s.api.saved().map((r) => r.kind), ['notes', 'told', 'key', 'seen', 'share', 'settings', 'lists', 'pages', 'prices', 'damaged']);
   const notes = row(s, 'notes');
   assert.deepEqual([notes.bytes, notes.at, notes.restorable], [size('book.json'), Math.round(fs.statSync(path.join(dir, 'book.json')).mtimeMs), null]);
-  assert.equal(notes.count, 14, 'a goal, a tick list, a blueprint, a pin, the hangar, a text, a timer, a thing somewhere, a rank, a job, a reading, and of the guide a level, the minutes and a step');
+  assert.equal(notes.count, 18, 'the split in hand, a finished one, two marked places, a goal, a tick list, a blueprint, a pin, the hangar, a text, a timer, a thing somewhere, a rank, a job, a reading, and of the guide a level, the minutes and a step');
   const told = row(s, 'told');
   assert.deepEqual([told.count, told.what.slice(0, 3), told.bytes], [told.what.length, ['money', 'crime', 'ship'], null]);
   assert.equal(told.at, NOW - 5); assert.ok(told.what.includes('trades'));
@@ -91,11 +93,11 @@ test('each part says how large it is, how much is in it and from when it is', ()
 test('a mark that belongs to a thing counts with it, and the way in hand is one thing', () => {
   const [was, more] = [BOOK(), { rented: [GLADIUS], have: ['a', 'b'], swaps: { a: 'b' }, fabricator: true, events: { 'Red Wind': NOW }, fitted: { [GLADIUS]: { s1: 'x', s2: 'y' } } }];
   const count = (book) => row(start(folder({ book }).dir), 'notes').count;
-  assert.equal(count({ ...was, watched: { [O3]: { at: NOW, sold: true, made: false } }, started: { g1: NOW, worm: NOW }, touched: { g1: NOW, worm: NOW } }), 14);
-  assert.equal(count({ ...was, started: { polaris: NOW } }), 15, 'a goal somebody began, and nothing in it is ticked yet');
+  assert.equal(count({ ...was, watched: { [O3]: { at: NOW, sold: true, made: false } }, started: { g1: NOW, worm: NOW }, touched: { g1: NOW, worm: NOW } }), 18);
+  assert.equal(count({ ...was, started: { polaris: NOW } }), 19, 'a goal somebody began, and nothing in it is ticked yet');
   const way = { kind: 'run', stops: ['Lorville', 'Area 18'], amounts: null, run: { cargo: 'x' }, done: [0], since: NOW };
-  assert.equal(count({ ...was, way, follow: { kind: 'way', id: null, since: NOW, before: null }, reading: { title: 'Mining', heading: null, piece: 2, at: NOW } }), 17);
-  assert.equal(count({ ...was, ...more }), 21);
+  assert.equal(count({ ...was, way, follow: { kind: 'way', id: null, since: NOW, before: null }, reading: { title: 'Mining', heading: null, piece: 2, at: NOW } }), 21);
+  assert.equal(count({ ...was, ...more }), 25);
 });
 test('with nothing saved yet every part is there and empty', () => {
   const s = start(temp());
@@ -400,6 +402,7 @@ test('what the game told leaves no trace in any file, not in damaged copies nor 
   for (const [name, text] of personal(dir)) for (const trace of TRACES) assert.ok(!text.includes(trace), `${trace} in ${name}`);
   const is = JSON.parse(fs.readFileSync(path.join(dir, 'book.json'), 'utf8'));
   assert.deepEqual([is.goals.length, is.notes, is.rep, is.did, is.coach.level, is.coach.done, Object.keys(is.coach.reached), is.reads[0].lines], [1, 'mine alone', BOOK().rep, BOOK().did, 'some', ['tutorials'], ['rank'], ['Headhunters: Neutral']], 'everything else stays');
+  assert.deepEqual([is.danger.map((x) => x.id), is.split.came, is.splits.length], [['d1'], 5000, 1], 'a place marked by hand stays, one the game told goes');
   assert.deepEqual([is.way, is.follow.before.way].map(({ stops, done }) => [stops, done]), ['Area 18, ArcCorp', 'Lorville, Hurston'].map((place) => [[{ place, system: 'Stanton', fetch: false }], [`${place}:route:1`]]), 'and so does the way itself');
   const cut = fs.readFileSync(path.join(dir, 'book-damaged-1796000000001.json'), 'utf8');
   assert.ok(cut.includes('mine alone') && cut.includes('Buy a Vulture') && cut.includes('"id": "bunkers"'), 'also in a file that is only half there');

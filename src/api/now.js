@@ -16,6 +16,7 @@ const about = (n) => num(n >= 10000 ? Math.round(n / 1000) * 1000 : n); // what 
 const short = (offer) => offer.place.split(', ')[0];
 /** The weightiest thing that speaks against a run, in the words of Home. */
 const WARNS = {
+  marked: (w) => `${w.words}.`,
   banned: (w) => `Illegal around ${w.lands.join(' and ')}.`, pads: (w, run) => `The pads at ${short(run[w.ends[0]])} are reported too small for your ship.`, money: () => 'It takes nearly all your money.',
   unsafe: (w, run) => { const [o] = w.ends.map((end) => run[end]); return o.system !== 'Stanton' ? `In ${o.system} nobody protects you.` : `No safe zone is reported at ${short(o)}.`; },
 };

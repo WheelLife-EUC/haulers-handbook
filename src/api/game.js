@@ -97,7 +97,7 @@ module.exports = (ctx) => {
     return {
       place: read('place', place, ({ path }) => names.placeOf(path)), law, money, crime,
       ship: read('ship', ship, shipNow), trip: read('trip', trip, (x) => tripNow(x, place ?? spot)), job: read('job', job, jobNow), low: lowNow(f),
-      happened: read('accident', happened, ({ what, at, path }) => { const p = names.placeOf(path); return { what, at, path: p?.path ?? null, near: p && !p.around ? p.at : null, help: HELP[what] }; }), // near: as it is spelled on every page
+      happened: read('accident', happened, ({ what, at, path }) => { const p = names.placeOf(path); return { what, at, path: p?.path ?? null, near: p && !p.around ? p.at : null, system: p?.system ?? null, help: HELP[what] }; }), // near: as it is spelled on every page
     };
   }
   function game() {

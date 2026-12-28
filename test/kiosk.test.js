@@ -44,7 +44,7 @@ const laranite = (text) => read(text).cards.find((c) => c.id === 'laranite') ?? 
 test('of the real page the three cards with a whole price count, and the one that lost digits does not', () => {
   const got = read(REAL);
   assert.equal(got.open, true);
-  assert.deepEqual(got.cards.map(line), ['compboard 27000 0 1 sell', 'party favors 5000 100  sell', 'marok gem 60000 0 1 sell'], 'Laranite cost 8,500 there, and "SOO/SCU" is what was read');
+  assert.deepEqual(got.cards.map(line), ['compboard 27000 0 1 sell', 'party favors 5000 100 4 sell', 'marok gem 60000 0 1 sell'], 'Laranite cost 8,500 there, and "SOO/SCU" is what was read');
   assert.deepEqual(got.cards.map((c) => c.sizes), [null, null, null]);
   assert.ok(got.area.x > 1690 && got.area.y > 380 && got.area.x + got.area.w < 2250 && got.area.y + got.area.h < 920, JSON.stringify(got.area));
 });
@@ -73,7 +73,8 @@ test('the stock counts digit by digit, and has to fit what stands under the name
   const level = (text, x = 1791) => { const got = read(whole.replace('HIGH INVENTORY @1791', `${text} @${x}`)).cards.find((c) => c.id === 'laranite'); return got ? got.status : 'none'; };
   assert.deepEqual(['VERY LOW INVENTORY', 'LOW INVENTORY', 'MEDIUM INVENTORY', 'HIGH INVENTORY', 'VERY HIGH INVENTORY', 'MAX INVENTORY'].map((x) => level(x)), [2, 3, 4, 5, 6, 7]);
   assert.equal(level('LOW INVENTORY', 1840), null, 'its first word may be lost');
-  assert.equal(level('NEOIun INVENTORY'), null);
+  assert.deepEqual(['NEOIun INVENTORY', 'NEDIUM INVENTORY', 'NE-DIUM INVENTORY', 'VERY LOU INVENTORY', 'LOV INVENTORY'].map((x) => level(x)), [4, 4, 4, 2, 3], 'as the reader got them wrong on real pages');
+  assert.equal(level('NEW INVENTORY'), null);
   assert.equal(level('OUT OF STOCK'), 'none', 'with 831 SCU beside it');
 });
 
@@ -128,6 +129,34 @@ test('how full the shelf is stays open until two looks say so, and comes later',
   assert.deepEqual(w.see([gold()]).map((f) => f.status), [null]);
   assert.deepEqual(w.see([gold()]).map((f) => f.status), [3]);
   assert.deepEqual(w.see([gold({ status: 5 })]), []);
+});
+test('the gap before INVENTORY tells which word was lost, where only one is that long', () => {
+  const level = (letters) => read(swap('HIGH INVENTORY @1791,957,142x13', `INVENTORY @${Math.round(1793 + (letters + 0.25) * 10.2)},957,91x13`).replace('SOO/SCU @2137,959,70x15', '¤8,500/SCU @2101,959,106x15')).cards.find((c) => c.id === 'laranite')?.status;
+  assert.deepEqual([4, 5, 6, 7, 7.5, 8, 9, 10, 11].map(level), [null, null, null, 4, null, null, 2, 6, null]);
+});
+test('two looks that read the level count, also with others between them that could not, and not when they disagree', () => {
+  const w = createWitness();
+  const at = (status) => w.see([gold({ status })]).map((f) => f.status);
+  assert.deepEqual([at(3), at(null), at(3), at(null)], [[], [null], [3], []]);
+  assert.equal(w.waits(), false);
+  const other = createWitness();
+  const say = (status) => other.see([gold({ status })]).map((f) => f.status);
+  assert.deepEqual([say(null), say(null), say(3)], [[], [null], []]);
+  assert.equal(other.waits(), true, 'the level is still missing');
+  assert.deepEqual([say(5), say(null), say(5)], [[], [], [5]]);
+});
+test('a look that misses a card takes one more, and two that miss it start anew', () => {
+  const w = createWitness();
+  assert.deepEqual([w.see([gold()]), w.see([]), w.see([gold()])], [[], [], []]);
+  assert.equal(w.see([gold()]).length, 1);
+  const gone = createWitness();
+  gone.see([gold()]); gone.see([]); gone.see([]);
+  assert.deepEqual(gone.see([gold()]), []);
+  assert.equal(gone.see([gold()]).length, 1);
+});
+test('a nought before the price is the sign of the currency, and then the price counts only where it is the reported one', () => {
+  const card = read(swap('n 60, OOO/SCU @2093', '060, OOO/SCU @2093')).cards.find((c) => c.id === 'marok gem');
+  assert.deepEqual([card.price, card.unsure], [60000, true]);
 });
 test('a price with a letter for a digit counts only where it is the reported one', () => {
   for (const [known, times] of [[6000, 1], [5900, 0], [null, 0]]) {

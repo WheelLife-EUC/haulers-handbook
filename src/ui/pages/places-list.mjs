@@ -66,6 +66,6 @@ export function draw(view, d) {
       filter && tabs({ about: 'Kinds of places', key: 'kind', kind: 'small', open: d.kind ?? 'all', onpick: (id) => view.set({ kind: id === 'all' ? null : id }), rows: [{ id: 'all', words: 'Every kind' }, ...Object.keys(KINDS).map((k) => ({ id: k, words: k }))] }),
       view.params.all ? whole(view, d) : few(view, d), all && link(all)].filter(Boolean) })],
     cards: d.show || d.find || d.at ? [] : [() => block({ title: 'Jump points', key: 'jumps', parts: tiles(d.jumps.map(([from, to]) => ({ id: `${from} ${to}`, sign: 'gate', name: `${from} to ${to}`, line: `${to} Gateway`, go: ['places', { tab: 'map', system: from, gate: to }] })), { across: 3, about: 'Jump points', key: 'jump' }) }),
-      () => links([d.bare > 0 && { sign: 'list', words: `${plural(d.bare, 'place')} without reported services`, go: ['places', { tab: 'list', show: 'bare' }] }, d.more > 0 && { sign: 'map', words: `${num(d.more)} more only on the star map`, go: ['places', { tab: 'list', show: 'map' }] }].filter(Boolean))],
+      () => links([{ sign: 'warn', words: 'Places I marked', go: ['places', { tab: 'danger' }] }, d.bare > 0 && { sign: 'list', words: `${plural(d.bare, 'place')} without reported services`, go: ['places', { tab: 'list', show: 'bare' }] }, d.more > 0 && { sign: 'map', words: `${num(d.more)} more only on the star map`, go: ['places', { tab: 'list', show: 'map' }] }].filter(Boolean))],
   };
 }

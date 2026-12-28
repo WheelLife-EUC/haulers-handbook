@@ -22,7 +22,8 @@ const PAGES = [
   ['third-tier', 'Activities', 'Third tier', ['activities', { tab: 'third' }], 'Easy fun you can start alone, with little gear and little money.', 'third tier|easy fun|chill|relax|something easy'],
 
   ['sell-load', 'Sell and trade', 'Sell what I have', ['sell', { tab: 'have' }], 'Say what you have, and see which shop pays most for all of it.', 'sell|selling|sell my load|sell cargo|sell here|sell loot|sell gear|sell items|where to sell|what sells here|my load|sell everything|sell what i have|sell weapon|sell weapons|sell gun|sell guns|sell armor'],
-  ['runs', 'Sell and trade', 'Trade runs', ['sell', { tab: 'routes' }], 'Buy here, sell there: every good run for your ship and your money, with profit and stock.', 'all trade runs|all routes|list of routes|trade|trades|trading|trade run|trade runs|trade route|trade routes|route|routes|run|runs|best run|best trade|best route|best trade route|cargo run|cargo runs|buy low sell high|profit'],
+  ['runs', 'Sell and trade', 'Trade runs', ['sell', { tab: 'routes' }], 'Buy here, sell there: every good run for your ship and your money, with profit and stock.', 'all trade runs|all routes|list of routes|trade|trades|trading|trade run|trade runs|trade route|trade routes|route|routes|run|runs|best run|best trade|best route|best trade route|cargo run|cargo runs|buy low sell high|profit|jobs on the way|jobs on my way|hauling on the way'],
+  ['loops', 'Sell and trade', 'Trade loops', ['sell', { tab: 'loops' }], 'From shop to shop with cargo on every flight, round after round: what brings the most an hour.', 'loop|loops|trade loop|trade loops|trading loop|circuit|round trip|profit per hour|money per hour|per hour|steady money'],
   ['prices', 'Sell and trade', 'What is it worth', ['sell', { tab: 'worth' }], 'What a thing is worth, and where to sell or buy it.', 'price|prices|price list|all prices|cargo prices|market|what is it worth|worth'],
   ['cargo', 'Sell and trade', 'All cargo', ['sell', { tab: 'worth', list: 'cargo' }], 'Every kind of cargo you can trade, and what one SCU of it brings.', 'cargo|all cargo|cargo list|commodity|commodities|goods|trade goods'],
   ['loot', 'Sell and trade', 'All gear that shops buy', ['sell', { tab: 'worth', list: 'gear' }], 'Guns, armor and finds that a shop buys, and what it pays.', 'loot|looting|gear that shops buy|sellable gear|what loot sells|all gear that shops buy'],
@@ -38,12 +39,14 @@ const PAGES = [
   ['jobs-all', 'Jobs', 'All jobs', ['jobs', { tab: 'all' }], 'Every job, also those that are closed to you.', 'all jobs|every job|job list|all missions|all contracts'],
   ['bounties', 'Jobs', 'Only bounties', ['jobs', { tab: 'can', type: 'Bounty Hunter' }], 'Jobs to find and defeat a wanted person.', 'bounty|bounties|bounty hunting|bounty hunter|only bounties'],
   ['hauls', 'Jobs', 'Only hauling', ['jobs', { tab: 'can', type: 'Hauling' }], 'Jobs that carry boxes from one place to another.', 'hauling|haul|hauls|hauling jobs|delivery|deliveries|only hauling'],
-  ['earn', 'Jobs', 'Ways to earn', ['jobs', { tab: 'ways' }], '{ways} ways to make money, the one that suits you best on top.', 'money|make money|making money|earn|earn money|earning|auec|cash|fast money|best money|income|get rich|no money|i have no money|broke|ways to earn'],
+  ['earn', 'Jobs', 'Ways to earn', ['jobs', { tab: 'ways' }], '{ways} ways to make money, the one that suits you best on top.', 'money|make money|making money|earn|earn money|earning|auec|cash|fast money|income|get rich|no money|i have no money|broke|ways to earn'],
+  ['money', 'Jobs', 'Best money', ['jobs', { tab: 'money' }], 'What brings the most in the time you have: trade, mining, salvage and jobs side by side.', 'best money|most money|money now|best money now|best way to earn|what pays best|what pays most|money in an hour|30 minutes'],
 
   ['digging', 'Mining and salvage', 'Start', ['mine', { tab: 'start' }], 'Seven ways to earn with rocks and wrecks, and what each of them needs.', 'mining and salvage|how to mine|how to salvage'],
   ['scanner', 'Mining and salvage', 'Scanner', ['mine', { tab: 'scanner' }], 'Type the number your scanner shows and see what the rock is.', 'scanner|scanner number|scan number|signature|signatures|radar signature|rs|rock number|mining scanner'],
   ['ores', 'Mining and salvage', 'Ores', ['mine', { tab: 'ores' }], 'What each ore is worth and how rare it is.', 'mining|mine|ore|ores|best ore|rock|rocks|gems|what to mine'],
   ['spots', 'Mining and salvage', 'Places to mine', ['mine', { tab: 'places' }], 'Which moon or belt has the ore you want.', 'where to mine|mining spots|mining places|mining locations|deposits|places to mine'],
+  ['digs', 'Mining and salvage', 'Mining and salvage loops', ['mine', { tab: 'loops' }], 'From the field to the refinery and the shop, round after round: what brings the most an hour.', 'mining loop|mining loops|salvage loop|salvage loops|mining route|mining per hour|salvage per hour|salvage route'],
   ['refining', 'Mining and salvage', 'Refine', ['mine', { tab: 'refine' }], 'Raw or refined: what brings more, and which refinery is best.', 'refine|refining|refinery|refineries|raw or refined|refining methods'],
   ['orders', 'Mining and salvage', 'Your refinery orders', ['mine', { tab: 'orders' }], 'What each order gave and cost, and what each refinery takes for 1 SCU.', 'refinery order|refinery orders|my refinery orders|refinery log|refinery fee|refinery cost|refining cost|past orders'],
   ['wrecks', 'Mining and salvage', 'Wrecks', ['mine', { tab: 'wrecks' }], 'What you strip off a wreck, and where it sells.', 'salvage|salvaging|wreck|wrecks|scrap|scraping|hull scraping|rmc'],
@@ -54,6 +57,7 @@ const PAGES = [
 
   ['my-ship', 'Ships and gear', 'My ship', ['myship'], 'What is built into your ship, and what fits better.', 'my ship|upgrade|upgrades|ship parts|parts|components|loadout|shield|shields|power plant|power plants|cooler|coolers|quantum drives|ship weapons|ship guns|cargo space|how much cargo space do i have'],
   ['ships', 'Ships and gear', 'Ships', ['ships'], 'Every ship with its price, its cargo space and what it is good for.', 'ship|ships|best ship|all ships|buy ship|ship prices|cheap ship|cheap ships|cheapest ship|fastest ship|biggest ship|compare ships|starter ship'],
+  ['pays', 'Ships and gear', 'Which ship pays off', ['ships', { tab: 'pays' }], 'What each ship brings more an hour than yours, and how soon its price is back.', 'pays off|which ship pays|which ship should i buy|which ship pays for itself|pays for itself|payback|rent or buy|is it worth buying|best ship to buy'],
   ['rent', 'Ships and gear', 'Ships, for rent', ['ships', { list: 'rent' }], 'What a ship costs for a day, and where to get it.', 'rent|rental|rentals|renting|rent ship|ship rental|rent a ship|ships for rent'],
   ['gear', 'Ships and gear', 'Gear', ['gear'], 'Compare guns, armor and tools, and see where to buy them.', 'gun|guns|armor|armour|gear|weapon|weapons|rifle|rifles|pistol|pistols|best gun|best weapon|best weapons|best armor|compare guns|helmet|helmets|undersuit|kit|kits|loadouts'],
   ['guns', 'Ships and gear', 'Weapons', ['gear', { tab: 'weapons' }], 'Which gun to carry.', 'personal weapons|shotgun|shotguns|sniper rifle|sniper rifles|smg|smgs|lmg|lmgs'],
@@ -70,12 +74,14 @@ const PAGES = [
   ['hangar', 'Activities', 'Executive Hangar', ['progress', { tab: 'timers', part: 'hangar' }], 'When the Executive Hangar opens, and how to get in.', 'exec|exec hangar|executive hangar|hangar lights|hangar timer|hangar clock|when does the hangar open|pyam|contested zone'],
   ['me', 'Progress', 'About you', ['progress', { tab: 'you' }], 'What the helper knows about you: ranks, finished jobs, money, ship.', 'me|about me|about you|my money|how much money do i have|balance|my rank|my cargo'],
   ['sessions', 'Progress', 'Last sessions', ['progress', { tab: 'you', part: 'sessions' }], 'What you earned and spent each time you played, and what paid best.', 'last session|session|sessions|my sessions|session summary|play time|playtime|what did i earn|earnings|income per hour'],
+  ['split', 'Progress', 'Split the money', ['progress', { tab: 'split' }], 'Who gets how much after a run together, and who pays whom.', 'split|split money|split the money|split profit|share money|share the money|share profit|divide money|crew pay|pay my crew|payout'],
   ['read-ranks', 'Progress', 'Read my ranks', ['progress', { tab: 'you', read: true }], 'The key, and which page to open in the game.', 'read my ranks|read ranks|scan ranks|read my screen|tick off jobs'],
   ['crime', 'You', 'CrimeStat', ['progress', { tab: 'you' }], 'CrimeStat is your wanted level, from 1 to 5.', 'crimestat|crime stat|crime|wanted|wanted level|crime rating|criminal', { kind: 'fact' }],
 
   ['places', 'Places', 'Places', ['places'], 'What a station, city or outpost has, and what sells there.', 'place|places|location|locations|station|stations|clinic|clinics|hospital|shop|shops|where am i|outpost|outposts'],
   ['here', 'Places', 'Here', ['places', { tab: 'here' }], 'What you can do where you are.', 'here|what is here|what can i do here'],
   ['map', 'Places', 'Map', ['places', { tab: 'map' }], 'The nearest place that has what you need, on the map.', 'map|star map|starmap'],
+  ['danger', 'Places', 'Places I marked', ['places', { tab: 'danger' }], 'Where you were attacked, and how long the helper warns of it.', 'danger|dangerous place|dangerous places|danger notes|marked places|places i marked|where i was attacked|mark a place|ambush|pirates camping'],
   ['place-list', 'Places', 'List', ['places', { tab: 'list' }], 'All places with what they have, the nearest first.', 'all places|list of places'],
 
   ['help', 'Help', 'Something went wrong', ['help'], '{fixes} fixes, each in a few steps.', 'help|problem|problems|stuck|bug|bugs|trouble|went wrong|something went wrong|broken|not working'],
@@ -147,6 +153,9 @@ const SWITCHES = [
   ]],
   ['set-legal', 'Legal only', null, [
     ['legalOnly', 'Legal only', 'Leaves out outlaw jobs, banned goods and buyers of stolen cargo.', 'legal only|illegal jobs|illegal goods|outlaw|outlaws|outlaw jobs|contraband|smuggling|smuggler|black market'],
+  ]],
+  ['set-marked', 'Leave out places I marked', null, [
+    ['avoidMarked', 'Leave out places I marked', 'Runs, loops and rounds that stop where you were attacked leave the lists. Off, they only warn.', 'leave out marked places|avoid marked places|avoid places|avoid danger'],
   ]],
 ];
 

@@ -1,6 +1,9 @@
 // One run: how it goes, step by step, and what can go wrong. Once it is followed it stays as it is, whatever the game tells of money and place, and its step stands over the game.
 import { and, answer, bars, block, buttons, capped, card, facts, fold, gauge, h, howOld, link, links, main, eyed, more, note, num, numberField, percent, plural, rough, short, steps, trip, ASK } from '../parts/index.mjs';
 import { between, driven, fromTo, grounded, last, LOSS, sceneOf, stops, thinks, toRun, untick, whence, why, worlds } from './shared-sell-run.mjs';
+import { newsNote, toLoop, where } from './shared-sell-loop.mjs';
+import { along, alongOf } from './shared-along.mjs';
+import { marker } from './shared-danger.mjs';
 
 export const title = ({ got }) => (got.name && got.to ? `${got.name} to ${short(got.to)}` : 'One run');
 export const lists = ['cargo'];
@@ -8,7 +11,8 @@ export const lists = ['cargo'];
 const number = (x) => (Number(x) > 0 ? Number(x) : null);
 const ANY = ['sell', { tab: 'runs', side: 'any' }]; const sums = (s) => (s?.lines ?? []).reduce((n, l) => n + l.sum, 0);
 export async function load(view) {
-  const p = view.params; const hand = await view.call('followed'); const mine = hand?.kind === 'run' && hand.id === p.run;
+  const hand = await view.call('followed'); if (hand?.loop?.last === view.params.run && hand.id !== view.params.run) view.stay({ run: hand.id, amount: null, had: null, over: null, won: null }); // the loop has gone on to its next flight
+  const p = view.params; const mine = hand?.kind === 'run' && hand.id === p.run;
   const buy = mine ? hand.steps.find((s) => s.kind === 'buy') : null; const bought = !!buy?.done; const have = mine ? hand.money?.now ?? null : number(p.money) ?? view.me.money; // the run in hand counts what was ticked as bought, too
   // A run that is only open on the page stays as it was first counted when the game says less money: most likely the player has just bought it. `had` in the address is what he had then.
   const had = !mine && view.me.live && have != null && !number(p.money) ? Math.max(number(p.had) ?? 0, have) : null; const spent = had > have; if (had && had !== number(p.had)) view.stay({ had });
@@ -24,7 +28,9 @@ export async function load(view) {
   // How much the shop usually has, out of what is saved on this PC: nobody is asked for it here, the run may have been chosen by the place of the player.
   const shelf = async () => { const from = short(run.from); await view.call('pricePast', id, { side: 'buy', shop: from, saved: true }); const { lines = [] } = (await view.call('priceDays', id, { side: 'buy', days: null, guided: false })) ?? {}; const s = lines.find((l) => l.placeId === run.from.placeId || l.short === from)?.stock; return s && s.reports > 1 ? { low: s.low, high: s.high, usual: s.usual } : null; };
   const shelved = run && !bought ? await shelf() : null;
-  return { got, was, id, mine, shelved, plan: mine && bought ? hand.plan ?? null : null, bought: bought || paid, spent, wanted: amount, steps, lit: lit?.n ?? null, help: help && { id: help.id, title: help.title }, lost: lost && { amount: lost, single: best.single }, trips: [[there, run?.from], [on, run?.to]].flatMap(([x, to]) => (x?.drive ? [{ far: x.distance, drive: x.drive, own: x.own, to: short(to) }] : [])), over: mine ? null : p.over ?? null, have, lacks, fits: fits?.most?.scu ?? 0 };
+  const loop = mine && hand.loop ? { ...hand.loop, legs: (await view.call('loop', hand.loop.key)).loop?.legs ?? null, news: await view.call('loopNews') } : null;
+  const beside = await alongOf(view, 'alongRun', p.run, { amount, scu: number(p.scu), bought, ...means }); // jobs that go the same way
+  return { along: beside, got, was, id, mine, loop, shelved, plan: mine && bought ? hand.plan ?? null : null, bought: bought || paid, spent, wanted: amount, steps, lit: lit?.n ?? null, help: help && { id: help.id, title: help.title }, lost: lost && { amount: lost, single: best.single }, trips: [[there, run?.from], [on, run?.to]].flatMap(([x, to]) => (x?.drive ? [{ far: x.distance, drive: x.drive, own: x.own, to: short(to) }] : [])), over: mine ? null : p.over ?? null, have, lacks, fits: fits?.most?.scu ?? 0 };
 }
 
 const LIMIT = { money: 'Your money is the limit', space: 'Your cargo space is the limit', stock: 'More is not in stock', room: 'There is no room for more', demand: 'There is no room for more' };
@@ -50,10 +56,10 @@ export function draw(shownTo, d) {
   const change = async (n) => { if (mine) await follow(n); view.set({ amount: n >= most.scu && !mine ? null : n }); };
   /** Ticks all that belongs to one of the five steps, or one press of the way after the other. */
   async function tick(s, on = true) {
-    await begin(); const last = on && s.n === d.steps.length; const undo = untick(view, { id: p.run, steps: d.steps, step: s, last }); if (last) view.stay({ over: run.scu * run.to.price, won: run.profit });
+    await begin(); const last = on && s.n === d.steps.length; const undo = untick(view, { id: p.run, steps: d.steps, step: s, last, loop: !!d.loop }); if (last && !d.loop) view.stay({ over: run.scu * run.to.price, won: run.profit });
     await view.call('stepDone', { n: s.n, on }); view.again(); if (on) view.toast(SAID[s.kind] ? `${num(run.scu)} SCU ${run.name} ${SAID[s.kind][1]} for ${num(s.kind === 'buy' ? run.cost : run.scu * run.to.price)}.` : `Done: ${s.title}.`, { undo });
   }
-  const stop = async () => { await view.unfollow(); view.again(); view.toast('This run is off your Home page.', { undo: async () => { await follow(run.scu); view.again(); } }); };
+  const stop = async () => { await view.unfollow(); view.again(); view.toast(d.loop ? 'The loop is off your Home page.' : 'This run is off your Home page.', { undo: async () => { await follow(run.scu); view.again(); } }); };
   const shown = mine && view.settings.strip; const show = async () => { if (!view.settings.strip) await view.call('setSettings', { strip: true }); await begin(); view.again(); };
   const stands = () => view.toast('Your next step stands over the game while it runs.'); // a second press of the same hand must not stop what the first one began
 
@@ -75,7 +81,7 @@ export function draw(shownTo, d) {
       tick: { words: false, on: done, onturn: (yes) => tick(yes ? x.steps.at(-1) : x.steps[0], yes) },
       button: now ? [{ words: SAID[lit.kind]?.[0] ?? 'Done', sign: 'check', key: 'done', go: () => tick(lit) }, lit.kind === 'buy' && link({ words: 'They have none', sign: 'close', go: none }), lit.plan ? link({ words: 'See the floor plan', sign: 'map', key: 'plan', go: () => view.call('openLink', lit.plan) }) : lit.photo && link({ words: 'See a photo of the kiosk', sign: 'picture', key: 'photo', go: () => view.call('openLink', lit.photo) }), d.help && link({ words: d.help.title, sign: 'question', go: ['help', { tab: 'answer', id: d.help.id }] })].filter(Boolean) : null };
   };
-  const later = back ? { title: `Way back: ${num(back.scu)} SCU of ${back.name}`, line: `+${num(back.profit)}`, sign: 'undo', state: 'next', go: toRun(back), button: { kind: 'sign', sign: 'arrow', ear: 'Show the way back', key: 'way back', go: toRun(back) } } : { title: 'No load for the way back is known', sign: 'undo', state: 'next', line: got.onward && `From ${short(run.to)}, the best run is ${got.onward.name} to ${short(got.onward.to)}, +${num(got.onward.profit)}`, go: got.onward && toRun(got.onward) };
+  const after_ = d.loop && (d.loop.legs?.[(d.loop.n + 1) % d.loop.of] ?? null); const later = d.loop ? { title: after_ ? `Then ${num(after_.scu)} SCU of ${after_.name} to ${short(after_.to)}` : 'Then the next flight of the loop', line: after_ && `+${num(after_.profit)}`, sign: 'trade', state: 'next', go: toLoop(d.loop) } : back ? { title: `Way back: ${num(back.scu)} SCU of ${back.name}`, line: `+${num(back.profit)}`, sign: 'undo', state: 'next', go: toRun(back), button: { kind: 'sign', sign: 'arrow', ear: 'Show the way back', key: 'way back', go: toRun(back) } } : { title: 'No load for the way back is known', sign: 'undo', state: 'next', line: got.onward && `From ${short(run.to)}, the best run is ${got.onward.name} to ${short(got.onward.to)}, +${num(got.onward.profit)}`, go: got.onward && toRun(got.onward) };
   const list = () => steps({ about: 'How the run goes', rows: [...five.map(row), later] });
 
   // --- What can go wrong ---
@@ -93,9 +99,10 @@ export function draw(shownTo, d) {
   const others = { words: `Other places to sell ${run.name}`, sign: 'list', go: ['sell', { tab: 'worth', id: d.id, places: 1 }] };
   const how = () => fold({ words: 'How is this worked out?', key: 'how' }, [`${num(run.scu)} SCU x (${num(run.to.price)} − ${num(run.from.price)}) = ${num(run.profit)} aUEC, ${percent(run.profit / run.cost)} on top of what you pay.`, d.bought ? 'That is what you bought.' : `${LIMIT[most.limit] ?? 'This is all that fits'}: ${num(most.scu)} SCU of the ${num(means.scu)} that your ship can carry.`, d.trips.length > 0 && `Quantum travel ${driven({ ...d.trips[0], ship })}: ${and(d.trips.filter((x) => x.far > 0).map((x) => `${km(x.far)} to ${x.to}`))}.`, 'Take-off, landing, jumps and loading come on top of the minutes.'].filter(Boolean).map((words) => note({ words, key: words.slice(0, 9) })));
   const quiet = [ // in one column it comes after the steps
+    () => along(view, d.along, { full: narrow || !!had }),
     how,
     () => links([past, !mine && others, more({ look: 'link', rows: [mine && others, !mine && { words: 'Put it on my Home page', sign: 'home', go: async () => { await begin(); view.again(); view.toast('It stands on your Home page now.', { undo: async () => { await view.unfollow(); view.again(); } }); } }, { words: 'Add a timer', sign: 'clock', go: ['progress', { tab: 'timers' }] }, view.copy && { words: 'Copy the names', sign: 'copy', go: () => view.copy([run.name, short(run.from), short(run.to)].join(', ')) }, { words: `Buy ${run.name} somewhere else`, sign: 'swap', go: ['sell', { tab: 'runs', id: d.id }] }].filter(Boolean) })].filter(Boolean)),
-    () => whence(view, { place: 'then you see how far it is' }),
+    () => whence(view, { place: 'then you see how far it is' }), () => marker(view, [run.from, run.to]),
   ];
   const picture = () => card({ key: 'money and way', title: 'Your money', size: 's', parts: purse(), side: worlds(run) });
   return {
@@ -103,7 +110,8 @@ export function draw(shownTo, d) {
     left: [
       () => answer({ at: 'column', number: num(run.profit), unit: 'aUEC profit', lines: [h('p.rest', { key: 'load' }, h('span', `${num(run.scu)} SCU of ${run.name}, ${fromTo(run, (means.from ?? view.me.place)?.system)}`)), run.loading && `Loading costs ~${num(run.loading.fee)} aUEC of it`].filter(Boolean) }),
       () => main(shown ? { words: 'Shown over the game', sign: 'over', pressed: true, go: stands } : { words: 'Show it over the game', sign: 'over', go: show }),
-      () => mine && link({ words: 'Stop this way', sign: 'close', go: stop }),
+      () => d.loop && newsNote(view, d.loop.news), () => d.loop && note({ sign: 'trade', key: 'loop', words: `${where(d.loop)}.${d.loop.made ? ` The flights before brought ${num(d.loop.made)} by the reported prices.` : ''}`, buttons: [{ words: 'See the loop', go: toLoop(d.loop) }] }),
+      () => mine && link({ words: d.loop ? 'Stop the loop' : 'Stop this way', sign: 'close', go: stop }),
       amount, () => limit && h('p.quiet', { key: 'limit' }, limit), () => had && facts([had], { key: 'had' }),
       () => got.unguided && why(view, means.system ?? run.from.system, '80% of your money'),
       ...(narrow ? [] : quiet),

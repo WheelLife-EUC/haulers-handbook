@@ -49,6 +49,7 @@ export function draw(view, d) {
       () => form === 'narrow' && !own && main({ sign: 'search', words: d.q ? 'Type something else' : 'Type it', go: () => view.search(d.q ?? '') }), // in the others the button of the picked answer stands beside the list
       () => d.letters && pick({ look: 'numbers', about: 'First letter', key: 'letter', value: d.letter, rows: d.letters.map((l) => ({ value: l, words: l })), onpick: (l) => view.set({ id: null, letter: l }) }),
       () => rows({ about: d.heading, key: 'answers', look: 'one', open, first, rows: list.map((r) => ({ id: r.id, sign: d.q ? signOf(r) : null, name: d.q ? plain(r.title) : inList(r), go: go(r) })) }),
+      () => d.part === 'friends' && !d.q && links([{ words: 'Split the money', sign: 'coin', go: ['progress', { tab: 'split' }] }]),
       () => rest.length > 0 && block({ title: 'Something else?', parts: rows({ about: 'Other kinds', key: 'kinds', look: 'one', rows: rest.map((k) => ({ id: k.kind, name: kindName(k.kind), number: num(k.count), go: ['help', { tab: 'list', part: d.part, kind: k.kind }] })) }) }), // a page of its own: these stand low, and what they bring stands at the top
     ],
     ...(a ? picked(view, a, own ? 1 : 2, d.lends) : {}),

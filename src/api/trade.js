@@ -305,9 +305,10 @@ module.exports = (ctx) => {
   /** What says which run comes first. Of two with the same profit both flights together count. */
   const order = (me) => ({ now: ctx.now(), trip: ({ from, to }) => asOne([me.flightTo(from), between(from, to, me)]), hour: me.with.by === 'hour' ? once((w) => hourOf(w, me)) : () => null });
   /** All ways to earn something, a list for each cargo. */
-  function gather(me, { id = null, from = () => true, to = () => true, spend = me.with.spend } = {}) {
+  function gather(me, { id = null, from = () => true, to = () => true, spend = me.with.spend, open = false } = {}) {
     const { scu, box, system, legalOnly } = me.with;
-    const inside = (o) => !system || o.system === system;
+    const leaves = open && ctx.danger?.avoid(); // for a list, not for a run somebody has picked or is on
+    const inside = (o) => (!system || o.system === system) && (!leaves || ctx.danger.fine(o));
     const known = { now: ctx.now(), scu, money: spend, box, lands: me.lands, from: (o) => inside(o) && from(o), to: (o) => inside(o) && to(o) };
     const only = id == null ? null : entryOf(id)?.id;
     return data().cargo.filter((e) => (id == null || e.id === only) && ctx.shop.allowed(e, legalOnly)).map((e) => waysOf(e, { ...known, from: (o) => known.from(o) && !bare(e.id, o) })).filter((ways) => ways.length);
@@ -335,7 +336,7 @@ module.exports = (ctx) => {
       key: keyOf(w), ...w, from, to, boxCount: howMany(w.scu, w.boxes), flight, way: from.flight, tunnel: tunnel(w, me), byHand, loading,
       perHour: hourOf(w, me),
     };
-    return { ...run, warnings: thinkTwice(run, { now: ctx.now(), money: me.with.money, safe: (o) => !!o.there?.armistice, fine: (o) => fineAt(w.name, w.scu, o), noJump: me.noJump }) };
+    return { ...run, warnings: [...(ctx.danger?.of([from, to]) ?? []), ...thinkTwice(run, { now: ctx.now(), money: me.with.money, safe: (o) => !!o.there?.armistice, fine: (o) => fineAt(w.name, w.scu, o), noJump: me.noJump })] };
   }
   /** What can be had from there with the money they have by then: back to where the run began, or anywhere. */
   function after(w, me, { back = true, money = me.with.money + w.profit } = {}) {
@@ -352,17 +353,17 @@ module.exports = (ctx) => {
   function runs(o) {
     const { id = null, start = null, all = false } = options(o);
     const me = means(o);
-    const none = { best: null, near: null, here: null, rows: [], ways: 0, back: null, unguided: null, ask: me.ask, with: me.with };
+    const none = { best: null, near: null, here: null, rows: [], ways: 0, back: null, unguided: null, ask: me.ask, with: me.with, marks: ctx.danger?.count() ?? 0 };
     if (me.ask) return none;
     const from = startsAt(start);
-    const groups = gather(me, { id, from });
+    const groups = gather(me, { id, from, open: true });
     const got = answersOf(groups, me);
     const here = me.with.from ? answersOf(groups, me, (w) => !!me.flightTo(w.from)?.here).best : null;
     const every = all && id != null ? groups.flat().sort(better(order(me))) : null;
     const same = (a, b) => !!a && !!b && keyOf(a) === keyOf(b) && a.scu === b.scu;
     const best = withBack(got.best, me);
     const free = me.with.guided ? means({ ...options(o), guided: false }) : null;
-    const other = free && answersOf(gather(free, { id, from }), free).best;
+    const other = free && answersOf(gather(free, { id, from, open: true }), free).best;
     return {
       ...none, best, near: same(got.near, got.best) ? best : dress(got.near, me), here: same(here, got.best) ? best : withBack(here, me), rows: (every ?? got.rows).map((w) => dress(w, me)),
       ways: groups.reduce((n, ways) => n + ways.length, 0), back: best?.back ?? null, unguided: other && !same(other, got.best) ? dress(other, free) : null,
@@ -381,17 +382,17 @@ module.exports = (ctx) => {
     const me = means({ ...options(o), system: null, guided: false });
     delete me.with.by; // each number has its column here, and the player sorts by any of them
     if (ctx.coach.guides() && me.with.money != null) me.with.spend = me.with.money * NEARLY;
-    if (me.ask) return { rows: [], ask: me.ask, with: me.with, pace: null };
+    if (me.ask) return { rows: [], ask: me.ask, with: me.with, pace: null, marks: 0 };
     const { id = null, start = null } = options(o);
     const by = order(me); const first = better(by);
-    const good = gather(me, { id, from: startsAt(start) }).flatMap((all) => [...Map.groupBy(all, pair).values()].flatMap((ways) => {
+    const good = gather(me, { id, from: startsAt(start), open: true }).flatMap((all) => [...Map.groupBy(all, pair).values()].flatMap((ways) => {
       const shops = [...Map.groupBy(ways, (w) => w.from.place).values()].map((same) => topWay(same, by)).sort(first);
       return [...shops.filter(lands), ...shops.filter((w) => !lands(w))].slice(0, EACH);
     })).sort(first);
     const best = new Map(); // the pair of star systems → its best profit. The first one may be to a pad that is too small, so all are looked at
     for (const w of good) best.set(pair(w), Math.max(best.get(pair(w)) ?? 0, w.profit));
     const [inside, between] = [true, false].map((one) => good.filter((w) => w.profit >= WORTH * best.get(pair(w)) &&  (w.from.system === w.to.system) === one));
-    return { rows: [...inside, ...between].sort(first).map((w) => dress(w, me)), ask: null, with: me.with, pace: ctx.travel.pace(me.shipId) };
+    return { rows: [...inside, ...between].sort(first).map((w) => dress(w, me)), ask: null, with: me.with, pace: ctx.travel.pace(me.shipId), marks: ctx.danger?.count() ?? 0 };
   }
 
   /** Why a run can't be had any more, and the report that says so. Of what is `held` already only the report of the buyer counts. */
@@ -444,6 +445,8 @@ module.exports = (ctx) => {
       money: money >= paid ? { now: money, after: money - paid, end } : null, back, onward: back ? null : after(w, me, { money: end, back: false }),
     };
   }
+
+  ctx.trading = { means, gather, between, startsAt, lands, dress, loads: (o) => data().loads.has(o.terminalId) }; // for the loops
 
   // --- Everything at once ---
   /**

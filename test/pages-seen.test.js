@@ -40,7 +40,7 @@ test('from the picture to the runs: two looks at a kiosk, one entry, no picture 
   const reader = createKioskReader({ read: async () => { looks++; return service.seeKiosk({ lines: LINES }); }, usual: service.kioskUsual, may: () => true, sure: 1, next: 1, enough: 2, now: up.now, take: async (facts, more) => { ids.push(service.takeKiosk(facts, more)); assert.ok(more.area); assert.equal(service.wantsPicture(), false); assert.equal(service.kioskPicture(ids.at(-1), JPG), false); } });
   reader.saw(LINES); for (let i = 0; i < 400 && reader.open(); i++) await new Promise((r) => { setTimeout(r, 5); });
   assert.ok(looks >= 2); assert.equal(new Set(ids).size, 1); await page.again();
-  assert.deepEqual(page.data.visits[0].rows.map((r) => [r.name, r.side, r.price, r.scu, r.status]), [['Compboard', 'sell', 27000, 0, 1], ['Party Favors', 'sell', 5000, 100, null]]); assert.equal(sent.length, 0);
+  assert.deepEqual(page.data.visits[0].rows.map((r) => [r.name, r.side, r.price, r.scu, r.status]), [['Compboard', 'sell', 27000, 0, 1], ['Party Favors', 'sell', 5000, 100, 4]]); assert.equal(sent.length, 0);
 });
 
 test('nothing seen yet: the page says how it begins', { skip }, async () => {

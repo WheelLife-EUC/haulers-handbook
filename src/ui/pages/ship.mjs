@@ -1,18 +1,18 @@
 // Is this ship for me, and how do I get it?
-import { age, and, answer, bars, besides, block, buttons, card, empty, facts, fold, h, link, links, main, minutes, now, num, outlines, picture, plural, rows, tag, texts, who } from '../parts/index.mjs';
+import { age, and, answer, bars, besides, block, buttons, card, empty, facts, fold, h, link, links, main, minutes, now, num, outlines, picture, plural, rough, rows, tag, texts, who } from '../parts/index.mjs';
 import { doubt } from './shared-guide.mjs';
 import { patchName } from './shared-home.mjs';
 import { soon } from './shared-make.mjs';
-import { bare, claiming, claimOf, clause, counted, counter, crew, earn, getting, guideOf, kindOf, makeMine, onlyHere, otherShops, PADS, reach, reasoned, saving, shipOf, shopsThat, toShop, traded, whole, without } from './shared-ships.mjs';
+import { ADVICE, bare, claiming, claimOf, clause, counted, counter, crew, earn, getting, guideOf, hours, kindName, kindOf, makeMine, onlyHere, otherShops, PADS, reach, reasoned, saving, shipOf, shopsThat, toShop, traded, whole, without } from './shared-ships.mjs';
 
 export const lists = ['ships'];
 export const title = ({ ship }) => (ship ? `Is the ${ship.name} for me?` : 'This ship is no longer in the data');
 export const every = 30;
 export async function load(view) {
   const { id } = view.params; const o = reach(view); const ship = await view.call('ship', id, o); if (!ship) return { ship: null };
-  const [boot, middle, guide, timers, goals, trades, lent, web] = await Promise.all([view.call('boot'), view.call('shipMiddle'), guideOf(view, id), view.call('timers'), view.call('goals'), ship.rentPick || ship.buyPick ? [] : view.call('wikelo'),
-    Promise.all(ship.loaners.map(async (l) => (l.id && await view.call('ship', l.id)) || { name: l.name })), soon(view, `ship ${id}`, () => Promise.all([view.call('shipMore', id), view.call('shipPlan', id, { guided: false })]))]);
-  return { ship, lent, usual: middle[ship.pad] ?? {}, guide, timer: timers.find((t) => t.text === claimOf(ship) && !t.over) ?? null, goal: goals.own.find((g) => g.from?.id === ship.id)?.id ?? null, trade: traded(trades).get(ship.id) ?? null, patch: patchName(boot.versions.game), waiting: !web, more: web?.[0] ?? null, plan: web?.[1] ?? null };
+  const [boot, middle, guide, timers, goals, trades, lent, web, pays] = await Promise.all([view.call('boot'), view.call('shipMiddle'), guideOf(view, id), view.call('timers'), view.call('goals'), ship.rentPick || ship.buyPick ? [] : view.call('wikelo'),
+    Promise.all(ship.loaners.map(async (l) => (l.id && await view.call('ship', l.id)) || { name: l.name })), soon(view, `ship ${id}`, () => Promise.all([view.call('shipMore', id), view.call('shipPlan', id, { guided: false })])), ship.buyPick && id !== shipOf(view) && soon(view, `pays ${id} ${shipOf(view)} ${view.me.money}`, () => view.call('paysOff', { ship: id }))]);
+  return { pays: pays?.rows?.[0]?.advice ? { ...pays.rows[0], by: pays } : null, ship, lent, usual: middle[ship.pad] ?? {}, guide, timer: timers.find((t) => t.text === claimOf(ship) && !t.over) ?? null, goal: goals.own.find((g) => g.from?.id === ship.id)?.id ?? null, trade: traded(trades).get(ship.id) ?? null, patch: patchName(boot.versions.game), waiting: !web, more: web?.[0] ?? null, plan: web?.[1] ?? null };
 }
 
 export function draw(view, data) {
@@ -23,7 +23,7 @@ export function draw(view, data) {
     left: [...(mine ? flown : way ? take : nowhere)(view, data, way), () => links([{ words: 'Compare it', sign: 'table', go: ['ships', { list: 'all', tick: s.id, pick: s.id }] }, !mine && s.flying && { words: 'This is my ship', sign: 'check', key: 'mine', go: () => makeMine(view, s) }].filter(Boolean)),
       () => onlyHere(view, s.guided), () => !wide && besideIt(), () => view.need({ money: 'to know what you can pay', place: 'to see how far the shop is' }) ?? counted(view)],
     third: wide ? [() => able(data, wide), () => lost(view, data, wide)] : [],
-    right: [() => !wide && facts(size(s, { drawn: !data.more?.image }), { across: true }), () => photo(data, 300), () => wide && besideIt(), () => !wide && able(data, wide), () => !wide && lost(view, data, wide), () => deeper(view, data)],
+    right: [() => !wide && facts(size(s, { drawn: !data.more?.image }), { across: true }), () => photo(data, 300), () => wide && besideIt(), () => paid(data), () => !wide && able(data, wide), () => !wide && lost(view, data, wide), () => deeper(view, data)],
   };
 }
 const gone = { scene: 'space', left: [() => empty({ at: 'column', words: 'This ship is no longer in the data', line: 'A newer list of ships does not have it any more.' }), () => main({ words: 'Back to ships', sign: 'ship', go: ['ships', {}] })] };
@@ -49,14 +49,23 @@ function nowhere(view, { ship: s, trade, patch }) {
 const watch = (view, s) => async () => { await view.call('pin', s.id, !s.pinned); view.toast(s.pinned ? `${s.name} is no longer watched.` : 'It is on your Home page now.', s.pinned ? { undo: () => view.call('pin', s.id, true) } : {}); view.again(); };
 
 /** The other way to it: for good instead of for a day, or a day before one buys. With what helps until one has the money. */
-function other(view, { ship: s, goal }, way, mine) {
+function other(view, { ship: s, goal, pays }, way, mine) {
   const { buyPick: buy, rentPick: rent } = s; const first = mine ? null : way?.offer; if (!buy && !rent) return null;
   const costs = (o, words, line = null) => besides({ number: num(o.price), words, age: age(o, { look: 'dot' }), line: [counter(o, view).replace(/^./, (x) => x.toUpperCase()), line].filter(Boolean).join('. ') });
   const parts = [buy && buy !== first && costs(buy, mine ? 'aUEC to buy' : 'aUEC'), buy && buy !== first && !mine && way?.kind !== 'save' && s.short > 0 && saving(view, buy.cost, s.short), rent && rent !== first && costs(rent, 'aUEC a day', !mine && way?.kind === 'buy' && s.deal.days ? `After ${plural(s.deal.days, 'day')} buying is cheaper` : null)].filter(Boolean);
   const all = (offers, verbs, what, daily) => offers?.length > 1 && { words: shopsThat(offers, verbs, what), sign: 'shop', key: daily ? 'renters' : 'sellers', go: (e) => otherShops(view, e.currentTarget, { id: s.id, name: s.name, rent: daily }) };
   return block({ title: mine ? 'To get another one' : !parts.length ? 'Keep an eye on it' : buy !== first ? 'To keep it' : 'Or rent it', parts: [...parts, links([
-    goal ? { words: 'In your goals', sign: 'goal', key: 'goal', go: ['progress', { tab: 'goal', id: goal }] } : !mine && { words: 'Add to goals', sign: 'goal', key: 'goal', go: async () => { await view.call('addGoalFrom', 'entry', s.id); view.toast('Added to your goals.', { button: { words: 'Open goals', go: ['progress', { tab: 'goals' }] } }); view.again(); } },
+    goal ? { words: 'In your goals', sign: 'goal', key: 'goal', go: ['progress', { tab: 'goal', id: goal }] } : !mine && { words: !(s.short > 0) ? 'Add to goals' : pays?.afford > 0 ? `Save for it, about ${plural(Math.max(1, Math.round(pays.afford)), 'more hour')}` : 'Save for it', sign: 'goal', key: 'goal', go: async () => { await view.call('addGoalFrom', 'entry', s.id); view.toast('Added to your goals.', { button: { words: 'Open goals', go: ['progress', { tab: 'goals' }] } }); view.again(); } },
     { words: s.pinned ? 'Watching the price' : 'Watch the price', sign: s.pinned ? 'check' : 'eye', key: 'watch', go: watch(view, s) }, all(s.buy, ['sells', 'sell'], 'it', false), all(s.rent, ['rents', 'rent'], 'it out', true)].filter(Boolean))] });
+}
+
+/** Does it pay for itself, against what they make now? */
+function paid({ pays: r }) {
+  if (!r || r.advice === 'no' && !(r.way.perHour > 0)) return null; const { full, by } = r; const more = r.gain > 0; const goods = full?.payback && `${hours(full.payback)} with ${rough(full.need)} aUEC for goods`;
+  return block({ title: 'Does it pay for itself?', parts: [
+    more ? besides({ number: hours(r.payback), words: 'of play until its price is back', line: `${rough(r.gain)} aUEC more an hour than now, with ${kindName(r.way.kind).toLowerCase()}${r.way.sure === 'guess' ? ', which is a guess' : ''}${goods ? `. ${goods}` : ''}` }) : besides({ words: full?.payback ? 'Not with your money yet' : 'It brings no more than you make now', line: full?.payback ? `It would be ${goods}` : `${rough(r.way.perHour)} aUEC an hour with ${kindName(r.way.kind).toLowerCase()}, and you make ${rough(by.now.perHour)}` }),
+    links([{ words: `${ADVICE[r.advice][0]}: all ships side by side`, sign: 'table', key: 'pays', go: ['ships', { tab: 'pays' }] }]),
+  ] });
 }
 
 /** The photo of the wiki. Without one the outline stands there, large, and says why. */

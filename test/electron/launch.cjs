@@ -14,7 +14,7 @@ const child = require('node:child_process');
 const net = require('node:net');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FREE = { window: 'Control+Alt+Shift+F9', hover: 'Control+Alt+Shift+F10', scan: 'Control+Alt+Shift+F11', page: 'Control+Alt+Shift+F6', step: 'Control+Alt+Shift+F7', back: 'Control+Alt+Shift+F4', strip: 'Control+Alt+Shift+F8', move: 'Control+Alt+Shift+F5' };
+const FREE = { window: 'Control+Alt+Shift+F9', hover: 'Control+Alt+Shift+F10', scan: 'Control+Alt+Shift+F11', page: 'Control+Alt+Shift+F6', step: 'Control+Alt+Shift+F7', back: 'Control+Alt+Shift+F4', strip: 'Control+Alt+Shift+F8', move: 'Control+Alt+Shift+F5', swap: 'Control+Alt+Shift+F3' };
 const EXPECTED = /handler for 'call': Error: (There is no function called constructor|Not one of the helper's own pages)/; // refusals that are tried on purpose
 const PLACE = { x: 201, y: 103, width: 1001, height: 701 }; // odd numbers, which a scaled screen has to round
 // The game's page about one organization, as the text reader hands it over: two ranks are full, the third is partly filled.
@@ -283,7 +283,7 @@ function inside(part) {
       await ask('pickKeys', true);
       check('while a box in Settings waits for keys the helper holds none, so all of them reach the box', holdsKeys() === 0, holdsKeys());
       main().emit('blur');
-      check('and it has them again at the latest when the player goes back to the game', holdsKeys() === 7 && Object.values((await ask('hoverStatus')).keys).filter(Boolean).length === 7, holdsKeys());
+      check('and it has them again at the latest when the player goes back to the game', holdsKeys() === Object.keys(FREE).length - 1 /* the wrong one is not held */ && Object.values((await ask('hoverStatus')).keys).filter(Boolean).length === Object.keys(FREE).length - 1, holdsKeys());
       check('no errors in the window', !errors.length, errors);
 
       // A reading, as the text reader sends it, up to the price in the panel

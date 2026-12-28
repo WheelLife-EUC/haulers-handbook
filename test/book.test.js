@@ -440,3 +440,15 @@ test('nothing of the player goes by a name that every object has, and the last s
   assert.deepEqual(coach.last, { id: 'shop', what: 'done', at: null, others: ['bed'], from: null });
   assert.equal(open({}).book.get().coach.last, null);
 });
+test('a split and the marked places are read back clean: what makes no sense goes, the rest stays', () => {
+  const at = 1798000000000; const kai = { name: 'Kai', paid: 5, share: 1 };
+  const { book } = open({
+    split: { came: 900, holder: 'nobody', cut: 'x', people: [kai, 7, { name: 'kai' }, { name: '  ' }, { name: 'Rhea', paid: -3, share: 'a' }] },
+    splits: [{ id: 's1', at, came: 900, holder: 'Kai', cut: null, people: [kai, { name: 'Rhea', paid: 0, share: 1 }] }, { id: 's2' }, null],
+    danger: [{ id: 'd1', at, place: 'Rustville, Pyro I', system: 'Pyro', how: 'eaten', words: 5 }, { id: 'd2', at }, 'x'],
+  }, fresh(), { now: () => at });
+  const { split, splits, danger } = book.get();
+  assert.deepEqual(split.people.map((p) => p.name), ['Kai', 'Rhea']); assert.equal(split.people[1].paid, 0); assert.equal(split.cut, null); assert.ok(split.people.some((p) => p.name === split.holder));
+  assert.deepEqual(splits.map((x) => x.id), ['s1']); assert.deepEqual(danger.map((x) => [x.id, x.how, x.words, x.keep]), [['d1', 'attacked', '', false]]);
+  assert.deepEqual([open({}).book.get().split, open({}).book.get().splits, open({ danger: 'x' }).book.get().danger], [null, [], []]);
+});

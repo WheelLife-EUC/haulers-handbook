@@ -38,6 +38,7 @@ module.exports = (ctx) => {
     const t = ctx.api.timers().find((x) => x.id === id);
     const { method = null, cost = null } = options(o);
     if (t && !t.over) ctx.refined.add({ key: t.id, goods: t.load ? [{ id: t.load.id, scu: t.load.scu }, ...(t.load.more ?? [])] : [], time: t.left, place: / at (.+)$/.exec(t.text)?.[1] ?? null, method, cost });
+    if (t && !t.over) ctx.next?.refining(true);
   }
   const changed = () => ctx.emit('book', null);
   /** Deletes these lines, or all of them, and answers with what restoreOrders() puts back. */

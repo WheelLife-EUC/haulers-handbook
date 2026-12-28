@@ -2,6 +2,7 @@
 import { age, answer, besides, block, button, buttons, card, facts, fold, gauge, h, howOld, link, links, main, note, num, pick, plural, rough, rows, sceneFor, short, start as startOf, table, tag, trip, way } from '../parts/index.mjs';
 import { follow, overGame } from './shared-earn.mjs';
 import { between, fromTo, grounded, guided, last, stayIn, stops, thinks, toRun, whence, why, worlds } from './shared-sell-run.mjs';
+import { caution, leave } from './shared-danger.mjs';
 import { IDEA, about, asked, asks, counts, number, pill, whole } from './shared-sell-runs.mjs';
 
 export const title = 'Which cargo do I buy where?';
@@ -28,7 +29,7 @@ export function draw(shownTo, d) {
   const p = asked(view, d); const here = side === 'here'; const { live } = view.me; const from = d.around ? `Around ${d.start}` : `From ${p.start ? short(p.start) : live ? 'here' : d.start}`; const own = here && live && !p.start; const there = own ? 'you can buy here' : from[0].toLowerCase() + from.slice(1); const { with: means } = here ? near : all; const ship = means.ship?.name ?? null; const narrow = view.form === 'narrow'; const wide = view.form === 'wide';
   const turn = (to) => async () => { view.stay({ side: to, all: null }); await view.call('setSettings', { runsFrom: to }); view.again(); };
   const plates = () => near && all.best && pick({ about: 'Which run', look: 'tiles', key: 'side', value: side, onpick: (to) => turn(to)(), rows: [{ value: 'here', words: near.best ? num(near.best.profit) : 'nothing', line: from }, { value: 'any', words: num(all.best.profit), line: 'Best anywhere' }] });
-  const filters = [() => (view.settings.system || !guided(view)) && stayIn(view, d), () => pill(view, d)];
+  const filters = [() => (view.settings.system || !guided(view)) && stayIn(view, d), () => pill(view, d), () => leave(view, all.marks)];
   if (!run) return nothing(view, d, { plates, filters, turn });
 
   const list = (here ? near : all).rows.filter((r) => shown(r, view)); const others = list.filter((r) => r.key !== run.key); const kinds = p.id ? plural(list.length, 'way') : plural(list.length, 'kind');
@@ -58,6 +59,7 @@ export function draw(shownTo, d) {
       () => narrow && !p.all && run.back && besides({ number: num(run.back.profit), words: 'more on the way back' }), // the picture says it where there is one
       () => !p.all && paid(),
       () => (here ? near : all).unguided && why(view, means.system ?? d.mine, '80% of your money'),
+      () => narrow && !p.all && caution(run.warnings),
       () => narrow && !p.all && think.length > 0 && fold({ words: `${plural(think.length, 'thing')} to think about`, key: 'doubts' }, doubts()),
       () => small_ && note({ sign: 'helmet', words: 'Small, but safe to learn with. A job may pay more.', buttons: [{ words: 'Jobs for you', go: ['jobs', { tab: 'can' }] }] }),
       ...(p.all ? filters : []),

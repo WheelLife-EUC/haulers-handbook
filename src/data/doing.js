@@ -36,6 +36,12 @@ const DOING = {
   'crew-salvage': { steps: [RENT, TAKE, { how: [0, BEAM, BOXES] }, { how: [0, ['scrape-hull', [3, 4]], 1, 2, ['scrape-hull', [5]]] }, { how: [0, ['refine-ore', [0, 1, 2, 3, 4, 5]]] }, { how: [0, ['sell-cargo', [3, 4, 5]]], first: { ...COLLECT, at: null } }] },
 };
 
+/** A round of mining or salvage, by the keys of its steps, see dig() in api/next.js. */
+const ROUNDS = {
+  mining: { go: { at: 'rocks', go: true }, fill: { at: 'rocks', how: [SCAN, CRACK, ROUND] }, refine: REFINE, collect: { at: COLLECT.at, walk: COLLECT.walk, how: COLLECT.how }, sell: SELL },
+  salvage: { go: { at: 'rocks', go: true }, fill: { at: 'rocks', how: [SCAN, ['scrape-hull', [1, 2, 3, 4, 5]]] }, sell: SELL },
+};
+
 /** What a step of a trade run or of a way there needs on the card on top of what it says anyway, by its kind, and for the ground at the end of a way by the answer behind it. */
 const TRADE = {
   buy: ['buy-and-load-cargo', [4]], sell: ['sell-cargo', [3, 4, 5]], refine: ['refine-ore', [1, 2]], confirm: ['refine-ore', [5]],
@@ -63,4 +69,4 @@ function readOut(list, { answer, own = [] }) {
   return got;
 }
 
-module.exports = { DOING, TRADE, GROUND, NOTE, BEAM, readOut };
+module.exports = { DOING, ROUNDS, TRADE, GROUND, NOTE, BEAM, readOut };

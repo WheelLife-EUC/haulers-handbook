@@ -64,7 +64,7 @@ function first({ now, game = null, player = null, timers = [], guide = null, fol
   /** What pays best. Whoever is on a run has that already. */
   function pays() {
     if (ship == null || money == null) return { kind: 'ask', ask: ship == null ? 'ship' : 'money' };
-    if (followed?.kind === 'run') return null;
+    if (followed?.kind === 'run' || followed?.kind === 'dig') return null;
     const run = best();
     if (run?.profit >= LEAST) return { kind: 'run', run };
     const work = job();

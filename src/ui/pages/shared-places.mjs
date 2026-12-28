@@ -179,11 +179,11 @@ export function leftThere(view, d, { named = false } = {}) {
 export const desks = (view, d) => inside(view, d.place, { first: d.place.step && (d.place.step.unit === 'SCU' ? 'cargo' : 'delivery') });
 
 /** What one looks up once: fuel prices, who runs it, the goals that lead there, the wiki. */
-export const rest = (view, d) => fold({ words: `More about ${d.place.short}`, key: 'more about' }, () => { const { place: p } = d; return [
+export const rest = (view, d, more = () => null) => fold({ words: `More about ${d.place.short}`, key: 'more about' }, () => { const { place: p } = d; return [
   fuel(p), p.fuel && h('p.quiet.t14', 'Nobody says how much fuel you get for that price, so use it only to compare stations.'),
   facts([p.faction && { sign: 'people', words: `Run by ${p.faction}` }, !padsOf(p) && { sign: 'pad', words: UNKNOWN.pads }, p.marker && { sign: 'target', words: 'Has a quantum marker' }]),
   p.goals.length > 0 && links(p.goals.map((g) => ({ words: g.title, sign: 'goal', go: ['progress', { tab: 'goal', id: g.id }] }))),
-  links([{ words: 'On the map', sign: 'map', go: ['places', { tab: 'map', marks: [p.name], title: p.name, system: p.system }] }, p.wiki && { words: 'Wiki page', out: true, go: p.wiki }].filter(Boolean)),
+  links([{ words: 'On the map', sign: 'map', go: ['places', { tab: 'map', marks: [p.name], title: p.name, system: p.system }] }, p.wiki && { words: 'Wiki page', out: true, go: p.wiki }].filter(Boolean)), more(),
 ]; });
 
 // --- The whole list, on the same page ---

@@ -20,7 +20,7 @@ async function start(t, { on = true, ...more } = {}) {
   const clock = { at: NOW }; const sent = []; const notes = []; const uex = { answer: null, gate: null };
   const share = { user: async () => ({ ok: true, data: {} }), submit: async (key, token, body) => { sent.push(body); await uex.gate; return uex.answer ?? { ok: true, data: { ids_reports: body.prices.map((_, i) => String(i + 1)) } }; } };
   const m = market({ prices: [price('Gold', 'hur', { sell: 1300, room: 900, days: 4 }), price('Gold', 'arc', { sell: 1500, room: 900, days: 4 })], things: THINGS(), now: () => clock.at, lock: LOCK, net: { share }, ...more });
-  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN); m.api.setSettings({ autoSend: on });
+  await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN); m.api.setSettings({ autoSend: on }); m.s.on('note', (text) => notes.push(text));
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const settle = async () => { for (let i = 0; i < 20; i++) await new Promise((r) => { setImmediate(r); }); };
   const wait = async (ms = WAIT) => { clock.at += ms; t.mock.timers.tick(ms); await settle(); };
@@ -70,6 +70,16 @@ test('what is far off, or what nobody else reported, stays for the press', async
   assert.deepEqual([m.visit(id).goes, m.visit(id).rows.map((r) => r.far)], [null, [true, true]]); await m.wait(); assert.equal(m.sent.length, 0); assert.equal(m.seen().ready, 2);
   m.api.setSeen(id, `sell:${GOLD}`, { price: 1510 }); m.api.waitSeen(id, true); assert.equal(m.visit(id).goes, 1); await m.wait(); assert.deepEqual(m.sent.map((b) => b.prices.map((p) => p.price_sell)), [[1510]]);
 });
+test('a stock level that is read only after they named the shop goes along by itself, and nothing does once they stopped it', async (t) => {
+  for (const stopped of [false, true]) await t.test(String(stopped), async (t2) => {
+    const m = await start(t2); const began = m.clock.at;
+    const see = (status) => { const id = m.s.takeKiosk([{ id: GOLD, name: 'Gold', side: 'sell', price: 1500, scu: 40, status, about: false, sizes: null }], { began }); m.s.kioskPicture(id, JPG); return id; };
+    const id = see(null); m.api.setSeenShop(id, idOf.arc); await m.wait(); assert.equal(m.sent.length, 0, 'UEX wants the level too');
+    if (stopped) m.api.waitSeen(id, false);
+    assert.equal(see(3), id); await m.wait(); await m.wait();
+    assert.deepEqual(m.sent.map((b) => b.prices.map((p) => [p.price_sell, p.status_sell])), stopped ? [] : [[[1500, 3]]]);
+  });
+});
 test('a doubtful one goes by itself only after they said it is right', async (t) => {
   const m = await start(t); const id = m.look([fact(RIFLE, 10500), fact(HELM, 310)]); m.api.setSeenShop(id, idOf.arc); assert.equal(m.visit(id).goes, 1);
   m.api.setSeen(id, `buy:${RIFLE}`, { sure: true }); assert.equal(m.visit(id).goes, 2); await m.wait(); assert.deepEqual(costs(m.sent[0]), [10500, 310]);
@@ -77,9 +87,15 @@ test('a doubtful one goes by itself only after they said it is right', async (t)
 test('without a picture nothing goes by itself, since UEX may turn it down', async (t) => {
   const m = await start(t); const id = m.look(undefined, { picture: false }); m.api.setSeenShop(id, idOf.arc); await m.wait(); assert.deepEqual([m.sent.length, m.visit(id).goes, m.visit(id).ready], [0, null, 2]); assert.equal((await m.api.sendSeen()).sent, 2);
 });
-test('a price that was seen after they named the shop does not go along unseen', async (t) => {
+test('a price that was seen after they named the shop goes along, but only after a word over the game and the whole wait', async (t) => {
   const m = await start(t); const id = m.look([fact(RIFLE, 1110)]); m.api.setSeenShop(id, idOf.arc); await m.wait(5000);
-  assert.equal(m.s.takeShop([fact(HELM, 310)], { began: m.visit(id).updatedAt - 60000, lines: [] }), id, 'the same visit'); await m.wait(15000); assert.deepEqual(m.sent.map(costs), [[1110]]); await m.wait(); assert.equal(m.sent.length, 1);
+  assert.equal(m.s.takeShop([fact(HELM, 310)], { began: m.visit(id).updatedAt - 60000, lines: [] }), id, 'the same visit');
+  await m.wait(15000); assert.deepEqual([m.sent.length, m.notes.length], [0, 0]); await m.wait(5000); assert.equal(m.sent.length, 0); assert.match(m.notes.join(), /2 prices go to UEX in 20 seconds/);
+  await m.wait(WAIT - 1); assert.equal(m.sent.length, 0); await m.wait(1); assert.deepEqual(m.sent.map(costs), [[1110, 310]]); await m.wait(); assert.equal(m.sent.length, 1);
+});
+test('what is read after the first prices went is sent too, with its own picture', async (t) => {
+  const m = await start(t); const began = m.clock.at; const id = m.look([fact(RIFLE, 1110)]); m.api.setSeenShop(id, idOf.arc); await m.wait(); assert.equal(m.sent.length, 1);
+  assert.equal(m.s.takeShop([fact(HELM, 310)], { began, lines: [] }), id); assert.ok(m.s.kioskPicture(id, JPG)); await m.wait(); await m.wait(); assert.deepEqual(m.sent.map(costs), [[1110], [310]]);
 });
 test('a no from UEX is told once and never tried again by itself, and one about the player stops the others too', async (t) => {
   const m = await start(t); const one = m.look([fact(RIFLE, 1110)]); const two = m.look([fact(HELM, 310)]); assert.notEqual(one, two);

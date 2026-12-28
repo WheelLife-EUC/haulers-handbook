@@ -41,6 +41,7 @@ export function draw(view, d) {
     () => tile('Legal only', s.legalOnly, s.legalOnly ? 'Leaves out outlaw jobs, banned goods and buyers of stolen cargo.' : 'Outlaw jobs, banned goods and buyers of stolen cargo are shown and marked.',
       (on) => turn({ legalOnly: on }, !on && 'Guards may fine you for them.')(), () => picture({ name: 'lights', at: '46% 12%' })),
   ];
+  const marked = () => toggle({ words: 'Leave out places I marked', key: 'leave out', line: s.avoidMarked ? 'Runs that stop where you were attacked are not listed.' : 'Runs that stop where you were attacked only warn.', on: s.avoidMarked, onturn: (on) => turn({ avoidMarked: on })() });
   const never = () => h('p.quiet', { key: 'never' }, 'It only listens and looks. It never presses anything for you.');
   return {
     scene: 'space', fill: !narrow, // the four switches take the whole width and the height that is left
@@ -48,6 +49,6 @@ export function draw(view, d) {
     left: [is.main, () => is.second && buttons([is.second]), !narrow && list],
     right: narrow ? switches : [],
     third: narrow ? [list] : [],
-    cards: narrow ? [never] : [() => tiles(switches.map((draw) => draw()), { across: 2, about: 'Switches', key: 'switches' }), never],
+    cards: narrow ? [marked, never] : [() => tiles(switches.map((draw) => draw()), { across: 2, about: 'Switches', key: 'switches' }), marked, never],
   };
 }

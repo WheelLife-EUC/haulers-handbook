@@ -9,7 +9,7 @@ const LETTER = 1.16; // a letter of the price, in the same
 const FAR = 3; // times the reported price, or that part of it. So much is more often a lost or an added digit than news
 const SIZES = [1, 2, 4, 8, 16, 24, 32];
 // How full the shelf is, by the numbers UEX has for it: 1 is empty, 7 as much as goes in.
-const LEVELS = [[1, /^[o0]u[a-z] [o0][a-z] [s5][a-z]{2}[c(][a-z]$/i], [2, /^very l[o0]w inv/i], [3, /^l[o0]w inv/i], [4, /^med[il1|]um inv/i], [5, /^h[il1|]gh inv/i], [6, /^very h[il1|]gh inv/i], [7, /^(?:max|maximum|full) inv/i]];
+const LEVELS = [[1, /^[o0]u[a-z] [o0][a-z] [s5][a-z]{2}[c(][a-z]$/i], [2, /^[vy]ery l[o0][wuv] inv/i], [3, /^l[o0][wuv] inv/i], [4, /^[mnh]e-?[do0g][il1|][uo][mnh] inv/i], [5, /^h[il1|]gh inv/i], [6, /^[vy]ery h[il1|]gh inv/i], [7, /^(?:max|maximum|full) inv/i]];
 
 const middle = (l) => l.y + l.h / 2;
 const right = (l) => l.x + l.w;
@@ -35,11 +35,11 @@ function amount(text) {
  */
 function priceOf(l, u) {
   const text = l.text.replace(/\s+/g, '');
-  const [, sign, said] = /^([^\d.,])([\dOoQDSsIl|i.,]+[KM]?)\/[s5]cu$/i.exec(text) ?? [];
+  const [, sign, said] = /^([^\d.,]|0(?=[1-9]))([\dOoQDSsIl|i.,]+[KM]?)\/[s5]cu$/i.exec(text) ?? []; // no price begins with a nought, so that one is the sign
   if (!sign || /[SsIl|iBGZzbgq]/.test(sign)) return null;
   const got = amount(said);
   if (!got?.n || Math.abs(l.w / (LETTER * u) - text.length) > 0.7) return null;
-  return { price: got.n, about: got.about === true, unsure: got.unsure };
+  return { price: got.n, about: got.about === true, unsure: got.unsure || sign === '0' };
 }
 /** "1,050 SCU" → 1050. What was read with a letter for a digit doesn't count, and what is rounded doesn't either. */
 function stockOf(l) {
@@ -47,6 +47,13 @@ function stockOf(l) {
   return got && !got.unsure ? got.n : null;
 }
 const levelOf = (l) => LEVELS.find(([, words]) => words.test(l.text.trim()))?.[0] ?? null;
+// The words before INVENTORY are often lost. All letters are as wide as each other, so the gap tells how many there were. Only the numbers that one level alone has are here: four may be LOW or MAX, five HIGH or FULL.
+const GAPS = { 7: 4, 9: 2, 10: 6 };
+function levelByGap(l, x) {
+  if (!/^[il1|]nvent[o0]ry$/i.test(l.text.trim())) return null;
+  const letters = (l.x - x) / (l.w / 8.9) - 0.25; // the I stands in the middle of its place
+  return Math.abs(letters - Math.round(letters)) < 0.35 ? GAPS[Math.round(letters)] ?? null : null;
+}
 /** The sizes of the boxes. Null as long as not each of them was read. */
 function sizesOf(texts) {
   const all = texts.map((l) => l.text).join(' ').split(/[^\w]+/).filter(Boolean).map(Number);
@@ -83,8 +90,8 @@ function readKiosk(lines, { identify, sideOf = () => null }) {
     if (!hit?.id || amounts.length > 1 || (!amounts.length && !hit.raw) || under.length !== 1) return [];
     const [got, scu] = [priceOf(under[0], u), amounts.length ? stockOf(amounts[0]) : null];
     if (!got || (scu === null && amounts.length)) return [];
-    const level = on.filter((l) => middle(l) > middle(name) + u && middle(l) < c.mark.y - u && Math.abs(l.x - name.x) < u); // further in, its first word is lost: "LOW" may have been "VERY LOW"
-    const status = level.length === 1 ? levelOf(level[0]) : null;
+    const level = on.filter((l) => middle(l) > middle(name) + u && middle(l) < c.mark.y - u && l.x - name.x > -u && (l.x - name.x < u || /^.nvent.ry$/i.test(l.text.trim()))); // further in, its first word is lost: "LOW" may have been "VERY LOW"
+    const status = level.length === 1 ? levelOf(level[0]) ?? levelByGap(level[0], name.x) : null;
     if (status !== null && scu !== null && (status === 1) !== (scu === 0)) return []; // one of the two is wrong
     const sizes = sizesOf(on.filter((l) => l.y > c.mark.y + c.mark.h));
     return [{ id: hit.id, name: c.lines.map((l) => l.text).join(' '), ...got, scu, status, sizes, box: { x: Math.round(c.x), y: Math.round(c.y), w: Math.round(c.w), h: Math.round(c.h) } }];
@@ -103,11 +110,14 @@ const isKiosk = (lines) => lines.some((l) => MARK.test(l.text));
 
 /**
  * What the looks at one page agree on. `usual(card)` is the reported price, null where nobody reported one.
- * see(cards) → the facts that are new by this look. Two looks in a row have to say the same price and the same stock, and three where the price is far from the reported one. How full the shelf is has to be the same twice too, else it stays open.
+ * see(cards) → the facts that are new by this look. Two looks in a row have to say the same price and the same stock, and three where the price is far from the reported one. How full the shelf is has to be the same twice too, else it stays open:
+ * those two looks may have others between them that couldn't make it out. A look that misses the whole card says nothing against it either, but then it takes one more.
  */
 function createWitness({ usual = () => null } = {}) {
-  let last = new Map(); // id → { card, times }
+  let last = new Map(); // id → { card, times, gap, levels }
   const taken = new Map();
+  /** The level that at least two looks read, and more looks than any other. */
+  const agreed = (levels) => { const [[level, most] = [], [, next] = []] = [...levels].sort((a, b) => b[1] - a[1]); return most >= 2 && most !== next ? level : null; };
   const same = (a, b) => ['price', 'about', 'scu', 'side'].every((key) => a[key] === b[key]) && (a.status === b.status || a.status === null || b.status === null);
   return {
     see(cards) {
@@ -115,23 +125,27 @@ function createWitness({ usual = () => null } = {}) {
       const fresh = [];
       for (const card of cards) {
         const before = last.get(card.id);
-        const times = before && same(before.card, card) ? before.times + 1 : 1;
-        seen.set(card.id, { card, times });
+        const goesOn = before && same(before.card, card);
+        const times = goesOn ? before.times + 1 : 1;
+        const levels = goesOn || (before && ['price', 'scu', 'side'].every((key) => before.card[key] === card[key])) ? new Map(before.levels) : new Map(); // level → looks that said so
+        if (card.status !== null) levels.set(card.status, (levels.get(card.status) ?? 0) + 1);
+        seen.set(card.id, { card, times, gap: !!goesOn && before.gap, levels });
         const known = usual(card);
         if (card.unsure && card.price !== known) continue;
         const far = known && (card.price > known * FAR || card.price * FAR < known);
-        if (times < (far ? 3 : 2)) continue;
-        const { box, unsure, ...fact } = { ...card, status: before.card.status === card.status ? card.status : null };
+        if (times < (far ? 3 : 2) + (seen.get(card.id).gap ? 1 : 0)) continue;
+        const { box, unsure, ...fact } = { ...card, status: agreed(levels) };
         const had = taken.get(card.id);
         if (had && same(had, fact) && (had.status !== null || fact.status === null)) continue;
         taken.set(card.id, fact);
         fresh.push(fact);
       }
+      for (const [id, was] of last) if (!seen.has(id) && !was.missed) seen.set(id, { ...was, gap: true, missed: true });
       last = seen;
       return fresh;
     },
     /** Is there a card that one more look could settle? */
-    waits: () => [...last].some(([id, { card }]) => !taken.has(id) || !same(taken.get(id), card)),
+    waits: () => [...last].some(([id, { card }]) => !taken.has(id) || taken.get(id).status === null || !same(taken.get(id), card)),
   };
 }
 

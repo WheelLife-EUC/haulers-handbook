@@ -20,9 +20,10 @@ const DEFAULTS = {
   inStream: false, // what the helper shows over the game can be seen in streams and recordings. Only whoever wants that turns it on: it tells where they are and what they do
   speak: false, // read each new step aloud
   showHelp: true, // the first two steps of help over the game, when the player is down or lost something
-  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', back: 'Control+Alt+B', strip: 'Control+Alt+G', move: 'Control+Alt+M' },
+  keys: { window: 'Control+Alt+H', hover: 'Control+Alt+J', scan: 'Control+Alt+K', page: 'Control+Alt+R', step: 'Control+Alt+N', back: 'Control+Alt+B', strip: 'Control+Alt+G', move: 'Control+Alt+M', swap: 'Control+Alt+L' },
   scu: 46, budget: 50000, system: '', legalOnly: true, shipId: '',
   at: null, // where the player was last: { place: 'Area 18, ArcCorp', name: 'Area 18', system, by: 'game' or 'you', seen }. The place carries its surroundings, since only then every flight from there is known
+  avoidMarked: false, // leave the places marked as dangerous out of runs, loops and rounds. Off: they only warn
   selling: '', // the list under "Sell what I have", the way a link carries it
   runsFrom: '', // which trade run was looked at last, the best from here or the best anywhere
   refining: null, stripped: null, // the ore on the page "Refine" last, { key, scu }, and the load on "Sell it all at once", { catalog id: SCU }

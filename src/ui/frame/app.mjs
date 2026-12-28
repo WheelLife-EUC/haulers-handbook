@@ -152,7 +152,7 @@ function tracked({ id, title }) {
 const gist = (g) => JSON.stringify([g.on, g.state, g.says, g.now && { ...g.now, ship: g.now.ship && [g.now.ship.id, g.now.ship.name, g.now.ship.cargo, g.now.ship.pilot], low: g.now.low?.map((x) => [x.what, Math.round(x.share * 100), x.help]), trip: g.now.trip && [g.now.trip.to, g.now.trip.at, Math.round((g.now.trip.arrives ?? 0) / 20000)] }]);
 let lately = null;
 on('game', (g) => {
-  game = g; if (!boot) return; const new_ = gist(g); const same = new_ === lately; lately = new_; around(); asking.news(); lamp.news(); const { job, happened } = watch(g); if (job) tracked(job); if (happened) toast(news.accident(happened, g.now?.place), { button: { words: 'What to do', go: ['help', { tab: 'answer', id: happened.help }] } });
+  game = g; if (!boot) return; const new_ = gist(g); const same = new_ === lately; lately = new_; around(); asking.news(); lamp.news(); const { job, happened } = watch(g); if (job) tracked(job); if (happened) toast(news.accident(happened, g.now?.place), { button: { words: 'What to do', go: ['help', { tab: 'answer', id: happened.help }] }, also: news.attacked(happened, call, toast) });
   if (!same && on_show && !on_show.page.live?.(g, on_show.view, on_show.data)) update();
 });
 on('settings', async (s) => { told.clear(); if (!boot) return; const { shipId, background } = boot.settings; boot.settings = s; if (s.shipId !== shipId) await learn(); update(); asking.news(); lamp.news(); if (s.background !== background) picture(); await safe(); });

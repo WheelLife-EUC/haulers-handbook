@@ -2,6 +2,7 @@
 import { age, answer, button, card, h, main, note, num, pick, plural, short, sceneFor, table, tag, way } from '../parts/index.mjs';
 import { about, asks, number, pill, whole } from './shared-sell-runs.mjs';
 import { driven, thinks, toRun } from './shared-sell-run.mjs';
+import { flagged, leave } from './shared-danger.mjs';
 
 export const title = 'Which trade runs are there?';
 export const lists = ['cargo'];
@@ -23,7 +24,7 @@ const HEADS = [
 function list(view, d, all, { key, title, line }) {
   const top = Math.max(...all.map((r) => r.profit)); const narrow = view.form === 'narrow'; const end = (o) => ({ words: short(o), value: short(o), line: `${num(o.price)} each, ${o.system}` });
   return card({ key, title, line, parts: [table({ about: title, key, sort: 'profit', first: FIRST, heads: HEADS, rows: all.map((r) => { const doubts = thinks(r, d.all.with.ship?.name); return { id: r.key, go: toRun(r, view.params), cells: {
-    cargo: { words: r.name, value: r.name, line: narrow ? `${short(r.from)} to ${short(r.to)}` : `${num(r.scu)} SCU${r.illegal ? ', illegal' : ''}` }, from: end(r.from), to: end(r.to),
+    cargo: { words: r.name, value: r.name, line: flagged(r.warnings, narrow ? `${short(r.from)} to ${short(r.to)}` : `${num(r.scu)} SCU${r.illegal ? ', illegal' : ''}`) }, from: end(r.from), to: end(r.to),
     profit: { words: num(r.profit), value: r.profit, bar: r.profit / top, line: `${num(r.profit / r.scu)} a SCU` }, pay: { words: num(r.cost), value: r.cost },
     stock: r.from.stock == null ? {} : { words: num(r.from.stock), value: r.from.stock }, room: r.to.demand == null ? {} : { words: num(r.to.demand), value: r.to.demand }, flight: whole({ flight: r.flight }),
     doubts: { words: doubts.length > 0 && tag(num(doubts.length), { sign: doubts[0].sign, tone: doubts[0].tone }), value: doubts.length }, age: { words: age(r.oldest, { how: 'row' }), value: r.oldest } } }; }) })] });
@@ -41,12 +42,12 @@ export function draw(view, d) {
     const [words, rest, go] = means.scu === 0 ? [means.ship ? `Your ${means.ship.name} has no room for cargo` : 'You need room for cargo', 'Choose another ship, or rent one that carries cargo.', { words: 'Ships that carry cargo', sign: 'ship', go: ['ships', { work: 'hauling' }] }] : ['You need some money to trade', 'A job pays before you spend anything.', { words: 'Jobs for you', sign: 'job', go: ['jobs', { tab: 'can' }] }];
     return { scene: sceneFor({ page: 'sell-runs' }), left: [() => answer({ at: 'column', words, rest }), () => main(go)] };
   }
-  if (!rows.length) return { scene: sceneFor({ page: 'sell-runs' }), head: [() => answer({ words: 'No run fits', rest: best > 0 ? `Nothing${from} brings a profit now.` : `Nothing fits with ${num(means.scu)} SCU and ${num(means.money)} aUEC.` }), systems, tools], left: [() => main({ words: 'Pick the best one for me', sign: 'route', go: ['sell', { tab: 'runs' }] })] };
+  if (!rows.length) return { scene: sceneFor({ page: 'sell-runs' }), head: [() => answer({ words: 'No run fits', rest: best > 0 ? `Nothing${from} brings a profit now.` : `Nothing fits with ${num(means.scu)} SCU and ${num(means.money)} aUEC.` }), systems, tools, () => leave(view, all.marks)], left: [() => main({ words: 'Pick the best one for me', sign: 'route', go: ['sell', { tab: 'runs' }] })] };
   return {
     scene: sceneFor({ page: 'sell-runs' }), long: true, whole: true, about: about({ drive: all.pace?.drive, own: all.pace?.own, ship: means.ship?.name ?? null }),
     head: [
       () => answer({ words: `${plural(rows.length, 'trade run')} that pay${rows.length === 1 ? 's' : ''}`, rest: `${means.ship ? `In your ${means.ship.name}: ` : ''}${num(means.scu)} SCU and ${num(means.spend)} aUEC${means.spend < means.money ? ', so that a fifth of your money stays' : ''}.` }),
-      () => h('div.row-of', { style: { display: 'flex', 'flex-wrap': 'wrap', gap: '12px 32px', 'align-items': 'center' } }, systems(), tools(), one()),
+      () => h('div.row-of', { style: { display: 'flex', 'flex-wrap': 'wrap', gap: '12px 32px', 'align-items': 'center' } }, systems(), tools(), one(), leave(view, all.marks)),
     ],
     foot: [
       () => (inside.length ? list(view, d, inside, { key: 'inside', title: at === 'all' ? `In one star system: ${num(inside.length)}` : `Inside ${at}: ${num(inside.length)}`, line: 'You stay in the star system where you buy.' }) : note({ sign: 'info', key: 'none inside', words: `Nothing brings a profit inside ${at === 'all' ? 'one star system' : at} now.` })),
