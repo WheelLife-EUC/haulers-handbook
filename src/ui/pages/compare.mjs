@@ -102,6 +102,7 @@ const GEAR = {
     { key: 'cold', name: 'Cold down to', of: told('cold', degrees), alike: (t) => `keep you alive down to ${degrees(t.cold)}` },
     { key: 'hot', name: 'Heat up to', of: told('hot', degrees), alike: (t) => `keep you alive up to ${degrees(t.hot)}` },
     { key: 'store', name: 'Room', of: (t) => told('store', holds)(t) ?? no('none'), says: 'How much you can put into it.', alike: (t) => `hold ${liters(t.store)}` },
+    { name: 'Class', of: told('weight'), says: 'Heavier armor takes more off a hit. A backpack needs armor of its own class or a heavier one.', alike: (t) => `are ${told('weight')(t)}` },
   ], [
     { key: 'rads', name: 'Radiation it holds off', of: told('rads', unit(' REM')), alike: () => 'hold off the same radiation' },
     { key: 'scrub', name: 'Radiation it clears', of: told('scrub', (n) => ({ value: n, words: `${num(Math.round(n))} REM a second` })), alike: () => 'clear radiation equally fast' },

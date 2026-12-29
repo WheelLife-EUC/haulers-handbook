@@ -157,7 +157,7 @@ module.exports = (ctx) => {
     }
     const e = entry(id);
     if (!e) return null;
-    const line = [e.what, e.size != null ? `size ${e.size}` : null, e.grade ? `grade ${e.grade}` : null, e.itemClass].filter(Boolean).join(', ');
+    const line = [ctx.kit?.packOf(get(id)) ?? e.what, e.size != null ? `size ${e.size}` : null, e.grade ? `grade ${e.grade}` : null, e.itemClass].filter(Boolean).join(', ');
     const notes = [];
     if (e.wanted.length) { const [w] = e.wanted; notes.push(`Wikelo wants ${w.scu ? `${w.scu} SCU` : w.count ?? 'some'} for ${w.prize ?? w.title}${e.wanted.length > 1 ? `, and in ${e.wanted.length - 1} more trade${e.wanted.length > 2 ? 's' : ''}` : ''}`); }
     if (e.goal) notes.push(`Keep it for the goal "${e.goal.title}"`);

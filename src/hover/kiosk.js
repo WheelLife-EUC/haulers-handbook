@@ -4,12 +4,16 @@ const { cardsIn, sameRow } = require('./layout');
 
 // The mark in the middle of a card, "AVAILABLE CARGO SIZE (SCU)", or the same without its first word. The loadout of a ship and the pages for making things have cards with other marks.
 const MARK = /^AVA[^\s:]{3,6} [a-z]{1,3}[gcs][o0]\b|^ca[a-z]{1,2}[o0] s[il1|r][a-z]e\b/i;
+// The list of the shop is under the first of these headings. Beside it may be a list of the player's own cargo, with cards that look the same.
+const SHOP = /^[s5]h[o0]p [il1|]nvent[o0]r[yv]$/i;
+const PAGE = /^l[o0]ca[il1|] market va[il1|]ue$/i; // it is there before any card is, while the player still picks a place
+const LABEL = /[qo0g]uant|ant[il1|]t[yv]$/i; // "SHOP QUANTITY": where that stands beside the name, the amount is under it
 const WIDE = 58.9; // widths of a letter of that mark from one side of a card to the other, as in layout.js
 const LETTER = 1.16; // a letter of the price, in the same
 const FAR = 3; // times the reported price, or that part of it. So much is more often a lost or an added digit than news
 const SIZES = [1, 2, 4, 8, 16, 24, 32];
 // How full the shelf is, by the numbers UEX has for it: 1 is empty, 7 as much as goes in.
-const LEVELS = [[1, /^[o0]u[a-z] [o0][a-z] [s5][a-z]{2}[c(][a-z]$/i], [2, /^[vy]ery l[o0][wuv] inv/i], [3, /^l[o0][wuv] inv/i], [4, /^[mnh]e-?[do0g][il1|][uo][mnh] inv/i], [5, /^h[il1|]gh inv/i], [6, /^[vy]ery h[il1|]gh inv/i], [7, /^(?:max|maximum|full) inv/i]];
+const LEVELS = [[1, /^[o0]u[a-z] [o0][a-z] [s5][a-z]{2}[c(][a-z]$/i], [2, /^[vy]ery l[o0][wuv] inv/i], [3, /^l[o0][wuv] inv/i], [4, /^[mnh]e-?[do0g][il1|][uo][mnh] inv/i], [5, /^h[il1|]gh inv/i], [6, /^[vy]ery h[il1|]gh inv/i], [7, /^(?:[mn]ax|maximum|full) inv/i]];
 
 const middle = (l) => l.y + l.h / 2;
 const right = (l) => l.x + l.w;
@@ -43,7 +47,7 @@ function priceOf(l, u) {
 }
 /** "1,050 SCU" → 1050. What was read with a letter for a digit doesn't count, and what is rounded doesn't either. */
 function stockOf(l) {
-  const got = digits(/^([\dOoQDSsIl|i.,]+) ?[s5]cu$/i.exec(l.text.trim())?.[1] ?? '');
+  const got = digits(/^([\dOoQDSsIl|i.,]+) ?[s5]cu$/i.exec(l.text.trim().replace(/ ?([.,]) ?/g, '$1'))?.[1] ?? '');
   return got && !got.unsure ? got.n : null;
 }
 const levelOf = (l) => LEVELS.find(([, words]) => words.test(l.text.trim()))?.[0] ?? null;
@@ -64,6 +68,7 @@ function sizesOf(texts) {
  * Every card of the terminal for cargo that was read whole.
  * `identify(lines, { x, y })` finds the thing there, `{ id, raw }` or null. `sideOf(id)` says on which side alone shops ever had it: 'buy' when players only buy it, 'sell' when they only sell it, else null.
  *
+ * Only the list of the shop counts. What the player has in their own ship says nothing about the shop, so without its heading nobody knows which list it is.
  * → { open, cards, area }. `open`: is it such a page. `area`: the place of the cards on the screen, null without any.
  * A card has  id, name       the thing, and its name as it was read
  *             price          aUEC for one SCU. `about`: rounded on the screen. `unsure`: a letter stood for a digit, so it counts only where it is the reported price
@@ -76,16 +81,19 @@ function sizesOf(texts) {
  * all cards belong to the same side, and it is the one of those that shops have on one side only. If these don't agree, nobody knows.
  */
 function readKiosk(lines, { identify, sideOf = () => null }) {
-  const marked = cardsIn(lines).filter((c) => c.mark && !c.slot && MARK.test(c.mark.text));
-  if (!marked.length) return { open: false, cards: [], area: null };
+  const all = cardsIn(lines).filter((c) => c.mark && !c.slot && MARK.test(c.mark.text));
+  const heading = lines.find((l) => SHOP.test(l.text.trim()));
+  const marked = heading ? all.filter((c) => Math.abs(c.x - heading.x) < c.w * 0.1) : [];
+  if (!marked.length) return { open: all.length > 0 || lines.some((l) => PAGE.test(l.text.trim())), cards: [], area: null };
   const units = marked.map((c) => c.w / WIDE).sort((a, b) => a - b);
   const u = units[units.length >> 1];
   const cards = marked.filter((c) => c.lines.length && c.whole).flatMap((c) => {
     const [name] = c.lines;
-    const on = lines.filter((l) => !c.lines.includes(l) && l !== c.mark && l.x >= c.x - u && right(l) <= c.x + c.w + u && l.y >= c.y - u && l.y < c.mark.y + 9.8 * u);
+    const on = lines.filter((l) => !c.lines.includes(l) && l !== c.mark && l.x >= c.x - u && right(l) <= c.x + c.w + u && l.y >= c.y - u * 2 && l.y < c.mark.y + 9.8 * u);
     const beside = on.filter((l) => l.x > right(name) && right(l) > c.mark.x); // the amounts stand at the right end
-    const amounts = beside.filter((l) => sameRow(l, name) && /[s5]cu$/i.test(l.text));
-    const under = beside.filter((l) => middle(l) > middle(name) + u * 2 && right(l) > c.mark.x + 10 * u && middle(l) < c.mark.y - u && /cu$/i.test(l.text));
+    const label = beside.find((l) => LABEL.test(l.text) && Math.abs(middle(l) - middle(name)) < u * 2);
+    const amounts = beside.filter((l) => /[s5]cu$/i.test(l.text) && !l.text.includes('/') && (label ? middle(l) > middle(label) + u && middle(l) < middle(label) + u * 4 : sameRow(l, name)));
+    const under = beside.filter((l) => !amounts.includes(l) && middle(l) > middle(name) + u * 2 && right(l) > c.mark.x + 10 * u && middle(l) < c.mark.y - u && /cu$/i.test(l.text));
     const hit = identify(lines, { x: name.x + name.w / 2, y: middle(name) });
     if (!hit?.id || amounts.length > 1 || (!amounts.length && !hit.raw) || under.length !== 1) return [];
     const [got, scu] = [priceOf(under[0], u), amounts.length ? stockOf(amounts[0]) : null];
@@ -106,7 +114,7 @@ function around(boxes) {
   return { x, y, w: Math.max(...boxes.map(right)) - x, h: Math.max(...boxes.map((b) => b.y + b.h)) - y };
 }
 /** Can these lines around the mouse be from such a page? */
-const isKiosk = (lines) => lines.some((l) => MARK.test(l.text));
+const isKiosk = (lines) => lines.some((l) => MARK.test(l.text) || PAGE.test(l.text.trim()));
 
 /**
  * What the looks at one page agree on. `usual(card)` is the reported price, null where nobody reported one.
@@ -159,7 +167,9 @@ const ENOUGH = 40; // looks in a row without news, then it waits until the mouse
  */
 function createKioskReader({ read, take, may, usual, signs = isKiosk, now = Date.now, next = NEXT, sure = SURE, enough = ENOUGH }) {
   let visit = null;
-  async function look(v) {
+  /** One look that goes wrong ends the visit, else no kiosk would be looked at any more. The mouse starts the next one. */
+  const look = (v) => step(v).catch((err) => { if (v === visit) visit = null; console.error('The kiosk could not be looked at:', err.message); });
+  async function step(v) {
     const goes = () => { if (v === visit && may()) return true; if (v === visit) visit = null; return false; };
     if (!goes()) return;
     v.small = !v.small;
@@ -177,7 +187,7 @@ function createKioskReader({ read, take, may, usual, signs = isKiosk, now = Date
     if (!goes()) return;
     v.idle = fresh.length ? 0 : v.idle + 1;
     if (v.idle >= enough) { visit = null; return; }
-    v.timer = setTimeout(look, v.witness.waits() && v.idle < 6 ? sure : next, v);
+    v.timer = setTimeout(look, (v.witness.waits() && v.idle < 6) || (!page.cards.length && v.idle < 20) ? sure : next, v);
   }
   return {
     /** Hears every reading at the mouse. */

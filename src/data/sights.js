@@ -12,6 +12,7 @@ const HOUR = 3600000;
 const KEPT = 7 * 24 * HOUR; // after a week a price has most likely changed
 const VISITS = 40;
 const ROWS = { cargo: 120, gear: 600 }; // things in one visit. The largest shops have 88 and 552
+const AGAIN = 30 * 60000; // so long nothing goes to UEX a second time because only the stock moved: whoever buys there changes it themselves, and UEX turns down a whole report for one repeat in it
 const TOGETHER = { known: 30 * 60000, unknown: 2 * 60000 }; // so long after the last look the same kiosk is still the same visit. Where nobody knows the place, whoever comes back may stand at another one. Shops for gear stand door to door, so there each one that is opened counts for itself
 const SENDABLE = 12 * HOUR; // an older price is no news to others
 const [EMPTY, FULL] = [1, 7];
@@ -72,8 +73,14 @@ function createSights({ file, now = Date.now }) {
       const v = same ?? { id: all.visits.some((x) => x.id === time) ? time + 1 : time, kind, last: time, where: null, shop: null, filled: null, reads: [], rows: [] };
       const counts = (f) => v.rows.some((o) => keyOf(o) === keyOf(f) && !o.doubt); // a doubtful one doesn't take its place
       const rows = facts.filter((f) => !f.doubt || !counts(f)).map(({ id, name, side, price, scu = null, status = null, about = false, doubt = false }) => ({ id, name, side, price, scu, status, at: time, about, off: false, doubt, sent: null, maybe: null }));
-      /** The very same as before, seen again: it was sent already. */
-      const kept = (r) => { const was = v.rows.find((o) => keyOf(o) === keyOf(r)); return was && was.price === r.price && was.scu === r.scu && (was.status === r.status || r.status === null) ? { ...was, at: r.at } : r; };
+      /** The very same as before, seen again, was sent already. With another stock it is news for the player, but for UEX only after a while. What they unticked stays so. */
+      const kept = (r) => {
+        const was = v.rows.find((o) => keyOf(o) === keyOf(r));
+        if (!was || was.price !== r.price) return r;
+        if (was.scu === r.scu && (was.status === r.status || r.status === null)) return { ...was, at: r.at };
+        const { sent, maybe, off } = was;
+        return time - (sent ?? maybe ?? -Infinity) < AGAIN ? { ...r, sent, maybe, off } : { ...r, off: off && !maybe };
+      };
       const next = { ...v, last: time, where: v.where ?? where, reads: both(v.reads, reads), rows: [...v.rows.filter((o) => !rows.some((r) => keyOf(r) === keyOf(o))), ...rows.map(kept)] };
       save(settled([next, ...all.visits.filter((x) => x !== same)], next));
       return next.id;

@@ -220,7 +220,7 @@ test('side by side: up to three, with the best number of each row', () => {
   const [k2] = api.gearCompare(['g-asad_rifle_energy_01']).things;
   assert.deepEqual([k2.mag, k2.ammo.name], [undefined, 'Model-K2 Rifle Battery (40 cap)'], 'the files put 55 rounds into a magazine called 40 cap, so the number stays out');
   const [pack] = api.gearCompare(['a-clda_env_heavy_backpack_01_01']).things;
-  assert.deepEqual([pack.what, pack.does], ['Backpack, fits heavy torso armor only', []]);
+  assert.deepEqual([pack.what, pack.does], ['Heavy backpack, fits heavy torso armor only', []]);
   assert.deepEqual([got.things[0].sellAs, got.things[1].foundAs], [null, null], 'it is the plain look itself');
   const armor = api.gearCompare(['a-rrs_specialist_heavy_core_01_01_01', 'a-clda_utility_heavy_helmet_01_01_01']);
   const [core] = armor.things;
@@ -242,6 +242,8 @@ test('the item page and the hover card say what a thing does, and the page lists
   const rifle = s.api.entry('g-behr_rifle_ballistic_01');
   assert.deepEqual(rifle.glance, ['Damage 12 a shot, 810 a minute', '162 damage a second, 40 in the magazine']);
   assert.deepEqual(rifle.stats, stats(kit, 'g-behr_rifle_ballistic_01'));
+  const more = shop(); more.cstoneIndex.push({ id: 'a-clda_env_heavy_backpack_01_01', name: 'Novikov Backpack', Sold: 1 });
+  const big = make({ data: more }).s; assert.equal(big.card(big.api.gear({ tab: 'armor', kind: 'backpack' }).rows.find((r) => r.name === 'Novikov Backpack').id).line, 'Heavy backpack', 'the panel over the game says how big a backpack is');
   const card = s.card('g-behr_rifle_ballistic_01');
   assert.deepEqual([card.glance, card.stats], [rifle.glance, []], 'the two lines stand in place of the first few numbers');
   for (const { s: any } of [make({ data: shop() }), make()]) {

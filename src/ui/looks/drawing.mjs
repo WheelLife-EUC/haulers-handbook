@@ -34,7 +34,7 @@ const LOOKS = {
   magazine: /Magazine|Battery|Canister/,
   crate: /^Cargo|Container|Crate/,
   helmet: /Helmet/,
-  pack: /Backpack/,
+  pack: /backpack/i,
   cap: /^Hat|Hat |Beanie/,
   glove: /Gloves/,
   trousers: /^Legwear|Pants|Trousers|Shorts/,

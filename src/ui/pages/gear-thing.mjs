@@ -34,7 +34,14 @@ async function measured(view, e, line) {
     return { key, label, unit, part: !line, low, value: v, beside, bar: v == null ? null : beside == null ? 0.5 : against(v, beside, low), lower: all.filter((x) => (low ? x > v : x < v)).length, equal: all.filter((x) => x === v).length, all: all.length }; }).filter((m) => m.value != null || (m.key === 'dps' && m.all > 0));
   const [first] = numbers; const pen = line?.kind === 'medicine'; const others = got.rows.filter((r) => r !== me && (pen || (first && value(r, first.key) != null))).sort((x, y) => (pen ? (y.cure === me.cure) - (x.cure === me.cure) || y.sold - x.sold : value(y, first.key) - value(x, first.key)));
   const rivals = others.slice(0, 8).map((r) => ({ key: line ? r.key : r.id, name: r.name, does: pen ? r.does[0] : null, number: pen ? null : written(first, value(r, first.key)) }));
-  return { numbers, rivals, own: own ? { id: own.id, name: own.name } : null, yours: !line && !!me.yours, count: got.rows.length };
+  return { numbers, rivals, own: own ? { id: own.id, name: own.name } : null, yours: !line && !!me.yours, count: got.rows.length, sizes: sizes(line, got.rows) };
+}
+
+/** Nobody sees from a backpack's name or picture how big it is: its class as the title, and the most that the two others hold. */
+function sizes(line, rows) {
+  if (line?.kind !== 'backpack') return null; const most = (w) => Math.max(0, ...rows.filter((r) => r.weight === w).map((r) => r.store ?? 0));
+  const others = ['light', 'medium', 'heavy'].filter((w) => w !== line.weight && most(w)).map((w, i) => `${i ? w : start(w)} ones ${i ? '' : 'hold '}up to ${liters(most(w))}`);
+  return { title: `${start(line.weight)} backpack`, others: others.join(', ') || null };
 }
 
 // --- What only the web knows (where it turns up, its text and picture) takes seconds: the page stands without it and is asked again once it is there ---
@@ -162,7 +169,7 @@ function good(view, d) {
   // Fewer than five of a kind have no typical one: no "most" then, no bar, only its numbers, and the best of them all if it is the one.
   const all = SAYS[first.key] ?? SAYS.other; const best = () => (first.all > 1 && first.all === kind.count && first.equal === 1 && first.lower === first.all - 1 ? all[0].replace(/ of all$/, ` of the ${num(first.all)}`) + ` ${many}` : null);
   const says = rank == null ? 'Nobody has measured how hard it hits' : own ? than() : first.beside == null ? best() : line ? `${all[rank]} ${many}` : `${all[rank].replace(/ of all$/, '')} of its size`; const name = own ? own.name : one;
-  return aside(view, says, { title: own ? `Against your ${own.name}` : numbers.every((m) => m.beside == null) ? 'What it can do' : `Against a typical ${one}`, key: 'good', size: numbers.length > 3 ? 'l' : 'm', line: [says, numbers.some((m) => m.beside != null) && h('span', `The mark is ${own ? 'yours' : 'a typical one'} `, info({ about: 'the bars', title: own ? 'The mark in the middle is the one in your ship' : 'The mark in the middle is a typical one', lines: [own ? null : 'Half of its kind have more, half have less.', 'A longer bar is always the better one.'].filter(Boolean) }))].filter(Boolean),
+  return aside(view, says, { title: kind.sizes?.title ?? (own ? `Against your ${own.name}` : numbers.every((m) => m.beside == null) ? 'What it can do' : `Against a typical ${one}`), key: 'good', size: numbers.length > 3 ? 'l' : 'm', line: [says, kind.sizes?.others, numbers.some((m) => m.beside != null) && h('span', `The mark is ${own ? 'yours' : 'a typical one'} `, info({ about: 'the bars', title: own ? 'The mark in the middle is the one in your ship' : 'The mark in the middle is a typical one', lines: [own ? null : 'Half of its kind have more, half have less.', 'A longer bar is always the better one.'].filter(Boolean) }))].filter(Boolean),
     parts: gauges(numbers.map((m) => ({ name: named(m, m.part), have: m.bar, of: m.beside == null ? null : 1, middle: m.beside == null ? null : 0.5, none: 'not known', right: m.value == null ? null : h('b', written(m)), long: m.value == null ? null : `${named(m, m.part)} ${written(m)}${m.beside != null ? `, ${own ? `your ${name}` : `a typical ${name}`} ${written(m, m.beside)}` : ''}` }))),
     link: [beside(d, word),
       !line && { words: `All ${many}`, go: ['parts', { kind: e.what, size: e.size }] }].filter(Boolean), side: photo(d) });

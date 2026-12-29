@@ -12,6 +12,8 @@ const KINDS = {
   medicine: 'Medicine', food: 'Food', drink: 'Drink',
 };
 const WEIGHTS = { light: 'light', medium: 'medium', heavy: 'heavy', super: 'super heavy', flight: 'flight suit' };
+/** What a line is called. Nothing in a backpack's name says how big it is, so its class does. */
+const called = ({ kind, weight }) => (kind === 'backpack' ? `${start(WEIGHTS[weight])} backpack` : KINDS[kind]);
 /** The game's texts say which torso armor carries a backpack. It follows from the backpack's class. */
 const CARRIED = { light: 'any torso armor', medium: 'medium and heavy torso armor', heavy: 'heavy torso armor only' };
 
@@ -480,4 +482,4 @@ const reasonOf = (why) => (Object.hasOwn(REASONS, why) ? REASONS[why] : why);
 /** What everybody finds in the storage of their room on the first day. */
 const FROM_THE_START = ['TCS-4 Undersuit', 'Horizon Helmet'];
 
-module.exports = { source, readKit, glance, stats, lineOf, rowsOf, effectText, packing, oneShop, onePlace, swapped, colorOf, reasonOf, suitOf, labelOf, litersOf, smallKind, KINDS, WEIGHTS, CARRIED, CURES, TROUBLES, DRUG_LIMIT, EFFECTS, TOOLS, TIPS, FROM_THE_START };
+module.exports = { source, readKit, glance, stats, lineOf, rowsOf, effectText, packing, oneShop, onePlace, swapped, colorOf, reasonOf, suitOf, labelOf, litersOf, smallKind, called, KINDS, WEIGHTS, CARRIED, CURES, TROUBLES, DRUG_LIMIT, EFFECTS, TOOLS, TIPS, FROM_THE_START };

@@ -32,7 +32,7 @@ const SIGNS = {
   yes: 'M4 17l8 8L28 8', no: 'M7 7l18 18M25 7 7 25', ask: 'M9 10.500a7 7 0 1 1 10.500 6.200C17 18.300 16 19.500 16 22M16 28v.500',
 };
 const THINGS = [
-  ['gun', /^(Ship gun|Turret|Missile|Bomb)/], ['rifle', /^(Personal weapon|Handheld tool|Weapon attachment|Magazine|Knife|Grenade)/], ['helmet', /^Helmet/], ['armor', /armor|^(Undersuit|Backpack)/],
+  ['gun', /^(Ship gun|Turret|Missile|Bomb)/], ['rifle', /^(Personal weapon|Handheld tool|Weapon attachment|Magazine|Knife|Grenade)/], ['helmet', /^Helmet/], ['armor', /armor|backpack|^(Undersuit|Backpack)/],
   ['clothes', /^(Jacket|Shirt|Legwear|Footwear|Hat|Gloves|Glasses)/], ['paint', /^Ship paint/], ['food', /^(Food|Drink)/], ['medicine', /^(Medical|Consumable)/],
   ['part', /^(Shield|Power plant|Cooler|Quantum|Radar|Life support|Mining|Salvage|Scraper|Tractor|Flight blade|Jump module|External fuel|Docking|Ship module|EMP)/],
 ];

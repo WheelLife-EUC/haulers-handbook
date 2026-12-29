@@ -200,7 +200,7 @@ module.exports = (ctx) => {
   const wantsPicture = () => vault.has;
   /** One for each visit, the last that was taken, and none while sharing isn't set up. */
   function kioskPicture(visit, jpg) {
-    if (!vault.has || !sights.visit(visit) || typeof jpg !== 'string' || jpg.length > LARGEST || !/^\/9j\/[A-Za-z0-9+/]+=*$/.test(jpg)) return false;
+    if (!vault.has || !sights.visit(visit) || sights.visit(visit).rows.every((r) => r.sent || r.maybe) || typeof jpg !== 'string' || jpg.length > LARGEST || !/^\/9j\/[A-Za-z0-9+/]+=*$/.test(jpg)) return false;
     const file = path.join(ctx.dir, `kiosk-${visit}-${ctx.now()}.jpg`);
     fs.writeFileSync(`${file}.tmp`, Buffer.from(jpg, 'base64'));
     patiently(() => fs.renameSync(`${file}.tmp`, file));

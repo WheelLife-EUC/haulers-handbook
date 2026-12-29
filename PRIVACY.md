@@ -23,7 +23,7 @@ What the helper shows over the game is left out of screenshots, streams and reco
 This is off until you set it up yourself. UEX is a site where players report prices, and it is not ours.
 
 - **What goes there:** the prices you ticked, how much of it the shop has, the shop, when you saw them, the version of the game, and your own two codes of UEX (your secret key and the access token of your app there), so that UEX knows who reports. In your first 90 days UEX wants a picture too: the part of your screen with those prices. You can see each picture under **Prices you saw**, and leave it out, until it goes.
-- **When:** when you press **Send to UEX**. If you turn on **Send prices once I named the shop**, also by itself, 20 seconds after you named the shop, unless you press **Stop**. That switch is off until you turn it on. Prices far from what others reported, or without a picture, always wait for your press.
+- **When:** when you press **Send to UEX**. If you turn on **Send prices once I named the shop**, also by itself, 20 seconds after you named the shop, unless you press **Stop**. If only the stock moved, the same price doesn't go again for half an hour. That switch is off until you turn it on. Prices far from what others reported, or without a picture, always wait for your press.
 - **Which shop:** you pick it. If the screen of the shop itself gives it away, the helper fills it in. Before such prices go by themselves, a word comes up over the game, and you have 20 seconds from there.
 - **When you save a code or check them:** the helper asks UEX whether it knows your codes and has accepted you as a reporter.
 - **What never goes there:** the place that the game tells, your money, your ship, or anything else the game says.

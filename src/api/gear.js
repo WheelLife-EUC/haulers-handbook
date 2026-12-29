@@ -1,6 +1,6 @@
 'use strict';
 // What a player wears, carries and swallows: one line for each real thing, its numbers from the game files, and what the shops, the loot lists and the blueprints know about it.
-const { KINDS, WEIGHTS, CARRIED, CURES, glance, stats, lineOf, rowsOf, effectText, colorOf } = require('../data/kit');
+const { KINDS, called, WEIGHTS, CARRIED, CURES, glance, stats, lineOf, rowsOf, effectText, colorOf } = require('../data/kit');
 const { norm } = require('../data/text');
 const { wordsIn } = require('../data/search');
 const { R } = require('../data/worth');
@@ -19,7 +19,7 @@ const STRONGER = 1.25;
 
 const UNITS = { full: ' m', less: '%', cold: ' °C', hot: ' °C', rads: ' REM', scrub: ' REM a second', g: '%', store: ' µSCU', room: ' µSCU' };
 
-const what = (line) => [KINDS[line.kind], line.size && `size ${line.size}`, line.type, line.kind === 'backpack' ? `fits ${CARRIED[line.weight]}` : WEIGHTS[line.weight]].filter(Boolean).join(', ');
+const what = (line) => [called(line), line.size && `size ${line.size}`, line.type, line.kind === 'backpack' ? `fits ${CARRIED[line.weight]}` : WEIGHTS[line.weight]].filter(Boolean).join(', ');
 /** The name of the look an offer is for, where that is not the name of the line. */
 const asOf = (line, offer) => (norm(offer.name) === norm(line.name) ? null : offer.name);
 /** What it does beyond its numbers, in words. */
@@ -212,7 +212,8 @@ module.exports = (ctx) => {
     if (known.of !== ctx.m) known = { of: ctx.m };
     return (known[part] ??= (kit()?.[part] ?? []).map((line) => ({ line, offers: looksOf(line).flatMap(({ e }) => (e?.buy ?? []).map((o) => ({ ...o, id: e.id, name: e.name }))) })));
   }
-  ctx.kit = { lines, looks, pieces, entryOf: (line) => looksOf(line).find((l) => l.e)?.e ?? null, glance: (e) => glance(kit(), idOf(e)), stats: (e) => stats(kit(), idOf(e)) };
+  const packOf = (e) => { const line = lineOf(kit(), idOf(e))?.line; return line?.kind === 'backpack' ? called(line) : null; };
+  ctx.kit = { lines, packOf, looks, pieces, entryOf: (line) => looksOf(line).find((l) => l.e)?.e ?? null, glance: (e) => glance(kit(), idOf(e)), stats: (e) => stats(kit(), idOf(e)) };
 
   return { api: { gear, gearLooks, gearCompare } };
 };

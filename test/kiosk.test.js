@@ -192,3 +192,41 @@ test('it looks again and again while the page is open, each second time in anoth
   reader.saw(page(REAL));
   assert.equal(reader.open(), false);
 });
+
+test('a look that fails ends the visit, and the next rest of the mouse starts a new one', async () => {
+  let fails = 1; const took = [];
+  const card = { id: 'gold', name: 'GOLD', price: 5000, about: false, unsure: false, scu: 10, side: 'sell', status: 3, sizes: null, box: {} };
+  const reader = createKioskReader({ may: () => true, read: async () => ({ open: true, cards: [card], area: null, lines: [] }), take: (facts) => { took.push(facts.length); }, usual: () => { if (fails-- > 0) throw new Error('no list'); return 5000; }, next: 1, sure: 1, enough: 2 });
+  const rest = async () => { reader.saw([{ text: 'AVAILABLE CARGO SIZE' }]); await new Promise((go) => setTimeout(go, 80)); };
+  await rest();
+  assert.deepEqual([reader.open(), took], [false, []]);
+  await rest();
+  assert.deepEqual(took, [1]);
+});
+
+// The same terminal while the player buys, as it was on 2026-12-28: places and sizes are those of the real page, the words and numbers are made up. The name stands higher there, and the amount a line lower, under a label. On the left is the player's own cargo.
+const at = (left, u, top) => (rows) => rows.map(([words, x, y, w, h]) => `  ${words} @${Math.round(left + x * u)},${Math.round(top + y * u)},${Math.round(w * u)}x${Math.round(h * u)}`).join('\n');
+const shopCard = (top, name, amount, level, price, x = 2550) => at(x, 12.3, top)([['SHOP QUANTITY', 43.3, -10, 12.9, 1.55], [name, 10.8, -9.9, name.length * 1.4, 2.12], [amount, 56.1 - amount.replace(' ', '').length * 1.55, -7.7, amount.replace(' ', '').length * 1.55, 2.45], [level, 10.7, -6.3, level.length * 1.13, 1.55], [price, 56.2 - price.length * 1.16, -4, price.length * 1.16, 1.71], ['AVAILABLE CARGO SIZE (SCU)', 31.2, 0, 26, 1.55]]);
+const ownCard = (top, name, amount, price) => at(528, 13.3, top)([[amount, 48.1, -11.2, 8, 1.88], [name, 11.6, -10.9, name.length * 1.4, 1.95], [price, 56.3 - price.length * 1.16, -8, price.length * 1.16, 1.5], ['MAX INVENTORY', 11.4, -7.9, 14.7, 1.5], ['AVAILABLE CARGO SIZE (SCU)', 31.2, 0, 26, 1.65]]);
+const HEADS = '  SHOP INVENTORY @2546,434,242x24\n  BUY @2577,505,50x24\n  LOCAL MARKET VALUE @2822,508,303x26';
+const buying = { compboard: 'buy', 'party favors': 'buy', gold: 'sell' };
+const BUYING = [HEADS, ownCard(1017, 'GOLD', '96 SCU', '¤6,120/SCU'), shopCard(816, 'COMPBOARD', '1,250 SCU', 'MEDIUM INVENTORY', '¤2,750/SCU'), shopCard(1084, 'PARTY FAVORS', '9,800 SCU', 'NAX INVENTORY', '¤4,100/SCU')].join('\n');
+
+test('while the player buys, the amount under its label counts, and their own cargo beside the list does not', () => {
+  const got = read(BUYING, (id) => buying[id]);
+  assert.equal(got.open, true);
+  assert.deepEqual(got.cards.map(line), ['compboard 2750 1250 4 buy', 'party favors 4100 9800 7 buy']);
+  assert.ok(got.area.x > 2400, 'the picture shows the list of the shop alone');
+});
+test('there too the amount has to be read whole, and a space after the comma is none', () => {
+  const amounts = (text) => read(BUYING.replace('1,250 SCU', text), (id) => buying[id]).cards.find((c) => c.id === 'compboard')?.scu ?? null;
+  assert.deepEqual([amounts('1, 250 SCU'), amounts(', 250 SCU'), amounts('1,25 SCU'), amounts('1,2S0 SCU')], [1250, null, null, null]);
+});
+test('without the heading of its list nobody knows whose cargo it is', () => {
+  const got = read(BUYING.replace('SHOP INVENTORY', 'SH0'), (id) => buying[id]);
+  assert.deepEqual([got.open, got.cards], [true, []]);
+});
+test('the page counts as open while the player still picks a place, before any goods are there', () => {
+  const lines = page(HEADS);
+  assert.deepEqual([isKiosk(lines), readKiosk(lines, { identify: matcher.match }).open], [true, true]);
+});

@@ -58,7 +58,7 @@ test('a counter for ore with amounts and levels tells nothing it does not know',
 });
 
 // The card of a kiosk, as in test/kiosk.test.js. Whether the counter for ore looks like it, nobody has shown yet.
-const CARD = ['LARANITE (RAW) @1793,926,150x19', '¤4,500/SCU @2101,959,106x15', 'AVAILABLE CARGO SIZE @1978,997,182x12'];
+const CARD = ['SHOP INVENTORY @1704,268,176x17', 'LARANITE (RAW) @1793,926,150x19', '¤4,500/SCU @2101,959,106x15', 'AVAILABLE CARGO SIZE @1978,997,182x12'];
 const lines = (rows) => rows.map((row) => { const [, text, at] = /^(.*) @([\d,x]+)$/.exec(row); const [x, y, size] = at.split(','); const [w, h] = size.split('x'); return { text, x: +x, y: +y, w: +w, h: +h }; });
 const read = (rows, raw) => readKiosk(lines(rows), { identify: () => ({ id: 'x', raw }), sideOf: () => 'sell' }).cards.map((c) => [c.price, c.scu, c.side]);
 test('raw ore without an amount on its card is still a price, cargo without one is not', () => {

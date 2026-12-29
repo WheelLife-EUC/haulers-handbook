@@ -151,11 +151,11 @@ function shopCards(texts) {
 }
 
 // Cards that have a certain line on each of them. How far they go from the start of that line, and where the name is: its start and its middle. All in widths of a letter.
-// `letters` says how many the line really has, for in small print some of them are often read as one or as two.
+// `higher`: on some cards the name stands up to so much further up. `letters` says how many the line really has, for in small print some of them are often read as one or as two.
 const upTo = (...ends) => (text) => ends[Math.min(text.split(' ').length, ends.length) - 1];
 const MARKED = [
-  { mark: /^AVA[^\s:]{3,6} [a-z]{1,3}[gcs][o0]\b/i, letters: upTo(9, 15, 20, 26), left: 31.2, up: 10.2, right: 27.7, down: 9.8, name: [-20.6, -6.8] }, // the terminal for cargo, "AVAILABLE CARGO SIZE (SCU)"
-  { mark: /^ca[a-z]{1,2}[o0] s[il1|r][a-z]e\b/i, letters: upTo(5, 10, 16), left: 41.2, up: 10.2, right: 17.7, down: 9.8, name: [-30.6, -6.8] }, // the same without its first word
+  { mark: /^AVA[^\s:]{3,6} [a-z]{1,3}[gcs][o0]\b/i, letters: upTo(9, 15, 20, 26), left: 31.2, up: 10.2, right: 27.7, down: 9.8, name: [-20.6, -6.8], higher: 4 }, // the terminal for cargo, "AVAILABLE CARGO SIZE (SCU)"
+  { mark: /^ca[a-z]{1,2}[o0] s[il1|r][a-z]e\b/i, letters: upTo(5, 10, 16), left: 41.2, up: 10.2, right: 17.7, down: 9.8, name: [-30.6, -6.8], higher: 4 }, // the same without its first word
   { mark: AVAILABLE, letters: (text) => (new RegExp(`${COUNT}$`).test(text) ? 12 : 8.7), left: 18.6, up: 11.7, right: 29.8, down: 6.4, name: [0, -9.2] }, // the loadout of a ship, "Available: 4". Without the number its letters are narrow ones
   { mark: /^\d{1,4} avg\W{1,2}[qo0]$/i, letters: (text) => text.length, left: 40.4, up: 5.4, right: 32.7, down: 14.2, name: [-27.8, 0.8] }, // a material where things are made, "1000 Avg. Q"
   // The places for parts in a ship, listed beside the cards of its loadout: "Cooler 1", and right below it the part in it.
@@ -178,7 +178,7 @@ function markedCards(texts) {
   const cards = MARKED.flatMap((kind) => texts.filter((l) => isTitle(kind, l)).map((mark) => {
     const u = mark.w / kind.letters(mark.text);
     const card = { x: mark.x - kind.left * u, y: mark.y - kind.up * u, w: (kind.left + kind.right) * u, h: (kind.up + kind.down) * u };
-    const [first] = texts.filter((l) => l !== mark && !isSlot(l) && Math.abs(l.x - mark.x - kind.name[0] * u) < u * 3 && Math.abs(middle(l) - mark.y - kind.name[1] * u) < u * 2 && !isLevel(l)).sort((a, b) => a.y - b.y);
+    const [first] = texts.filter((l) => l !== mark && !isSlot(l) && Math.abs(l.x - mark.x - kind.name[0] * u) < u * 3 && middle(l) - mark.y - kind.name[1] * u < u * 2 && mark.y + kind.name[1] * u - middle(l) < u * (kind.higher ?? 2) && !isLevel(l)).sort((a, b) => a.y - b.y);
     const lines = first ? [first] : [];
     for (let next = first; next && lines.length < 3;) {
       const up = lines.at(-1);

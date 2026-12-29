@@ -115,3 +115,29 @@ test('a press while one is on its way waits for it, then sends the rest', async 
 test('without the key the switch goes off, so another key starts without it', async (t) => {
   const m = await start(t); await m.api.forgetShare(); assert.equal(m.api.boot().settings.autoSend, false); await m.api.setShareKey(KEY); await m.api.setShareToken(TOKEN); assert.equal(m.seen().auto.on, false);
 });
+
+const bar = (scu, cost = 1500) => ({ id: GOLD, name: 'Gold', side: 'sell', price: cost, scu, status: 3, about: false, sizes: null });
+/** They stand at the kiosk and named the shop, and its price has gone. `again` is one more look. */
+async function gone(t, answer = null) {
+  const m = await start(t); const began = m.clock.at; m.uex.answer = answer;
+  const again = (fact) => { const id = m.s.takeKiosk([fact], { began }); m.s.kioskPicture(id, JPG); m.clock.at += 1; return id; };
+  const id = again(bar(40)); m.api.setSeenShop(id, idOf.arc); await m.wait(); await m.wait(); assert.equal(m.sent.length, 1);
+  return { ...m, id, again, row: () => m.visit(id).rows[0] };
+}
+test('when the player trades there and only the stock moves, the same price does not go again for half an hour, and their list has the new stock', async (t) => {
+  const m = await gone(t); m.again(bar(25));
+  assert.deepEqual([m.row().scu, !!m.row().sent, m.seen().ready, m.visit(m.id).picture], [25, true, 0, false]);
+  await m.wait(); await m.wait(); assert.equal((await m.api.sendSeen()).sent, 0); assert.equal(m.sent.length, 1);
+  m.clock.at += 30 * 60000; m.again(bar(12)); await m.wait(); await m.wait(); assert.deepEqual(m.sent.map((b) => b.prices[0].scu_sell ?? b.prices[0].scu), [40, 12]);
+});
+test('another price is news at once', async (t) => {
+  const m = await gone(t); m.again(bar(40, 1520)); await m.wait(); await m.wait();
+  assert.deepEqual(m.sent.map((b) => b.prices[0].price_sell), [1500, 1520]);
+});
+test('one that UEX had already stays unticked when the stock moves, and so does one the player unticked', async (t) => {
+  await t.test('had already', async (t2) => { const m = await gone(t2, { ok: false, code: 'duplicated_report', reached: true }); m.again(bar(25)); await m.wait(); await m.wait(); assert.deepEqual([m.sent.length, m.row().on, !!m.row().maybe], [1, false, true]); });
+  await t.test('unticked', async (t2) => {
+    const m = await start(t2); const began = m.clock.at; const look = (scu) => { const id = m.s.takeKiosk([bar(scu)], { began }); m.s.kioskPicture(id, JPG); m.clock.at += 1; return id; };
+    const id = look(40); m.api.setSeen(id, `sell:${GOLD}`, { on: false }); m.api.setSeenShop(id, idOf.arc); look(25); await m.wait(); await m.wait(); assert.deepEqual([m.sent.length, m.visit(id).rows[0].on], [0, false]);
+  });
+});
